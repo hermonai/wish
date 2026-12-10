@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import wishTile from '../src/client/assets/wish-tile.svg'
 import type { GlobalStandardProps } from '@deepseek-ai/dsh-client-ui-slots/client'
 import { act, cleanup, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
@@ -93,7 +94,7 @@ function mount(initiallyDone = false, initiallyLoading = false, reducedMotion = 
 it('shows the artwork of the theme palette it reads through useTheme', () => {
   mount(false, false, false, 'dark')
   const images = [...document.querySelectorAll<HTMLImageElement>('[data-desktop-onboarding] img')]
-  expect(images.map(image => image.getAttribute('src'))).toEqual([expect.stringMatching(/onboarding-welcome-zh-dark/)])
+  expect(images.map(image => image.getAttribute('src'))).toEqual([wishTile])
 })
 
 it('retains the last page while successful completion reveals the workspace', () => {

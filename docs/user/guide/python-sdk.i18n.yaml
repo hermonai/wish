@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/user/guide/python-sdk.md
 /get-started-with-the-python-sdk:
-  en: 97975036927be6e3
-  zh: fe37c7bf8844277a
+  en: 221215512333b54b
+  zh: 1f17292942512c74
 /get-started-with-the-python-sdk/prerequisites:
   en: b5a921f7d6c4a420
   zh: ef51283857d18c64

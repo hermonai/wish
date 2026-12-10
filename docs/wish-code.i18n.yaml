@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for wish-code.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/wish-code.md
+/wish-code-fork-and-migration-notes:
+  en: 628f296c96f2666a
+  zh: e4a13b0fbe03b58f
+/wish-code-fork-and-migration-notes/identity-and-compatibility:
+  en: d107e36b375ad693
+  zh: e5acb38ee99ee48e
+/wish-code-fork-and-migration-notes/legacy-reuse:
+  en: 35ac6da00fd1e363
+  zh: 6760a534c8836a2e
+/wish-code-fork-and-migration-notes/reproduce-the-checks:
+  en: b07032f803c3a568
+  zh: 62e3a3c6f619cd84
+/wish-code-fork-and-migration-notes/maintenance-and-evaluation:
+  en: c1ccb87253ccaa94
+  zh: 0467433410102a2e

@@ -50,6 +50,7 @@ env:
 
 jobs:
   route:
+    if: (github.repository == 'deepseek-ai/deepseek-harness' || github.repository == 'deepseek-harness/deepseek-harness')
     runs-on: ubuntu-latest
     outputs:
       selection: ${{ steps.route.outputs.selection }}

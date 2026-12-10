@@ -84,6 +84,7 @@ jobs:
           retention-days: 7
 
   publish:
+    if: (github.repository == 'deepseek-ai/deepseek-harness' || github.repository == 'deepseek-harness/deepseek-harness')
     name: Publish to npm
     needs: pack
     runs-on: ubuntu-24.04

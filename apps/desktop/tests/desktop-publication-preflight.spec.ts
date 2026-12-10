@@ -24,7 +24,7 @@ it.each(['mac-arm64', 'win-x64'] as const)('preflights a complete retained %s bu
       bucket: 'fixture-1250000000', origin: 'https://EXAMPLE.com:443/', credentialsFile: join(root, 'absent-credentials.json'),
     }))
     const commit = 'b'.repeat(40)
-    const base = `deepseek-harness-1.0.0-${target}`
+    const base = `wish-code-1.0.0-${target}`
     const extension = target === 'win-x64' ? 'exe' : 'zip'
     const bytes = 'fixture installer bytes'
     await writeFile(join(artifacts, `${base}.${extension}`), bytes)
@@ -105,19 +105,19 @@ it('verifies signatures once when publishing a stable-marked build to all three 
     await writeFile(join(app, 'package.json'), JSON.stringify({ version: '1.0.0' }))
     await writeFile(join(configRoot, 'presets/production.env'), 'DSH_DESKTOP_AUTO_UPDATE_ENV=production\n')
     await writeFile(join(configRoot, 'publishing/production.json'), JSON.stringify({
-      edgeOneZoneId: 'zone-fixture', bucket: 'prod-1250000000', origin: 'https://download.deepseek.com',
+      edgeOneZoneId: 'zone-fixture', bucket: 'prod-1250000000', origin: 'https://downloads.example.com',
       credentialsFile: join(root, 'absent-credentials.json'),
       githubApp: { clientId: 'app', privateKeyFile: join(root, 'absent-app.pem') },
     }))
     const commit = 'b'.repeat(40)
-    const base = 'deepseek-harness-1.0.0-mac-arm64'
+    const base = 'wish-code-1.0.0-mac-arm64'
     const bytes = 'fixture zip bytes'
     await writeFile(join(artifacts, `${base}.zip`), bytes)
     await writeFile(join(artifacts, `${base}.zip.blockmap`), 'fixture blockmap')
     await writeFile(join(artifacts, `${base}.dmg`), 'fixture DMG')
     await writeFile(join(artifacts, 'mac-arm64-release.json'), JSON.stringify({
       schemaVersion: 1, channel: 'stable', target: 'mac-arm64', environment: 'production', version: '1.0.0', commit, dirty: false,
-      publicUrl: 'https://download.deepseek.com/dsh-desk/feeds/mac-arm64/',
+      publicUrl: 'https://downloads.example.com/dsh-desk/feeds/mac-arm64/',
     }))
     await writeFile(join(artifacts, 'stable-mac.yml'), JSON.stringify({
       version: '1.0.0', files: [{ url: `${base}.zip`, size: Buffer.byteLength(bytes),
@@ -195,6 +195,6 @@ it('verifies signatures once when publishing a stable-marked build to all three 
     expect(tagCalls).toEqual(Array(2).fill(`owner/repo@1.0.0#${commit}:fixture-app-token`))
     expect(objects.get('dsh-desk/feeds/mac-arm64/stable-mac.yml')?.contents).toContain('version: 1.0.0')
     expect(objects.get('dsh-desk/feeds/mac-arm64/develop-mac.yml')?.contents)
-      .toContain('https://download.deepseek.com/dsh-desk/bin/mac-arm64/develop/')
+      .toContain('https://downloads.example.com/dsh-desk/bin/mac-arm64/develop/')
   } finally { await rm(root, { recursive: true, force: true }) }
 })

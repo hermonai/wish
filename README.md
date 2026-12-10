@@ -1,77 +1,36 @@
-# DeepSeek Harness
+# Wish Code
+
+<img src="apps/web/public/icon-192.png" width="80" height="80" alt="" />
 
 English | [中文](README.zh.md)
 
-DeepSeek Harness (`dsh`) is an open-source agent harness developed by [DeepSeek AI](https://deepseek.com).
+Wish Code is a coding agent from hermon.ai. Give it a task in a workspace, inspect its file and shell actions in the session, and review the resulting changes and check output. The Web UI and headless launcher share a Cordis plugin runtime derived from DeepSeek Harness.
 
-It is built on an **everything-is-a-plugin** architecture and powered by [Cordis](https://github.com/cordiverse/cordis), whose design is described in [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512).
+The interface supports English, Simplified Chinese, Japanese, Spanish, French, German, Russian and Portuguese (Brazil).
 
-Documentation: [https://deepseek-harness.github.io/deepseek-harness/](https://deepseek-harness.github.io/deepseek-harness/)
+<a id="run"></a>
 
-## Developer preview
+## Run from source
 
-DeepSeek Harness is in _developer preview_ and iterating rapidly. **THERE WILL BE COMPATIBILITY-BREAKING CHANGES.**
-
-Review the [safety notice](SAFETY.md) before running the project.
-
-## Run
-
-### Run from `npm`
-
-Install `Node.js`, then run:
+Use Node.js 24.22.3 or later in the 24.x series, or Node.js 26.13.1 or later, and pnpm 11.28.5. Review the [developer preview safety notice](SAFETY.md).
 
 ```sh
-npx @deepseek-ai/dsh web
-```
-
-The command starts the Web UI at `http://127.0.0.1:3080` by default and opens it in the default browser for a local launch. An SSH launch only prints the host URL because the SSH client or editor owns the local forwarded address. Pass `--no-open` to run the server without opening a browser. See [Web UI guide](docs/user/guide/index.md).
-
-### Run from source
-
-To run from a repository checkout:
-
-```sh
-git clone https://github.com/deepseek-ai/deepseek-harness.git
-cd deepseek-harness
-pnpm install
+git clone --branch master https://github.com/hermonai/wish-code.git
+cd wish-code
+pnpm install --frozen-lockfile
 pnpm run build
-pnpm dsh web
+export DSH_HOME="$HOME/.wish-code"
+pnpm wish-code web --no-open
 ```
 
-`pnpm run build` prepares the repository artifacts. `pnpm dsh web` uses those built artifacts without rebuilding.
+Open the loopback URL printed by the launcher. In **Settings → Models**, configure a provider, choose a workspace, and start a session. For a terminal task, use `pnpm wish-code headless "Run the project tests and report any failures"`. Model requests require a configured provider. [Web UI guide](docs/user/guide/index.md)
 
-## Community and support
+## Compatibility and development
 
-- Submit feedback or bug reports through [GitHub Discussions](https://github.com/deepseek-ai/deepseek-harness/discussions).
-- Add the [`dsh-plugin`](https://github.com/topics/dsh-plugin) topic to your plugin repository for discoverability.
-- Join <a href="https://discord.gg/4MrtZUhpxg">DeepSeek Harness Discord community</a>.
+The checkout keeps the `dsh` launcher, workspace package scopes, profile names and session format. Use a dedicated home for Wish Code. The earlier Wish Code Electron application stores data in a different format. [Fork and migration notes](docs/wish-code.md)
 
-## Contributing
+For plugin development, start with the [architecture](docs/architecture.md), [development guide](docs/development.md) and [contribution guide](CONTRIBUTING.md).
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+## Credits
 
-## Development
-
-Start with the [development guide](docs/development.md) and [architecture documentation](docs/architecture.md).
-
-`pnpm run dev:web` builds, serves, and rebuilds client bundles on source edits in one terminal, and `make help` lists the matching Make targets for Web and Desktop; the guide's application commands section owns the full table.
-
-For agents, follow [AGENTS.md](AGENTS.md).
-
-## Citation
-
-```bibtex
-@misc{deepseek-harness2026,
-  title={DeepSeek Harness: Everything is a Plugin},
-  author={DeepSeek-AI},
-  year={2026},
-  publisher={GitHub},
-  howpublished={\url{https://github.com/deepseek-ai/deepseek-harness}},
-}
-```
-
-## License
-
-[MIT](LICENSE)
-
-Third-party dependencies and their licenses are disclosed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Wish Code builds on DeepSeek AI’s DeepSeek Harness and the Cordis plugin framework. See the [license](LICENSE), [third-party notices](THIRD_PARTY_NOTICES.md) and [upstream trademark guidance](BRAND_GUIDELINES.md).

@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import wishTile from '../src/client/assets/wish-tile.svg'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { useState } from 'react'
 import { afterEach, expect, it, vi } from 'vitest'
@@ -52,7 +53,7 @@ it.each(['light', 'dark'] as const)('renders only the %s artwork for the active 
   mount('welcome', 'positive', 'ready', zh, false, false, colorScheme)
   const welcome = document.querySelectorAll<HTMLImageElement>('[data-desktop-onboarding] img')
   expect([...welcome].map(image => image.getAttribute('src'))).toEqual([
-    expect.stringMatching(colorScheme === 'dark' ? /onboarding-welcome-zh-dark/ : /onboarding-welcome-zh\.webp/),
+    wishTile,
   ])
   cleanup()
   mount('credit', 'positive', 'ready', zh, false, false, colorScheme)

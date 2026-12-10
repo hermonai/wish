@@ -4,6 +4,8 @@
 
 本教程安装已发布的 Python SDK，运行随附的独立极简 profile，并说明如何从自己的程序自定义同一个 `dsh` profile。
 
+本页演示上游 DeepSeek Harness 的已发布 Python SDK。Wish Code 的本地运行方式见[快速开始](../../../README.zh.md)。
+
 ## 前置条件
 
 - Python 3.10 或更高版本

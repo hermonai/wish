@@ -25,6 +25,7 @@ function link(url: string, label = url): string { return `<a href="${text(url)}"
  * @param uploadWebsite Whether the selected operation also replaces the production website installer.
  * @param environment Deployment environment selected by the preparation job.
  * @param bucketOverride Bucket name used when website-only publication has no channel upload plan.
+ * @param websiteOrigin Approved origin for website-only publication.
  * @returns GitHub-flavored Markdown with final URLs and upload-byte fingerprints, without credentials or local paths.
  */
 export async function desktopPublicationSummary(
@@ -34,6 +35,7 @@ export async function desktopPublicationSummary(
   uploadWebsite: boolean,
   environment: ReturnType<typeof desktopDeploymentEnvironment>,
   bucketOverride?: string,
+  websiteOrigin?: string,
 ): Promise<string> {
   const first = plans[0]?.plan
   const environmentName = first?.environment ?? source.preset
@@ -88,7 +90,7 @@ export async function desktopPublicationSummary(
     row('打包来源', `${link(runUrl, `查看打包运行 #${source.runId} · 第 ${source.attempt} 次尝试`)}<br>源码：${code(`${source.sourceRef} @ ${source.commit}`)}<br>打包机器：${code(source.runnerName)}`),
     row('签名与公证', target === 'win-x64' ? 'EXE 签名校验通过' : 'DMG 校验通过<br>ZIP 内应用校验通过'),
     ...(uploadWebsite && environmentName === 'production' ? [row('官网固定安装包',
-      `${link(desktopWebsiteInstallerUrl(target))}<br>替换为版本 ${code(version)}；已有安装包会被替换，无防降级保护；官网上传与刷新在后续 job 中执行，可能需另行审批。`)] : []),
+      `${link(desktopWebsiteInstallerUrl(target, websiteOrigin ?? new URL(first!.publicUrl).origin))}<br>替换为版本 ${code(version)}；已有安装包会被替换，无防降级保护；官网上传与刷新在后续 job 中执行，可能需另行审批。`)] : []),
     row('Git tag', tag), '', automatic ? '### 自动发布步骤' : '### 批准后将执行', '',
     ...(plans.length > 0 ? [
       '1. 重新校验产物与发布目标；若与审批摘要不一致则停止。',

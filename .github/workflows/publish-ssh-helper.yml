@@ -82,7 +82,7 @@ jobs:
           if-no-files-found: error
 
   publish:
-    if: inputs.publish
+    if: (github.repository == 'deepseek-ai/deepseek-harness' || github.repository == 'deepseek-harness/deepseek-harness') && (inputs.publish)
     needs: [validate, verify]
     runs-on: ubuntu-latest
     permissions:

@@ -26,6 +26,7 @@ jobs:
     name: plugin compatibility publisher
     # A skipped, cancelled, or unapproved run analyzed nothing.
     if: >-
+      (github.repository == 'deepseek-ai/deepseek-harness' || github.repository == 'deepseek-harness/deepseek-harness') &&
       github.event_name == 'workflow_run'
       && github.event.workflow_run.event == 'pull_request'
       && !contains(fromJSON('["skipped", "cancelled", "action_required"]'), github.event.workflow_run.conclusion)
@@ -49,6 +50,7 @@ jobs:
   internal:
     name: internal plugin compatibility
     if: >-
+      (github.repository == 'deepseek-ai/deepseek-harness' || github.repository == 'deepseek-harness/deepseek-harness') &&
       github.event_name == 'workflow_run'
       && github.event.workflow_run.event == 'pull_request'
       && !contains(fromJSON('["skipped", "cancelled", "action_required"]'), github.event.workflow_run.conclusion)
@@ -92,7 +94,7 @@ jobs:
 
   prune-previews:
     name: plugin compatibility preview cleanup
-    if: github.event_name == 'schedule'
+    if: (github.repository == 'deepseek-ai/deepseek-harness' || github.repository == 'deepseek-harness/deepseek-harness') && (github.event_name == 'schedule')
     permissions:
       contents: write
     runs-on: ubuntu-24.04

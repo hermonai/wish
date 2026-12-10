@@ -82,7 +82,7 @@ export async function prepareDesktopRolloutCi(env: NodeJS.ProcessEnv) {
   const config = await readDesktopPublishConfig(z.string().parse(env.DSH_PACKAGING_CONFIG_DIR), source.preset)
   const zoneId = website ? requireDesktopEdgeOneZoneId(config) : undefined
   if (website) {
-    const installerFilename = `deepseek-harness-${source.version}-${source.target}.${source.target === 'win-x64' ? 'exe' : 'dmg'}`
+    const installerFilename = `wish-code-${source.version}-${source.target}.${source.target === 'win-x64' ? 'exe' : 'dmg'}`
     if (!manifest.files.some(file => file.name === installerFilename)) {
       throw new Error('desktop rollout: selected installer is absent from build manifest')
     }
@@ -90,7 +90,7 @@ export async function prepareDesktopRolloutCi(env: NodeJS.ProcessEnv) {
   const environment = source.preset === 'test'
     ? { DSH_DESKTOP_AUTO_UPDATE_ENV: 'test', DOWNLOAD_TEST_ORIGIN: config.origin,
       DOWNLOAD_TEST_RELEASE_ID: source.testReleaseId ?? '', DOWNLOAD_TEST_COS_BUCKET: config.bucket }
-    : { DSH_DESKTOP_AUTO_UPDATE_ENV: 'production', DOWNLOAD_PROD_COS_BUCKET: config.bucket }
+    : { DSH_DESKTOP_AUTO_UPDATE_ENV: 'production', DOWNLOAD_PROD_ORIGIN: config.origin, DOWNLOAD_PROD_COS_BUCKET: config.bucket }
   const recordsRoot = join(dirname(root), 'upload-records')
   const plans = []
   for (const channel of channels) {
@@ -160,7 +160,7 @@ export async function publishDesktopRolloutCi(mode: 'check' | 'apply' | 'website
         '',
         `目标放量比例：${targetLine}。`,
         '',
-        `官网：${website ? `${desktopWebsiteInstallerUrl(route.target)}（上传安装包并刷新缓存）` : '不变'}。${websiteNote}`,
+        `官网：${website ? `${desktopWebsiteInstallerUrl(route.target, config.origin)}（上传安装包并刷新缓存）` : '不变'}。${websiteNote}`,
         '',
         checkLine,
         '',

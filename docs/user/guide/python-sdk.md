@@ -4,6 +4,8 @@ English | [中文](python-sdk.zh.md)
 
 This tutorial installs the published Python SDK, runs the shipped standalone minimal profile, and shows how to customize the same `dsh` profile from your own program.
 
+This example runs the published upstream DeepSeek Harness SDK. Use the [Wish Code quick start](../../../README.md) to run this fork.
+
 ## Prerequisites
 
 - Python 3.10 or newer

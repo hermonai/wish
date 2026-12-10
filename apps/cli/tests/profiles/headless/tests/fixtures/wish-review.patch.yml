@@ -1,0 +1,11 @@
+- id: agent-default-model
+  config:
+    provider: wish-review-fixture
+    model: wish-review-fixture
+
+- id: session-title
+  disabled: true
+
+- insert:
+    - id: wish-review-fixture
+      name: './wish-review-fixture.mjs'

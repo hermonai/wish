@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Wish Code — App Icon
+
+  The pixel-art "WISH" wordmark centered on a deep purple rounded-square
+  tile. macOS dock-style geometry on a 1024x1024 grid.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="wsh-bg" cx="50%" cy="44%" r="70%">
+      <stop offset="0%"   stop-color="#8b5cf6"/>
+      <stop offset="55%"  stop-color="#6d28d9"/>
+      <stop offset="100%" stop-color="#3b0764"/>
+    </radialGradient>
+  </defs>
+
+  <!-- macOS-style rounded tile -->
+  <rect x="0" y="0" width="1024" height="1024" rx="230" ry="230" fill="url(#wsh-bg)"/>
+
+  <!-- WISH wordmark scaled and centered: original viewBox 372.09 x 80.45
+       Scale to fit ~680px wide → scale factor ~1.83, centered at (512, 512) -->
+  <g transform="translate(172, 438) scale(1.83)" fill="#ffffff">
+    <polygon points="372.09 27.81 372.09 52.64 285.3 52.64 285.3 29.3 286.8 27.81 372.09 27.81"/>
+    <polygon points="114.72 55.62 114.72 68.53 100.75 68.53 100.75 80.45 70.83 80.45 70.25 68.51 57.85 68.52 57.86 80.45 27.93 80.45 27.93 68.53 13.97 68.53 13.97 55.62 114.72 55.62"/>
+    <path d="M272.33,68.53h-14.96v11.92h-71.82v-24.83h85.29c3,3.16.92,8.79,1.5,12.91Z"/>
+    <path d="M272.33,24.83h-86.79v-11.92h13.97c.57-4.12-1.5-9.75,1.5-12.91h69.83l1.5,1.49v23.34Z"/>
+    <path d="M227.94,27.81c2.71.83,1.07,10.34,1.49,12.92h42.91s0,11.91,0,11.91h-43.89v-11.92h-42.89v-12.91h42.4Z"/>
+    <polygon points="315.23 24.83 285.3 24.83 285.3 1.49 286.8 0 313.73 0 315.23 1.49 315.23 24.83"/>
+    <polygon points="315.23 80.45 285.3 80.45 285.3 57.11 286.8 55.62 313.73 55.62 315.23 57.11 315.23 80.45"/>
+    <rect width="28.93" height="24.83"/>
+    <rect x="99.76" width="28.93" height="24.83"/>
+    <rect x="142.65" width="28.93" height="24.83"/>
+    <rect x="343.16" width="28.93" height="24.83"/>
+    <rect y="27.81" width="28.93" height="24.83"/>
+    <rect x="99.76" y="27.81" width="28.93" height="24.83"/>
+    <rect x="142.65" y="27.81" width="28.93" height="24.83"/>
+    <rect x="142.65" y="55.62" width="28.93" height="24.83"/>
+    <rect x="343.16" y="55.62" width="28.93" height="24.83"/>
+    <polygon points="71.82 27.81 71.82 40.72 85.79 40.72 85.79 52.64 42.89 52.64 42.89 40.72 56.86 40.72 56.86 27.81 71.82 27.81"/>
+  </g>
+</svg>
