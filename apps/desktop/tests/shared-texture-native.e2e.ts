@@ -154,7 +154,7 @@ describe.skipIf(!supported || !existsSync(ingressAddon) || !existsSync(hopAddon)
     probe = join(scratch, 'texture-probe.node')
     const source = fileURLToPath(new URL('./fixtures/shared-texture/texture-probe.cc', import.meta.url))
     const environment = nativeBuildEnvironment(process.arch)
-    const headers = environment.DSH_NODE_API_HEADERS ?? ''
+    const headers = environment.WISH_NODE_API_HEADERS ?? ''
     const run = (command: string, args: string[]) => {
       const result = spawnSync(command, args, { cwd: scratch, env: environment, encoding: 'utf8', timeout: 120_000 })
       expect(result.error).toBeUndefined()

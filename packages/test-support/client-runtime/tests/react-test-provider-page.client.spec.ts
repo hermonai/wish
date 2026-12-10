@@ -24,7 +24,7 @@ vi.mock('@deepseek-ai/dsh-client-web/src/seed.ts', () => ({ getStaticModules: ()
 const win = globalThis as DshWindow
 
 afterEach(() => {
-  delete win.__DSH_BOOT__
+  delete win.__WISH_BOOT__
   delete win.__ModuleLoader__
   document.body.innerHTML = ''
   vi.restoreAllMocks()
@@ -79,7 +79,7 @@ describe('test React provider on a page', () => {
     // The parser-preloaded batch registers every row's factory; the provider row needs none.
     target.load({ id: CONSUMER, factory: () => ({ apply() {} }) })
     const mounted = mountReactTestProvider(boot, target)
-    win.__DSH_BOOT__ = mounted
+    win.__WISH_BOOT__ = mounted
     const entry = new AppWebEntry(container, {
       loadBundle: async (url) => { throw new Error(`the page loads no script: ${url}`) },
     })

@@ -5,30 +5,30 @@
 /:
   en: d11ca88bdc409249
   zh: d11ca88bdc409249
-/wish-code-cli-help:
-  en: d36f50a56a1c1efd
-  zh: 6dee9a8d7f6a878a
-/wish-code-cli-help/contents:
-  en: 3f9cf7adc7377f45
-  zh: 8e6d6cb810fa4b14
-/wish-code-cli-help/wish-code:
-  en: 5907a1a04db244fe
-  zh: af92f30a51151cb2
-/wish-code-cli-help/wish-code-plugin:
-  en: 29b1533afc39f186
-  zh: fa11422418ae8bfc
-/wish-code-cli-help/wish-code-acp:
-  en: d18a38dad5ec6b4e
-  zh: 979049ed6a284733
-/wish-code-cli-help/wish-code-headless:
-  en: 898c3b9d0f97f150
-  zh: a9ee04d487e7753d
-/wish-code-cli-help/wish-code-sdk:
-  en: 4e0da1e08603aaab
-  zh: 6a6728e2bbaa585d
-/wish-code-cli-help/wish-code-sdk-minimal:
-  en: c15d77be6f75d429
-  zh: 36e78cca512953d9
-/wish-code-cli-help/wish-code-web:
-  en: aebe132ed241c079
-  zh: 80d94c4c41e86075
+/wish-cli-help:
+  en: a318a892d71ca0f5
+  zh: 4a1eac9f44cb2e7b
+/wish-cli-help/contents:
+  en: 5854bef43ab521e9
+  zh: d3db9a4497e4e22b
+/wish-cli-help/wish:
+  en: 285cbbca432d75c5
+  zh: 2213c50065c97598
+/wish-cli-help/wish-plugin:
+  en: 227f7bd2b975054e
+  zh: 0754a3b9f4fb0a90
+/wish-cli-help/wish-acp:
+  en: f5a9e64af22e3333
+  zh: 1d40cd10a18cc0b5
+/wish-cli-help/wish-headless:
+  en: eb8744863d7a3269
+  zh: f79dc92b4d0b742c
+/wish-cli-help/wish-sdk:
+  en: 815fa1e48b4f1756
+  zh: 6463676cc85d214f
+/wish-cli-help/wish-sdk-minimal:
+  en: 4e623ab729206914
+  zh: b6e561573268e3d6
+/wish-cli-help/wish-web:
+  en: 01b6b18a3d54f298
+  zh: 3c69b0e05af1ce5e

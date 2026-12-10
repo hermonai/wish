@@ -40,8 +40,8 @@ export interface SharedTextureService {
   /**
    * Connect if needed and return the native object of the current connection, through which a native addon in this
    * process submits frames. The connection is reused until it is lost. The object belongs to that connection: once the
-   * connection is lost every submission through it returns `DSH_SHARED_TEXTURE_PRESENT_DISCONNECTED`, and the caller
-   * requests a new one; a submission refused with `DSH_SHARED_TEXTURE_PRESENT_REJECTED` leaves it usable. When the
+   * connection is lost every submission through it returns `WISH_SHARED_TEXTURE_PRESENT_DISCONNECTED`, and the caller
+   * requests a new one; a submission refused with `WISH_SHARED_TEXTURE_PRESENT_REJECTED` leaves it usable. When the
    * claim ends, the provider closes a connection whose object it handed out, invalidating that connection's unsettled
    * frames.
    * @param timeoutMs - Deadline in milliseconds for the capability reply.

@@ -48,18 +48,18 @@ export const APP_ICON_VARIANTS: readonly AppIconVariant[] = [
 
 /**
  * Extend the source gradient into the corners for platforms that apply their own mask.
- * @param source - Wish Code application tile SVG.
+ * @param source - Wish application tile SVG.
  * @returns a square, opaque tile.
  */
 export function tileDocument(source: string): string {
   const corners = 'rx="230" ry="230"'
-  if (!source.includes(corners)) throw new Error('app icons: expected the rounded Wish Code tile')
+  if (!source.includes(corners)) throw new Error('app icons: expected the rounded Wish tile')
   return source.replace(corners, '')
 }
 
 /**
  * Preserve the source gradient and rounded corners for generic install icons.
- * @param source - Wish Code application tile SVG.
+ * @param source - Wish application tile SVG.
  * @returns the original rounded tile.
  */
 export function roundedDocument(source: string): string {
@@ -68,13 +68,13 @@ export function roundedDocument(source: string): string {
 
 /**
  * Scale the mark around the tile center to give platform masks extra clearance.
- * @param source - Wish Code application tile SVG.
+ * @param source - Wish application tile SVG.
  * @returns an opaque tile with a centered mark.
  */
 export function maskableDocument(source: string): string {
   const tile = tileDocument(source)
   const artwork = '<g transform='
-  if (!tile.includes(artwork)) throw new Error('app icons: expected the Wish Code artwork')
+  if (!tile.includes(artwork)) throw new Error('app icons: expected the Wish artwork')
   return tile.replace(artwork, `<g transform="translate(512 512) scale(${MASKABLE_ARTWORK_SCALE}) translate(-512 -512)"><g transform=`)
     .replace('</svg>', '</g></svg>')
 }

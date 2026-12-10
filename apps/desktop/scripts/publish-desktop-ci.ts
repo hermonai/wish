@@ -83,12 +83,12 @@ export async function prepareDesktopPublication(
   const diagnostic = desktopPublishQualificationError(source.qualification)
   if (diagnostic) throw new Error(diagnostic)
   if (source.qualification !== (source.target === 'win-x64' ? 'signed' : 'notarized')) throw new Error('desktop publish: package qualification does not match its platform')
-  const config = await readDesktopPublishConfig(env.DSH_PACKAGING_CONFIG_DIR!, source.preset)
+  const config = await readDesktopPublishConfig(env.WISH_PACKAGING_CONFIG_DIR!, source.preset)
   const directory = retainedDesktopPath(root, route.runId, route.attempt)
   const environment = source.preset === 'test'
-    ? { DSH_DESKTOP_AUTO_UPDATE_ENV: 'test', DOWNLOAD_TEST_ORIGIN: config.origin,
+    ? { WISH_DESKTOP_AUTO_UPDATE_ENV: 'test', DOWNLOAD_TEST_ORIGIN: config.origin,
       DOWNLOAD_TEST_RELEASE_ID: source.testReleaseId ?? '', DOWNLOAD_TEST_COS_BUCKET: config.bucket }
-    : { DSH_DESKTOP_AUTO_UPDATE_ENV: 'production', DOWNLOAD_PROD_ORIGIN: config.origin, DOWNLOAD_PROD_COS_BUCKET: config.bucket }
+    : { WISH_DESKTOP_AUTO_UPDATE_ENV: 'production', DOWNLOAD_PROD_ORIGIN: config.origin, DOWNLOAD_PROD_COS_BUCKET: config.bucket }
   const plans = []
   for (const channel of channels) {
     const plan = await createDesktopUploadPlan(source.target, {
@@ -96,7 +96,7 @@ export async function prepareDesktopPublication(
       stagingPercentage,
       packagedProductVersion: source.productVersion,
       packagedChannel: source.channel,
-      environment: { ...environment, DSH_DESKTOP_UPDATE_CHANNEL: channel },
+      environment: { ...environment, WISH_DESKTOP_UPDATE_CHANNEL: channel },
     })
     if (plan.version !== source.version || plan.commit !== source.commit || plan.dirty !== false) {
       throw new Error('desktop publish: completion record differs from retained source or has uncommitted changes')

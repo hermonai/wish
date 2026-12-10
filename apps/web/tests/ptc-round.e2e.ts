@@ -1,6 +1,6 @@
 // PTC mode browser round trip with nested sub-calls and details selection, for each program format.
-// Record: DSH_SNAPSHOT=record writes the current Session generation, then a keyless
-// DSH_SNAPSHOT=refresh regenerates ui.expected.md.
+// Record: WISH_SNAPSHOT=record writes the current Session generation, then a keyless
+// WISH_SNAPSHOT=refresh regenerates ui.expected.md.
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'

@@ -9,24 +9,24 @@
  * releases it when finalized; a consumer that keeps the pointer beyond that external calls `retain` first and
  * `release` when done. `retain`, `release`, and `present` may be called from any thread.
  *
- * Presentation: `present` returns DSH_SHARED_TEXTURE_PRESENT_OK when the request left the Host; exactly one
+ * Presentation: `present` returns WISH_SHARED_TEXTURE_PRESENT_OK when the request left the Host; exactly one
  * `on_delivered` then follows, and after it exactly one `on_settled`, both on the hop's reader thread. A callback must
  * not block, and may call `present`, `retain`, or `release`. Any other result means the request did not leave the Host:
  * no callback follows, the texture may be reused immediately, and `err_buf` (when `err_cap` > 0) holds a NUL-terminated
  * reason. Callbacks may run before `present` returns, so `user_data` must be ready before the call.
  *
- * DSH_SHARED_TEXTURE_PRESENT_REJECTED refuses only that frame and leaves the connection usable: missing arguments,
+ * WISH_SHARED_TEXTURE_PRESENT_REJECTED refuses only that frame and leaves the connection usable: missing arguments,
  * invalid frame fields, 128 unsettled requests, or a send that failed without ending the connection, such as a send
- * timeout. DSH_SHARED_TEXTURE_PRESENT_DISCONNECTED means the connection was closed or lost; every later `present` on
+ * timeout. WISH_SHARED_TEXTURE_PRESENT_DISCONNECTED means the connection was closed or lost; every later `present` on
  * this sink returns it, so the consumer stops using the sink and obtains a new one.
  *
  * Connection loss: when the connection can no longer carry a frame (Main gone, pipe broken, dead ingress port, or Main
  * dropping a connection whose replies it cannot deliver), found by the reader or by a send, every outstanding request
  * is settled as invalidated (after a failed `on_delivered` when it had none). A `present` whose message was sent
- * returns DSH_SHARED_TEXTURE_PRESENT_OK and is settled this way even when the connection ended while it was sending.
+ * returns WISH_SHARED_TEXTURE_PRESENT_OK and is settled this way even when the connection ended while it was sending.
  */
-#ifndef DSH_SHARED_TEXTURE_SINK_H
-#define DSH_SHARED_TEXTURE_SINK_H
+#ifndef WISH_SHARED_TEXTURE_SINK_H
+#define WISH_SHARED_TEXTURE_SINK_H
 
 #include <stddef.h>
 #include <stdint.h>
@@ -35,13 +35,13 @@
 extern "C" {
 #endif
 
-#define DSH_SHARED_TEXTURE_SINK_MAGIC 0x44535453u /* "DSTS" */
-#define DSH_SHARED_TEXTURE_SINK_VERSION 2u
+#define WISH_SHARED_TEXTURE_SINK_MAGIC 0x44535453u /* "DSTS" */
+#define WISH_SHARED_TEXTURE_SINK_VERSION 2u
 
 /* `present` results. */
-#define DSH_SHARED_TEXTURE_PRESENT_OK 0           /* Request left the Host; on_delivered and on_settled follow. */
-#define DSH_SHARED_TEXTURE_PRESENT_REJECTED 1     /* This frame was refused; no callback follows; connection remains usable. */
-#define DSH_SHARED_TEXTURE_PRESENT_DISCONNECTED 2 /* Connection is closed or broken; no callback follows; obtain a new sink. */
+#define WISH_SHARED_TEXTURE_PRESENT_OK 0           /* Request left the Host; on_delivered and on_settled follow. */
+#define WISH_SHARED_TEXTURE_PRESENT_REJECTED 1     /* This frame was refused; no callback follows; connection remains usable. */
+#define WISH_SHARED_TEXTURE_PRESENT_DISCONNECTED 2 /* Connection is closed or broken; no callback follows; obtain a new sink. */
 
 /** Per-request completion callbacks; `user_data` is passed back unchanged. */
 typedef struct dsh_shared_texture_callbacks_v2 {
@@ -64,8 +64,8 @@ typedef struct dsh_shared_texture_frame_v2 {
 } dsh_shared_texture_frame_v2;
 
 typedef struct dsh_shared_texture_sink_v2 {
-  uint32_t magic;    /* DSH_SHARED_TEXTURE_SINK_MAGIC */
-  uint32_t version;  /* DSH_SHARED_TEXTURE_SINK_VERSION */
+  uint32_t magic;    /* WISH_SHARED_TEXTURE_SINK_MAGIC */
+  uint32_t version;  /* WISH_SHARED_TEXTURE_SINK_VERSION */
   void* ctx;
   void (*retain)(void* ctx);
   void (*release)(void* ctx);
@@ -77,4 +77,4 @@ typedef struct dsh_shared_texture_sink_v2 {
 }
 #endif
 
-#endif /* DSH_SHARED_TEXTURE_SINK_H */
+#endif /* WISH_SHARED_TEXTURE_SINK_H */

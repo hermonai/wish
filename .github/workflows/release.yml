@@ -23,17 +23,17 @@ concurrency:
 
 env:
   PRIMARY_NODE_VERSION: '^24.22.3'
-  DSH_TELEMETRY_DISABLED: '1'
+  WISH_TELEMETRY_DISABLED: '1'
   # Experimental TypeScript compiler switch (docs/development.md#typescript-project-layout).
-  DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
+  WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
 
 jobs:
   dependencies:
     name: Dependency layout
     # Persistent runners accept only trusted, credential-free rehearsals.
     runs-on: >-
-      ${{ vars.DSH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-4vcpu-ubuntu-2404'
-        || vars.DSH_CI_FAILOVER_LINUX == 'selfhosted'
+      ${{ vars.WISH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-4vcpu-ubuntu-2404'
+        || vars.WISH_CI_FAILOVER_LINUX == 'selfhosted'
         && github.repository == 'deepseek-harness/deepseek-harness'
         && github.actor != 'dependabot[bot]'
         && ((github.event_name == 'push' && github.ref == 'refs/heads/master')
@@ -102,7 +102,7 @@ jobs:
     name: Pack npm tarballs
     # Persistent runners accept only trusted, credential-free rehearsals.
     runs-on: >-
-      ${{ vars.DSH_CI_FAILOVER_LINUX == 'selfhosted'
+      ${{ vars.WISH_CI_FAILOVER_LINUX == 'selfhosted'
         && github.repository == 'deepseek-harness/deepseek-harness'
         && github.actor != 'dependabot[bot]'
         && ((github.event_name == 'push' && github.ref == 'refs/heads/master')

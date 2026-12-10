@@ -22,7 +22,7 @@
       name: '@deepseek-ai/dsh-sdk-jsonrpc-server'
       inject: [sdkAppStartup, loader]
       config:
-        maxTokensAsSuccess: !!js "process.env.DSH_MAX_TOKENS_AS_SUCCESS === undefined ? true : JSON.parse(process.env.DSH_MAX_TOKENS_AS_SUCCESS)"
+        maxTokensAsSuccess: !!js "process.env.WISH_MAX_TOKENS_AS_SUCCESS === undefined ? true : JSON.parse(process.env.WISH_MAX_TOKENS_AS_SUCCESS)"
         # Clients prompt right after initialize; MCP servers that connect within
         # this wait reach the first prompt, and later ones join afterwards.
         startupWaitMs: 5000
@@ -43,7 +43,7 @@
     - id: plugin-recommendations
       name: '@deepseek-ai/dsh-plugin-recommendations'
 
-# DSH_PRIMARY_RUNTIME names the primary runtime; the packaged launcher fills it
+# WISH_PRIMARY_RUNTIME names the primary runtime; the packaged launcher fills it
 # from its download cache when unset, and an empty value opts out. Each row can
 # be patched independently. Office skills and the Office tools always load, and
 # the skills use their packaged assets. With a primary runtime the skills select
@@ -61,14 +61,14 @@
 
     - id: workspace-dependencies
       name: '@deepseek-ai/dsh-tool-workspace-dependencies'
-      disabled: !!js "!process.env.DSH_PRIMARY_RUNTIME"
+      disabled: !!js "!process.env.WISH_PRIMARY_RUNTIME"
       config:
-        source: !!js "process.getBuiltinModule('node:path').resolve(process.env.DSH_PRIMARY_RUNTIME ?? '')"
+        source: !!js "process.getBuiltinModule('node:path').resolve(process.env.WISH_PRIMARY_RUNTIME ?? '')"
 
     - id: skill-office
       name: '@deepseek-ai/dsh-skill-office'
       config:
-        pythonEnvironment: !!js "process.env.DSH_PRIMARY_RUNTIME ? 'workspace-dependencies' : 'user'"
+        pythonEnvironment: !!js "process.env.WISH_PRIMARY_RUNTIME ? 'workspace-dependencies' : 'user'"
 
 # The skill catalog lists dsh-doc, as the Desktop standard, PTC, and Creator
 # presets do; its instructions load only when the model calls `skill`. The

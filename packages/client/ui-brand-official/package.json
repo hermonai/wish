@@ -1,13 +1,13 @@
 {
   "name": "@deepseek-ai/dsh-client-ui-brand-official",
-  "description": "Wish Code sidebar and home artwork",
+  "description": "Wish sidebar and home artwork",
   "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/hermonai/wish.git",
     "directory": "packages/client/ui-brand-official"
   },
   "type": "module",

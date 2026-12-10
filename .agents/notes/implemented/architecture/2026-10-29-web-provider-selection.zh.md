@@ -44,7 +44,7 @@ Search 与 Fetch 各有一个计费方式设置 `web-deepseek-api.searchBilling`
 
 ### 旧版 Messages 搜索
 
-DeepSeek Messages 搜索提供方仍以 **DeepSeek 服务端搜索**提供，并承担 DeepSeek 模型路由上未配置提供方的搜索。已保存的 `web.searchProvider: deepseek-official`（或 `DSH_WEB_SEARCH_PROVIDER=deepseek-official`）会在所有路由上选中它，因此网关支持 Messages 搜索但不提供 `/v1/tools` 的用户可以保留可用的提供方。
+DeepSeek Messages 搜索提供方仍以 **DeepSeek 服务端搜索**提供，并承担 DeepSeek 模型路由上未配置提供方的搜索。已保存的 `web.searchProvider: deepseek-official`（或 `WISH_WEB_SEARCH_PROVIDER=deepseek-official`）会在所有路由上选中它，因此网关支持 Messages 搜索但不提供 `/v1/tools` 的用户可以保留可用的提供方。
 
 Messages 提供方负责声明并写入 `web/deepseek-search-llm-request`。声明和载荷保持与已发布会话兼容；Search 与 Fetch API 包既不声明也不写入这一辅助事件。
 

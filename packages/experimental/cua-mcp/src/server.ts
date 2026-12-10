@@ -200,7 +200,7 @@ export async function createCuaMcpServer(ctx: Context, options: CuaMcpServerOpti
     const escalation = ESCALATION_FIELDS.filter(field => field in args)
     if (escalation.length > 0) {
       return failure(`Program sandbox escalation is not available through cua-mcp: remove ${escalation.join(' and ')}. `
-        + 'The launch-time DSH_PERMISSION_MODE selects the file sandbox of program processes.')
+        + 'The launch-time WISH_PERMISSION_MODE selects the file sandbox of program processes.')
     }
     // The program runtime rejects a run while the Agent's previous process is still exiting.
     while (resetting !== undefined) await resetting

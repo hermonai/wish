@@ -78,7 +78,7 @@ struct RawMessage {
   mach_msg_body_t body;
   mach_msg_port_descriptor_t port;
   WireHeader wire;
-  char text[DSH_FRAME_FORWARDING_TEXT_CAPACITY];
+  char text[WISH_FRAME_FORWARDING_TEXT_CAPACITY];
   mach_msg_audit_trailer_t trailer;
 };
 static mach_port_t receive_port() {
@@ -95,7 +95,7 @@ static void compose(RawMessage& message, const Packet& packet, const char* token
   message.body.msgh_descriptor_count = 1;
   message.port.type = MACH_MSG_PORT_DESCRIPTOR;
   message.port.disposition = MACH_MSG_TYPE_COPY_SEND;
-  message.wire.marker = magic; message.wire.version = DSH_FRAME_FORWARDING_PROTOCOL_VERSION; message.wire.kind = packet.kind;
+  message.wire.marker = magic; message.wire.version = WISH_FRAME_FORWARDING_PROTOCOL_VERSION; message.wire.kind = packet.kind;
   message.wire.max_frames = packet.max_frames;
   message.wire.text_size = static_cast<uint32_t>(std::strlen(packet.text));
   std::snprintf(message.wire.token, sizeof(message.wire.token), "%s", token);
@@ -118,7 +118,7 @@ static bool receive_raw(mach_port_t port, uint32_t timeout, RawMessage& received
 /** The kind of a received message, or zero for anything that is not a protocol packet. */
 static uint32_t packet_kind(const RawMessage& received) {
   if (received.header.msgh_size < offsetof(RawMessage, wire) + sizeof(WireHeader)) return 0;
-  if (received.wire.marker != magic || received.wire.version != DSH_FRAME_FORWARDING_PROTOCOL_VERSION) return 0;
+  if (received.wire.marker != magic || received.wire.version != WISH_FRAME_FORWARDING_PROTOCOL_VERSION) return 0;
   return received.wire.kind;
 }
 /** Connect straight over Mach, so the hostile message can name the receiver's own connection port. */

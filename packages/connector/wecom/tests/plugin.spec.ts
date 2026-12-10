@@ -55,7 +55,7 @@ describe('WeCom plugin', () => {
 
   it('gives no CLI path and lists no skill while the guides are missing, as when no skills URL answers', async () => {
     const home = await mkdtemp(join(tmpdir(), 'dsh-wecom-home-'))
-    vi.stubEnv('DSH_HOME', home)
+    vi.stubEnv('WISH_HOME', home)
     try {
       await start({ skillsUrls: ['https://127.0.0.1:9'], skillsTimeoutMs: 5_000 })
       await ctx.plugin(Wecom, { binDir })

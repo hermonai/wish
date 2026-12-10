@@ -1,5 +1,5 @@
-Wish Code
-Wish Code
+Wish
+Wish
 Sign in timed out
 Sign in again
 Add API Key

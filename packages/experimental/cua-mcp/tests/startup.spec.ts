@@ -130,8 +130,8 @@ describe('Computer Use MCP startup', () => {
     expect(unknown.stdout.join('')).toBe('')
     const help = await boot(['--help'])
     expect(help.stdout.join('')).toContain('Usage: dsh --profile cua-mcp [options]')
-    expect(help.stdout.join('')).toContain('DSH_CUA_CONSENT=allow')
-    expect(help.stdout.join('')).toContain('DSH_CUA_WORKSPACE=/work')
+    expect(help.stdout.join('')).toContain('WISH_CUA_CONSENT=allow')
+    expect(help.stdout.join('')).toContain('WISH_CUA_WORKSPACE=/work')
     expect(help.exit).toHaveBeenCalledWith(0)
     // Neither invocation serves, so readiness creates neither the workspace nor an Agent.
     unknown.ready()
@@ -146,7 +146,7 @@ describe('Computer Use MCP startup', () => {
     relative.ready()
     await vi.waitFor(() => { expect(relative.exit).toHaveBeenCalledWith(1) })
     expect(relative.stderr).toEqual([
-      'dsh: MCP startup failed: the workspace "relative/workspace" is not an absolute directory path; set DSH_CUA_WORKSPACE to an absolute path\n',
+      'dsh: MCP startup failed: the workspace "relative/workspace" is not an absolute directory path; set WISH_CUA_WORKSPACE to an absolute path\n',
     ])
     // A file occupies the parent, so the directory cannot be created.
     await writeFile(join(scratch, 'occupied'), '')
@@ -156,7 +156,7 @@ describe('Computer Use MCP startup', () => {
     await vi.waitFor(() => { expect(blocked.exit).toHaveBeenCalledWith(1) })
     expect(blocked.stderr).toHaveLength(1)
     expect(blocked.stderr[0]).toContain(`dsh: MCP startup failed: the workspace directory ${JSON.stringify(occupied)} cannot be created (Error: ENOTDIR`)
-    expect(blocked.stderr[0]).toContain('set DSH_CUA_WORKSPACE to a writable location\n')
+    expect(blocked.stderr[0]).toContain('set WISH_CUA_WORKSPACE to a writable location\n')
     expect(blocked.stdout).toEqual([])
     expect(createCuaMcpServer).not.toHaveBeenCalled()
     expect(connect).not.toHaveBeenCalled()

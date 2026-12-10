@@ -640,7 +640,7 @@ describe('Computer Use MCP composition', () => {
     const unsupported = await setup({ consent: 'elicit', granted: false })
     const refused = await unsupported.run('var app = await cua.getApp("test.fixture"); app.appHandle')
     expect(refused.isError).toBe(true)
-    expect(texts(refused).join('\n')).toContain('DSH_CUA_CONSENT=allow')
+    expect(texts(refused).join('\n')).toContain('WISH_CUA_CONSENT=allow')
   })
 
   it('lists no program tool on a Host without a CUA provider and releases the connection Agent on disposal', async () => {

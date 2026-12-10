@@ -66,11 +66,11 @@ kind: "package-reference"
 `src/advertisement.ts` 由两个面共享，拥有完整的 wire 契约：
 
 ```ts
-export const DIRECTORY_PICKER_BACKEND_KEY = '__DSH_DIRECTORY_PICKER_BACKEND__'
+export const DIRECTORY_PICKER_BACKEND_KEY = '__WISH_DIRECTORY_PICKER_BACKEND__'
 export interface DirectoryPickerAdvertisement { readonly kind: 'native' | 'browse' }
 ```
 
-Host 面通过 `webserver/index-inject` 监听器追加 `{ kind: 'global', name: DIRECTORY_PICKER_BACKEND_KEY, value: { kind } }`，因此该值像 `__DSH_BOOT__` 一样，在后续脚本行之前随每个渲染出的 index 页面一起到达。它可 JSON 序列化，并在 Host 面的单次激活内固定。`__DSH_DIRECTORY_PICKER__` 是桌面 preload 的桥对象，绝不能复用于此处。
+Host 面通过 `webserver/index-inject` 监听器追加 `{ kind: 'global', name: DIRECTORY_PICKER_BACKEND_KEY, value: { kind } }`，因此该值像 `__WISH_BOOT__` 一样，在后续脚本行之前随每个渲染出的 index 页面一起到达。它可 JSON 序列化，并在 Host 面的单次激活内固定。`__WISH_DIRECTORY_PICKER__` 是桌面 preload 的桥对象，绝不能复用于此处。
 
 ### 浏览器选择生命周期
 

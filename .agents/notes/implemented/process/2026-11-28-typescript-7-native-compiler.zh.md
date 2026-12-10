@@ -12,17 +12,17 @@ TypeScript 7 原生编译器同时解决这两个问题，但它的包里没有 
 
 ## 决定
 
-**三个可互换的编译器。** `DSH_TYPESCRIPT_COMPILER` 指定命令行编译使用的实现，在任何机器上都可以设置：`typescript6` 是 `typescript` 依赖里的 JavaScript 编译器；`typescript7` 是官方的原生编译器，以这个名字安装，是精确别名 `npm:typescript@7.1.0-beta`；`tsrs` 精确锁定在 `7.1.0-beta.tsrs5`。官方编译器锁定在这个预发布版本，是因为 tsrs 复现的正是它，两个版本一起升级。每个调用方都用同一组参数启动所选的实现，没有任何调用方判断它的名字。选择只来自环境变量，没有命令行 flag，所以 `typecheck`、`build`、`dev:web`、包脚本和 pre-push 钩子遵循同一项选择。
+**三个可互换的编译器。** `WISH_TYPESCRIPT_COMPILER` 指定命令行编译使用的实现，在任何机器上都可以设置：`typescript6` 是 `typescript` 依赖里的 JavaScript 编译器；`typescript7` 是官方的原生编译器，以这个名字安装，是精确别名 `npm:typescript@7.1.0-beta`；`tsrs` 精确锁定在 `7.1.0-beta.tsrs5`。官方编译器锁定在这个预发布版本，是因为 tsrs 复现的正是它，两个版本一起升级。每个调用方都用同一组参数启动所选的实现，没有任何调用方判断它的名字。选择只来自环境变量，没有命令行 flag，所以 `typecheck`、`build`、`dev:web`、包脚本和 pre-push 钩子遵循同一项选择。
 
 **默认使用 TypeScript 6，另设一个实验开关。** 下面三条规则中第一条适用的决定用哪个编译器：
 
 | 规则 | 条件 | 编译器 |
 |---|---|---|
-| 1 | `DSH_TYPESCRIPT_COMPILER` 已设置且不为空 | 它指定的实现；名字不在下面那张表里时报错 |
-| 2 | `DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER` 为 `1` | CI 机器（`CI=true`）用 `typescript7`，其他机器用 `tsrs` |
+| 1 | `WISH_TYPESCRIPT_COMPILER` 已设置且不为空 | 它指定的实现；名字不在下面那张表里时报错 |
+| 2 | `WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER` 为 `1` | CI 机器（`CI=true`）用 `typescript7`，其他机器用 `tsrs` |
 | 3 | 两者都没有 | 每台机器都用 `typescript6` |
 
-两个变量都没有设置时，每台机器启动的仍是安装原生编译器之前的那个编译器，编译器参数和步骤顺序也相同，发布的产物不变。`DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER` 是实验开关，沿用仓库里布尔变量的约定：未设置或为空是关，`1` 是开，其他取值报错，规则 1 适用时也是如此。开关打开时，CI 机器用官方编译器，其他机器用 tsrs，它速度更快，内存约为 TypeScript 6 的一半；GitHub Actions 的每个 job 都带 `CI=true`，自托管 runner 也一样。这个开关只在 `DSH_TYPESCRIPT_COMPILER` 没有指定编译器时替它选一个值：解析编译器的那条命令把结果写进这个变量，决策之后没有任何代码再读取开关。下面关于原生编译器的测量数据，只在开关或名字选中它们时适用。
+两个变量都没有设置时，每台机器启动的仍是安装原生编译器之前的那个编译器，编译器参数和步骤顺序也相同，发布的产物不变。`WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER` 是实验开关，沿用仓库里布尔变量的约定：未设置或为空是关，`1` 是开，其他取值报错，规则 1 适用时也是如此。开关打开时，CI 机器用官方编译器，其他机器用 tsrs，它速度更快，内存约为 TypeScript 6 的一半；GitHub Actions 的每个 job 都带 `CI=true`，自托管 runner 也一样。这个开关只在 `WISH_TYPESCRIPT_COMPILER` 没有指定编译器时替它选一个值：解析编译器的那条命令把结果写进这个变量，决策之后没有任何代码再读取开关。下面关于原生编译器的测量数据，只在开关或名字选中它们时适用。
 
 **编译器只有一个入口、一张表和一处决策。** [typescript-compiler.ts](../../../../scripts/typescript-compiler.ts) 为每个包脚本、工作流和仓库脚本启动编译器，并原样传递编译器参数。命令文本通过 `tsc-compat` 命令使用它：包脚本里写 `tsc-compat -b`，终端、工作流、钩子和 shell 脚本里写 `pnpm exec tsc-compat -b`；仓库脚本则导入这个模块。这个命令由 [scripts/tsc-compat](../../../../scripts/tsc-compat/package.json) 提供，它是根包的一个本地依赖：pnpm 会把根包的命令放进每个工作区包脚本的 `PATH`，所以同一个名字能用于每个包。这个命令是 pnpm 为根包生成的 shim，在 Windows 上是 `.cmd` 文件，所以包脚本与 `pnpm exec` 在各平台上启动它的方式相同。入口不追加 `--checkers` 或 `--builders`：TypeScript 7 的诊断可能随 checker 数量变化，所以每次运行都使用编译器的默认值。它的表里每个实现一行，写明这个实现如何启动，以及由哪个编译器对它做交叉检查：
 
@@ -36,7 +36,7 @@ TypeScript 7 原生编译器同时解决这两个问题，但它的包里没有 
 
 **用另一个 TypeScript 大版本做交叉检查。** 一次构建只用一个 TypeScript 大版本，而两个大版本各自会报出对方不报的诊断。表的最后一列为每个实现写明另一个大版本的官方编译器。`pnpm run typecheck:cross-check` 先解析出这台机器上构建所用的编译器，再用这一列里的编译器做类型检查，步骤与 `typecheck` 相同；这个选项是显式的，只对类型检查这个作用域有效，除此之外不增加任何对编译器名字或 `CI` 的判断。PR 工作流在必需的 job `node-24-typecheck-cross-check` 中运行这条命令。该 job 在 `node-24-build` 通过之后开始，并在干净的检出上编译，因为另一个大版本不接受构建产物里的增量状态。出于同样的原因，在开发机上这条命令会编译每个 project，它之后的那次构建也是如此。这个 job 的步骤逐个运行，这样编译器就不会读到另一个 face 正在重写的共用声明文件。这个 job 里不写任何编译器的名字：在 runner 上构建所用的编译器决定由哪个编译器来检查。
 
-**一个仓库变量切换全部工作流。** 每个工作流文件都把仓库变量 `DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER` 作为实验开关传给自己的 job，没有任何 job 另设这个开关或写编译器的名字，所以 CI 整体更换编译器。变量未设置时，每个工作流都用 TypeScript 6 编译，交叉检查的 job 用官方 TypeScript 7 编译器检查。设为 `1` 时，每个工作流都用官方 TypeScript 7 编译器编译，包括 Windows、`master` 和发布的工作流，交叉检查的 job 用 TypeScript 6 检查。这两种状态都不需要修改工作流，以后更改默认值也不需要。每个文件都带这一行，不论它的 job 是否编译：这样不需要判断哪些工作流会编译，可复用工作流也不会继承调用方的环境变量。[ci-workflow.spec.ts](../../../../scripts/ci-workflow.spec.ts) 会拒绝没有这一行的工作流文件，也会拒绝另设这个开关或写了编译器名字的 job；确实要用某个特定实现编译的 job，在同一个改动里修改这条断言。
+**一个仓库变量切换全部工作流。** 每个工作流文件都把仓库变量 `WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER` 作为实验开关传给自己的 job，没有任何 job 另设这个开关或写编译器的名字，所以 CI 整体更换编译器。变量未设置时，每个工作流都用 TypeScript 6 编译，交叉检查的 job 用官方 TypeScript 7 编译器检查。设为 `1` 时，每个工作流都用官方 TypeScript 7 编译器编译，包括 Windows、`master` 和发布的工作流，交叉检查的 job 用 TypeScript 6 检查。这两种状态都不需要修改工作流，以后更改默认值也不需要。每个文件都带这一行，不论它的 job 是否编译：这样不需要判断哪些工作流会编译，可复用工作流也不会继承调用方的环境变量。[ci-workflow.spec.ts](../../../../scripts/ci-workflow.spec.ts) 会拒绝没有这一行的工作流文件，也会拒绝另设这个开关或写了编译器名字的 job；确实要用某个特定实现编译的 job，在同一个改动里修改这条断言。
 
 这个入口是必需的，而不只是为了方便。`typescript` 与别名包都声明了 `tsc` 命令。pnpm 先按 manifest 中的包名、再按版本处理这个冲突，所以根目录的 `node_modules/.bin/tsc` 是 7.x 的启动器，而自己声明了 `typescript` 的八个工作区包保留 6.x 的启动器。于是同一条 `tsc -b`，写在根脚本里用 TypeScript 7 编译，写在 `apps/desktop` 或 `native/system` 的脚本里用 TypeScript 6 编译，并且不报任何错误。[verify-typescript-compiler.ts](../../../../scripts/verify-typescript-compiler.ts) 是 `pnpm run hygiene` 的一个检查项，它拒绝工作区包脚本、CI 与钩子的命令块、shell 脚本和源码字面量中绕过入口的编译器调用。唯一列出的例外是 Wine 门禁按路径启动的 TypeScript 6 启动器。在命令文本里，它还拒绝指向入口模块的路径：这个模块不是命令，被当作命令运行时会报错退出。`typescript` 不再是 6.x、`typescript7` 或 `tsrs` 与各自的精确版本不一致，或者已安装的 tsrs 在 `tsrs.typescriptVersion` 中声明的不是已安装的 `typescript7` 版本时，它同样失败。已安装的 Oxlint 达到 1.92.0 时它也会失败：从这个版本起，只要安装了 tsrs，Oxlint 就用它的 `tsrs-lint` 命令取代 oxlint-tsgolint 作为类型感知规则的后端，这会在没有任何决定的情况下把 CI 的 lint 换到 tsrs 上。
 
@@ -71,7 +71,7 @@ TypeScript 7 原生编译器同时解决这两个问题，但它的包里没有 
 
 **只把开关传给 PR 工作流。** 不采用。这样 PR 用一个编译器检查，而 `master` 和发布用另一个编译器构建。CI 要一起更换编译器，发布构建也在内。
 
-**禁止在 CI 机器上使用 tsrs。** 不采用。默认值是 TypeScript 6，实验开关在 CI 机器上选的是官方编译器，所以只有在 job 的配置里用 `DSH_TYPESCRIPT_COMPILER` 指定了 tsrs，CI 才会用 tsrs 编译，而那是一处明确的、经过评审的改动。禁止它要再加一条按环境的规则和一条报错路径，防的却是一个有意做出的选择。
+**禁止在 CI 机器上使用 tsrs。** 不采用。默认值是 TypeScript 6，实验开关在 CI 机器上选的是官方编译器，所以只有在 job 的配置里用 `WISH_TYPESCRIPT_COMPILER` 指定了 tsrs，CI 才会用 tsrs 编译，而那是一处明确的、经过评审的改动。禁止它要再加一条按环境的规则和一条报错路径，防的却是一个有意做出的选择。
 
 **按场景或按 client build profile 设规则。** 不采用。这种做法另设一张场景表，分 CI、production 和 development，每个场景各有默认值、允许的集合和变量，并用官方 client build profile 识别 production。分类会越分越多；profile 决定的是 client 构建的公开取值，不表示构建是否用于发布；各个步骤还得重新识别自己的场景，环境信息于是进入执行层的分支。剩下的唯一一条按环境的规则是实验开关选出的那一对编译器，只在一处。
 
@@ -109,7 +109,7 @@ TypeScript 7 有两处更严格，已经要求或今后会要求修改源码。�
 
 TypeScript 7 编译器产出的 `.d.ts`、`.js` 和 map 文件与 TypeScript 6 的产物在文本上不同：引号风格、属性与联合成员的顺序、map 中的 `sourceRoot`，以及辅助函数 `__rewriteRelativeImportExtension` 多出的两个参数。在 759 个打包出的 `.js` 文件中，754 个逐字节相同，其余五个只差这个辅助函数。所以用原生编译器构建出的这些文件与默认构建出的不同。
 
-使用官方原生编译器时，aggregate 检查比 TypeScript 6 时使用更多内存：冷跑的 `typecheck` 峰值是 12.9 GiB，而 TypeScript 6 是 8.3 GiB；冷跑的 `build` 是 13.4 GiB，而 TypeScript 6 是 11.5 GiB，因为它的每个进程占用更多内存，Host aggregate 检查是 8.8 GiB，而 TypeScript 6 是 5.9 GiB。让步骤串行（`DSH_GATE_CONCURRENCY=1`）可以把 `typecheck` 降到 8.7 GiB，耗时变为原来的 138%。
+使用官方原生编译器时，aggregate 检查比 TypeScript 6 时使用更多内存：冷跑的 `typecheck` 峰值是 12.9 GiB，而 TypeScript 6 是 8.3 GiB；冷跑的 `build` 是 13.4 GiB，而 TypeScript 6 是 11.5 GiB，因为它的每个进程占用更多内存，Host aggregate 检查是 8.8 GiB，而 TypeScript 6 是 5.9 GiB。让步骤串行（`WISH_GATE_CONCURRENCY=1`）可以把 `typecheck` 降到 8.7 GiB，耗时变为原来的 138%。
 
 `typecheck` 的步骤顺序不变：Host aggregate 检查在 Host 编译之后开始，与 Client 编译重叠。每个编译器（包括 TypeScript 6）替换产物文件的方式都是先截断再重新写入，而拆分包的两个 face 共用 `lib/types` 文件。Host 检查以 build mode 运行，会重新核对每个 Host project，所以两个进程中的一个可能读到一个此刻为空的共用声明文件，从而报出源码中并不存在的错误。在网络挂载上强制制造重叠时，10 次运行中有 1 次以 TS2306 失败；不加干预的八十多次运行中没有失败。这个竞争在 `master` 上同样存在，重跑一次命令即可。让两项检查都在 Client 编译之后开始可以消除它，代价是冷跑变慢；没有这样做，是因为它会改变 CI 的 `typecheck` 的步骤顺序。
 

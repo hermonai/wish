@@ -55,4 +55,4 @@
     - id: notion
       name: '@deepseek-ai/dsh-notion'
       config:
-        url: !!js process.env.DSH_MCP_DEMO_URL
+        url: !!js process.env.WISH_MCP_DEMO_URL

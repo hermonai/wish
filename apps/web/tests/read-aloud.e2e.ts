@@ -23,7 +23,7 @@ const SEED = fileURLToPath(new URL('../../../snapshots/web/seeded-history/sessio
 const READING_EXPECTED = fileURLToPath(new URL('./expected/read-aloud/reading.expected.md', import.meta.url))
 const MODE = webSnapshotMode()
 const KEY = 'sk-read-aloud-e2e'
-const KEY_REFERENCE = 'DSH_READ_ALOUD_E2E_KEY'
+const KEY_REFERENCE = 'WISH_READ_ALOUD_E2E_KEY'
 
 /** Four sentences of about six seconds each: with a five-second target every sentence is one segment. */
 const SENTENCES = [

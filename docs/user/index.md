@@ -6,6 +6,6 @@ head:
       content: 0; url=./guide/quickstart
 ---
 
-# Wish Code
+# Wish
 
 English | [中文](index.zh.md)

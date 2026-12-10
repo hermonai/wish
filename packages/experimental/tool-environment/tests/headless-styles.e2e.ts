@@ -59,7 +59,7 @@ describe('tool environments through the headless profile', { retry: 0 }, () => {
       binScript: join(repo, 'apps/cli/src/bin.ts'), sourceImport: 'tsx/esm', tsconfigPath: join(repo, 'tsconfig.json'),
       configPath: '', processTimeoutMs,
       binArgs: ['headless', '--patch', overlay, '--patch', './style.patch.json', '--json', task],
-      env: { DSH_TELEMETRY_DISABLED: '1' },
+      env: { WISH_TELEMETRY_DISABLED: '1' },
       async prepare(cwd) {
         dev = join(await realpath(cwd), 'dev')
         await mkdir(dev)

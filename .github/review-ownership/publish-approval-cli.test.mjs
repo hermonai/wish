@@ -226,7 +226,7 @@ function runCli(stub, eventPath, overrides = {}) {
     COMMENT_TOKEN,
     COMMENT_APP_SLUG: 'dsh-weighted-approval',
     APPROVAL_TOKEN: REVIEW_TOKEN,
-    DSH_APPROVAL_REVIEW_SCOPE: '7',
+    WISH_APPROVAL_REVIEW_SCOPE: '7',
     ...overrides,
   }
   for (const [key, value] of Object.entries(env)) {
@@ -358,7 +358,7 @@ test('removes every write credential from the environment before evaluation', as
   await writeFile(eventPath, JSON.stringify(eventFor(stub, 'workflow_dispatch')))
   await runCli(stub, eventPath, {
     NODE_OPTIONS: nodeOptions,
-    DSH_CREDENTIAL_PROBE: output,
+    WISH_CREDENTIAL_PROBE: output,
     DELEGATION_TOKEN: 'delegation-test-token',
     LEGACY_WRITE_TOKEN: 'legacy-write-test-token',
     DECISION_TOKEN: 'decision-check-test-token',
@@ -635,8 +635,8 @@ test('the stub rejects each credential on the other credentials routes', async t
 test('rejects a review scope that is unset, another pull request, or malformed before any write', async t => {
   const directory = await eventDirectory(t)
   for (const [label, scope, message] of [
-    ['unset', undefined, /DSH_APPROVAL_REVIEW_SCOPE is not set/u],
-    ['empty', '', /DSH_APPROVAL_REVIEW_SCOPE is not set/u],
+    ['unset', undefined, /WISH_APPROVAL_REVIEW_SCOPE is not set/u],
+    ['empty', '', /WISH_APPROVAL_REVIEW_SCOPE is not set/u],
     ['another pull request', '8', /selects pull request #8, not #7/u],
     ['leading zero', '07', /must be 'all' or a canonical pull-request number/u],
     ['suffix', '7x', /must be 'all' or a canonical pull-request number/u],
@@ -647,7 +647,7 @@ test('rejects a review scope that is unset, another pull request, or malformed b
     const stub = await startStub(t)
     const eventPath = join(directory, `${label}.json`)
     await writeFile(eventPath, JSON.stringify(eventFor(stub, 'workflow_dispatch')))
-    await assert.rejects(runCli(stub, eventPath, { DSH_APPROVAL_REVIEW_SCOPE: scope }), message, label)
+    await assert.rejects(runCli(stub, eventPath, { WISH_APPROVAL_REVIEW_SCOPE: scope }), message, label)
     assert.equal(stub.state.comments.length, 0, label)
     assert.equal(stub.state.reviews.length, 0, label)
     assert.deepEqual(stub.requestsFor('comment'), [], label)
@@ -658,7 +658,7 @@ test('rejects a review scope that is unset, another pull request, or malformed b
     const stub = await startStub(t)
     const eventPath = join(directory, `scope-${scope}.json`)
     await writeFile(eventPath, JSON.stringify(eventFor(stub, 'workflow_dispatch')))
-    await runCli(stub, eventPath, { DSH_APPROVAL_REVIEW_SCOPE: scope })
+    await runCli(stub, eventPath, { WISH_APPROVAL_REVIEW_SCOPE: scope })
     assert.deepEqual(stub.state.comments.map(entry => entry.user.id), [APPROVAL_BOT.id], scope)
     assert.deepEqual(stub.requestsFor('review'), [], scope)
   }

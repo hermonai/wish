@@ -9,7 +9,7 @@ kind: "package-reference"
 
 ## 概述
 
-在 dsh 自身的持久化存储之上提供 Telegram IM 适配器（`@deepseek-ai/cordis-plugin-im-adapter-telegram`）所需的 `telegram-store` 服务。账号的授权密钥属于机密，丢失即需重新登录，因此以每个账号一条授权记录的形式存入凭据存储。更新游标、peer 缓存与长回调表丢失后可由 Telegram 重建，因此存入 `$DSH_HOME/storages` 下的 `im_telegram` 存储域。这样重启后会复用原会话，而不是重新登录——频繁登录会被 Telegram 以 flood wait 拒绝。
+在 dsh 自身的持久化存储之上提供 Telegram IM 适配器（`@deepseek-ai/cordis-plugin-im-adapter-telegram`）所需的 `telegram-store` 服务。账号的授权密钥属于机密，丢失即需重新登录，因此以每个账号一条授权记录的形式存入凭据存储。更新游标、peer 缓存与长回调表丢失后可由 Telegram 重建，因此存入 `$WISH_HOME/storages` 下的 `im_telegram` 存储域。这样重启后会复用原会话，而不是重新登录——频繁登录会被 Telegram 以 flood wait 拒绝。
 
 ## 目录
 
@@ -35,7 +35,7 @@ kind: "package-reference"
   config:
     account:
       type: bot
-      token: !!js process.env.DSH_TELEGRAM_BOT_TOKEN
+      token: !!js process.env.WISH_TELEGRAM_BOT_TOKEN
 ```
 
 | 内容 | 位置 | 丢失后果 |
@@ -91,7 +91,7 @@ kind: "package-reference"
 
 `@deepseek-ai/dsh-im-telegram-store` 当前存在以下限制：
 
-- **每个账号只能由一个进程使用** — 两个进程共用同一 `$DSH_HOME` 与同一 Telegram 账号时，会并发推进同一组游标与授权。
+- **每个账号只能由一个进程使用** — 两个进程共用同一 `$WISH_HOME` 与同一 Telegram 账号时，会并发推进同一组游标与授权。
 - **不保存临时密钥** — 前向保密的临时密钥与服务器 salt 在重启后重新协商。
 
 <a id="dev-note"></a>

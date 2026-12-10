@@ -62,11 +62,11 @@ async function bootComposition(
   vi.stubGlobal('fetch', fetchMock)
   const root = await mkdtemp(join(tmpdir(), 'dsh-web-deepseek-api-composition-'))
   cleanups.push(async () => { await rm(root, { recursive: true, force: true }) })
-  const previousHome = process.env.DSH_HOME
-  process.env.DSH_HOME = root
+  const previousHome = process.env.WISH_HOME
+  process.env.WISH_HOME = root
   cleanups.push(async () => {
-    if (previousHome === undefined) Reflect.deleteProperty(process.env, 'DSH_HOME')
-    else process.env.DSH_HOME = previousHome
+    if (previousHome === undefined) Reflect.deleteProperty(process.env, 'WISH_HOME')
+    else process.env.WISH_HOME = previousHome
   })
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, JSON.stringify([

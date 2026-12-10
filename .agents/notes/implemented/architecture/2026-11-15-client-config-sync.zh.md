@@ -12,7 +12,7 @@ Host 上的插件配置可以实时更新：Loader 在只有 volatile 字段变�
 |---|---|
 | 前端插件的 `apply(ctx, config)` 总是拿到空配置 | 页面 Loader 创建条目时只传 `name`（[entries.ts](../../../../packages/client/modules/src/client/entries.ts)），cordis.yml 中该行的 `config` 不会到达浏览器 |
 | 需要 Host 配置的包各自绕路 | 有的经 `webserver/index-inject` 写页面全局变量，只在页面加载时生效；有的借 `configForms` 设置镜像读取运行时值 |
-| 插件图推送通道不合规 | `/plugins/events` 是 `auth: 'anonymous'` 路由；浏览器有 `EventSource` 和 `__DSH_TRANSPORT__.fetch` 两套读取实现，后者断开后不重连；帧序列没有「每代一份完整快照」约束 |
+| 插件图推送通道不合规 | `/plugins/events` 是 `auth: 'anonymous'` 路由；浏览器有 `EventSource` 和 `__WISH_TRANSPORT__.fetch` 两套读取实现，后者断开后不重连；帧序列没有「每代一份完整快照」约束 |
 
 ## Decision
 
@@ -144,7 +144,7 @@ Host 插件更新配置后再向浏览器推送其他数据时，浏览器应先
 
 ### 下发
 
-首屏值随 `__DSH_BOOT__` 的图行下发；之后随插件事件流的 `baseline` 与 `graph` 帧下发，不另设配置帧。插件图的线类型由 `@deepseek-ai/dsh-client-modules/types` 导出。只有 owner 收到实际配置的值；其他所有 Peer（例如 LiveShare 查看端）在启动图和每个插件事件帧中收到各插件 schema 对空 Config 解析出的值，因此 Host schema 仍是默认值的唯一来源，owner 实际配置的值留在 Host；schema 拒绝空 Config 的行在这类页面上不带值。Remote access 策略只决定 Peer 能否跟随插件图。
+首屏值随 `__WISH_BOOT__` 的图行下发；之后随插件事件流的 `baseline` 与 `graph` 帧下发，不另设配置帧。插件图的线类型由 `@deepseek-ai/dsh-client-modules/types` 导出。只有 owner 收到实际配置的值；其他所有 Peer（例如 LiveShare 查看端）在启动图和每个插件事件帧中收到各插件 schema 对空 Config 解析出的值，因此 Host schema 仍是默认值的唯一来源，owner 实际配置的值留在 Host；schema 拒绝空 Config 的行在这类页面上不带值。Remote access 策略只决定 Peer 能否跟随插件图。
 
 ### 推送通道
 
@@ -159,7 +159,7 @@ Host 插件更新配置后再向浏览器推送其他数据时，浏览器应先
 | 项 | 内容 |
 |---|---|
 | 鉴权 | 走 Remote 网关的常规认证与授权，删除匿名 `/plugins/events` 路由；浏览器面在 Remote access 允许 `pluginEvents/follow` 时开流 |
-| 传输 | 删除 `EventSource` 与 `__DSH_TRANSPORT__.fetch` 两套实现；liveshare、webworker 等外壳经 connection 已提供的 Remote 载体接入 |
+| 传输 | 删除 `EventSource` 与 `__WISH_TRANSPORT__.fetch` 两套实现；liveshare、webworker 等外壳经 connection 已提供的 Remote 载体接入 |
 | 重连 | 由 `RemoteStream` 负责；每代先收 `baseline`，断线期间的遗漏由新快照补齐 |
 | 桌面端 | 与 Web 共用同一 Remote 流 |
 | 归属 | Remote 服务 `pluginEvents` 由 `client/hmr` Host 面持有，与 bundle stat 轮询同包，不声明 `ctx` 类型合并；`client/modules` 是零依赖的 bootstrap 包，不引入 typert 与 gateway 依赖 |

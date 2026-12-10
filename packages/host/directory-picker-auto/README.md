@@ -66,11 +66,11 @@ The package separates three questions that used to be fused into one runtime mou
 `src/advertisement.ts` is shared by both faces and owns the entire wire contract:
 
 ```ts
-export const DIRECTORY_PICKER_BACKEND_KEY = '__DSH_DIRECTORY_PICKER_BACKEND__'
+export const DIRECTORY_PICKER_BACKEND_KEY = '__WISH_DIRECTORY_PICKER_BACKEND__'
 export interface DirectoryPickerAdvertisement { readonly kind: 'native' | 'browse' }
 ```
 
-The Host face appends `{ kind: 'global', name: DIRECTORY_PICKER_BACKEND_KEY, value: { kind } }` through a `webserver/index-inject` listener, so the value travels with every rendered index page ahead of later script rows, like `__DSH_BOOT__`. It is JSON-serializable and fixed for one activation of the Host face. `__DSH_DIRECTORY_PICKER__` is the desktop preload's bridge object and must never be reused for it.
+The Host face appends `{ kind: 'global', name: DIRECTORY_PICKER_BACKEND_KEY, value: { kind } }` through a `webserver/index-inject` listener, so the value travels with every rendered index page ahead of later script rows, like `__WISH_BOOT__`. It is JSON-serializable and fixed for one activation of the Host face. `__WISH_DIRECTORY_PICKER__` is the desktop preload's bridge object and must never be reused for it.
 
 ### Browser selection lifecycle
 

@@ -59,10 +59,10 @@ platformOrigin 默认为 `https://platform.deepseek.com`，用于登录、资料
 ```yaml
 - id: deepseek-account
   config:
-    platformOrigin: !!js process.env.DSH_PLATFORM_ORIGIN
-    allowLoopbackHttp: !!js process.env.DSH_PLATFORM_ALLOW_LOOPBACK_HTTP === '1'
+    platformOrigin: !!js process.env.WISH_PLATFORM_ORIGIN
+    allowLoopbackHttp: !!js process.env.WISH_PLATFORM_ALLOW_LOOPBACK_HTTP === '1'
     requestHeaders: !!js |
-      process.env.DSH_PLATFORM_COOKIE ? { Cookie: process.env.DSH_PLATFORM_COOKIE } : {}
+      process.env.WISH_PLATFORM_COOKIE ? { Cookie: process.env.WISH_PLATFORM_COOKIE } : {}
 ```
 
 已鉴权客户端提供浏览器可访问的回调来源（含 SSH 本地转发端口）和 UI 类型。服务固定回调路径，并在初始化与兑换时使用同一个 redirect_uri。临时 `webserver/request` 监听器在通用路由准入前处理本 WebServer 的精确回调 authority 和路径，让合法跨站浏览器返回进入 state 与 PKCE 校验，而非 RPC 鉴权。完成、取消和卸载仅移除本次尝试的监听器。兑换失败发布 failed 状态，不自动重试：Web 关闭授权标签页，原标签页显示失败弹窗；回调页尝试自行关闭，并提供手动关闭提示。Desktop 收到 HTTP 204，并通过账号状态流聚焦现有登录界面。

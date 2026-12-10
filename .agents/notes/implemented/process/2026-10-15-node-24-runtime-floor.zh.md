@@ -14,7 +14,7 @@ Status: implemented
 
 主要的 Node 24 任务负责完整的类型检查和单元测试覆盖率。聚焦的兼容性任务在固定的 Node 24.22.3 和 Node 26 上运行。固定 24.22.3 能验证这个已验证的下限；主要任务跟随最新的 Node 24。浮动的 `24` 兼容性任务会重复主要任务的覆盖，并停止验证下限。所有受支持的 Node 24 版本都使用 24.12.0 引入的 v2 私有模块加载器；`app-boot` 和 `hmr` 中的 v1 加载器适配代码在受支持的运行时上已不可达。
 
-Node 24.22.3 兼容性任务还构建产物，并检查随产品提供的 Web CLI 能在禁用全文 Session 搜索时启动和释放资源。它通过 `DSH_NODE_COMPAT_BUILD=1` 请求这些依赖构建的 gate，`run-gates` 会在其他 Node 版本上拒绝该请求。Node 版本本身不会触发它们：主要任务可能运行下限版本，并在读取已恢复构建产物的 gate 旁嵌套同一兼容性模式，此时重新构建会删除正在被测试的文件。command-entrypoint、source-worker、Zstandard、source-launch、profile-resolution 和 jsdom-storage 检查在两个兼容性版本上运行。真实 API 的 e2e 任务保留在 Node 24 上，因为它们验证的是提供方集成。
+Node 24.22.3 兼容性任务还构建产物，并检查随产品提供的 Web CLI 能在禁用全文 Session 搜索时启动和释放资源。它通过 `WISH_NODE_COMPAT_BUILD=1` 请求这些依赖构建的 gate，`run-gates` 会在其他 Node 版本上拒绝该请求。Node 版本本身不会触发它们：主要任务可能运行下限版本，并在读取已恢复构建产物的 gate 旁嵌套同一兼容性模式，此时重新构建会删除正在被测试的文件。command-entrypoint、source-worker、Zstandard、source-launch、profile-resolution 和 jsdom-storage 检查在两个兼容性版本上运行。真实 API 的 e2e 任务保留在 Node 24 上，因为它们验证的是提供方集成。
 
 根项目、Web 和桌面项目将 `@types/node` 保留在 22.x 线。它们当前的代码不需要 Node 24 专属声明。较窄的类型 API 仍适用于受支持的运行时，也避免无关的声明变更。当受支持的 API 需要时再提升这些声明，并确保其主版本不高于运行时下限。独立发布的原生 addon 有自己的运行时和类型支持策略。
 

@@ -196,7 +196,7 @@ export interface DesktopHostProcessOptions {
   readonly inspectPort?: number | undefined
   /** Environment inherited by the Host and its plugin subprocesses. Defaults to the current process environment. */
   readonly environment?: NodeJS.ProcessEnv
-  /** Dependency payload exposed to the profile as `DSH_PRIMARY_RUNTIME`. */
+  /** Dependency payload exposed to the profile as `WISH_PRIMARY_RUNTIME`. */
   readonly primaryRuntime?: string
   /** Bundled pnpm entry and Node launcher directory, scoped to package operations. */
   readonly packageManager?: { readonly pnpm: string; readonly nodeBin: string }

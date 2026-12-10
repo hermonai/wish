@@ -39,11 +39,11 @@ export { DEFAULT_ROOT } from '@deepseek-ai/dsh-experimental-webworker-runtime'
 /** Image path of the manifest; the layout contract's name, re-exported for callers. */
 export const MANIFEST_PATH: string = IMAGE_MANIFEST_PATH
 
-/** Image path of the home patch: `$DSH_HOME/cordis.patch.yml` under the Worker home. */
+/** Image path of the home patch: `$WISH_HOME/cordis.patch.yml` under the Worker home. */
 export const HOME_PATCH_PATH = `${IMAGE_HOME_DIRECTORY}/${PROFILE_PATCH_FILENAME}`
 
 /**
- * Image path of one profile's patch: `$DSH_HOME/profiles/<profile>/cordis.patch.yml` under the Worker home. The image's
+ * Image path of one profile's patch: `$WISH_HOME/profiles/<profile>/cordis.patch.yml` under the Worker home. The image's
  * app-boot keeps an existing patch when it initializes the profile, and ConfigEditor writes this file.
  * @param profile - Profile name.
  * @returns Image path of the profile patch.

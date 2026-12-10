@@ -41,15 +41,15 @@ describe('CLI help child budget', () => {
   })
 
   it.each(['0', '-1', '1.5', '2workers', '02', '9007199254740992'])('rejects %j before spawning help', async (raw) => {
-    vi.stubEnv('DSH_CLI_HELP_CONCURRENCY', raw)
-    await expect(main()).rejects.toThrow('DSH_CLI_HELP_CONCURRENCY must be a positive integer')
+    vi.stubEnv('WISH_CLI_HELP_CONCURRENCY', raw)
+    await expect(main()).rejects.toThrow('WISH_CLI_HELP_CONCURRENCY must be a positive integer')
     expect(execFile).not.toHaveBeenCalled()
   })
 })
 
 describe('CLI help discovery', () => {
   it('reads command rows while retaining wrapped descriptions and examples', () => {
-    const help = 'Usage: wish-code\r\n\r\nCommands:\r\n  web [options]  Serve the browser\r\n                 with a wrapped description\r\n  plugin         Manage plugins\r\n\r\nExamples:\r\n  dsh web\r\n'
+    const help = 'Usage: wish\r\n\r\nCommands:\r\n  web [options]  Serve the browser\r\n                 with a wrapped description\r\n  plugin         Manage plugins\r\n\r\nExamples:\r\n  dsh web\r\n'
     const result = parseCliHelp(help)
     expect(result.commands).toEqual(['web', 'plugin'])
     expect(result.output).toBe(help.replaceAll('\r\n', '\n'))
@@ -59,16 +59,16 @@ describe('CLI help discovery', () => {
     const visited: string[] = []
     const pages = await collectCliHelp(async (args) => {
       visited.push(args.join(' '))
-      if (args.length === 0) return 'Usage: wish-code [--profile] <name>\n'
-      if (args[0] === 'plugin') return 'Usage: wish-code plugin --profile <name> <args...>\n'
+      if (args.length === 0) return 'Usage: wish [--profile] <name>\n'
+      if (args[0] === 'plugin') return 'Usage: wish plugin --profile <name> <args...>\n'
       const selected = args[0] === '--profile' ? args.slice(1) : args
       if (selected[1] === 'nested') return 'Usage: nested\n'
       return `Usage: ${selected[0]} [command]\n\nCommands:\n  nested  Run the nested command\n`
     }, ['web'])
     expect(visited).toEqual(['', 'plugin', 'web', 'web nested', '--profile web'])
     expect(pages.map(page => page.invocations)).toEqual([
-      ['wish-code'], ['wish-code plugin'], ['wish-code web', 'wish-code --profile web'],
-      ['wish-code web nested', 'wish-code --profile web nested'],
+      ['wish'], ['wish plugin'], ['wish web', 'wish --profile web'],
+      ['wish web nested', 'wish --profile web nested'],
     ])
   })
 
@@ -77,15 +77,15 @@ describe('CLI help discovery', () => {
     const parent = 'Usage: web [command]\n\nCommands:\n  serve|s [options]  Serve the UI\n  help [command]     display help for command\n'
     const pages = await collectCliHelp(async (args) => {
       visited.push(args.join(' '))
-      if (args.length === 0) return 'Usage: wish-code\n'
-      if (args[0] === 'plugin') return 'Usage: wish-code plugin\n'
+      if (args.length === 0) return 'Usage: wish\n'
+      if (args[0] === 'plugin') return 'Usage: wish plugin\n'
       const selected = args[0] === '--profile' ? args.slice(1) : args
       return selected[1] === 'serve' || selected[1] === 's' ? 'Usage: web serve\n' : parent
     }, ['web'])
     expect(visited).toEqual(['', 'plugin', 'web', 'web serve', 'web s', 'web help', '--profile web'])
     expect(pages.map(page => page.invocations)).toEqual([
-      ['wish-code'], ['wish-code plugin'], ['wish-code web', 'wish-code web help', 'wish-code --profile web', 'wish-code --profile web help'],
-      ['wish-code web serve', 'wish-code web s', 'wish-code --profile web serve', 'wish-code --profile web s'],
+      ['wish'], ['wish plugin'], ['wish web', 'wish web help', 'wish --profile web', 'wish --profile web help'],
+      ['wish web serve', 'wish web s', 'wish --profile web serve', 'wish --profile web s'],
     ])
   })
 

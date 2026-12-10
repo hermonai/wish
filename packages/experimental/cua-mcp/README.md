@@ -28,14 +28,14 @@ This experimental bundle composes the standalone `cua-mcp` profile, an MCP stdio
 
 ### Start the server
 
-The bundle is a runtime dependency of the `dsh` installation, so a profile that selects it as its only layer loads it from the installation; no pnpm, registry, or network access is involved. Create the profile once under the Harness home (`$DSH_HOME`, by default `~/.dsh`); `dsh --profile cua-mcp` is then the stdio command, and a source checkout runs it through `pnpm dsh` after `pnpm run build`. Do not add the bundle to a profile that already composes `dsh-base`, such as the one `dsh plugin --profile cua-mcp add` creates: both compositions declare the same row ids, which is also why the Web plugin page hides this bundle while the Host inventory still reports it as optional.
+The bundle is a runtime dependency of the `dsh` installation, so a profile that selects it as its only layer loads it from the installation; no pnpm, registry, or network access is involved. Create the profile once under the Harness home (`$WISH_HOME`, by default `~/.wish`); `dsh --profile cua-mcp` is then the stdio command, and a source checkout runs it through `pnpm dsh` after `pnpm run build`. Do not add the bundle to a profile that already composes `dsh-base`, such as the one `dsh plugin --profile cua-mcp add` creates: both compositions declare the same row ids, which is also why the Web plugin page hides this bundle while the Host inventory still reports it as optional.
 
 ```sh
-mkdir -p "${DSH_HOME:-$HOME/.dsh}/profiles/cua-mcp"
-printf '%s\n' '{ "name": "dsh-profile-cua-mcp", "private": true, "dependencies": {}, "dsh": { "profile": { "bundles": ["@deepseek-ai/dsh-cua-mcp"] } } }' > "${DSH_HOME:-$HOME/.dsh}/profiles/cua-mcp/package.json"
+mkdir -p "${WISH_HOME:-$HOME/.dsh}/profiles/cua-mcp"
+printf '%s\n' '{ "name": "dsh-profile-cua-mcp", "private": true, "dependencies": {}, "dsh": { "profile": { "bundles": ["@deepseek-ai/dsh-cua-mcp"] } } }' > "${WISH_HOME:-$HOME/.dsh}/profiles/cua-mcp/package.json"
 ```
 
-The Python runtime wheel ships the same installation: write the same manifest under the home the harness passes as `DSH_HOME`, then use its executable as the stdio command:
+The Python runtime wheel ships the same installation: write the same manifest under the home the harness passes as `WISH_HOME`, then use its executable as the stdio command:
 
 ```python
 from deepseek_harness_runtime import resolve_bundled_launch_args
@@ -45,13 +45,13 @@ command = [*resolve_bundled_launch_args(), "--profile", "cua-mcp"]  # the MCP st
 
 ### Connect a client
 
-`dsh --profile cua-mcp` is the stdio command, and `--help` prints its own help. A client entry names the installation's `dsh` executable by absolute path, passes `--profile cua-mcp`, sets `DSH_HOME` when the server should use a Harness home other than the default, `DSH_CUA_CONSENT` for the consent mode, and `DSH_CUA_WORKSPACE` when programs should work in a directory other than the default workspace; from a source checkout the command is `node` with `<checkout>/apps/cli/lib/bin.js` as its first argument, after `pnpm run build`. For Codex, add to `~/.codex/config.toml`:
+`dsh --profile cua-mcp` is the stdio command, and `--help` prints its own help. A client entry names the installation's `dsh` executable by absolute path, passes `--profile cua-mcp`, sets `WISH_HOME` when the server should use a Harness home other than the default, `WISH_CUA_CONSENT` for the consent mode, and `WISH_CUA_WORKSPACE` when programs should work in a directory other than the default workspace; from a source checkout the command is `node` with `<checkout>/apps/cli/lib/bin.js` as its first argument, after `pnpm run build`. For Codex, add to `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.dsh_cua]
 command = "/absolute/path/to/dsh"
 args = ["--profile", "cua-mcp"]
-env = { DSH_HOME = "/absolute/path/to/dsh-home", DSH_CUA_CONSENT = "elicit" }
+env = { WISH_HOME = "/absolute/path/to/dsh-home", WISH_CUA_CONSENT = "elicit" }
 required = true
 startup_timeout_sec = 120
 tool_timeout_sec = 600
@@ -64,15 +64,15 @@ output_token_limit = 25000
 
 `required = true` makes Codex wait for the server before its first model request and end the session when the server does not start; without it Codex waits `mcp_optional_startup_grace_ms`, one second by default, and the first request can go out without the three tools. `startup_timeout_sec = 120` bounds that wait and covers first-run helper preparation, `tool_timeout_sec = 600` matches the default program maximum, `enabled_tools` with `omit_tools_from` exposes the three tools directly instead of through tool search, and `output_token_limit` raises the `cua_run_code` output budget to 25,000 tokens.
 
-`codex exec` runs with the approval policy `never`, under which Codex refuses `cua_run_code`, the one tool this server annotates as destructive and open-world, with `MCP tool call requires approval, but approval policy is never` (observed on codex-cli 0.153.2). An unattended run therefore adds `approval_mode = "approve"` to the `cua_run_code` table and sets `DSH_CUA_CONSENT = "allow"`.
+`codex exec` runs with the approval policy `never`, under which Codex refuses `cua_run_code`, the one tool this server annotates as destructive and open-world, with `MCP tool call requires approval, but approval policy is never` (observed on codex-cli 0.153.2). An unattended run therefore adds `approval_mode = "approve"` to the `cua_run_code` table and sets `WISH_CUA_CONSENT = "allow"`.
 
 For Claude Code, register the same entry with a ten-minute tool timeout:
 
 ```sh
-claude mcp add-json dsh_cua '{"type":"stdio","command":"/absolute/path/to/dsh","args":["--profile","cua-mcp"],"env":{"DSH_HOME":"/absolute/path/to/dsh-home","DSH_CUA_CONSENT":"elicit"},"timeout":600000,"alwaysLoad":true}'
+claude mcp add-json dsh_cua '{"type":"stdio","command":"/absolute/path/to/dsh","args":["--profile","cua-mcp"],"env":{"WISH_HOME":"/absolute/path/to/dsh-home","WISH_CUA_CONSENT":"elicit"},"timeout":600000,"alwaysLoad":true}'
 ```
 
-Other clients take the same `command`, `args`, and `env` under `mcpServers`. The Claude Code, `dsh-mcp-client`, and Codex entries were exercised against a real macOS desktop, Codex through `codex exec` on codex-cli 0.153.2 and 0.166.0-alpha.5.1 with `DSH_CUA_CONSENT=allow`; no client has driven a Windows desktop through this profile. Codex's interactive approval prompts and its elicitation forwarding were not exercised here; per the Codex configuration reference as of 2026-11-11, Codex forwards elicitations only with `approval_policy.granular.mcp_elicitations = true`. DSH's own `dsh-mcp-client` declares no elicitation capability, and Claude Code 2.1 print mode declines elicitations, so unattended runs through those clients need `DSH_CUA_CONSENT=allow`.
+Other clients take the same `command`, `args`, and `env` under `mcpServers`. The Claude Code, `dsh-mcp-client`, and Codex entries were exercised against a real macOS desktop, Codex through `codex exec` on codex-cli 0.153.2 and 0.166.0-alpha.5.1 with `WISH_CUA_CONSENT=allow`; no client has driven a Windows desktop through this profile. Codex's interactive approval prompts and its elicitation forwarding were not exercised here; per the Codex configuration reference as of 2026-11-11, Codex forwards elicitations only with `approval_policy.granular.mcp_elicitations = true`. DSH's own `dsh-mcp-client` declares no elicitation capability, and Claude Code 2.1 print mode declines elicitations, so unattended runs through those clients need `WISH_CUA_CONSENT=allow`.
 
 A client that allows tools by name must allow all three: without `cua_get_api_reference` its model has no `cua` API reference. Give the server a Harness home that no profile with uncompressed Session logs shares: this profile writes zstd-compressed logs under `sessions`, and a profile that sets `compression: none`, such as `sdk-minimal`, fails Session queries on a directory that holds them.
 
@@ -102,14 +102,14 @@ On other Hosts the profile starts without a provider: the listing carries `cua_g
 
 `cua_reset` discards the program environment and nothing else. The program process ends, so its variables, imports, and application and window objects are gone; a `cua_run_code` program that is still running is cancelled, and the reset answers after that program has. The connection's Agent stays with its native connection and its consent decisions: an application granted for the session is not asked again, a refused one stays refused, and saved grants and the helper's system permissions are untouched. The next program starts a fresh process with a new `cua` object and selects applications again with `cua.getApp`; a program that arrives during a reset runs after it. A reset whose process cleanup fails returns an error, and programs fail until a later `cua_reset` succeeds. Use it after an unusable environment, or to keep retained state out of the next task.
 
-The connection's Agent is created in the workspace before the stdio transport opens, so the first listing already carries its registration, and disposed when the client closes stdin, which also exits the process. The workspace is `DSH_CUA_WORKSPACE`, or `cua-mcp/workspace` under the Harness home when the variable is unset; the profile creates it, programs start there, and it is the directory the default `workspace-write` sandbox lets them write, whatever directory the client launched the server from. Application consent follows the [CUA consent rules](../cua/README.md) for that Agent: `DSH_CUA_CONSENT=allow` grants each request for the session without a human, and the default `elicit` forwards the request to the client as a form elicitation whose answers are the CUA labels; a declined form records a denial for the session, and a client without elicitation receives an error that names the `allow` mode.
+The connection's Agent is created in the workspace before the stdio transport opens, so the first listing already carries its registration, and disposed when the client closes stdin, which also exits the process. The workspace is `WISH_CUA_WORKSPACE`, or `cua-mcp/workspace` under the Harness home when the variable is unset; the profile creates it, programs start there, and it is the directory the default `workspace-write` sandbox lets them write, whatever directory the client launched the server from. Application consent follows the [CUA consent rules](../cua/README.md) for that Agent: `WISH_CUA_CONSENT=allow` grants each request for the session without a human, and the default `elicit` forwards the request to the client as a form elicitation whose answers are the CUA labels; a declined form records a denial for the session, and a client without elicitation receives an error that names the `allow` mode.
 
 -----
 
 <a id="configuration"></a>
 ## Configuration
 
-Configure the `cua-mcp` row in the profile's `cordis.patch.yml`; the bundle patch maps `DSH_CUA_CONSENT` and `DSH_CUA_WORKSPACE` onto it.
+Configure the `cua-mcp` row in the profile's `cordis.patch.yml`; the bundle patch maps `WISH_CUA_CONSENT` and `WISH_CUA_WORKSPACE` onto it.
 
 | Field | Default | Meaning |
 |---|---|---|
@@ -169,11 +169,11 @@ The tool catalog and instructions are stable for one installation. The reference
 
 - Successful programs retain held keys and mouse buttons across calls and report them in a system reminder. Program failure, a received cancellation of an active cua_run_code request, reset and connection closure release owned input. If a call sends down and returns, and the client pauses while its model is thinking, this server receives no cancellation: that input can remain pressed until explicit up or later cleanup.
 - macOS and native Windows Hosts have a provider. Other Hosts, WSL included, list `cua_get_api_reference` and `cua_reset`, which both name the missing provider; a `cua_run_code` call fails as `unknown tool`.
-- Elicitation uses the 2025 MCP request model; a client that negotiates the 2026-07-28 revision receives an error for consent requests and should use `DSH_CUA_CONSENT=allow`.
-- Program sandbox escalation and the raw `cua` tool are not exposed; `DSH_PERMISSION_MODE` selects the launch-time file sandbox of program processes, and the workspace is its `workspace-write` root.
+- Elicitation uses the 2025 MCP request model; a client that negotiates the 2026-07-28 revision receives an error for consent requests and should use `WISH_CUA_CONSENT=allow`.
+- Program sandbox escalation and the raw `cua` tool are not exposed; `WISH_PERMISSION_MODE` selects the launch-time file sandbox of program processes, and the workspace is its `workspace-write` root.
 - The `cua` API reference reaches a model only when it calls `cua_get_api_reference`. The server cannot observe a new conversation on an existing connection or a compacted context, so the instructions and the tool description carry that request; a client that withholds the tool leaves its model with the execution rules alone.
 - The server does not bound result text. A program that inspects a large value returns all of it, up to the program runtime's 64 MiB output limit, and only the client's own output limit protects its context.
-- The registration's description still carries the PTC sandbox-escalation guidance ("A sandbox escalation approves this complete program …"); a program that follows it is refused before execution and told that `DSH_PERMISSION_MODE` selects the sandbox.
+- The registration's description still carries the PTC sandbox-escalation guidance ("A sandbox escalation approves this complete program …"); a program that follows it is refused before execution and told that `WISH_PERMISSION_MODE` selects the sandbox.
 - A provider description longer than 4,096 characters reaches Claude Code 2.1.309 models cut; the projection does not shorten it.
 - Root tool calls are not Session events; the connected harness's transcript is the record of calls and results.
 - The patch lists the profile's dependency closure explicitly; a new service injection in the CUA or PTC packages leaves the provider row inactive, reported on stderr, and `cua_run_code` out of the listing until the patch adds the row.

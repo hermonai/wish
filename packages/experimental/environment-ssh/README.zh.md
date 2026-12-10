@@ -45,7 +45,7 @@ kind: "package-reference"
 | `node` | `node` | 目标机器上的 Node 可执行文件 |
 | `configFile` | OpenSSH 搜索规则 | 通过 `-F` 传给每次 SSH 操作的配置文件 |
 | `hostKeys` | `[]` | 对未知主机接受的已核实 `SHA256:` 指纹 |
-| `knownHostsFile` | `$DSH_HOME/state/environment-ssh/known_hosts` | 写入显式信任密钥的文件 |
+| `knownHostsFile` | `$WISH_HOME/state/environment-ssh/known_hosts` | 写入显式信任密钥的文件 |
 | `ssh`, `sshKeygen` | `ssh`, `ssh-keygen` | 不含选项的可执行文件 argv 前缀 |
 | `killGraceMs` | 2000 | 强制终止 SSH 进程前的宽限时间 |
 | `maxOutputBytes` | 64 KiB | 保留的 helper 输出和 SSH stderr |

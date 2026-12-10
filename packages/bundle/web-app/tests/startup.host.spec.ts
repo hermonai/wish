@@ -3,7 +3,7 @@ import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import * as AppBoot from '@deepseek-ai/dsh-app-boot'
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
-import { createLaunchEnvironmentSnapshot, DSH_LAUNCH_ENVIRONMENT_KEY } from '@deepseek-ai/dsh-launch-environment'
+import { createLaunchEnvironmentSnapshot, WISH_LAUNCH_ENVIRONMENT_KEY } from '@deepseek-ai/dsh-launch-environment'
 import type { WebServer } from '@deepseek-ai/dsh-host-webserver'
 import { apply, type Config, internals } from '../src/index.ts'
 
@@ -13,7 +13,7 @@ afterEach(() => { internals.openBrowser = originalOpen; vi.restoreAllMocks() })
 async function setup(options: { origin?: string; ssh?: 'SSH_CONNECTION' | 'SSH_TTY'; settle?: () => Promise<void> } = {}) {
   const ctx = new Context()
   onTestFinished(() => ctx.fiber.dispose())
-  ctx.provide(DSH_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot([
+  ctx.provide(WISH_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot([
     { source: 'process', values: options.ssh === undefined ? {} : { [options.ssh]: 'remote-launch' } },
     { source: 'project-env', path: '/project/.env', values: { SSH_TTY: 'project-setting' } },
   ]))

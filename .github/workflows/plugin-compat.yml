@@ -19,9 +19,9 @@ permissions:
 
 env:
   PRIMARY_NODE_VERSION: '^24.22.3'
-  DSH_TELEMETRY_DISABLED: '1'
+  WISH_TELEMETRY_DISABLED: '1'
   # Experimental TypeScript compiler switch (docs/development.md#typescript-project-layout).
-  DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
+  WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
 
 jobs:
   types:
@@ -33,7 +33,7 @@ jobs:
       && (github.event.action != 'edited' || github.event.changes.base.ref.from != null)
     # The repository typecheck is too slow for the 2-vCPU hosted runner.
     runs-on: >-
-      ${{ vars.DSH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-8vcpu-ubuntu-2404'
+      ${{ vars.WISH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-8vcpu-ubuntu-2404'
           || 'dsh-ubuntu-24-04-16core' }}
     timeout-minutes: 30
     strategy:
@@ -54,7 +54,7 @@ jobs:
     if: ${{ !cancelled() && needs.types.result != 'skipped' }}
     # An analysis worker needs more heap than V8's default on the 8 GB hosted runner.
     runs-on: >-
-      ${{ vars.DSH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-4vcpu-ubuntu-2404'
+      ${{ vars.WISH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-4vcpu-ubuntu-2404'
           || 'dsh-ubuntu-24-04-16core' }}
     timeout-minutes: 45
     steps:

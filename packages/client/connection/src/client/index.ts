@@ -123,7 +123,7 @@ export interface ClientTransportHooks {
 
 /** Page global carrying {@link ClientTransportHooks}; absent in the served web app. */
 interface ClientTransportGlobal {
-  __DSH_TRANSPORT__?: ClientTransportHooks
+  __WISH_TRANSPORT__?: ClientTransportHooks
 }
 
 /** Browser location fields used to classify loopback authority. */
@@ -348,7 +348,7 @@ export function installConnection(ctx: Context, options: ConnectionInstallOption
 export function apply(ctx: Context, config: SyncedConfig<ConnectionConfig>): void {
   const globals = globalThis as ClientTransportGlobal
   const pageLocation = typeof location === 'undefined' ? undefined : location
-  const transport = globals.__DSH_TRANSPORT__
+  const transport = globals.__WISH_TRANSPORT__
   installConnection(ctx, {
     ...(transport === undefined ? {} : { transport }),
     recovery: resolveConnectionConfig(config.recovery.get()),

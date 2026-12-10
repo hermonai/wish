@@ -11,5 +11,5 @@ it.each([
   '[::1]/path', '::1', '.', 'two..labels', '0', '1', '127.1', 'a'.repeat(64), Array(6).fill('a'.repeat(50)).join('.'),
 ])('rejects an invalid entry at its position in the list (%s)', (value) => {
   expect(() => parseCustomEndpoints(`example.test;;example.test;${value}`))
-    .toThrow('DSH_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS entry 4 must be a bare hostname or IP address')
+    .toThrow('WISH_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS entry 4 must be a bare hostname or IP address')
 })

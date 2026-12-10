@@ -59,10 +59,10 @@ A private patch can read environment variables through Cordis expressions:
 ```yaml
 - id: deepseek-account
   config:
-    platformOrigin: !!js process.env.DSH_PLATFORM_ORIGIN
-    allowLoopbackHttp: !!js process.env.DSH_PLATFORM_ALLOW_LOOPBACK_HTTP === '1'
+    platformOrigin: !!js process.env.WISH_PLATFORM_ORIGIN
+    allowLoopbackHttp: !!js process.env.WISH_PLATFORM_ALLOW_LOOPBACK_HTTP === '1'
     requestHeaders: !!js |
-      process.env.DSH_PLATFORM_COOKIE ? { Cookie: process.env.DSH_PLATFORM_COOKIE } : {}
+      process.env.WISH_PLATFORM_COOKIE ? { Cookie: process.env.WISH_PLATFORM_COOKIE } : {}
 ```
 
 The authenticated client supplies its browser-accessible callback origin, including the local SSH forwarding port, and its UI kind. The service fixes the callback path and binds the resulting redirect_uri to both initialization and exchange. A temporary `webserver/request` listener handles this WebServer's exact callback authority and path before generic route admission, so valid cross-site browser returns reach state and PKCE validation rather than RPC authentication. Completion, cancellation and disposal remove only the attempt listener. Exchange failures publish failed state without retrying: Web closes its authorization tab and keeps the failure dialog in the original tab; the callback page attempts to close itself and offers a manual-close message. Desktop receives HTTP 204 and focuses its existing login UI through the account stream.

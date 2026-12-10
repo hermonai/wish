@@ -24,7 +24,7 @@ import type { DirectoryPicker } from '@deepseek-ai/dsh-host-directory-picker'
 import BrowseDirectoryPicker from '@deepseek-ai/dsh-host-directory-picker-browse'
 import NativeDirectoryPicker from '@deepseek-ai/dsh-host-directory-picker-native'
 import {
-  createLaunchEnvironmentSnapshot, DSH_LAUNCH_ENVIRONMENT_KEY, type LaunchEnvironmentSnapshot,
+  createLaunchEnvironmentSnapshot, WISH_LAUNCH_ENVIRONMENT_KEY, type LaunchEnvironmentSnapshot,
 } from '@deepseek-ai/dsh-launch-environment'
 import { probeNonLoopbackIpv4 } from '../../../../scripts/test-non-loopback-address.ts'
 import * as DirectoryPickerAuto from '../src/index.ts'
@@ -109,7 +109,7 @@ async function loadComposition(
 
   context = new Context()
   context.provide('connection', { allowsRemoteAuthorities: options.remoteAuthorities === true } as never)
-  if (options.launchEnvironment !== undefined) context.provide(DSH_LAUNCH_ENVIRONMENT_KEY, options.launchEnvironment)
+  if (options.launchEnvironment !== undefined) context.provide(WISH_LAUNCH_ENVIRONMENT_KEY, options.launchEnvironment)
   context.baseUrl = pathToFileURL(root).href + '/'
   await context.plugin(Loader)
   context.loader.builtins.include = Include
@@ -206,7 +206,7 @@ describe('real Loader composition', () => {
     // Every rendered page is told which interaction this boot mounted, without
     // a browser request and independently of any client surface entry.
     expect(indexInjections(ctx)).toEqual([
-      { kind: 'global', name: '__DSH_DIRECTORY_PICKER_BACKEND__', value: { kind: 'native' } },
+      { kind: 'global', name: '__WISH_DIRECTORY_PICKER_BACKEND__', value: { kind: 'native' } },
     ])
     // The mounted row lives in the Loader's in-memory root tree only — the
     // booted config file must never gain the resolved backend row.
@@ -257,7 +257,7 @@ describe('real Loader composition', () => {
     const picker = ctx.get('directoryPicker') as DirectoryPicker
     expect(picker.capability().kind).toBe('browse')
     expect(indexInjections(ctx)).toEqual([
-      { kind: 'global', name: '__DSH_DIRECTORY_PICKER_BACKEND__', value: { kind: 'browse' } },
+      { kind: 'global', name: '__WISH_DIRECTORY_PICKER_BACKEND__', value: { kind: 'browse' } },
     ])
   })
 
@@ -294,7 +294,7 @@ describe('real Loader composition', () => {
     expect(entryNames(ctx)).toContain(NATIVE)
     expect(ctx.get('directoryPicker')?.capability().kind).toBe('native')
     expect(indexInjections(ctx)).toEqual([
-      { kind: 'global', name: '__DSH_DIRECTORY_PICKER_BACKEND__', value: { kind: 'native' } },
+      { kind: 'global', name: '__WISH_DIRECTORY_PICKER_BACKEND__', value: { kind: 'native' } },
     ])
   })
 

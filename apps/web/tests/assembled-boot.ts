@@ -185,10 +185,10 @@ function bundleTable(graph: WebBootGraph, plugins: readonly AssembledPlugin[]): 
 }
 
 interface FixtureWindow extends Window {
-  __DSH_BOOT__?: WebBootGraph
+  __WISH_BOOT__?: WebBootGraph
   __ModuleLoader__?: ClientModuleLoaderTarget
-  __DSH_TRANSPORT__?: { readonly rpc: RemoteMock['rpc'] }
-  __DSH_FILE_UPLOAD__?: { readonly fetch: AssembledRemote['fileUpload'] }
+  __WISH_TRANSPORT__?: { readonly rpc: RemoteMock['rpc'] }
+  __WISH_FILE_UPLOAD__?: { readonly fetch: AssembledRemote['fileUpload'] }
 }
 
 class ResizeObserverStub {
@@ -265,10 +265,10 @@ export function installAssembledBootEnv(): void {
     unmount = undefined
     mountedRemote = undefined
     cleanup()
-    delete win.__DSH_BOOT__
+    delete win.__WISH_BOOT__
     delete win.__ModuleLoader__
-    delete win.__DSH_TRANSPORT__
-    delete win.__DSH_FILE_UPLOAD__
+    delete win.__WISH_TRANSPORT__
+    delete win.__WISH_FILE_UPLOAD__
     document.body.innerHTML = ''
     document.head.querySelectorAll('style[data-plugin]').forEach((style) => { style.remove() })
     document.title = ''
@@ -299,21 +299,21 @@ export function mountAssembledApp(options: AssembledBootOptions = {}): Assembled
   const plugins = PLUGINS.filter(plugin => !excluded.has(plugin.id))
   const remote = createAssembledRemote(options.remote)
   mountedRemote = remote.mock
-  win.__DSH_TRANSPORT__ = { rpc: remote.mock.rpc }
-  win.__DSH_FILE_UPLOAD__ = { fetch: remote.fileUpload }
+  win.__WISH_TRANSPORT__ = { rpc: remote.mock.rpc }
+  win.__WISH_FILE_UPLOAD__ = { fetch: remote.fileUpload }
   history.replaceState(null, '', '/')
   const root = document.createElement('div')
   root.id = 'root'
   document.body.appendChild(root)
   const graph = bootGraph(plugins)
-  win.__DSH_BOOT__ = graph
-  const [facadeRow] = bootInjections(win.__DSH_BOOT__)
+  win.__WISH_BOOT__ = graph
+  const [facadeRow] = bootInjections(win.__WISH_BOOT__)
   if (facadeRow?.kind !== 'script') throw new Error('missing injected ModuleLoader facade row')
   ;(0, eval)(facadeRow.text)
   const moduleLoader = win.__ModuleLoader__
   if (moduleLoader === undefined) throw new Error('missing injected ModuleLoader facade')
   const application = mountReactTestProvider(graph, moduleLoader)
-  win.__DSH_BOOT__ = application
+  win.__WISH_BOOT__ = application
   const bundles = bundleTable(application, plugins)
   // Mirror the blocking Host-injected bootstrap batch before the Vite entry calls create().
   const bootstrapUrl = application.batches.find(batch => batch.phase === 'bootstrap')?.url
@@ -373,7 +373,7 @@ export function hasClass(el: Element, name: string): boolean {
 
 /**
  * Whether this run rewrites its golden instead of comparing against it, set by
- * the snapshot gate's `DSH_SNAPSHOT` mode (`record` re-runs the scenarios from
+ * the snapshot gate's `WISH_SNAPSHOT` mode (`record` re-runs the scenarios from
  * scratch, `refresh` re-derives the expected text from the existing ones).
  */
-export const REFRESHING_GOLDEN = process.env.DSH_SNAPSHOT === 'record' || process.env.DSH_SNAPSHOT === 'refresh'
+export const REFRESHING_GOLDEN = process.env.WISH_SNAPSHOT === 'record' || process.env.WISH_SNAPSHOT === 'refresh'

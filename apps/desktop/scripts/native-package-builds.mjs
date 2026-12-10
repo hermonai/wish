@@ -3,7 +3,7 @@
  * (`@deepseek-ai/dsh-*`) opts in with `package.json` `dsh.native`; packaging ignores the declaration in any other
  * package, so no third-party build script runs. `build` names a Node script, relative to the package root, that the
  * packager runs on the target operating system as `node <build> --arch <arch>`, on Windows inside the MSVC developer
- * environment `vcvarsall.bat` sets up for the target, with `DSH_NODE_API_HEADERS` naming the root of Desktop's
+ * environment `vcvarsall.bat` sets up for the target, with `WISH_NODE_API_HEADERS` naming the root of Desktop's
  * `node-api-headers` package (`include/` headers, `def/` Windows symbol lists); `addons` lists the produced files relative to the package root,
  * with `{platform}` and `{arch}` expanded to the target. The build writes a record beside each addon, the addon path
  * with `.node` replaced by `.json`, holding at least `{ platform, sha256 }`. Packaging owns presence, record, hash, and
@@ -129,14 +129,14 @@ export function parseDeveloperEnvironment(output) {
 /**
  * The environment native builds for a target run in: the packaging environment, or on Windows the MSVC developer
  * environment that `vcvarsall.bat` of the newest Visual Studio installation with the target's C++ tools sets up, with
- * `DSH_NODE_API_HEADERS` added.
+ * `WISH_NODE_API_HEADERS` added.
  * @param {string} arch - Target architecture.
  * @param {NodeJS.ProcessEnv} environment - Packaging environment.
  * @returns {NodeJS.ProcessEnv} The build environment; throws when Windows lacks the target's C++ tools.
  */
 export function nativeBuildEnvironment(arch, environment = process.env) {
   const headers = dirname(createRequire(import.meta.url).resolve('node-api-headers/package.json'))
-  return { ...toolchainEnvironment(arch, environment), DSH_NODE_API_HEADERS: headers }
+  return { ...toolchainEnvironment(arch, environment), WISH_NODE_API_HEADERS: headers }
 }
 
 /**

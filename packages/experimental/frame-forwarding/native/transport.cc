@@ -76,7 +76,7 @@ uint32_t encode_header(const Packet& packet, WireHeader& wire) {
   std::memcpy(wire.token, packet.token, sizeof(wire.token));
   // An unterminated text is sent whole, so the receiver sees it unterminated and refuses the packet.
   const auto* nul = static_cast<const char*>(std::memchr(packet.text, 0, sizeof(packet.text)));
-  wire.text_size = nul ? static_cast<uint32_t>(nul - packet.text) : DSH_FRAME_FORWARDING_TEXT_CAPACITY;
+  wire.text_size = nul ? static_cast<uint32_t>(nul - packet.text) : WISH_FRAME_FORWARDING_TEXT_CAPACITY;
   return wire.text_size;
 }
 /**
@@ -88,7 +88,7 @@ bool decode_packet(const char* data, size_t size, bool padded, Packet& out) {
   if (size < wire_prefix) return false;
   uint32_t prefix[3];
   std::memcpy(prefix, data, sizeof(prefix));
-  if (prefix[0] == magic && prefix[1] != DSH_FRAME_FORWARDING_PROTOCOL_VERSION && prefix[2] == hello) {
+  if (prefix[0] == magic && prefix[1] != WISH_FRAME_FORWARDING_PROTOCOL_VERSION && prefix[2] == hello) {
     out.marker = prefix[0]; out.version = prefix[1]; out.kind = prefix[2];
     out.width = out.height = out.stride = out.max_frames = 0;
     out.frame_id = out.allocation_id = out.max_bytes = out.resource = 0;
@@ -99,7 +99,7 @@ bool decode_packet(const char* data, size_t size, bool padded, Packet& out) {
   if (size < sizeof(WireHeader)) return false;
   WireHeader wire;
   std::memcpy(&wire, data, sizeof(wire));
-  if (wire.text_size > DSH_FRAME_FORWARDING_TEXT_CAPACITY) return false;
+  if (wire.text_size > WISH_FRAME_FORWARDING_TEXT_CAPACITY) return false;
   const size_t text = padded ? (wire.text_size + 3u) & ~3u : wire.text_size;
   if (size != sizeof(WireHeader) + text) return false;
   out.marker = wire.marker; out.version = wire.version; out.kind = wire.kind;
@@ -107,7 +107,7 @@ bool decode_packet(const char* data, size_t size, bool padded, Packet& out) {
   out.frame_id = wire.frame_id; out.allocation_id = wire.allocation_id; out.max_bytes = wire.max_bytes; out.resource = wire.resource;
   std::memcpy(out.token, wire.token, sizeof(out.token));
   std::memcpy(out.text, data + sizeof(WireHeader), wire.text_size);
-  if (wire.text_size < DSH_FRAME_FORWARDING_TEXT_CAPACITY) out.text[wire.text_size] = '\0';
+  if (wire.text_size < WISH_FRAME_FORWARDING_TEXT_CAPACITY) out.text[wire.text_size] = '\0';
   return true;
 }
 }  // namespace
@@ -118,7 +118,7 @@ struct MachMessage {
   mach_msg_port_descriptor_t port;
   WireHeader wire;
   /** WireHeader::text_size bytes, then zeros up to a multiple of 4; the kernel writes the trailer after them. */
-  char text[DSH_FRAME_FORWARDING_TEXT_CAPACITY];
+  char text[WISH_FRAME_FORWARDING_TEXT_CAPACITY];
   mach_msg_audit_trailer_t trailer;
 };
 static_assert(offsetof(MachMessage, text) % 4 == 0, "Mach message sizes are multiples of 4 bytes");
@@ -474,9 +474,9 @@ int wait_pipe(HANDLE pipe, OVERLAPPED& operation, HANDLE stop, HANDLE deadline, 
 /** One pipe message: a header, then its text; only sizeof(WireHeader) + header.text_size bytes are sent. */
 struct WireMessage {
   WireHeader header;
-  char text[DSH_FRAME_FORWARDING_TEXT_CAPACITY];
+  char text[WISH_FRAME_FORWARDING_TEXT_CAPACITY];
 };
-static_assert(sizeof(WireMessage) == sizeof(WireHeader) + DSH_FRAME_FORWARDING_TEXT_CAPACITY, "WireMessage layout");
+static_assert(sizeof(WireMessage) == sizeof(WireHeader) + WISH_FRAME_FORWARDING_TEXT_CAPACITY, "WireMessage layout");
 /**
  * One connected pipe instance: the producer's client handle, or one instance the listener accepted. A producer sends
  * its own handle values, and the receiving instance duplicates each one from the producer's process.

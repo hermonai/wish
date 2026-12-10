@@ -70,38 +70,38 @@ describe('repository build CLI', () => {
   it.each([
     [{}, 'typescript7', 'typescript6'],
     [{ CI: 'true' }, 'typescript7', 'typescript6'],
-    [{ DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER: '1', CI: 'true' }, 'typescript6', 'typescript7'],
-    [{ DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER: '1' }, 'typescript6', 'tsrs'],
-    [{ CI: 'true', DSH_TYPESCRIPT_COMPILER: 'typescript7' }, 'typescript6', 'typescript7'],
-    [{ DSH_TYPESCRIPT_COMPILER: 'tsrs' }, 'typescript6', 'tsrs'],
-    [{ DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER: '1', DSH_TYPESCRIPT_COMPILER: 'typescript6' }, 'typescript7', 'typescript6'],
+    [{ WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER: '1', CI: 'true' }, 'typescript6', 'typescript7'],
+    [{ WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER: '1' }, 'typescript6', 'tsrs'],
+    [{ CI: 'true', WISH_TYPESCRIPT_COMPILER: 'typescript7' }, 'typescript6', 'typescript7'],
+    [{ WISH_TYPESCRIPT_COMPILER: 'tsrs' }, 'typescript6', 'tsrs'],
+    [{ WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER: '1', WISH_TYPESCRIPT_COMPILER: 'typescript6' }, 'typescript7', 'typescript6'],
   ] as const)('cross-checks the build of %j with %s', (selection, expected, builds) => {
     const env: NodeJS.ProcessEnv = { ...selection }
     const { compiler, description } = buildCompiler(true, env)
     expect(compiler).toBe(expected)
     expect(description).toBe(`${describeCompiler(expected)} (cross-check of ${builds})`)
     // Every process the command starts resolves the compiler that checks, not the one that builds.
-    expect(env.DSH_TYPESCRIPT_COMPILER).toBe(expected)
+    expect(env.WISH_TYPESCRIPT_COMPILER).toBe(expected)
   })
 
   it.each([
     [{}, 'typescript6', ''],
     [{ CI: 'true' }, 'typescript6', ''],
-    [{ DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER: '1' }, 'tsrs', ' (DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER=1)'],
-    [{ DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER: '1', CI: 'true' }, 'typescript7', ' (DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER=1)'],
-    [{ DSH_TYPESCRIPT_COMPILER: 'tsrs' }, 'tsrs', ''],
-    [{ DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER: '1', CI: 'true', DSH_TYPESCRIPT_COMPILER: 'typescript6' }, 'typescript6', ''],
+    [{ WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER: '1' }, 'tsrs', ' (WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER=1)'],
+    [{ WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER: '1', CI: 'true' }, 'typescript7', ' (WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER=1)'],
+    [{ WISH_TYPESCRIPT_COMPILER: 'tsrs' }, 'tsrs', ''],
+    [{ WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER: '1', CI: 'true', WISH_TYPESCRIPT_COMPILER: 'typescript6' }, 'typescript6', ''],
   ] as const)('resolves %j to %s for a build, with the start-line note %j', (selection, expected, selectedBy) => {
     const env: NodeJS.ProcessEnv = { ...selection }
     expect(buildCompiler(false, env)).toEqual({ compiler: expected, description: `${describeCompiler(expected)}${selectedBy}` })
-    expect(env.DSH_TYPESCRIPT_COMPILER).toBe(expected)
+    expect(env.WISH_TYPESCRIPT_COMPILER).toBe(expected)
   })
 
   it.each([false, true])('resolves no compiler for an unknown name or an experimental switch value other than 1 (cross-check %j)', (crossCheck) => {
-    expect(() => buildCompiler(crossCheck, { DSH_TYPESCRIPT_COMPILER: 'ts6' })).toThrow('names no compiler')
-    const misconfigured: NodeJS.ProcessEnv = { DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER: 'true', DSH_TYPESCRIPT_COMPILER: 'typescript6' }
-    expect(() => buildCompiler(crossCheck, misconfigured)).toThrow('DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER must be 1 when set, got "true"')
-    expect(misconfigured.DSH_TYPESCRIPT_COMPILER).toBe('typescript6')
+    expect(() => buildCompiler(crossCheck, { WISH_TYPESCRIPT_COMPILER: 'ts6' })).toThrow('names no compiler')
+    const misconfigured: NodeJS.ProcessEnv = { WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER: 'true', WISH_TYPESCRIPT_COMPILER: 'typescript6' }
+    expect(() => buildCompiler(crossCheck, misconfigured)).toThrow('WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER must be 1 when set, got "true"')
+    expect(misconfigured.WISH_TYPESCRIPT_COMPILER).toBe('typescript6')
   })
 
   it.each([
@@ -214,7 +214,7 @@ describe('repository build steps', () => {
   })
 
   it('applies the environment overlay to every step', () => {
-    const environment = { DSH_CLIENT_TITLE: 'Title', DSH_BUILD_CLIENT_PROFILE: undefined }
+    const environment = { WISH_CLIENT_TITLE: 'Title', WISH_BUILD_CLIENT_PROFILE: undefined }
     for (const gate of buildGates(root, 'complete', compiler, environment)) expect(gate.env).toEqual(environment)
   })
 })

@@ -122,7 +122,7 @@ describe('directory-picker-native client half', () => {
 
   it('uses the desktop bridge without calling the Host and preserves cancellation and errors', async () => {
     const pick = vi.fn<() => Promise<string | null>>().mockResolvedValue('/desktop/workspace')
-    vi.stubGlobal('__DSH_DIRECTORY_PICKER__', { pick })
+    vi.stubGlobal('__WISH_DIRECTORY_PICKER__', { pick })
     const { runtime, pickDirectory } = await runtimeBench()
     await runtime.mount({ inject: [...inject], apply })
     await runtime.root.declare({}, () => null)

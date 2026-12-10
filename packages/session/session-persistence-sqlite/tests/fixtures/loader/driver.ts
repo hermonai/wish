@@ -23,7 +23,7 @@ const boot = () => bootProductionProfile({
   overlayPaths: [resolveConfigPath(configPath, undefined)],
 })
 const ctx = await boot()
-const cold = process.env.DSH_TEST_COLD === '1'
+const cold = process.env.WISH_TEST_COLD === '1'
 let sessionId: string
 let expected: unknown
 try {

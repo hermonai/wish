@@ -116,7 +116,7 @@ test('registers into the sidebar', async ({ remote, start }) => {
 ```text
 import { mountReactTestProvider } from '@deepseek-ai/dsh-client-test-runtime/src/assembly/react-test-provider.ts'
 
-window.__DSH_BOOT__ = mountReactTestProvider(graph, window.__ModuleLoader__)
+window.__WISH_BOOT__ = mountReactTestProvider(graph, window.__ModuleLoader__)
 ```
 
 ### 何时使用

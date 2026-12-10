@@ -2,12 +2,12 @@
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/user/guide/desktop-uninstall-cleanup.md
-/uninstall-wish-code:
-  en: 859e80e9c6688608
-  zh: 8ff8543856f29c89
-/uninstall-wish-code/local-data:
-  en: 387acfb366af3eb9
-  zh: 0fd77d12ba97a502
-/uninstall-wish-code/desktop-installations:
-  en: 6789c0670cef841a
-  zh: daa0ac7c1507f45d
+/uninstall-wish:
+  en: 9f92e4a55743547b
+  zh: 90279934f5f3d659
+/uninstall-wish/local-data:
+  en: d9624a29f9de9d16
+  zh: ba15d7c889120383
+/uninstall-wish/desktop-installations:
+  en: 61d5509b75de1827
+  zh: 8bc1182439e1328c

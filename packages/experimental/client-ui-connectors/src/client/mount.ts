@@ -42,7 +42,7 @@ export async function mountConnectors(ctx: ClientContext, contribution: TypertRe
     ]
     return () => { for (const dispose of disposers) dispose() }
   }, 'connectors: host invalidations')
-  const face = controller.face(process.env.DSH_CLIENT_VERSION)
+  const face = controller.face(process.env.WISH_CLIENT_VERSION)
   const t = ctx.locale.bind(NS)
   ctx.slots.inject('plugins.tab', () => ctx.slots.register({
     name: 'plugins.tab', id: TAB, label: () => t('title'), locale: NS, inject: () => face,

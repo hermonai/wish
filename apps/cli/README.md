@@ -1,46 +1,46 @@
-# Wish Code CLI
+# Wish CLI
 
 English | [中文](README.zh.md)
 
-The primary command is `wish-code`. It uses the shared profile launcher and defaults to `~/.wish-code`. The compatibility command `dsh` keeps its original `~/.dsh` default. Both respect a nonblank `DSH_HOME`.
+The primary command is `wish`. It uses the shared profile launcher and defaults to `~/.wish`. The compatibility command `dsh` keeps its original `~/.wish` default. Both respect a nonblank `WISH_HOME`.
 
 ## Entry modes
 
 | Command | Purpose |
 |---|---|
-| `wish-code <name>` / `wish-code --profile <name>` | Boot the named profile under `$DSH_HOME/profiles/<name>`. |
-| `wish-code --profile <name> --from-default-profile <template>` | Replace a custom profile with a fresh copy of a shipped template, then boot it. |
-| `wish-code --profile acp` | Serve automation clients over ACP stdio until disconnect. |
-| `wish-code --profile headless "job"` | Run one fresh persisted session, print the final answer, and exit. |
-| `wish-code --profile sdk` | Serve SDK clients over JSON-RPC stdio until shutdown or disconnect. |
-| `wish-code --profile sdk-minimal` | Serve SDK clients with the standalone minimal agent tree. |
-| `wish-code web` | Boot the Web profile. |
-| `wish-code plugin --profile <name> <pnpm args>` | Manage a profile's plugins by forwarding to pnpm in the profile directory. |
+| `wish <name>` / `wish --profile <name>` | Boot the named profile under `$WISH_HOME/profiles/<name>`. |
+| `wish --profile <name> --from-default-profile <template>` | Replace a custom profile with a fresh copy of a shipped template, then boot it. |
+| `wish --profile acp` | Serve automation clients over ACP stdio until disconnect. |
+| `wish --profile headless "job"` | Run one fresh persisted session, print the final answer, and exit. |
+| `wish --profile sdk` | Serve SDK clients over JSON-RPC stdio until shutdown or disconnect. |
+| `wish --profile sdk-minimal` | Serve SDK clients with the standalone minimal agent tree. |
+| `wish web` | Boot the Web profile. |
+| `wish plugin --profile <name> <pnpm args>` | Manage a profile's plugins by forwarding to pnpm in the profile directory. |
 
-The invoking directory is the default workspace root. The `web`, `headless`, `sdk`, `sdk-minimal`, and `acp` profiles auto-initialize on first use from shipped templates. Create or reset another profile at a non-shipped name with `--from-default-profile`, or initialize a base-backed profile through `wish-code plugin`. The `desktop` name is reserved for the Electron-owned profile, so the CLI rejects boot and config-dump requests for it. The npm CLI also rejects its plugin-management requests; the [Desktop-installed command](../desktop/README.md#bundled-command-runtime) can manage the initialized Desktop profile using that installation’s runtime.
+The invoking directory is the default workspace root. The `web`, `headless`, `sdk`, `sdk-minimal`, and `acp` profiles auto-initialize on first use from shipped templates. Create or reset another profile at a non-shipped name with `--from-default-profile`, or initialize a base-backed profile through `wish plugin`. The `desktop` name is reserved for the Electron-owned profile, so the CLI rejects boot and config-dump requests for it. The npm CLI also rejects its plugin-management requests; the [Desktop-installed command](../desktop/README.md#bundled-command-runtime) can manage the initialized Desktop profile using that installation’s runtime.
 
 ## App arguments
 
 The launcher parses only its own flags and hands everything after them to the booted profile, where any injected app plugin may parse the shared immutable snapshot ([`dsh-cmdline`](../../packages/boot/cmdline/README.md)). The first token the launcher does not recognize starts the app's arguments:
 
 ```sh
-wish-code --profile web --port 8080       # --port belongs to the web app
-wish-code --profile tui --resume <id>     # example, assuming the tui profile is installed; --resume belongs to the terminal app
-wish-code --profile headless "run the tests"
-wish-code --profile web --help            # the web app's flags, not the launcher's
-wish-code --help                          # the launcher's own help
+wish --profile web --port 8080       # --port belongs to the web app
+wish --profile tui --resume <id>     # example, assuming the tui profile is installed; --resume belongs to the terminal app
+wish --profile headless "run the tests"
+wish --profile web --help            # the web app's flags, not the launcher's
+wish --help                          # the launcher's own help
 ```
 
 <a id="profiles"></a>
 ## Profiles
 
-A profile directory holds a `package.json` (out-of-tree plugin dependencies plus the profile manifest `dsh.profile` with its ordered `bundles` list) and a `cordis.patch.yml` (the user's own patch layer). `dsh-hmr`, when enabled in YAML, watches the profile manifest, the profile and home patch files, and every `--patch` overlay file, then recomposes all layers through one serialized reload. Without HMR, changes apply on restart, except that a Config Editor save applies the current contents of every patch and overlay file. Edits arriving during watcher registration use the same nonfatal reload reporting as later edits. [Plugin Manager](../../packages/boot/plugin-manager/README.md) shares package operations and the profile write lock with `wish-code plugin`; package updates retain disabled bundle selections. CLI package commands inherit authentication variables and terminal descriptors, including interactive build approval; service calls retain their scrubbed environment and captured diagnostics.
+A profile directory holds a `package.json` (out-of-tree plugin dependencies plus the profile manifest `dsh.profile` with its ordered `bundles` list) and a `cordis.patch.yml` (the user's own patch layer). `dsh-hmr`, when enabled in YAML, watches the profile manifest, the profile and home patch files, and every `--patch` overlay file, then recomposes all layers through one serialized reload. Without HMR, changes apply on restart, except that a Config Editor save applies the current contents of every patch and overlay file. Edits arriving during watcher registration use the same nonfatal reload reporting as later edits. [Plugin Manager](../../packages/boot/plugin-manager/README.md) shares package operations and the profile write lock with `wish plugin`; package updates retain disabled bundle selections. CLI package commands inherit authentication variables and terminal descriptors, including interactive build approval; service calls retain their scrubbed environment and captured diagnostics.
 
-Installation and profile startup enforce the declared `engines.dsh` range, or DSH peer ranges when it is absent, against the same runtime version shown by `wish-code --version`. Incompatible plugins require an explicitly acknowledged exact-version exemption. The [plugin manager's compatibility reference](../../packages/boot/plugin-manager/README.md#version-compatibility-and-exemptions) documents `version-exemptions`, `allow-version`, `revoke-version`, persistence, and risks.
+Installation and profile startup enforce the declared `engines.dsh` range, or DSH peer ranges when it is absent, against the same runtime version shown by `wish --version`. Incompatible plugins require an explicitly acknowledged exact-version exemption. The [plugin manager's compatibility reference](../../packages/boot/plugin-manager/README.md#version-compatibility-and-exemptions) documents `version-exemptions`, `allow-version`, `revoke-version`, persistence, and risks.
 
 The tree composes over an empty root:
 - each bundle's patch in `dsh.profile.bundles` order
-- then the profile's `cordis.patch.yml`, then the home-level `$DSH_HOME/cordis.patch.yml`
+- then the profile's `cordis.patch.yml`, then the home-level `$WISH_HOME/cordis.patch.yml`
 - then `--patch` overlays
 
 Bundles named in `dsh.profile.bundles` resolve from the dsh installation first (`@deepseek-ai/dsh-base`, `@deepseek-ai/dsh-web-app`, `@deepseek-ai/dsh-headless`, `@deepseek-ai/dsh-sdk-app`, `@deepseek-ai/dsh-sdk-minimal`, `@deepseek-ai/dsh-acp-app`), then from the profile's own `node_modules`, where pnpm installs out-of-tree plugins.
@@ -61,7 +61,7 @@ The published tarball carries the bundled runtime under `lib/`, the TypeScript u
 
 ## Development
 
-Production runs require built package and frontend artifacts. From the repository root, run `pnpm run build` separately, then use `pnpm wish-code <args...>` to run the TypeScript entry and forward every argument; the [source-execution reference](reference/README.md#source-execution) owns the module-resolution contract.
+Production runs require built package and frontend artifacts. From the repository root, run `pnpm run build` separately, then use `pnpm wish <args...>` to run the TypeScript entry and forward every argument; the [source-execution reference](reference/README.md#source-execution) owns the module-resolution contract.
 
 The `@deepseek-ai/dsh/profile-boot` export provides the shared profile lifecycle to the Desktop host. A resolved application profile supplies its own installation anchor for runtime package resolution while retaining the Harness home patch, proxy environment, telemetry switch, patch reload, and bounded shutdown.
 

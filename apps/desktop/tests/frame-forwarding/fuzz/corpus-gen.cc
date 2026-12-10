@@ -142,7 +142,7 @@ void write_extras(const std::string& directory) {
   // A protocol-1 hello: decode reads only marker, version, and kind so the receiver can refuse it by version.
   write_prefix(directory, "legacy-hello-v1.bin", 1);
   // A current-version hello that stops before the header: the version check does not apply, so it is refused.
-  write_prefix(directory, "hello-truncated.bin", DSH_FRAME_FORWARDING_PROTOCOL_VERSION);
+  write_prefix(directory, "hello-truncated.bin", WISH_FRAME_FORWARDING_PROTOCOL_VERSION);
 
   // A message whose text has no terminator: the sender sends it whole and the receiver refuses it.
   Packet capacity;

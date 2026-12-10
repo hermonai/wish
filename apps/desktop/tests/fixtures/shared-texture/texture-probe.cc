@@ -279,11 +279,11 @@ napi_value attach(napi_env env, napi_callback_info info) {
   void* data = nullptr;
   if (count < 2 || napi_get_value_external(env, args[0], &data) != napi_ok || !data) return fail(env, "Expected a sink external");
   auto sink = static_cast<dsh_shared_texture_sink_v2*>(data);
-  uint32_t version = DSH_SHARED_TEXTURE_SINK_VERSION;
+  uint32_t version = WISH_SHARED_TEXTURE_SINK_VERSION;
   napi_valuetype type = napi_undefined;
   if (count == 3) napi_typeof(env, args[2], &type);
   if (type == napi_number) napi_get_value_uint32(env, args[2], &version);
-  if (sink->magic != DSH_SHARED_TEXTURE_SINK_MAGIC || sink->version != version) return fail(env, "Unexpected sink ABI");
+  if (sink->magic != WISH_SHARED_TEXTURE_SINK_MAGIC || sink->version != version) return fail(env, "Unexpected sink ABI");
   auto probe = std::make_shared<Probe>();
   probe->sink = sink;
   napi_value name;

@@ -50,7 +50,7 @@ async function fakeAddon(record: object | null = current): Promise<string> {
 test('the loader expects the protocol version and handshake capabilities the native sources declare', async () => {
   const header = await readFile(new URL('../native/transport.h', import.meta.url), 'utf8')
   expect(FRAME_FORWARDING_PROTOCOL_VERSION).toBe(2)
-  expect(Number(/DSH_FRAME_FORWARDING_PROTOCOL_VERSION (\d+)/u.exec(header)?.[1])).toBe(FRAME_FORWARDING_PROTOCOL_VERSION)
+  expect(Number(/WISH_FRAME_FORWARDING_PROTOCOL_VERSION (\d+)/u.exec(header)?.[1])).toBe(FRAME_FORWARDING_PROTOCOL_VERSION)
 })
 
 test.each([

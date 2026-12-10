@@ -381,7 +381,7 @@ export async function bootstrapDaemon(
       ripgrep: release?.version, ...fields,
     })
     const executable = shellQuote(config.node)
-    const command = `command -v ${executable} >/dev/null 2>&1 || { printf '%s\\n' 'DSH_NODE_NOT_FOUND' >&2; exit 127; }; exec ${executable} -e ${shellQuote(remoteScript)} ${shellQuote(request)}`
+    const command = `command -v ${executable} >/dev/null 2>&1 || { printf '%s\\n' 'WISH_NODE_NOT_FOUND' >&2; exit 127; }; exec ${executable} -e ${shellQuote(remoteScript)} ${shellQuote(request)}`
     let result: SshCommandResult
     try {
       result = await run(command, input, stop)
@@ -390,7 +390,7 @@ export async function bootstrapDaemon(
       throw new SshEnvironmentError('ENVIRONMENT_SSH_BOOTSTRAP_FAILED', `SSH daemon bootstrap on ${config.host} failed. Check the SSH connection and destination permissions.`, { cause })
     }
     stop.throwIfAborted()
-    if (result.exitCode === 127 && result.stderr.trim() === 'DSH_NODE_NOT_FOUND') {
+    if (result.exitCode === 127 && result.stderr.trim() === 'WISH_NODE_NOT_FOUND') {
       throw new SshEnvironmentError('ENVIRONMENT_SSH_NODE_NOT_FOUND', `Node executable ${config.node} was not found on ${config.host}. Install Node ${bundle.node} or configure its executable path.`)
     }
     try {

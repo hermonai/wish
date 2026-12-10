@@ -19,7 +19,7 @@ permissions:
 
 env:
   # Experimental TypeScript compiler switch (docs/development.md#typescript-project-layout).
-  DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
+  WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
 
 jobs:
   package:

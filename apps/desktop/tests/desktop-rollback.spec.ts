@@ -93,13 +93,13 @@ it('reconstructs a nightly rollback plan from a stable-marked retained package',
     await mkdir(join(configRoot, 'presets'), { recursive: true })
     await mkdir(join(configRoot, 'publishing'))
     await writeFile(join(app, 'package.json'), JSON.stringify({ version: '1.0.0' }))
-    await writeFile(join(configRoot, 'presets/production.env'), 'DSH_DESKTOP_AUTO_UPDATE_ENV=production\n')
+    await writeFile(join(configRoot, 'presets/production.env'), 'WISH_DESKTOP_AUTO_UPDATE_ENV=production\n')
     await writeFile(join(configRoot, 'publishing/production.json'), JSON.stringify({
       bucket: 'prod-1250000000', origin: 'https://downloads.example.com', credentialsFile: join(root, 'absent.json'),
       githubApp: { clientId: 'app', privateKeyFile: join(root, 'absent-app.pem') },
     }))
     const commit = 'b'.repeat(40)
-    const base = 'wish-code-1.0.0-win-x64'
+    const base = 'wish-1.0.0-win-x64'
     const exeBytes = 'signed exe bytes'
     await writeFile(join(artifacts, `${base}.exe`), exeBytes)
     await writeFile(join(artifacts, `${base}.exe.blockmap`), 'blockmap')
@@ -112,9 +112,9 @@ it('reconstructs a nightly rollback plan from a stable-marked retained package',
         sha512: createHash('sha512').update(exeBytes).digest('base64') }],
     }))
     const env = {
-      DSH_PACKAGING_CONFIG_DIR: configRoot, DSH_PACKAGING_PRESET: 'production',
+      WISH_PACKAGING_CONFIG_DIR: configRoot, WISH_PACKAGING_PRESET: 'production',
       DESKTOP_PUBLISH_RUNNERS: JSON.stringify({ 'fixture-runner': { label: 'dsh-fixture', target: ['win-x64'] } }),
-      DSH_DESKTOP_TARGET_PLATFORM: 'win32', DSH_DESKTOP_TARGET_ARCH: 'x64',
+      WISH_DESKTOP_TARGET_PLATFORM: 'win32', WISH_DESKTOP_TARGET_ARCH: 'x64',
       PACKAGE_SOURCE_REF: 'master', PACKAGE_SOURCE_SHA: commit, PACKAGE_VERSION: '1.0.0', PACKAGE_SIGNING: 'signed',
       GITHUB_RUN_ID: '15', GITHUB_RUN_ATTEMPT: '1', GITHUB_REPOSITORY: 'owner/repo', GITHUB_SHA: commit, RUNNER_NAME: 'fixture-runner',
       DESKTOP_PUBLISH_ROUTE: JSON.stringify({ sourceRef: 'master', channel: 'nightly', runId: '15', attempt: '1', commit, runnerName: 'fixture-runner', target: 'win-x64', preset: 'production' }),
@@ -127,8 +127,8 @@ it('reconstructs a nightly rollback plan from a stable-marked retained package',
     expect(`${rollbackPlan.bucket}/${rollbackPlan.publicUrl}nightly`)
       .toBe('prod-1250000000/https://downloads.example.com/dsh-desk/feeds/win-x64/nightly')
     expect(rollbackPlan.artifacts.map(file => file.key)).toEqual([
-      'dsh-desk/bin/win-x64/wish-code-1.0.0-win-x64.exe',
-      'dsh-desk/bin/win-x64/wish-code-1.0.0-win-x64.exe.blockmap',
+      'dsh-desk/bin/win-x64/wish-1.0.0-win-x64.exe',
+      'dsh-desk/bin/win-x64/wish-1.0.0-win-x64.exe.blockmap',
       'dsh-desk/feeds/win-x64/nightly.yml',
     ])
   } finally { await rm(root, { recursive: true, force: true }) }

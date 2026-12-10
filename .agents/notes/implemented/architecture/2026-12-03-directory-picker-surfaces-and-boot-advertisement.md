@@ -34,10 +34,10 @@ The boot decision is unchanged: `resolveDirectoryPickerBackend` samples host fac
 The Host face registers a `webserver/index-inject` listener that appends one structured row to every rendered index page:
 
 ```ts
-const advertisement = { kind: 'global', name: '__DSH_DIRECTORY_PICKER_BACKEND__', value: { kind: 'native' } }
+const advertisement = { kind: 'global', name: '__WISH_DIRECTORY_PICKER_BACKEND__', value: { kind: 'native' } }
 ```
 
-The key and value type are owned by `packages/host/directory-picker-auto/src/advertisement.ts`, shared by both faces. `__DSH_DIRECTORY_PICKER__` is already the desktop preload's directory-picker bridge object, so the advertisement must never use that name. The value is a boot fact computed from launch facts at activation, is JSON-serializable, and carries no filesystem data. It arrives with the page exactly like `__DSH_BOOT__` and `__DSH_REMOTE_ACCESS__`, so the browser half reads it synchronously during plugin activation and boot ordering is unchanged: no request, no promise, no pending state.
+The key and value type are owned by `packages/host/directory-picker-auto/src/advertisement.ts`, shared by both faces. `__WISH_DIRECTORY_PICKER__` is already the desktop preload's directory-picker bridge object, so the advertisement must never use that name. The value is a boot fact computed from launch facts at activation, is JSON-serializable, and carries no filesystem data. It arrives with the page exactly like `__WISH_BOOT__` and `__WISH_REMOTE_ACCESS__`, so the browser half reads it synchronously during plugin activation and boot ordering is unchanged: no request, no promise, no pending state.
 
 `workspace-controller`, its `DirectoryPickerController`, and the generated `ctx.remote.directoryPicker` namespace are untouched. The operational verbs remain the only picker traffic on the wire.
 

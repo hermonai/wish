@@ -6,14 +6,14 @@
   en: 711ce3e3afb1f905
   zh: 2d4e4aea44043c4a
 /agent-note-process-specific-checkout-path-and-web-url-move-to-runtime-context/problem:
-  en: f4e050c7dbf645da
-  zh: 722bcdc409d09bec
+  en: 5d012fff6bdfbd06
+  zh: 6fc7483a4f95cdf3
 /agent-note-process-specific-checkout-path-and-web-url-move-to-runtime-context/decision:
   en: 5222f00fd05d3801
   zh: fcfa430a0fa5588c
 /agent-note-process-specific-checkout-path-and-web-url-move-to-runtime-context/decision/ownership:
-  en: c23d5c27f1f160f0
-  zh: 5c2464666f1e6c29
+  en: af1c9358d96faa32
+  zh: 6957477bc93f9dd3
 /agent-note-process-specific-checkout-path-and-web-url-move-to-runtime-context/decision/new-sessions:
   en: 1ee144c39905bb89
   zh: a6669d7ad394e41c
@@ -21,11 +21,11 @@
   en: 27c11e7ced286898
   zh: 944d051494b1498d
 /agent-note-process-specific-checkout-path-and-web-url-move-to-runtime-context/alternatives-considered:
-  en: c324412be4034c40
-  zh: 923ad612fc884be1
+  en: 744288fe3c69752f
+  zh: d564cc240094e426
 /agent-note-process-specific-checkout-path-and-web-url-move-to-runtime-context/consequences:
-  en: 8aa41ff08b848916
-  zh: bc1c1647ca0eb86a
+  en: 6ce15acaad0270a2
+  zh: cf138b19d33d0588
 /agent-note-process-specific-checkout-path-and-web-url-move-to-runtime-context/testing:
   en: 9667d1749bdf1547
   zh: 598dc39120c91228

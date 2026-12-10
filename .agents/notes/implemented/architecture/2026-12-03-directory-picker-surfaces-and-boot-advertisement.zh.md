@@ -34,10 +34,10 @@ Status: implemented
 Host 面注册一个 `webserver/index-inject` 监听器，为每个渲染出的 index 页面追加一条结构化行：
 
 ```ts
-const advertisement = { kind: 'global', name: '__DSH_DIRECTORY_PICKER_BACKEND__', value: { kind: 'native' } }
+const advertisement = { kind: 'global', name: '__WISH_DIRECTORY_PICKER_BACKEND__', value: { kind: 'native' } }
 ```
 
-键名与值类型由两个面共享的 `packages/host/directory-picker-auto/src/advertisement.ts` 拥有。`__DSH_DIRECTORY_PICKER__` 已经是桌面 preload 的目录选择桥对象，因此通告绝不能使用这个名称。该值是在激活时依据启动事实计算出的启动决策，可 JSON 序列化，不携带任何文件系统数据。它和 `__DSH_BOOT__`、`__DSH_REMOTE_ACCESS__` 一样随页面到达，所以浏览器半部在插件激活时同步读取它，启动时序与之前完全相同：没有请求、没有 Promise、没有中间等待态。
+键名与值类型由两个面共享的 `packages/host/directory-picker-auto/src/advertisement.ts` 拥有。`__WISH_DIRECTORY_PICKER__` 已经是桌面 preload 的目录选择桥对象，因此通告绝不能使用这个名称。该值是在激活时依据启动事实计算出的启动决策，可 JSON 序列化，不携带任何文件系统数据。它和 `__WISH_BOOT__`、`__WISH_REMOTE_ACCESS__` 一样随页面到达，所以浏览器半部在插件激活时同步读取它，启动时序与之前完全相同：没有请求、没有 Promise、没有中间等待态。
 
 `workspace-controller`、它的 `DirectoryPickerController` 以及生成的 `ctx.remote.directoryPicker` 命名空间一律不动。实际操作动词仍是 wire 上唯一的目录选择流量。
 

@@ -15,7 +15,7 @@ import { CLIENT_CHUNK_FILE } from '../packages/client/modules/src/chunks.ts'
 import { defaultParallelism } from './parallelism.ts'
 import { isBrowserBundleFormatFalsePositive } from './publint-browser-format.ts'
 
-const CONCURRENCY_ENV = 'DSH_PUBLINT_CONCURRENCY'
+const CONCURRENCY_ENV = 'WISH_PUBLINT_CONCURRENCY'
 const repositoryRoot = resolve(import.meta.dirname, '..')
 const { values: options } = parseArgs({
   args: process.argv.slice(2),

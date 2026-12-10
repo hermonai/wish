@@ -165,7 +165,7 @@ describe('SSH transport through real Loader composition', () => {
   it('falls back to the destination name and port 22 and records keys in the DSH state directory by default', async () => {
     root = await realpath(await mkdtemp(join(tmpdir(), 'dsh-rx-ssh-home-')))
     const home = root
-    vi.stubEnv('DSH_HOME', home)
+    vi.stubEnv('WISH_HOME', home)
     try {
       root = undefined
       const { ctx } = await boot({ state: { minimalConfig: true, hostname: 'box' }, config: { hostKeys: [fingerprint], knownHostsFile: undefined } })

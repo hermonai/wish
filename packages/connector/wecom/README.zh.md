@@ -40,7 +40,7 @@ dsh plugin --profile web remove @deepseek-ai/dsh-wecom
 
 插件加载后，一个 `wecom` skill 进入 skill 目录。agent 用 `skill` 工具加载它，用文件工具打开所需的子指南（例如 `wecomcli-doc` 或 `wecomcli-message`），并在当前沙箱与审批策略下通过普通 Shell 工具按这个路径运行 `wecom-cli`。`wecom-cli auth show --status` 报告未授权时，agent 会请用户到插件页连接企业微信；只有用户要求在对话中完成时，才运行 CLI 自带的 `auth init`，并且因为该命令会写入工作区之外，第一次尝试就带 `justification` 申请 `sandbox_permissions`。命令返回 `errcode` 853004（`cli token expired`）时，agent 不会请用户重新授权，也不会转述服务端的升级建议，而是带 `sandbox_permissions` 和 `justification` 重跑同一条命令，因为在文件沙箱下 CLI 保存不了刚换到的 token。
 
-子指南来自 `WecomTeam/wecom-cli` 在提交 `4c74ff2` 时的 `skills/`。该行加载时下载这个提交的归档，并把校验后的文件保存在 `$DSH_HOME/cache/wecom/`；文件就位之前，skill 目录中没有 `wecom` skill，运行时上下文不给出 `wecom-cli` 路径，插件页显示的是下载而不是授权。插件页的检查会等待下载，并把它显示为一个带**取消**的步骤。没有完成的下载使授权处于 `not-installed`：页面提示没能下载技能并提供**重试**，下一次检查会重新下载。
+子指南来自 `WecomTeam/wecom-cli` 在提交 `4c74ff2` 时的 `skills/`。该行加载时下载这个提交的归档，并把校验后的文件保存在 `$WISH_HOME/cache/wecom/`；文件就位之前，skill 目录中没有 `wecom` skill，运行时上下文不给出 `wecom-cli` 路径，插件页显示的是下载而不是授权。插件页的检查会等待下载，并把它显示为一个带**取消**的步骤。没有完成的下载使授权处于 `not-installed`：页面提示没能下载技能并提供**重试**，下一次检查会重新下载。
 
 在 Plugin Manager 中关闭插件会撤下 skill、运行时上下文中的路径和授权区块，CLI 的授权和已下载的子指南保持不变。
 
@@ -55,7 +55,7 @@ dsh plugin --profile web remove @deepseek-ai/dsh-wecom
 | `connect` | 运行 `auth init --noninteractive --no-browser`，等待用户扫码，然后确认 CLI 报告机器人已授权。已授权的区块以“更换机器人”再次提供它，需先确认，因为新绑定会替换终端共用的那一个 |
 | 取消 | 在等待扫码期间取消连接，或在检查等待子指南下载期间取消检查，并等待命令或下载停止；其他步骤会被忽略 |
 
-检查运行 `auth show`。授权状态从 CLI 输出的 `Status` 行读作 `authorized` 或 `unauthorized`，CLI 打印 `Bot ID` 行时，从中读取已绑定机器人的 id 并显示在区块中；其他输出或非零退出码会使检查失败，并保留之前的状态，只是下载就位之后 `not-installed` 会换成 `unchecked`；没有完成的下载使状态成为 `not-installed`。`auth init` 在 stdout 中单独一行打印的链接，只有是 `work.weixin.qq.com` 上的 HTTPS 地址时才会提供。结果分为成功、已取消和失败。失败时，页面和 Host 日志显示命令和观察到的退出码；CLI 的输出可能带有扫码会话，因此不保留。`wecom-cli` 没有撤销授权的命令，因此插件不提供断开连接。运行 DSH 的进程需要能访问 CLI 配置；`DSH_HOME` 不会迁移它。
+检查运行 `auth show`。授权状态从 CLI 输出的 `Status` 行读作 `authorized` 或 `unauthorized`，CLI 打印 `Bot ID` 行时，从中读取已绑定机器人的 id 并显示在区块中；其他输出或非零退出码会使检查失败，并保留之前的状态，只是下载就位之后 `not-installed` 会换成 `unchecked`；没有完成的下载使状态成为 `not-installed`。`auth init` 在 stdout 中单独一行打印的链接，只有是 `work.weixin.qq.com` 上的 HTTPS 地址时才会提供。结果分为成功、已取消和失败。失败时，页面和 Host 日志显示命令和观察到的退出码；CLI 的输出可能带有扫码会话，因此不保留。`wecom-cli` 没有撤销授权的命令，因此插件不提供断开连接。运行 DSH 的进程需要能访问 CLI 配置；`WISH_HOME` 不会迁移它。
 
 ### 配置
 
@@ -116,7 +116,7 @@ skill 目录只列出一个 `wecom` skill。其中文描述列出它覆盖的企
 
 #### 模型看到什么
 
-`wecom` 的 `skill` 工具结果约 2,300 个字符：DSH 指引、为 15 个子指南各写一句话并保留上游分流规则的索引，以及打开子指南的方式。DSH 指引要求 agent 按当前运行时上下文给出的绝对路径运行插件提供的 `wecom-cli`，先请用户到插件页连接，再考虑自行运行 `auth init --noninteractive`，第一次运行该命令就申请 `sandbox_permissions`，命令返回 `errcode` 853004 时带 `sandbox_permissions` 重跑同一条命令，而不是请用户重新授权或转述服务端的升级建议，重跑后仍返回 853004 才请用户重新授权；与 `wecomcli-shared` 不一致时以它为准。其资源根目录是下载目录，即 `skillsDir` 或 `$DSH_HOME/cache/wecom/skills-<摘要>`，因此 agent 用文件工具而不是 `skill` 工具打开 `skills/<name>/SKILL.md`，把子指南按名字提到的技能当作对应子指南，并按子指南自己的目录解析其中的相对路径。
+`wecom` 的 `skill` 工具结果约 2,300 个字符：DSH 指引、为 15 个子指南各写一句话并保留上游分流规则的索引，以及打开子指南的方式。DSH 指引要求 agent 按当前运行时上下文给出的绝对路径运行插件提供的 `wecom-cli`，先请用户到插件页连接，再考虑自行运行 `auth init --noninteractive`，第一次运行该命令就申请 `sandbox_permissions`，命令返回 `errcode` 853004 时带 `sandbox_permissions` 重跑同一条命令，而不是请用户重新授权或转述服务端的升级建议，重跑后仍返回 853004 才请用户重新授权；与 `wecomcli-shared` 不一致时以它为准。其资源根目录是下载目录，即 `skillsDir` 或 `$WISH_HOME/cache/wecom/skills-<摘要>`，因此 agent 用文件工具而不是 `skill` 工具打开 `skills/<name>/SKILL.md`，把子指南按名字提到的技能当作对应子指南，并按子指南自己的目录解析其中的相对路径。
 
 #### Token 影响
 
@@ -164,7 +164,7 @@ Scripts in the WeCom skill call `wecom-cli` by name; start only the commands tha
 - 连接从 `auth init --noninteractive --no-browser` 的纯文本输出中读取扫码链接；CLI 版本改变该输出时，连接以可重试的结果失败。
 - 子指南跟随上游提交 `4c74ff2`；更新时要用 `scripts/upstream-skills-digest.ts` 生成新的固定信息，之后按新的子指南核对总入口的索引和 DSH 指引。
 - 换用新的固定提交后，首次加载需要能访问 GitHub 或配置的镜像；下载成功之前，agent 既没有 `wecom` skill 也没有 `wecom-cli` 路径，页面也不提供授权。两者都访问不到的电脑需要设置 `skillsDir`。headless profile 没有页面的检查，因此加载时失败的下载要到下一次加载才会重试。
-- 插件卸载或改为固定其他提交后，已下载的子指南仍留在 `$DSH_HOME/cache/wecom/`。
+- 插件卸载或改为固定其他提交后，已下载的子指南仍留在 `$WISH_HOME/cache/wecom/`。
 - 在文件沙箱下，`wecom-cli` 读取已保存的授权时不需要写入，所以在已保存的 token 过期之前命令可以直接运行。token 过期后，CLI 无法把刚换到的 token 保存到工作区之外的配置目录，命令会返回 `errcode` 853004 和服务端的升级建议。重跑这条命令需要一次单条命令审批，之后命令又可以在沙箱中运行，直到下一次过期。页面的检查只读取本地状态，不会刷新 token。
 
 <a id="dev-note"></a>

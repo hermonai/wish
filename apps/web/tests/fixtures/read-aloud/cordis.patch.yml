@@ -5,7 +5,7 @@
 - id: llm-deepseek
   config:
     baseURL: "{{origin}}/anthropic"
-    apiKeyEnv: DSH_READ_ALOUD_E2E_KEY
+    apiKeyEnv: WISH_READ_ALOUD_E2E_KEY
 - id: read-aloud
   config:
     segmentSeconds: 5

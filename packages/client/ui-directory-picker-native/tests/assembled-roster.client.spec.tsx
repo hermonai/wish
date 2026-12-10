@@ -26,7 +26,7 @@ test('both provider Factories register with no backend mounted and no advertisem
 }, 60_000)
 
 test('a native boot advertisement registers the unified Factory and occupies all three holes over the always-registered providers', async ({ start }) => {
-  vi.stubGlobal('__DSH_DIRECTORY_PICKER_BACKEND__', { kind: 'native' })
+  vi.stubGlobal('__WISH_DIRECTORY_PICKER_BACKEND__', { kind: 'native' })
   const client = await start()
   for (const name of [...FACTORIES, 'directory.browser']) {
     expect(client.ctx.slots.snapshot(`factory:${name}`)).toMatchObject([{ type: 'factory', name, scope: 'root' }])
@@ -35,7 +35,7 @@ test('a native boot advertisement registers the unified Factory and occupies all
 }, 60_000)
 
 test('an unknown advertised kind occupies nothing while both providers stay registered', async ({ start }) => {
-  vi.stubGlobal('__DSH_DIRECTORY_PICKER_BACKEND__', { kind: 'future-interaction' })
+  vi.stubGlobal('__WISH_DIRECTORY_PICKER_BACKEND__', { kind: 'future-interaction' })
   const client = await start()
   for (const name of FACTORIES) {
     expect(client.ctx.slots.snapshot(`factory:${name}`)).toMatchObject([{ type: 'factory', name, scope: 'root' }])

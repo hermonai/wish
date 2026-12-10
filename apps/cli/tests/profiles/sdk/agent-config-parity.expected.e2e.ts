@@ -111,7 +111,7 @@ async function fixture(test: TestContext) {
     await writeFile(patch, stringifyEntryYaml(patches))
     const result = await execa(process.execPath, [join(repo, 'apps/cli/lib/bin.js'), '--profile', profile, '--dump-config',
       '--patch', patch], {
-      cwd: home, env: { ...env, DSH_HOME: home }, extendEnv: false, cancelSignal: test.signal,
+      cwd: home, env: { ...env, WISH_HOME: home }, extendEnv: false, cancelSignal: test.signal,
     })
     return parseEntryYaml(result.stdout) as Row[]
   }

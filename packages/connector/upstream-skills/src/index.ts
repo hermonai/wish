@@ -108,7 +108,7 @@ class UpstreamSkillProvider implements SkillProvider {
   /**
    * The profile's own directory for this plugin, from which {@link prune} deletes the other pins; the processes of
    * the profile share it. Undefined for a configured `skillsDir` and without a profile, where pins share
-   * `$DSH_HOME/cache/<name>` and all stay.
+   * `$WISH_HOME/cache/<name>` and all stay.
    */
   private readonly pins: string | undefined
   /** Whether this registration has started deleting the other pins, which it does once. */

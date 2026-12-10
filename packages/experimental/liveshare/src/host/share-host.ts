@@ -724,7 +724,7 @@ function bundleGroupingOf(titles: ReadonlyMap<string, BundleTitleEntry>): Plugin
 }
 
 function defaultOwnerStateFile(): string {
-  const dshHome = nonEmpty(process.env.DSH_HOME) ?? join(homedir(), '.dsh')
+  const dshHome = nonEmpty(process.env.WISH_HOME) ?? join(homedir(), '.wish')
   return join(dshHome, 'liveshare', 'owner-shares.json')
 }
 

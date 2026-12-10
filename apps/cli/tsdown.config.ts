@@ -5,7 +5,7 @@ import { defineConfig } from 'tsdown'
  * Declarations come from `tsc -b` (dts: false), matching every package.
  */
 export default defineConfig({
-  entry: { 'wish-code': 'lib/types/wish-code.js', bin: 'lib/types/installed-bin.js', 'profile-boot': 'lib/types/profile-boot.js' },
+  entry: { 'wish': 'lib/types/wish.js', bin: 'lib/types/installed-bin.js', 'profile-boot': 'lib/types/profile-boot.js' },
   outDir: 'lib',
   format: ['esm'],
   platform: 'node',

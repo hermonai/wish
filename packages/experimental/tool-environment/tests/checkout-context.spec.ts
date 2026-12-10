@@ -149,8 +149,8 @@ async function boot(): Promise<Booted> {
   await write(join(home, '.agents/skills/installed-skill/SKILL.md'), [
     '---', 'name: installed-skill', 'description: Installed on the DSH host', '---', '', 'Installed skill body.',
   ].join('\n'))
-  vi.stubEnv('DSH_HOME', home)
-  vi.stubEnv('DSH_AGENTS_HOME', join(home, '.agents'))
+  vi.stubEnv('WISH_HOME', home)
+  vi.stubEnv('WISH_AGENTS_HOME', join(home, '.agents'))
   const adapter = new ScriptedAdapter()
   const modules = {
     'session-projection': SessionProjectionRegistry, sessions: SessionStore, 'session-data': PersistedSessionData, 'system-prompt': SystemPrompt,

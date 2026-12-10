@@ -51,7 +51,7 @@ it('contributes the Connectors tab, follows Host changes, and withdraws the tab 
   expect(listBundles).not.toHaveBeenCalled()
   const injected: object = entry!.inject!()
   const face = injected as ConnectorsFace
-  expect(face.version).toBe(process.env.DSH_CLIENT_VERSION)
+  expect(face.version).toBe(process.env.WISH_CLIENT_VERSION)
   face.ensure()
   await vi.waitFor(() => { expect(face.hooks.connectors.getSnapshot().status).toBe('ready') })
   remote.emit('plugin-manager/changed', [{ reason: 'install' }])

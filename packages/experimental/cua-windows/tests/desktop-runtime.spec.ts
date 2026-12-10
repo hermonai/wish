@@ -14,7 +14,7 @@ import { expect, it, onTestFinished } from 'vitest'
 import { Config } from '../src/index.ts'
 import { WindowsNativeRuntime } from '../src/native-runtime.ts'
 
-const helperPath = process.env.DSH_CUA_DESKTOP_TEST_HELPER
+const helperPath = process.env.WISH_CUA_DESKTOP_TEST_HELPER
 
 async function connect() {
   const ctx = new Context()
@@ -99,7 +99,7 @@ it.skipIf(!helperPath)('describes one action argument without an application or 
     .rejects.toMatchObject({ code: 'UNSUPPORTED' })
 }, 60_000)
 
-const fixturePath = process.env.DSH_CUA_DESKTOP_TEST_FIXTURE
+const fixturePath = process.env.WISH_CUA_DESKTOP_TEST_FIXTURE
 const fixtureTest = it.skipIf(process.platform !== 'win32' || !helperPath || !fixturePath)
 fixtureTest('adds permission attributes without merging discovery IDs or changing an admitted HWND', { timeout: 60_000 }, async ({ signal }) => {
   const temporary = await mkdtemp(join(tmpdir(), 'dsh-cua-attributes-'))

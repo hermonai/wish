@@ -3,8 +3,8 @@
  * whose Turn a Host shutdown interrupted. The scenario seeds the interrupted
  * Turn and its storage marker, switches the bundle on live, and records the
  * continuation Turn the bundle starts with its logged continuation request.
- * Record: DSH_SNAPSHOT=record writes the current Session generation; a keyless
- * DSH_SNAPSHOT=refresh then writes the system-prompt and tool-schema pins.
+ * Record: WISH_SNAPSHOT=record writes the current Session generation; a keyless
+ * WISH_SNAPSHOT=refresh then writes the system-prompt and tool-schema pins.
  */
 import { readFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'

@@ -862,7 +862,7 @@ describe('im_read_file', () => {
       })
       expect(denied.isError).toBe(true)
       expect(textOf(denied)).toContain('read-only')
-      expect(existsSync(join(workspace, '.dsh'))).toBe(false)
+      expect(existsSync(join(workspace, '.wish'))).toBe(false)
     } finally {
       await rm(directory, { recursive: true, force: true })
     }
@@ -922,7 +922,7 @@ describe('im_read_file', () => {
         agent,
       })
       expect(escaped.isError).toBe(true)
-      expect(existsSync(join(fallbackDir, '.dsh'))).toBe(false)
+      expect(existsSync(join(fallbackDir, '.wish'))).toBe(false)
     } finally {
       await rm(directory, { recursive: true, force: true })
     }

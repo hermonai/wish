@@ -2,7 +2,7 @@
  * Build Desktop's Node-API 8 shared-texture addons with the target C++ toolchain: clang on macOS, MSVC on Windows.
  * The Desktop Host loads frame-forwarding.node and shared-texture-hop.node. Main loads shared-texture-ingress.node.
  * All three are written with their build records to `apps/desktop/lib/native/<platform>-<arch>/`.
- * Usage: `tsx scripts/build.ts [--arch x64|arm64]`. Headers come from `DSH_NODE_INCLUDE` or Desktop's `node-api-headers`.
+ * Usage: `tsx scripts/build.ts [--arch x64|arm64]`. Headers come from `WISH_NODE_INCLUDE` or Desktop's `node-api-headers`.
  */
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -24,8 +24,8 @@ const output = resolve(root, '..', '..', 'lib', 'native', platform)
 mkdirSync(output, { recursive: true })
 
 const environment = nativeBuildEnvironment(arch)
-const headers = environment.DSH_NODE_API_HEADERS ?? ''
-if (headers === '') throw new Error('shared-texture: DSH_NODE_API_HEADERS is unset')
+const headers = environment.WISH_NODE_API_HEADERS ?? ''
+if (headers === '') throw new Error('shared-texture: WISH_NODE_API_HEADERS is unset')
 
 function run(command: string, args: readonly string[]): void {
   const result = spawnSync(command, args, { cwd: root, stdio: 'inherit', env: environment })
@@ -33,10 +33,10 @@ function run(command: string, args: readonly string[]): void {
   if (result.status !== 0) throw new Error(`shared-texture: ${command} failed (${String(result.status)})`)
 }
 
-const candidates = [environment.DSH_NODE_INCLUDE, join(headers, 'include'), resolve(dirname(process.execPath), '..', 'include', 'node')]
+const candidates = [environment.WISH_NODE_INCLUDE, join(headers, 'include'), resolve(dirname(process.execPath), '..', 'include', 'node')]
   .filter((path): path is string => path !== undefined)
 const include = candidates.find(path => existsSync(join(path, 'node_api.h')))
-if (include === undefined) throw new Error(`shared-texture: Node-API headers missing; set DSH_NODE_INCLUDE or install Node with development headers (looked in ${candidates.join(', ')})`)
+if (include === undefined) throw new Error(`shared-texture: Node-API headers missing; set WISH_NODE_INCLUDE or install Node with development headers (looked in ${candidates.join(', ')})`)
 
 /** Extra link inputs per platform. */
 type Libraries = Record<'darwin' | 'win32', readonly string[]>
@@ -81,7 +81,7 @@ buildAddon('shared-texture-ingress', 'dsh_shared_texture_ingress', ['ingress.cc'
 
 const receiver = resolve(root, '../../../../packages/experimental/frame-forwarding/native')
 const header = readFileSync(join(receiver, 'transport.h'), 'utf8')
-const protocolVersion = Number(/DSH_FRAME_FORWARDING_PROTOCOL_VERSION (\d+)/u.exec(header)?.[1])
+const protocolVersion = Number(/WISH_FRAME_FORWARDING_PROTOCOL_VERSION (\d+)/u.exec(header)?.[1])
 if (!Number.isInteger(protocolVersion)) throw new Error('Missing frame-forwarding protocol version in transport.h')
 buildAddon('frame-forwarding', 'dsh_frame_forwarding', ['receiver.cc', 'transport.cc', 'desktop-bridge.cc'].map(file => join(receiver, file)),
   { darwin: ['-lbsm'], win32: ['d3d11.lib', 'dxgi.lib', 'advapi32.lib', 'bcrypt.lib'] },

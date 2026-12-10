@@ -1,6 +1,6 @@
 - id: sandbox-policy
   config:
-    mode: !!js process.env.DSH_PERMISSION_MODE
+    mode: !!js process.env.WISH_PERMISSION_MODE
     workspaceRoot: !!js process.cwd()
 - id: fs-sandbox
   config:

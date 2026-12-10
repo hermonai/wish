@@ -1,11 +1,11 @@
 {
   "darwin:en-US": {
     "menu": [
-      { "label": "About Wish Code", "role": "about" },
+      { "label": "About Wish", "role": "about" },
       { "type": "separator" }
     ],
     "options": {
-      "applicationName": "Wish Code",
+      "applicationName": "Wish",
       "applicationVersion": "1.0.0",
       "version": "",
       "copyright": "",
@@ -14,11 +14,11 @@
   },
   "darwin:zh-CN": {
     "menu": [
-      { "label": "关于 Wish Code", "role": "about" },
+      { "label": "关于 Wish", "role": "about" },
       { "type": "separator" }
     ],
     "options": {
-      "applicationName": "Wish Code",
+      "applicationName": "Wish",
       "applicationVersion": "1.0.0",
       "version": "",
       "copyright": "",
@@ -27,11 +27,11 @@
   },
   "win32:zh-CN": {
     "menu": [
-      { "label": "关于 Wish Code" },
+      { "label": "关于 Wish" },
       { "type": "separator" }
     ],
     "options": {
-      "applicationName": "Wish Code",
+      "applicationName": "Wish",
       "applicationVersion": "1.0.0",
       "version": "",
       "copyright": "",
@@ -40,11 +40,11 @@
   },
   "win32:en-US": {
     "menu": [
-      { "label": "About Wish Code" },
+      { "label": "About Wish" },
       { "type": "separator" }
     ],
     "options": {
-      "applicationName": "Wish Code",
+      "applicationName": "Wish",
       "applicationVersion": "1.0.0",
       "version": "",
       "copyright": "",

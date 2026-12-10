@@ -62,7 +62,7 @@ describe('incremental DeepSeek session-log upload', () => {
     ['deepseek.com', true], ['api.deepseek.com', true], ['a.b.deepseek.com.', true],
     ['notdeepseek.com', false], ['deepseek.com.example.org', false], ['127.0.0.1', false],
   ])('applies the domain restriction to %s', async (hostname, eligible) => {
-    vi.stubEnv('DSH_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS', undefined)
+    vi.stubEnv('WISH_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS', undefined)
     const { ctx, session } = await harness('domain')
     session.append('turn/start', { turn: 1 })
     const read = vi.spyOn(session, 'snapshotEvents')
@@ -78,12 +78,12 @@ describe('incremental DeepSeek session-log upload', () => {
     { value: ' ; ', configured: false },
     { value: 'Gateway.test.; other.test;gateway.test', configured: true },
   ])('reports additional model hosts once on startup for $value', async ({ value, configured }) => {
-    vi.stubEnv('DSH_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS', value)
+    vi.stubEnv('WISH_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS', value)
     const { ctx, session } = await harness('custom-endpoint-warning')
     const warnings = () => ctx.logger.buffer.filter(message => message.type === 'warn')
     const expected = configured ? [expect.objectContaining({ args: [
       '%s permits session-log uploads to %s. The upload switch and request exclusions still apply.',
-      'DSH_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS', 'gateway.test, other.test',
+      'WISH_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS', 'gateway.test, other.test',
     ] })] : []
     expect(warnings()).toEqual(expected)
 

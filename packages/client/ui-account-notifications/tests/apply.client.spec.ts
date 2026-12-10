@@ -35,7 +35,7 @@ function notificationOperations(c: TestClient): AccountNotificationsInjected {
   const injected: object = c.ctx.slots.entries('settings.launcher.notifications')[0]!.inject!()
   return injected as AccountNotificationsInjected
 }
-beforeEach(() => { vi.stubEnv('DSH_CLIENT_VERSION', '0.0.0-test') })
+beforeEach(() => { vi.stubEnv('WISH_CLIENT_VERSION', '0.0.0-test') })
 afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.restoreAllMocks() })
 
 it('reads the unnotified bonus in the active locale and acknowledges only after the card renders', async ({ start }) => {

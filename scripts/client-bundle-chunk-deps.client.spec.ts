@@ -78,7 +78,7 @@ beforeAll(async () => {
     writeFileSync(join(directory, 'package.json'), JSON.stringify({ name, main: 'index.js' }))
     writeFileSync(join(directory, 'index.js'), `exports.marker = ${JSON.stringify(name)}\n`)
   }
-  const config = clientBundle(root, ['lib/types/index.js'])({ env: { DSH_BUILD_FACE: 'client' } })
+  const config = clientBundle(root, ['lib/types/index.js'])({ env: { WISH_BUILD_FACE: 'client' } })
     .find(candidate => candidate.platform === 'browser')
   if (config === undefined) throw new Error('client config missing')
   const builds = await build({ ...config, cwd: root, config: false, tsconfig: false, clean: false, exports: false, report: false, logLevel: 'silent' })
@@ -217,7 +217,7 @@ describe('package entry requests', () => {
       writeFileSync(join(entryRoot, 'package.json'), JSON.stringify({ name: PACKAGE, type: 'module' }))
       writeFileSync(join(sourceDir, 'index.js'), 'export const value = "entry"\nexport const load = () => import("./late.js")\n')
       writeFileSync(join(sourceDir, 'late.js'), late)
-      const config = clientBundle(entryRoot, ['lib/types/index.js'])({ env: { DSH_BUILD_FACE: 'client' } })
+      const config = clientBundle(entryRoot, ['lib/types/index.js'])({ env: { WISH_BUILD_FACE: 'client' } })
         .find(candidate => candidate.platform === 'browser')
       if (config === undefined) throw new Error('client config missing')
       await expect(build({
@@ -377,7 +377,7 @@ function fixturePackage(
     writeFileSync(join(directory, file), wrapper)
     writeFileSync(join(directory, file.replace(/^src\//u, 'lib/types/').replace(/\.ts$/u, '.js')), wrapper)
   }
-  const config = clientBundle(directory, ['lib/types/index.js'], options)({ env: { DSH_BUILD_FACE: 'client' } })
+  const config = clientBundle(directory, ['lib/types/index.js'], options)({ env: { WISH_BUILD_FACE: 'client' } })
     .find(candidate => candidate.platform === 'browser')
   if (config === undefined) throw new Error('client config missing')
   return { directory, config }
@@ -587,7 +587,7 @@ describe('provides option', () => {
       dsh: { client: { platform: 'web', immediately: true } },
     }))
     writeFileSync(join(directory, 'lib/types/client/index.js'), 'export {}\n')
-    expect(() => clientBundle(directory, ['lib/types/index.js'], { provides: { 'cjs-lib': 'src/client/missing.ts' } })({ env: { DSH_BUILD_FACE: 'client' } }))
+    expect(() => clientBundle(directory, ['lib/types/index.js'], { provides: { 'cjs-lib': 'src/client/missing.ts' } })({ env: { WISH_BUILD_FACE: 'client' } }))
       .toThrow(`tsdown: ${PROVIDER}: provided id "cjs-lib" names a source file the package does not have (src/client/missing.ts)`)
   })
 

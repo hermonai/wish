@@ -57,7 +57,7 @@ it('keeps each opted-in package in its own iframe across rebuilds until the pack
     })
   }
   const boot = await page.evaluate(() => {
-    const { entries, batches } = (window as { __DSH_BOOT__?: WebBootGraph }).__DSH_BOOT__!
+    const { entries, batches } = (window as { __WISH_BOOT__?: WebBootGraph }).__WISH_BOOT__!
     return {
       isolated: Object.fromEntries(entries.filter(row => row.isolation !== undefined).map(row => [row.id, row.isolation])),
       batched: batches.flatMap(batch => batch.entries),

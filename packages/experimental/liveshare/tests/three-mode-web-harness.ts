@@ -380,7 +380,7 @@ export interface WebOwner {
  */
 export async function bootWebOwner(options: WebOwnerOptions = {}): Promise<WebOwner> {
   const cwd = options.existingCwd ?? await mkdtemp(join(tmpdir(), 'liveshare-web-'))
-  const home = join(cwd, '.dsh')
+  const home = join(cwd, '.wish')
   const sessionsRoot = join(home, 'sessions')
   const profileDir = join(home, 'profiles', 'web')
   // A restart reuses the tree its predecessor wrote, including the profile it composed.
@@ -423,9 +423,9 @@ export async function bootWebOwner(options: WebOwnerOptions = {}): Promise<WebOw
     tsconfigPath,
     sourceImport: 'tsx/esm',
     env: {
-      DSH_HOME: home,
-      DSH_AGENTS_HOME: join(cwd, '.agents'),
-      DSH_TELEMETRY_DISABLED: '1',
+      WISH_HOME: home,
+      WISH_AGENTS_HOME: join(cwd, '.agents'),
+      WISH_TELEMETRY_DISABLED: '1',
       DEEPSEEK_API_KEY: '',
       // Diagnostic only: the fixture appends one line per adapter call to this temp file.
       BASE_LLM_LOG: join(cwd, 'base-llm.log'),
@@ -447,9 +447,9 @@ export async function bootWebOwner(options: WebOwnerOptions = {}): Promise<WebOw
   child.stderr?.on('data', (chunk: Buffer) => { stderrText = (stderrText + chunk.toString()).slice(-8000) })
   // Real artifact evidence: `lib` mode spawns the built bin under plain Node, never tsx source.
   const launchBin = String(launch.args[0])
-  facts.push(`launch: mode=${process.env.DSH_EXAMPLE_MODE ?? 'src'} bin=${launchBin}`
+  facts.push(`launch: mode=${process.env.WISH_EXAMPLE_MODE ?? 'src'} bin=${launchBin}`
     + ` args=${JSON.stringify(launch.args.slice(1))} envKeys=${JSON.stringify(Object.keys(launch.env).sort())}`)
-  if (process.env.DSH_EXAMPLE_MODE === 'lib') {
+  if (process.env.WISH_EXAMPLE_MODE === 'lib') {
     expect(launchBin, 'built-lib launch').toContain('/lib/')
     expect(launch.args.some(argument => argument.includes('tsx')), 'no tsx loader in lib mode').toBe(false)
   }

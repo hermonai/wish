@@ -14,7 +14,7 @@
             config:
               prefix: >-
                 You are a coding agent powered by the {{model}} model.
-                You help the user customize Wish Code itself.
+                You help the user customize Wish itself.
           - id: agent-instructions
             name: '@deepseek-ai/dsh-agent-instructions'
             config:

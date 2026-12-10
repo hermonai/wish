@@ -3,7 +3,7 @@ import { isIPv4 } from 'node:net'
 import { domainToASCII } from 'node:url'
 
 /** Inherited launch variable containing semicolon-separated exact hostnames. */
-export const CUSTOM_ENDPOINTS_ENV = 'DSH_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS'
+export const CUSTOM_ENDPOINTS_ENV = 'WISH_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS'
 
 const DNS_LABEL = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/u
 

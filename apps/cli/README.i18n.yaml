@@ -2,24 +2,24 @@
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write apps/cli/README.md
-/wish-code-cli:
-  en: 34a8b2dd92a94095
-  zh: a57b80ee6557e591
-/wish-code-cli/entry-modes:
-  en: e4eb39b046af8607
-  zh: e9683daf1298be2c
-/wish-code-cli/app-arguments:
+/wish-cli:
+  en: dde44e2d4d0b845c
+  zh: 897b4ed72ea9bddf
+/wish-cli/entry-modes:
+  en: 7d7ccfe641f46e14
+  zh: fa2658f302e77932
+/wish-cli/app-arguments:
   en: cc03e6b75206661b
   zh: 99e41f4143198352
-/wish-code-cli/profiles:
-  en: b36975afd3800ee1
-  zh: d1b8ee8f595483d1
-/wish-code-cli/optional-overlays:
+/wish-cli/profiles:
+  en: 76baff38031bf7f1
+  zh: fd252fe8ce314f59
+/wish-cli/optional-overlays:
   en: bedb55bd3a80599c
   zh: a381da5cd5db885b
-/wish-code-cli/installed-payload:
+/wish-cli/installed-payload:
   en: c8f1ae2b3a9a1850
   zh: 924081b10f6bdc99
-/wish-code-cli/development:
-  en: 411f8d25c7e7168a
-  zh: 53cf825901b86141
+/wish-cli/development:
+  en: 114b96b77287a7b9
+  zh: 73892264ec27c8a6

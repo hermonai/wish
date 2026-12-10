@@ -1,5 +1,5 @@
 /**
- * The web app's command-line provider: it parses the `wish-code --profile web` flag
+ * The web app's command-line provider: it parses the `wish --profile web` flag
  * family (`--host`, `--port`, `--public-url`, `--trusted-host`, `--no-open`, TLS)
  * and its `--help` text, then provides the immutable values as
  * {@link WEB_STARTUP_SERVICE}. Ordinary rows inject that service before
@@ -58,25 +58,25 @@ interface WebOptions {
  */
 function webCommand(): Command {
   return new Command()
-    .name('wish-code --profile web')
-    .description('Serve the Wish Code browser UI.')
+    .name('wish --profile web')
+    .description('Serve the Wish browser UI.')
     .helpOption('-h, --help', 'show this help')
     .option('--host <host>', 'bind address: one concrete IPv4 or IPv6 literal of a local interface; wildcard addresses are rejected')
     .option('--no-open', 'do not open the Web UI in the default browser')
     .option('--port <port>', 'listen port; pass 0 to let the OS pick a free one')
-    .option('--public-url <url>', 'advertise this HTTP(S) root in the printed, opened, runtime-context, and DSH_WEB_URL forms; grants no trust')
+    .option('--public-url <url>', 'advertise this HTTP(S) root in the printed, opened, runtime-context, and WISH_WEB_URL forms; grants no trust')
     .option('--trusted-host <authority...>', 'extra authority the /api browser-trust fence accepts (host or host:port; repeatable)')
     .option('--tls-cert <file>', 'PEM server certificate chain; requires --tls-key')
     .option('--tls-key <file>', 'unencrypted PEM private key; requires --tls-cert')
     .addHelpText('after', `
 Examples:
-  wish-code --profile web                          serve on the composed host and port
-  wish-code --profile web --no-open                serve without opening a browser
-  wish-code --profile web --port 8080              serve on another port
-  wish-code --profile web --host 10.0.0.7          bind one local interface address
-  wish-code --profile web --public-url https://app.example/ui/ --trusted-host app.example
+  wish --profile web                          serve on the composed host and port
+  wish --profile web --no-open                serve without opening a browser
+  wish --profile web --port 8080              serve on another port
+  wish --profile web --host 10.0.0.7          bind one local interface address
+  wish --profile web --public-url https://app.example/ui/ --trusted-host app.example
                                              advertise a prefix-stripping HTTPS proxy entry and admit its authority
-  wish-code --profile web --tls-cert ./server-chain.pem --tls-key ./server-key.pem
+  wish --profile web --tls-cert ./server-chain.pem --tls-key ./server-key.pem
                                              serve HTTPS with an existing certificate and key
 `)
 }

@@ -29,7 +29,7 @@ const FEED_HEADER_NAMES = [
 
 async function main() {
   await app.whenReady()
-  const root = process.env.DSH_CHANNEL_TEST_ROOT
+  const root = process.env.WISH_CHANNEL_TEST_ROOT
   assert.ok(root)
   const requests = []
   let percentage

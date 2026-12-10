@@ -83,7 +83,7 @@ export interface DwsReleaseOptions {
   readonly releaseTimeoutMs: number
   /**
    * The profile that loads the plugin: its Harness home and its name. Its downloads go to its own cache directory,
-   * `$DSH_HOME/cache/dingtalk/<profile>`. Without one they go to `$DSH_HOME/cache/dingtalk`, which several
+   * `$WISH_HOME/cache/dingtalk/<profile>`. Without one they go to `$WISH_HOME/cache/dingtalk`, which several
    * installations may share.
    */
   readonly profile?: { readonly home: string; readonly name: string } | undefined
@@ -93,7 +93,7 @@ export interface DwsReleaseOptions {
 export class DwsRelease {
   /**
    * The directory holding `dws` (`dws.exe` on Windows): `binDir`, or `dws-<version>-<platform>-<arch>` in the cache
-   * directory, which is `$DSH_HOME/cache/dingtalk/<profile>` in a profile and `$DSH_HOME/cache/dingtalk` without one.
+   * directory, which is `$WISH_HOME/cache/dingtalk/<profile>` in a profile and `$WISH_HOME/cache/dingtalk` without one.
    */
   readonly directory: string
   /**

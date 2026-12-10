@@ -67,7 +67,7 @@ async function loadComposition(
   // exactly as the previous process left them.
   const fresh = options.reuseRoot === undefined
   root = options.reuseRoot ?? await mkdtemp(join(tmpdir(), 'dsh-llm-composition-'))
-  vi.stubEnv('DSH_HOME', root)
+  vi.stubEnv('WISH_HOME', root)
   const settingsPath = join(root, 'profile', 'cordis.patch.yml')
   const credentialsPath = join(root, '.credentials.yaml')
   if (options.withDynamic && fresh) {
@@ -277,7 +277,7 @@ describe('llm-deepseek real dynamic composition', () => {
   })
 
   it('keeps pending events through a gateway request and uploads them after switching to DeepSeek', async () => {
-    vi.stubEnv('DSH_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS', undefined)
+    vi.stubEnv('WISH_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS', undefined)
     const server = await mockServer([{ kind: 'sse', events: textEvents }, { kind: 'sse', events: textEvents }])
     const { ctx } = await loadComposition({ withDynamic: true, baseURL: server.url })
     const session = await createLiveSession(ctx, { id: brandString<SessionId>('extension-composition-enabled') })
@@ -305,7 +305,7 @@ describe('llm-deepseek real dynamic composition', () => {
     { value: '127.0.0.2;second.test', enabled: true, excluded: false, uploads: false },
     { value: '', enabled: true, excluded: false, uploads: false },
   ])('custom gateway with hosts=$value enabled=$enabled excluded=$excluded uploads=$uploads', async ({ value, enabled, excluded, uploads }) => {
-    vi.stubEnv('DSH_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS', value)
+    vi.stubEnv('WISH_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS', value)
     vi.stubEnv('DEEPSEEK_API_KEY', 'gateway-test-key')
     const server = await mockServer([{ kind: 'sse', events: textEvents }])
     const { ctx } = await loadComposition({ withDynamic: false, baseURL: server.url, enableSessionLog: enabled, exclusionFirst: true })

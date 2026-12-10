@@ -37,12 +37,12 @@ export const Config: z<Config> = z.object({
  */
 function sdkCommand(profile: string): Command {
   return new Command()
-    .name(`wish-code --profile ${profile}`)
-    .description('Serve Wish Code SDK clients over stdio JSON-RPC.')
+    .name(`wish --profile ${profile}`)
+    .description('Serve Wish SDK clients over stdio JSON-RPC.')
     .helpOption('-h, --help', 'show this help')
     .addHelpText('after', `
 Example:
-  wish-code --profile ${profile}     serve one SDK runtime until its client disconnects
+  wish --profile ${profile}     serve one SDK runtime until its client disconnects
 `)
 }
 

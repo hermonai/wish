@@ -134,7 +134,7 @@ static dsh_frame_forwarding_client* connect_impl(const char* endpoint_text, void
       result = client->channel->receive(received, 100);
     } while (result == 0);
     const auto& reply = received.packet;
-    if (result < 0 || reply.marker != magic || reply.version != DSH_FRAME_FORWARDING_PROTOCOL_VERSION)
+    if (result < 0 || reply.marker != magic || reply.version != WISH_FRAME_FORWARDING_PROTOCOL_VERSION)
       throw std::runtime_error("Frame-forwarding receiver rejected handshake");
     if (reply.kind == goodbye) throw std::runtime_error(refusal(reply));
     const auto connection = parse_connection(reply.token);
@@ -243,7 +243,7 @@ int dsh_frame_forwarding_write_bgra(dsh_frame_forwarding_surface* surface, const
 }
 int dsh_frame_forwarding_submit(dsh_frame_forwarding_client* client, dsh_frame_forwarding_surface* surface, uint64_t frame_id, const char* metadata_json) {
   if (!client || !surface || surface->owner != client || !frame_id || frame_id > 9007199254740991ULL || client->stopped) return 0;
-  if (!metadata_json || std::strlen(metadata_json) >= DSH_FRAME_FORWARDING_TEXT_CAPACITY) return 0;
+  if (!metadata_json || std::strlen(metadata_json) >= WISH_FRAME_FORWARDING_TEXT_CAPACITY) return 0;
   std::lock_guard<std::mutex> lock(client->pool_mutex);
   if (surface->state != dsh_frame_forwarding_surface::acquired) return 0;
   for (auto& other : client->surfaces) {
@@ -275,7 +275,7 @@ int dsh_frame_forwarding_poll(dsh_frame_forwarding_client* client, uint32_t time
   if (received.resource) release_resource(received.resource);
   if (result < 0 || client->stopped) { event->kind = -1; return -1; }
   if (!result) return 0;
-  if (received.packet.marker != magic || received.packet.version != DSH_FRAME_FORWARDING_PROTOCOL_VERSION) { event->kind = -1; return -1; }
+  if (received.packet.marker != magic || received.packet.version != WISH_FRAME_FORWARDING_PROTOCOL_VERSION) { event->kind = -1; return -1; }
   if (received.packet.kind == release) {
     std::lock_guard<std::mutex> lock(client->pool_mutex);
     for (auto& surface : client->surfaces) {

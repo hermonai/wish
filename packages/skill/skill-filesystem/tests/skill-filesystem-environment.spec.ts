@@ -63,7 +63,7 @@ async function setup(home: string, environments: boolean): Promise<Context> {
       },
     }))
   }
-  await ctx.plugin(SkillFileSystem, { dshHome: join(home, '.dsh'), agentsHome: join(home, '.agents'), watch: true })
+  await ctx.plugin(SkillFileSystem, { dshHome: join(home, '.wish'), agentsHome: join(home, '.agents'), watch: true })
   return ctx
 }
 

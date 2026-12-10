@@ -1,5 +1,5 @@
-Wish Code
-Wish Code
+Wish
+Wish
 登录已超时
 重新登录
 添加 API Key

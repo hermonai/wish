@@ -1,15 +1,15 @@
-Usage: wish-code [--profile] <name> [options] [app-args...]
-       wish-code plugin --profile <name> <pnpm-args...>
+Usage: wish [--profile] <name> [options] [app-args...]
+       wish plugin --profile <name> <pnpm-args...>
 
-Wish Code by hermon.ai. Launch a coding profile with your plugins and settings.
+Wish by hermon.ai. Launch a coding profile with your plugins and settings.
 
 Arguments:
   args                           arguments for the booted profile's app (see:
-                                 wish-code --profile <name> --help)
+                                 wish --profile <name> --help)
 
 Options:
   -V, --version                  output the version number
-  --profile <name>               the profile under $DSH_HOME/profiles to boot
+  --profile <name>               the profile under $WISH_HOME/profiles to boot
   --from-default-profile <name>  replace a custom profile with a fresh copy of a
                                  shipped profile template
   --patch <path>                 extra patch-list overlay applied after the
@@ -21,11 +21,11 @@ Options:
                                  or --patch overlays and exit
 
 Examples:
-  wish-code web                                   boot the web profile (same as: wish-code --profile web)
-  wish-code rescue --from-default-profile web
+  wish web                                   boot the web profile (same as: wish --profile web)
+  wish rescue --from-default-profile web
                                             recreate rescue from the shipped web template, then boot it
-  wish-code headless "run the tests"              answer one task, print the result, and exit
-  wish-code tui --patch ./extra.yml               boot a custom profile with one extra overlay
-  wish-code tui --resume <session>                arguments after the launcher flags reach the app
-  wish-code web --help                            the web app's own flags and help
-  wish-code plugin --profile tui add <package>    install a plugin into the tui profile
+  wish headless "run the tests"              answer one task, print the result, and exit
+  wish tui --patch ./extra.yml               boot a custom profile with one extra overlay
+  wish tui --resume <session>                arguments after the launcher flags reach the app
+  wish web --help                            the web app's own flags and help
+  wish plugin --profile tui add <package>    install a plugin into the tui profile

@@ -1,5 +1,5 @@
 ---
-description: "Wish Code 侧边栏与会话首页标识。"
+description: "Wish 侧边栏与会话首页标识。"
 kind: "package-reference"
 ---
 
@@ -9,7 +9,7 @@ kind: "package-reference"
 
 ## 概述
 
-Web 与桌面应用在侧边栏和空白会话输入框上方显示 Wish Code 的像素 W 标识。
+Web 与桌面应用在侧边栏和空白会话输入框上方显示 Wish 的像素 W 标识。
 
 ## 目录
 
@@ -30,7 +30,7 @@ Web 与桌面配置均加载本插件。本地构建保留侧边栏版本标签�
 <a id="understand-the-implementation"></a>
 ## 理解实现
 
-浏览器插件通过插槽注册表填充 `sidebar.brand.mark` 与 `conversation.hero.brand.mark`。当 `DSH_CLIENT_BUILD_PROFILE=official` 时，它还填充 `sidebar.brand.name`。注册随插槽声明加载、卸载和热更新。
+浏览器插件通过插槽注册表填充 `sidebar.brand.mark` 与 `conversation.hero.brand.mark`。当 `WISH_CLIENT_BUILD_PROFILE=official` 时，它还填充 `sidebar.brand.name`。注册随插槽声明加载、卸载和热更新。
 
 <a id="further-exploration"></a>
 ## 进一步探索
@@ -50,7 +50,7 @@ Web 与桌面配置均加载本插件。本地构建保留侧边栏版本标签�
 
 <a id="known-limitations-and-deferred-work"></a>
 
-- 浏览器标签页标题由 `DSH_CLIENT_TITLE` 和外壳语言设置决定。
+- 浏览器标签页标题由 `WISH_CLIENT_TITLE` 和外壳语言设置决定。
 
 <a id="dev-note"></a>
 ### 开发备注

@@ -30,9 +30,9 @@ describe('external tasks with a nested fork', () => {
     const idle = join(root, 'idle')
     const patch = join(root, 'nested.patch.yml')
     const env = {
-      DSH_HOME: join(root, 'home'), DSH_TELEMETRY_DISABLED: '1',
-      DSH_TEST_CHILD_READY: ready, DSH_TEST_CHILD_RELEASE: release, DSH_TEST_ROOT_IDLE: idle,
-      DSH_TEST_SUMMARY_ERROR: outcome === 'error' ? '1' : '0',
+      WISH_HOME: join(root, 'home'), WISH_TELEMETRY_DISABLED: '1',
+      WISH_TEST_CHILD_READY: ready, WISH_TEST_CHILD_RELEASE: release, WISH_TEST_ROOT_IDLE: idle,
+      WISH_TEST_SUMMARY_ERROR: outcome === 'error' ? '1' : '0',
     }
     const launch = resolveExampleLaunch({
       srcBin: sourceBin, tsconfigPath: tsconfig, sourceImport: 'tsx/esm',
@@ -59,7 +59,7 @@ describe('external tasks with a nested fork', () => {
           description: 'nested SDK profile', initializeTimeoutMs: 30_000,
         }, options)
         run = await startSdkRun(request, {
-          profile, patches: [patch], dshHome: env.DSH_HOME, cwd: root, provider: 'mock', model: 'mock', env,
+          profile, patches: [patch], dshHome: env.WISH_HOME, cwd: root, provider: 'mock', model: 'mock', env,
           shutdownTimeoutMs: 1_000, disposeEofGraceMs: 6_000, disposeGraceMs: 3_000,
         })
       } else {

@@ -23,7 +23,7 @@ export async function credentialProbe(directory) {
   await writeFile(module, [
     "import { writeFileSync } from 'node:fs'",
     `const names = ${JSON.stringify(CREDENTIAL_PROBE_NAMES)}`,
-    "process.on('exit', () => writeFileSync(process.env.DSH_CREDENTIAL_PROBE, JSON.stringify(Object.fromEntries(names.map(name => [name, process.env[name] ?? null])))))",
+    "process.on('exit', () => writeFileSync(process.env.WISH_CREDENTIAL_PROBE, JSON.stringify(Object.fromEntries(names.map(name => [name, process.env[name] ?? null])))))",
     '',
   ].join('\n'))
   return { nodeOptions: `--import ${pathToFileURL(module).href}`, output }

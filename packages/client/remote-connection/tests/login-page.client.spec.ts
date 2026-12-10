@@ -89,7 +89,7 @@ it.each(['en-US', 'zh-CN'])('shows the anonymous Token form without Client boot 
   expect(fixture.input.required).toBe(true)
   expect(fixture.input.getAttribute('aria-describedby')).toBe('token-hint token-error')
   expect(fixture.submit.textContent).toBe(t.tokenSubmit)
-  expect(document.documentElement.innerHTML).not.toContain('__DSH_BOOT__')
+  expect(document.documentElement.innerHTML).not.toContain('__WISH_BOOT__')
   expect(document.documentElement.innerHTML).not.toContain('authPages')
   expect((document.getElementById('qr-notice') as HTMLElement).hidden).toBe(true)
   expect(document.getElementById('status')?.textContent).toBe('')
@@ -416,7 +416,7 @@ it.each(['en-US', 'zh-CN'])('keeps device pairing available without the Token pr
   const script = document.querySelector<HTMLScriptElement>('script[src]')!
   expect(script.getAttribute('src')).toBe('./pairing/client.js')
   expect(script.defer).toBe(true)
-  expect(document.documentElement.innerHTML).not.toContain('__DSH_BOOT__')
+  expect(document.documentElement.innerHTML).not.toContain('__WISH_BOOT__')
   expect(document.documentElement.innerHTML).not.toContain('authPages')
   expect(fixture.exchange).not.toHaveBeenCalled()
 })

@@ -1,4 +1,4 @@
-/** Wish Code artwork for the shipped Web and Desktop layouts. */
+/** Wish artwork for the shipped Web and Desktop layouts. */
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
@@ -17,7 +17,7 @@ export function apply(ctx: ClientContext): void {
     ctx.slots.register({ name: 'conversation.hero.brand.mark' }, OfficialBrandMark))
   ctx.slots.inject('sidebar.brand.mark', () =>
     ctx.slots.register({ name: 'sidebar.brand.mark' }, OfficialBrandMark))
-  if (process.env.DSH_CLIENT_BUILD_PROFILE === 'official') {
+  if (process.env.WISH_CLIENT_BUILD_PROFILE === 'official') {
     ctx.slots.inject('sidebar.brand.name', () =>
       ctx.slots.register({ name: 'sidebar.brand.name' }, OfficialBrandName))
   }

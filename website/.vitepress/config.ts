@@ -161,7 +161,7 @@ const sharedTheme: Pick<DefaultTheme.Config, 'search' | 'socialLinks' | 'editLin
     },
   },
   socialLinks: [
-    { icon: 'github', link: 'https://github.com/hermonai/wish-code' },
+    { icon: 'github', link: 'https://github.com/hermonai/wish' },
     { icon: { svg: readFileSync(resolve(import.meta.dirname, '../public/hermon-logo.svg'), 'utf8').trim() }, link: 'https://www.hermon.ai', ariaLabel: 'hermon.ai' },
   ],
   editLink: {
@@ -169,7 +169,7 @@ const sharedTheme: Pick<DefaultTheme.Config, 'search' | 'socialLinks' | 'editLin
       const data: unknown = frontmatter
       const editSource: unknown = typeof data === 'object' && data !== null ? Reflect.get(data, 'editSource') : undefined
       if (typeof editSource !== 'string') throw new Error('Projected documentation page has no editSource frontmatter.')
-      return `https://github.com/hermonai/wish-code/edit/master/${editSource}`
+      return `https://github.com/hermonai/wish/edit/master/${editSource}`
     },
     text: '在 GitHub 上编辑此页',
   },
@@ -180,7 +180,7 @@ const base = process.env.DOCS_BASE ?? '/'
 
 /** Site identity shared by the VitePress configuration and the llms.txt index. */
 const siteIdentity = {
-  title: 'Wish Code',
+  title: 'Wish',
   description: 'hermon.ai 的开源编程智能体',
 }
 
@@ -188,9 +188,7 @@ const siteIdentity = {
  * The Wish wordmark, inlined so its `currentColor` fills follow the active
  * theme. An `<img>` would freeze the mark at the colors the file declares.
  */
-const wordmark = readFileSync(resolve(import.meta.dirname, '../public/wordmark.svg'), 'utf8')
-  .trim()
-  .replace('<svg ', '<svg class="dsh-wordmark" ')
+const wordmark = '<img class="dsh-wordmark" src="/wish-icon.png" alt="" />'
 
 /**
  * Head-injected styles for the site identity and sidebar scrollbar.
@@ -206,7 +204,7 @@ const siteStyle = `
 :root { --vp-c-brand-1: #6d28d9; --vp-c-brand-2: #7c3aed; --vp-c-brand-3: #6d28d9; --vp-c-brand-soft: rgba(124, 58, 237, 0.14); }
 .dark { --vp-c-brand-1: #c4b5fd; --vp-c-brand-2: #a78bfa; --vp-c-brand-3: #6d28d9; --vp-c-brand-soft: rgba(167, 139, 250, 0.18); }
 .dsh-lockup { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
-.dsh-wordmark { display: block; height: 22px; width: auto; color: var(--vp-c-brand-1); }
+.dsh-wordmark { display: block; height: 32px; width: 32px; color: var(--vp-c-brand-1); }
 .dsh-lockup .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .dsh-tag {
   display: inline-flex;
@@ -266,7 +264,7 @@ const scrollbarScript = `
  * @returns Markup placed beside the navigation-bar home link.
  */
 function siteTitle(previewTag: string): string {
-  return `<span class="dsh-lockup">${wordmark}<span><span class="visually-hidden">Wish </span>Code</span><span class="dsh-tag">${previewTag}</span></span>`
+  return `<span class="dsh-lockup">${wordmark}<span>Wish</span><span class="dsh-tag">${previewTag}</span></span>`
 }
 
 export default withMermaid({
@@ -335,7 +333,7 @@ export default withMermaid({
             const data: unknown = frontmatter
             const editSource: unknown = typeof data === 'object' && data !== null ? Reflect.get(data, 'editSource') : undefined
             if (typeof editSource !== 'string') throw new Error('Projected documentation page has no editSource frontmatter.')
-            return `https://github.com/hermonai/wish-code/edit/master/${editSource}`
+            return `https://github.com/hermonai/wish/edit/master/${editSource}`
           },
           text: 'Edit this page on GitHub',
         },

@@ -7,9 +7,9 @@ import { dirname, isAbsolute, join } from 'node:path'
  * @returns Absolute directory outside the disposable checkout.
  */
 export function desktopReleasesRoot(env: NodeJS.ProcessEnv): string {
-  const configured = env.DSH_PACKAGING_CONFIG_DIR
-  if (!configured) throw new Error('desktop retention: DSH_PACKAGING_CONFIG_DIR is required')
-  const root = env.DSH_DESKTOP_RELEASES_DIR || join(dirname(configured), 'releases')
+  const configured = env.WISH_PACKAGING_CONFIG_DIR
+  if (!configured) throw new Error('desktop retention: WISH_PACKAGING_CONFIG_DIR is required')
+  const root = env.WISH_DESKTOP_RELEASES_DIR || join(dirname(configured), 'releases')
   if (!isAbsolute(configured) || !isAbsolute(root)) throw new Error('desktop retention: machine directories must be absolute')
   return root
 }

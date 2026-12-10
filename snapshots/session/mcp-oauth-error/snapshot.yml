@@ -4,7 +4,7 @@ profile: headless
 composition: mcp-oauth-error
 recording: authored
 environment:
-  DSH_MCP_OAUTH_TOKEN: snapshot-mcp-oauth-secret-do-not-log
+  WISH_MCP_OAUTH_TOKEN: snapshot-mcp-oauth-secret-do-not-log
 header:
   class: mcp-oauth-error
   pin: true

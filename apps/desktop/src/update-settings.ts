@@ -22,7 +22,7 @@ export class DesktopUpdateSettings {
   readonly path: string
 
   /**
-   * @param userData - Electron userData, independent of Host and DSH_HOME.
+   * @param userData - Electron userData, independent of Host and WISH_HOME.
    * @param defaultChannel - Public channel used when the settings contain no selection.
    */
   constructor(userData: string, private readonly defaultChannel: 'stable' | 'develop' = 'stable') {

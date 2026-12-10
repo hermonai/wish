@@ -107,7 +107,7 @@ function mountFrame(windowWidth = frameWidth, content?: AppFrameProps['renderSlo
       useWorkspaces={sel => sel(workspaceState)}
       {...allowAllAccess}
       {...responsiveHooks()} {...themeHooks()}
-      t={key => key === 'brand.localBuild' ? 'Wish Code' : key}
+      t={key => key === 'brand.localBuild' ? 'Wish' : key}
     />
   )
   const utils = render(element())
@@ -157,7 +157,7 @@ beforeEach(() => {
   observers = []
   animationFrames = new Map()
   nextFrame = 1
-  vi.stubEnv('DSH_CLIENT_TITLE', undefined)
+  vi.stubEnv('WISH_CLIENT_TITLE', undefined)
   vi.stubGlobal('ResizeObserver', ResizeObserverStub)
   foldedLandscape = createSnapshotStore(false)
   sidebarOccupied = createSnapshotStore(true)
@@ -211,11 +211,11 @@ describe('AppFrame', () => {
 
   it('localizes the product title without a configured build title', () => {
     mountFrame()
-    expect(document.title).toBe('Wish Code')
+    expect(document.title).toBe('Wish')
   })
 
   it('follows the selected durable Session title', () => {
-    vi.stubEnv('DSH_CLIENT_TITLE', 'Product')
+    vi.stubEnv('WISH_CLIENT_TITLE', 'Product')
     selectedSessionTitle = 'First'
     const { rerenderFrame } = mountFrame()
     expect(document.title).toBe('First — Product')
@@ -312,7 +312,7 @@ describe('AppFrame', () => {
       expect(instance.getSnapshot().layoutInfo).toBe(layoutInfo)
       expect(tracks(frame)).toEqual([280, 0])
       expect(selectedSession).toBe(sessionId)
-      expect(document.title).toBe(panelId === null ? 'Session title — Wish Code' : 'Wish Code')
+      expect(document.title).toBe(panelId === null ? 'Session title — Wish' : 'Wish')
     }
   })
 })

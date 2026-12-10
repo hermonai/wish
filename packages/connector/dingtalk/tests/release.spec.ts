@@ -120,7 +120,7 @@ beforeEach(async () => {
   routes = {}
   home = await mkdtemp(join(tmpdir(), 'dsh-dingtalk-home-'))
   binDir = await createBinDir()
-  vi.stubEnv('DSH_HOME', home)
+  vi.stubEnv('WISH_HOME', home)
 })
 
 afterEach(async () => {
@@ -445,7 +445,7 @@ describe('installing the pinned skills', () => {
 })
 
 describe("a profile's own cache directory", () => {
-  /** The Harness home of the profile, which differs from `$DSH_HOME` here. */
+  /** The Harness home of the profile, which differs from `$WISH_HOME` here. */
   const harness = () => join(home, 'harness')
   const owned = () => join(harness(), 'cache', 'dingtalk', 'web')
   const profile = () => ({ home: harness(), name: 'web' })

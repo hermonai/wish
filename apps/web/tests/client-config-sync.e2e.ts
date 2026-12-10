@@ -70,7 +70,7 @@ it('renders volatile Config without secrets or ordinary fields and updates it in
   page.on('framenavigated', () => { navigations++ })
   await expect.poll(async () => (await dataset()).applies, { timeout: 20_000 }).toBe('1')
   const bootRow = await page.evaluate((id) => {
-    const boot = Reflect.get(window, '__DSH_BOOT__') as { entries: { id: string; config?: unknown }[] }
+    const boot = Reflect.get(window, '__WISH_BOOT__') as { entries: { id: string; config?: unknown }[] }
     return boot.entries.find(row => row.id === id)
   }, PACKAGE)
   expect(bootRow?.config).toEqual({ greeting: 'hello-r0', account: { label: 'primary' } })

@@ -106,7 +106,7 @@ napi_value create(napi_env env, napi_callback_info info) {
   napi_value arg; size_t count = 1;
   napi_get_cb_info(env, info, &count, &arg, nullptr, nullptr);
   auto fake = new FakeSink;
-  fake->sink = {DSH_SHARED_TEXTURE_SINK_MAGIC, DSH_SHARED_TEXTURE_SINK_VERSION, fake, retain, release, present};
+  fake->sink = {WISH_SHARED_TEXTURE_SINK_MAGIC, WISH_SHARED_TEXTURE_SINK_VERSION, fake, retain, release, present};
   if (count == 1) {
     napi_valuetype type; napi_typeof(env, arg, &type);
     if (type == napi_object) {

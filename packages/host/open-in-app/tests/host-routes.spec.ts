@@ -20,7 +20,7 @@ import Include from '@deepseek-ai/cordis-plugin-include'
 import WebServer, { type WebRoute } from '@deepseek-ai/dsh-host-webserver'
 import type { NativeCommandRunner } from '@deepseek-ai/dsh-native-command'
 import {
-  createLaunchEnvironmentSnapshot, DSH_LAUNCH_ENVIRONMENT_KEY, type LaunchEnvironmentLayerInput,
+  createLaunchEnvironmentSnapshot, WISH_LAUNCH_ENVIRONMENT_KEY, type LaunchEnvironmentLayerInput,
 } from '@deepseek-ai/dsh-launch-environment'
 import * as OpenInApp from '../src/index.ts'
 import { internals } from '../src/internals.ts'
@@ -71,7 +71,7 @@ async function boot(layers: readonly LaunchEnvironmentLayerInput[] = [], access:
   ].join('\n'))
 
   context = new Context()
-  context.provide(DSH_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot(layers))
+  context.provide(WISH_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot(layers))
   context.baseUrl = pathToFileURL(root).href + '/'
   type Peer = NonNullable<Parameters<WebRoute['handler']>[2]>
   const abort = new AbortController()

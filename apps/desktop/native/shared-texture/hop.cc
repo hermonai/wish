@@ -11,10 +11,10 @@
  * endpoint, the pipe broke, the ingress port became a dead name, or Main dropped the connection because a reply could
  * not be delivered), whether the reader observes it or a send runs into it, the connection is disconnected: every
  * unsettled request settles as invalidated (after a failed delivery when it had none), JavaScript then receives
- * exactly one `disconnected` event, and every later `present` returns DSH_SHARED_TEXTURE_PRESENT_DISCONNECTED. A
+ * exactly one `disconnected` event, and every later `present` returns WISH_SHARED_TEXTURE_PRESENT_DISCONNECTED. A
  * JavaScript `close` has the same effect without the event. A request whose send succeeded is settled this way even
- * when the connection ended during that send, and its `present` still returns DSH_SHARED_TEXTURE_PRESENT_OK. Any other
- * refusal (the 128-request limit, invalid frame fields, a send timeout) returns DSH_SHARED_TEXTURE_PRESENT_REJECTED and
+ * when the connection ended during that send, and its `present` still returns WISH_SHARED_TEXTURE_PRESENT_OK. Any other
+ * refusal (the 128-request limit, invalid frame fields, a send timeout) returns WISH_SHARED_TEXTURE_PRESENT_REJECTED and
  * leaves the connection usable.
  */
 #include <node_api.h>
@@ -92,8 +92,8 @@ struct Completion {
 class Connection {
  public:
   explicit Connection(std::unique_ptr<hop::Transport> transport) : transport_(std::move(transport)) {
-    sink.magic = DSH_SHARED_TEXTURE_SINK_MAGIC;
-    sink.version = DSH_SHARED_TEXTURE_SINK_VERSION;
+    sink.magic = WISH_SHARED_TEXTURE_SINK_MAGIC;
+    sink.version = WISH_SHARED_TEXTURE_SINK_VERSION;
     sink.ctx = this;
     sink.retain = [](void* ctx) { static_cast<Connection*>(ctx)->retain(); };
     sink.release = [](void* ctx) { static_cast<Connection*>(ctx)->release(); };
@@ -113,18 +113,18 @@ class Connection {
 
   /**
    * Admit, send, and track one request.
-   * @returns DSH_SHARED_TEXTURE_PRESENT_OK when the request reached Main. Otherwise the request did not leave the Host,
-   *   no completion follows, and `error` holds the reason: DSH_SHARED_TEXTURE_PRESENT_DISCONNECTED when the connection
-   *   was closed or lost, DSH_SHARED_TEXTURE_PRESENT_REJECTED when only this request was refused.
+   * @returns WISH_SHARED_TEXTURE_PRESENT_OK when the request reached Main. Otherwise the request did not leave the Host,
+   *   no completion follows, and `error` holds the reason: WISH_SHARED_TEXTURE_PRESENT_DISCONNECTED when the connection
+   *   was closed or lost, WISH_SHARED_TEXTURE_PRESENT_REJECTED when only this request was refused.
    */
   int present(const Frame& frame, const dsh_shared_texture_callbacks_v2& callbacks, std::string& error) {
-    if (!valid_frame(frame)) { error = kInvalidFrame; return DSH_SHARED_TEXTURE_PRESENT_REJECTED; }
+    if (!valid_frame(frame)) { error = kInvalidFrame; return WISH_SHARED_TEXTURE_PRESENT_REJECTED; }
     hop::Transport* transport = nullptr;
     uint64_t request_id = 0;
     {
       std::lock_guard<std::mutex> lock(mutex_);
-      if (!open_ || stop_requested_ || broken_) { error = kNotOpen; return DSH_SHARED_TEXTURE_PRESENT_DISCONNECTED; }
-      if (pending_.size() >= kMaxPending) { error = kLimit; return DSH_SHARED_TEXTURE_PRESENT_REJECTED; }
+      if (!open_ || stop_requested_ || broken_) { error = kNotOpen; return WISH_SHARED_TEXTURE_PRESENT_DISCONNECTED; }
+      if (pending_.size() >= kMaxPending) { error = kLimit; return WISH_SHARED_TEXTURE_PRESENT_REJECTED; }
       request_id = next_request_id.fetch_add(1);
       Pending entry;
       entry.callbacks = callbacks;
@@ -153,21 +153,21 @@ class Connection {
     }
     const auto found = pending_.find(request_id);
     // A request a reply already answered reached Main even when its send reported failure.
-    if (found == pending_.end() || found->second.sent) return DSH_SHARED_TEXTURE_PRESENT_OK;
+    if (found == pending_.end() || found->second.sent) return WISH_SHARED_TEXTURE_PRESENT_OK;
     if (!sent) {
       pending_.erase(found);
-      if (outcome == hop::Sent::Broken) return DSH_SHARED_TEXTURE_PRESENT_DISCONNECTED;
+      if (outcome == hop::Sent::Broken) return WISH_SHARED_TEXTURE_PRESENT_DISCONNECTED;
       // A failed send refuses only this request unless the connection ended meanwhile.
       if (!open_ || stop_requested_ || broken_) {
         error = kNotOpen;
-        return DSH_SHARED_TEXTURE_PRESENT_DISCONNECTED;
+        return WISH_SHARED_TEXTURE_PRESENT_DISCONNECTED;
       }
-      return DSH_SHARED_TEXTURE_PRESENT_REJECTED;
+      return WISH_SHARED_TEXTURE_PRESENT_REJECTED;
     }
     // Sent requests stay tracked even when the connection closed meanwhile: the reader settles them after this send.
     found->second.sent = true;
     if (open_ && found->second.deadline < wait_until_ && transport_) transport_->wake();
-    return DSH_SHARED_TEXTURE_PRESENT_OK;
+    return WISH_SHARED_TEXTURE_PRESENT_OK;
   }
 
   /** Start the reader thread; it owns one reference and the single thread slot of `events`. */
@@ -201,7 +201,7 @@ class Connection {
                                char* err_buf, size_t err_cap) {
     std::string error;
     Frame frame;
-    int result = DSH_SHARED_TEXTURE_PRESENT_REJECTED;
+    int result = WISH_SHARED_TEXTURE_PRESENT_REJECTED;
     if (!input || !callbacks || !callbacks->on_delivered || !callbacks->on_settled || (!input->metadata_json && input->metadata_len)
         || input->metadata_len > dstx::kMaxMetadataBytes) {
       error = kInvalidFrame;
@@ -213,7 +213,7 @@ class Connection {
       frame.pixel_format = input->pixel_format;
       if (input->metadata_len) frame.metadata = std::string_view(input->metadata_json, input->metadata_len);
       result = static_cast<Connection*>(ctx)->present(frame, *callbacks, error);
-      if (result == DSH_SHARED_TEXTURE_PRESENT_OK) return result;
+      if (result == WISH_SHARED_TEXTURE_PRESENT_OK) return result;
     }
     if (err_buf && err_cap) std::snprintf(err_buf, err_cap, "%s", error.c_str());
     return result;

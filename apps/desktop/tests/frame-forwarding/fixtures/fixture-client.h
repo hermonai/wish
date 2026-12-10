@@ -2,7 +2,7 @@
 #include "transport.h"
 typedef struct dsh_frame_forwarding_client dsh_frame_forwarding_client;
 typedef struct dsh_frame_forwarding_surface dsh_frame_forwarding_surface;
-typedef struct dsh_frame_forwarding_event { int kind; char text[DSH_FRAME_FORWARDING_TEXT_CAPACITY]; } dsh_frame_forwarding_event;
+typedef struct dsh_frame_forwarding_event { int kind; char text[WISH_FRAME_FORWARDING_TEXT_CAPACITY]; } dsh_frame_forwarding_event;
 dsh_frame_forwarding_client* dsh_frame_forwarding_connect(const char* tx, char* error, size_t error_size);
 typedef struct dsh_frame_forwarding_connect_options {
   void* device;

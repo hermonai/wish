@@ -233,7 +233,7 @@ describe('the shipped dsh-doc skill', () => {
       const command = /```sh\n\s*(.+)\n\s*```/u.exec(readFileSync(join(skill, 'references', file), 'utf8'))?.[1]
       expect(command, file).toBeDefined()
       return execFileSync('bash', ['-c', command ?? ''], {
-        cwd, encoding: 'utf8', env: { ...process.env, DSH_PROFILE: 'web', DSH_INSTALL_DIR: install, DSH_NODE_EXECUTABLE: process.execPath },
+        cwd, encoding: 'utf8', env: { ...process.env, WISH_PROFILE: 'web', WISH_INSTALL_DIR: install, WISH_NODE_EXECUTABLE: process.execPath },
       })
     }
     const located = run('locate-docs.md').trim()
@@ -253,7 +253,7 @@ describe('the shipped dsh-doc skill', () => {
     const command = /```powershell\n([\s\S]+?)\n```/u.exec(readFileSync(join(skill, 'references', 'locate-docs.md'), 'utf8'))?.[1]
     expect(command).toBeDefined()
     const run = (script: string) => spawnSync('pwsh', ['-NoProfile', '-NonInteractive', '-Command', script], {
-      encoding: 'utf8', env: { ...process.env, DSH_INSTALL_DIR: install, DSH_NODE_EXECUTABLE: process.execPath },
+      encoding: 'utf8', env: { ...process.env, WISH_INSTALL_DIR: install, WISH_NODE_EXECUTABLE: process.execPath },
     })
     const found = run(command ?? '')
     expect(found.status, found.stderr).toBe(0)

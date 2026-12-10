@@ -5,8 +5,8 @@
  * history the model receives: the newest-leaf branch, reasoning, the
  * `web_search` / `web_fetch` pair, and an excluded reply; a content-filtered
  * round is left out entirely.
- * Record: DSH_SNAPSHOT=record writes the current Session generation; a keyless
- * DSH_SNAPSHOT=refresh then writes the system-prompt and tool-schema pins.
+ * Record: WISH_SNAPSHOT=record writes the current Session generation; a keyless
+ * WISH_SNAPSHOT=refresh then writes the system-prompt and tool-schema pins.
  */
 import { readFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'

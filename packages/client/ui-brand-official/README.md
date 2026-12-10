@@ -1,5 +1,5 @@
 ---
-description: "Wish Code sidebar and conversation artwork."
+description: "Wish sidebar and conversation artwork."
 kind: "package-reference"
 ---
 
@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Web and Desktop use the Wish Code pixel W in the sidebar and above the composer on an empty conversation.
+Web and Desktop use the Wish pixel W in the sidebar and above the composer on an empty conversation.
 
 ## Table of Contents
 
@@ -30,7 +30,7 @@ Both shipped profiles load this plugin. Local builds retain the sidebar version 
 <a id="understand-the-implementation"></a>
 ## Understand the implementation
 
-The browser plugin fills `sidebar.brand.mark` and `conversation.hero.brand.mark` through the slot registry. It also fills `sidebar.brand.name` when `DSH_CLIENT_BUILD_PROFILE=official`. Registrations follow the declarations through load, unload and hot reload.
+The browser plugin fills `sidebar.brand.mark` and `conversation.hero.brand.mark` through the slot registry. It also fills `sidebar.brand.name` when `WISH_CLIENT_BUILD_PROFILE=official`. Registrations follow the declarations through load, unload and hot reload.
 
 <a id="further-exploration"></a>
 ## Further Exploration
@@ -50,7 +50,7 @@ None; this package neither assembles nor sends a provider request.
 
 <a id="known-limitations-and-deferred-work"></a>
 
-- The browser tab title is owned by `DSH_CLIENT_TITLE` and the shell locale.
+- The browser tab title is owned by `WISH_CLIENT_TITLE` and the shell locale.
 
 <a id="dev-note"></a>
 ### Dev Note

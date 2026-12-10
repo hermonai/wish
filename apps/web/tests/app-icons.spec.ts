@@ -21,7 +21,7 @@ describe('web install icons', () => {
     expect(roundedDocument(source)).toBe(source)
     expect(tileDocument(source)).not.toContain('rx="230"')
     expect(maskableDocument(source)).toContain(`scale(${MASKABLE_ARTWORK_SCALE})`)
-    expect(() => tileDocument('<svg/>')).toThrow(/rounded Wish Code tile/)
+    expect(() => tileDocument('<svg/>')).toThrow(/rounded Wish tile/)
     expect(() => maskableDocument(source.replace('<g transform=', '<g data-transform='))).toThrow(/artwork/)
   })
 

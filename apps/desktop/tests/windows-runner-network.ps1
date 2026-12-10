@@ -46,7 +46,7 @@ server.listen(0, '127.0.0.1', () => fs.writeFileSync(path.join(root, 'port'), St
     @'
 const fs = require('node:fs');
 const path = require('node:path');
-if (process.env.DSH_NETWORK_PROBE_URL) {
+if (process.env.WISH_NETWORK_PROBE_URL) {
   process.once('beforeExit', () => fs.appendFileSync(path.join(__dirname, 'drained'), 'drained\n'));
 }
 '@ | Set-Content -LiteralPath $lifecycle

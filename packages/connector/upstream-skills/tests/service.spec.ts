@@ -74,7 +74,7 @@ beforeEach(async () => {
   host.routes = {}
   host.requests.length = 0
   home = await mkdtemp(join(tmpdir(), 'dsh-upstream-skills-home-'))
-  vi.stubEnv('DSH_HOME', home)
+  vi.stubEnv('WISH_HOME', home)
   release = () => {}
 })
 
@@ -386,7 +386,7 @@ describe('register', () => {
 })
 
 describe('register in a profile', () => {
-  /** The Harness home of the profile, which differs from `$DSH_HOME` here. */
+  /** The Harness home of the profile, which differs from `$WISH_HOME` here. */
   const harness = () => join(home, 'harness')
   /** The directory of the `web` profile for the plugin. */
   const pins = () => join(harness(), 'cache', 'vendor', 'web')

@@ -1,6 +1,6 @@
 {
-  "name": "Wish Code",
-  "short_name": "Wish Code",
+  "name": "Wish",
+  "short_name": "Wish",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -24,12 +24,12 @@ export const ACP_APP_STARTUP_SERVICE = 'acpAppStartup'
  */
 function acpCommand(): Command {
   return new Command()
-    .name('wish-code --profile acp')
+    .name('wish --profile acp')
     .description('Serve automation clients over Agent Client Protocol stdio.')
     .helpOption('-h, --help', 'show this help')
     .addHelpText('after', `
 Example:
-  wish-code --profile acp     serve ACP until the client disconnects
+  wish --profile acp     serve ACP until the client disconnects
 `)
 }
 

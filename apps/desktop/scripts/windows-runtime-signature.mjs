@@ -15,8 +15,8 @@ import { packagingStep } from './packaging-step.mjs'
  */
 export async function inspectWindowsRuntimeSignature(path) {
   const { stdout, stderr } = await promisify(execFile)('pwsh', ['-NoProfile', '-NonInteractive', '-Command',
-    '$ErrorActionPreference="Stop"; [Console]::OutputEncoding=[System.Text.UTF8Encoding]::new(); Import-Module "$PSHOME/Modules/Microsoft.PowerShell.Security/Microsoft.PowerShell.Security.psd1" -ErrorAction Stop; Import-Module "$PSHOME/Modules/Microsoft.PowerShell.Utility/Microsoft.PowerShell.Utility.psd1" -ErrorAction Stop; $s=Get-AuthenticodeSignature -LiteralPath $env:DSH_RUNTIME_VERIFY_FILE; [pscustomobject]@{status=[string]$s.Status;timestamped=($null -ne $s.TimeStamperCertificate);thumbprint=$s.SignerCertificate.Thumbprint}|ConvertTo-Json -Compress'], {
-    env: { ...scrubWindowsSigningEnvironment(process.env), DSH_RUNTIME_VERIFY_FILE: path },
+    '$ErrorActionPreference="Stop"; [Console]::OutputEncoding=[System.Text.UTF8Encoding]::new(); Import-Module "$PSHOME/Modules/Microsoft.PowerShell.Security/Microsoft.PowerShell.Security.psd1" -ErrorAction Stop; Import-Module "$PSHOME/Modules/Microsoft.PowerShell.Utility/Microsoft.PowerShell.Utility.psd1" -ErrorAction Stop; $s=Get-AuthenticodeSignature -LiteralPath $env:WISH_RUNTIME_VERIFY_FILE; [pscustomobject]@{status=[string]$s.Status;timestamped=($null -ne $s.TimeStamperCertificate);thumbprint=$s.SignerCertificate.Thumbprint}|ConvertTo-Json -Compress'], {
+    env: { ...scrubWindowsSigningEnvironment(process.env), WISH_RUNTIME_VERIFY_FILE: path },
     encoding: 'utf8', windowsHide: true, timeout: 60_000, maxBuffer: 64 * 1024,
   })
   const value = JSON.parse(stdout)
@@ -55,7 +55,7 @@ export async function preserveWindowsRuntimeSignature(path, options) {
  * @returns {Promise<string[]>} Sorted real PE files; eight bounded readers reject links or malformed executables and drain open handles before failure.
  */
 export async function windowsRuntimeCode(root) {
-  return packagingStep(process.env.DSH_DESKTOP_PACKAGING_RUN_DIR, 'windows:enumerate-code', async () => {
+  return packagingStep(process.env.WISH_DESKTOP_PACKAGING_RUN_DIR, 'windows:enumerate-code', async () => {
     const candidates = []
     async function collect(directory) {
       const rootStat = await lstat(directory)
@@ -109,7 +109,7 @@ async function inspectPortableExecutables(candidates) {
 
 /** Drain each public-key verification batch before signing or reporting a failure. */
 async function inspectWindowsCode(files, inspect) {
-  return packagingStep(process.env.DSH_DESKTOP_PACKAGING_RUN_DIR, 'windows:inspect-signatures',
+  return packagingStep(process.env.WISH_DESKTOP_PACKAGING_RUN_DIR, 'windows:inspect-signatures',
     () => inspectWindowsCodeBatch(files, inspect))
 }
 

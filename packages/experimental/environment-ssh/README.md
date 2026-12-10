@@ -45,7 +45,7 @@ Install `ssh` and `ssh-keygen` locally. The destination needs an SSH server, a P
 | `node` | `node` | Node executable on the destination |
 | `configFile` | OpenSSH search | Configuration passed with `-F` to every SSH operation |
 | `hostKeys` | `[]` | Verified `SHA256:` fingerprints accepted for unknown hosts |
-| `knownHostsFile` | `$DSH_HOME/state/environment-ssh/known_hosts` | File receiving explicitly trusted keys |
+| `knownHostsFile` | `$WISH_HOME/state/environment-ssh/known_hosts` | File receiving explicitly trusted keys |
 | `ssh`, `sshKeygen` | `ssh`, `ssh-keygen` | Executable argv prefixes without options |
 | `killGraceMs` | 2000 | Grace before forcibly terminating SSH processes |
 | `maxOutputBytes` | 64 KiB | Retained helper output and SSH stderr |

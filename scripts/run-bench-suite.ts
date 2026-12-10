@@ -41,11 +41,11 @@ const PHASE_ATTEMPTS = 2
  * @throws If the phase fails on both attempts.
  */
 export function runBenchPhase(root: string, phase: BenchPhase, reportPhase: BenchReportPhase = phase): void {
-  process.env.DSH_BENCH_REPORT_PHASE = reportPhase
+  process.env.WISH_BENCH_REPORT_PHASE = reportPhase
   try {
     runPhaseWithRetries(phase, () => { runPhaseOnce(root, phase) })
   } finally {
-    delete process.env.DSH_BENCH_REPORT_PHASE
+    delete process.env.WISH_BENCH_REPORT_PHASE
   }
 }
 

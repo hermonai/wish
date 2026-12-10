@@ -1,7 +1,7 @@
 import { defineConfig } from 'tsdown'
 
 /** Build the provider and its path-loaded SQLite compactor separately. */
-export default defineConfig(({ env }) => env?.DSH_BUILD_FACE === 'client' ? [] : [
+export default defineConfig(({ env }) => env?.WISH_BUILD_FACE === 'client' ? [] : [
   {
     entry: ['lib/types/index.js'],
     outDir: 'lib',

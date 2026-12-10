@@ -13,7 +13,7 @@
  * `maxGeneration` releases the delivery silently; otherwise the frame is presented with the producer fields plus `rx`,
  * `connectionId`, `frameId`, `width`, and `height` as metadata. When `present` returns nonzero, the bridge releases the
  * delivery and emits `presentation-error` with source `presentation`. When it returns
- * `DSH_SHARED_TEXTURE_PRESENT_REJECTED`, Desktop refused only that frame (its presentation limit, invalid frame fields,
+ * `WISH_SHARED_TEXTURE_PRESENT_REJECTED`, Desktop refused only that frame (its presentation limit, invalid frame fields,
  * a send timeout), so the sink stays attached and presents later frames; any other nonzero result means the sink lost
  * its connection, and the bridge detaches that sink when it is still attached, so later frames reach JavaScript until
  * it attaches a sink again. A failed delivery emits `presentation-error`; a released
@@ -38,8 +38,8 @@
  * connection thread, so destroying the receiver there joins no thread. Callbacks run code of this addon, which Node
  * keeps loaded for the life of the process.
  */
-#ifndef DSH_FRAME_FORWARDING_DESKTOP_BRIDGE_H
-#define DSH_FRAME_FORWARDING_DESKTOP_BRIDGE_H
+#ifndef WISH_FRAME_FORWARDING_DESKTOP_BRIDGE_H
+#define WISH_FRAME_FORWARDING_DESKTOP_BRIDGE_H
 
 #include <node_api.h>
 #include <cstddef>
@@ -49,12 +49,12 @@
 #include <string>
 
 extern "C" {
-#define DSH_SHARED_TEXTURE_SINK_MAGIC 0x44535453u
-#define DSH_SHARED_TEXTURE_SINK_VERSION 2u
+#define WISH_SHARED_TEXTURE_SINK_MAGIC 0x44535453u
+#define WISH_SHARED_TEXTURE_SINK_VERSION 2u
 /** `present` results: the request left the Host; Desktop refused only this frame; the sink lost its connection. */
-#define DSH_SHARED_TEXTURE_PRESENT_OK 0
-#define DSH_SHARED_TEXTURE_PRESENT_REJECTED 1
-#define DSH_SHARED_TEXTURE_PRESENT_DISCONNECTED 2
+#define WISH_SHARED_TEXTURE_PRESENT_OK 0
+#define WISH_SHARED_TEXTURE_PRESENT_REJECTED 1
+#define WISH_SHARED_TEXTURE_PRESENT_DISCONNECTED 2
 typedef struct dsh_shared_texture_callbacks_v2 {
   void* user_data;
   void (*on_delivered)(void* user_data, const char* error);
@@ -276,12 +276,12 @@ template <class Receiver, class Event> bool take_frame(Receiver& receiver, Bridg
   const dsh_shared_texture_callbacks_v2 callbacks{request, on_delivered<Receiver, Event>, on_settled<Receiver, Event>};
   char reason[512] = {};
   const int status = attached.sink->present(attached.sink->ctx, &texture, &callbacks, reason, sizeof(reason));
-  if (status == DSH_SHARED_TEXTURE_PRESENT_OK) return true;
+  if (status == WISH_SHARED_TEXTURE_PRESENT_OK) return true;
   delete request;
   receiver.release(delivery);
   // A rejected frame leaves the sink usable. Any other failure means it lost its connection: the sink is detached, and
   // this frame's share of it dropped, before the error is reported.
-  if (status != DSH_SHARED_TEXTURE_PRESENT_REJECTED) {
+  if (status != WISH_SHARED_TEXTURE_PRESENT_REJECTED) {
     bridge.detach(attached.sink);
     lease.attached.reset();
   }
@@ -293,4 +293,4 @@ template <class Receiver, class Event> bool take_frame(Receiver& receiver, Bridg
 }  // namespace desktop_bridge
 }  // namespace dsh_frame_forwarding
 
-#endif  // DSH_FRAME_FORWARDING_DESKTOP_BRIDGE_H
+#endif  // WISH_FRAME_FORWARDING_DESKTOP_BRIDGE_H

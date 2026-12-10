@@ -154,7 +154,7 @@ it('publishes values for an entry created after startup that has not activated y
 const bootConfigOf = (ctx: Context, id: string) => (principal: { kind: string }): unknown => {
   const table: { kind: string; name?: string; value?: unknown }[] = []
   ctx.emit('webserver/index-inject', table as never, { principal } as never)
-  const graph = table.find(row => row.name === '__DSH_BOOT__')!.value as { entries: { id: string; config?: unknown }[] }
+  const graph = table.find(row => row.name === '__WISH_BOOT__')!.value as { entries: { id: string; config?: unknown }[] }
   return graph.entries.find(row => row.id === id)!.config
 }
 

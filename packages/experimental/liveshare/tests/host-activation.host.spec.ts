@@ -40,7 +40,7 @@ const config: Config = {}
  */
 function privateOwnerStateDir(): string {
   const home = mkdtempSync(join(tmpdir(), 'liveshare-activation-'))
-  vi.stubEnv('DSH_HOME', home)
+  vi.stubEnv('WISH_HOME', home)
   vi.stubEnv('LIVESHARE_OWNER_STATE_FILE', '')
   vi.stubEnv('LIVESHARE_OWNER_CREDENTIAL_FILE', '')
   onTestFinished(() => {

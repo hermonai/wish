@@ -5,7 +5,7 @@ import { isAbsolute } from 'node:path'
 import type { FrameConnectionId } from '../types.ts'
 
 /**
- * Wire protocol version the receiver accepts; it equals `DSH_FRAME_FORWARDING_PROTOCOL_VERSION`
+ * Wire protocol version the receiver accepts; it equals `WISH_FRAME_FORWARDING_PROTOCOL_VERSION`
  * in the receiver transport header, which the build records beside the addon. Protocol 2 sends each packet as
  * a fixed header followed by only the bytes of its text; protocol 1 sent every packet at its full fixed size.
  */

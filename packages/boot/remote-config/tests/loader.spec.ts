@@ -89,7 +89,7 @@ it.each([
 it.each([false, true])('delivers home identity at the fixed endpoint with account provider: %s', async (withAccount) => {
   const root = await mkdtemp(join(tmpdir(), 'dsh-remote-config-'))
   roots.push(root)
-  vi.stubEnv('DSH_HOME', root)
+  vi.stubEnv('WISH_HOME', root)
   const fetcher = vi.fn(async (_url: string, _init: RequestInit) => new Response('schema_version: 1\nrevision: identity\nfeatures: {}'))
   vi.stubGlobal('fetch', fetcher)
   try {

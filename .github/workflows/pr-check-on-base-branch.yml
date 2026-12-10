@@ -8,7 +8,7 @@ concurrency:
   group: pr-check-on-base-branch-${{ github.ref_name }}
 env:
   # Experimental TypeScript compiler switch (docs/development.md#typescript-project-layout).
-  DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
+  WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
 jobs:
   recheck:
     name: Recheck
@@ -30,4 +30,4 @@ jobs:
         with:
           check: recheck
           base-branch: ${{ github.ref_name }}
-          recheck-label-token: ${{ secrets.DSH_RECHECK_LABEL_TOKEN }}
+          recheck-label-token: ${{ secrets.WISH_RECHECK_LABEL_TOKEN }}

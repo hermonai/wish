@@ -2,6 +2,6 @@
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write CONTRIBUTING.md
-/contributing-to-wish-code:
-  en: 49a4cbc9bde2c800
-  zh: d5bb5d57a606afa6
+/contributing-to-wish:
+  en: 3b84ed57b046dba7
+  zh: 98ff6f0811c26592

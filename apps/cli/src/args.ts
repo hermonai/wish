@@ -99,14 +99,14 @@ function rejectElectronProfile(program: Command, profile: string): void {
 /** The launcher's own help text; each app prints its own. */
 const HELP_EXAMPLES = `
 Examples:
-  wish-code web                                   boot the web profile (same as: wish-code --profile web)
-  wish-code rescue --from-default-profile web
+  wish web                                   boot the web profile (same as: wish --profile web)
+  wish rescue --from-default-profile web
                                             recreate rescue from the shipped web template, then boot it
-  wish-code headless "run the tests"              answer one task, print the result, and exit
-  wish-code tui --patch ./extra.yml               boot a custom profile with one extra overlay
-  wish-code tui --resume <session>                arguments after the launcher flags reach the app
-  wish-code web --help                            the web app's own flags and help
-  wish-code plugin --profile tui add <package>    install a plugin into the tui profile
+  wish headless "run the tests"              answer one task, print the result, and exit
+  wish tui --patch ./extra.yml               boot a custom profile with one extra overlay
+  wish tui --resume <session>                arguments after the launcher flags reach the app
+  wish web --help                            the web app's own flags and help
+  wish plugin --profile tui add <package>    install a plugin into the tui profile
 `
 
 /**
@@ -160,22 +160,22 @@ export function parseDshArgs(argv: readonly string[], version: string, manageDes
   // inferred type would be circular through its own chain.
   const program: Command = new Command()
   program
-    .name('wish-code')
+    .name('wish')
     .version(version, '-V, --version', 'output the version number')
-    .usage('[--profile] <name> [options] [app-args...]\n       wish-code plugin --profile <name> <pnpm-args...>')
-    .description('Wish Code by hermon.ai. Launch a coding profile with your plugins and settings.')
+    .usage('[--profile] <name> [options] [app-args...]\n       wish plugin --profile <name> <pnpm-args...>')
+    .description('Wish by hermon.ai. Launch a coding profile with your plugins and settings.')
     .addHelpText('after', HELP_EXAMPLES)
     .exitOverride()
     // The launcher's flags come first and end at the first token it does not
     // know; everything from there on belongs to the booted app, including
-    // its -h. `wish-code -h` with no profile still prints this help, below.
+    // its -h. `wish -h` with no profile still prints this help, below.
     .helpOption(false)
     .helpCommand(false)
     .allowUnknownOption()
     .passThroughOptions()
     .enablePositionalOptions()
-    .argument('[args...]', 'arguments for the booted profile\'s app (see: wish-code --profile <name> --help)')
-    .option('--profile <name>', 'the profile under $DSH_HOME/profiles to boot', selectProfile)
+    .argument('[args...]', 'arguments for the booted profile\'s app (see: wish --profile <name> --help)')
+    .option('--profile <name>', 'the profile under $WISH_HOME/profiles to boot', selectProfile)
     .option('--from-default-profile <name>', 'replace a custom profile with a fresh copy of a shipped profile template')
     .option('--patch <path>', 'extra patch-list overlay applied after the profile layer (repeatable)', collect)
     .option('--dump-config', 'print the composed profile tree and exit')
@@ -183,7 +183,7 @@ export function parseDshArgs(argv: readonly string[], version: string, manageDes
     .option('--dump-default-config', 'print the profile tree without its user layer or --patch overlays and exit')
     .action((args: string[], options: BootOptions & { profile?: string }) => {
       // With the app owning -h, the launcher's own help is what a bare
-      // `wish-code -h` (no profile to hand it to) must print.
+      // `wish -h` (no profile to hand it to) must print.
       if (options.profile === undefined) {
         if (args.some(argument => argument === '-h' || argument === '--help')) program.help()
         program.error('error: --profile <name> is required')

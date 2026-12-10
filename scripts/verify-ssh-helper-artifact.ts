@@ -141,9 +141,9 @@ export async function verifySshHelper(argv: string[]): Promise<void> {
     const executable = join(installed, 'dsh-ssh-helper')
     const helperHash = await fileDigest(executable)
     const environment = {
-      HOME: home, PATH: process.env.PATH, DSH_HOME: join(home, 'dsh'),
-      TSX_TSCONFIG_PATH: join(root, 'tsconfig.base.json'), DSH_TELEMETRY_DISABLED: '1',
-      ...(values.backend === undefined ? {} : { DSH_EXPECT_SANDBOX_RUNNER: values.backend }),
+      HOME: home, PATH: process.env.PATH, WISH_HOME: join(home, 'dsh'),
+      TSX_TSCONFIG_PATH: join(root, 'tsconfig.base.json'), WISH_TELEMETRY_DISABLED: '1',
+      ...(values.backend === undefined ? {} : { WISH_EXPECT_SANDBOX_RUNNER: values.backend }),
     }
     // The concurrent consumers cover both PTC program formats; report-0 stays the per-call evidence.
     const runs = await Promise.allSettled((['per-call', 'scoped-repl'] as const).map(async (ptc, index) => {

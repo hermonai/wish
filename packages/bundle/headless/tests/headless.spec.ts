@@ -814,7 +814,7 @@ describe('headless runner', () => {
     })
     expect(await test.run()).toMatchObject({
       code: 1,
-      err: 'dsh: a task is required, for example: wish-code --profile headless "run the tests"\n',
+      err: 'dsh: a task is required, for example: wish --profile headless "run the tests"\n',
     })
     await test.ctx.fiber.dispose()
   })

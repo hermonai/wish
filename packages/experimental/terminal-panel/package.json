@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/hermonai/wish.git",
     "directory": "packages/experimental/terminal-panel"
   },
   "type": "module",

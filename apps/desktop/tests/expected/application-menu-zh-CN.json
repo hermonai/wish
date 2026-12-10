@@ -1,6 +1,6 @@
 [
   {
-    "label": "关于 Wish Code",
+    "label": "关于 Wish",
     "role": "about"
   },
   {
@@ -32,7 +32,7 @@
   },
   {
     "role": "hide",
-    "label": "隐藏 Wish Code"
+    "label": "隐藏 Wish"
   },
   {
     "role": "hideOthers",
@@ -47,6 +47,6 @@
   },
   {
     "role": "quit",
-    "label": "退出 Wish Code"
+    "label": "退出 Wish"
   }
 ]

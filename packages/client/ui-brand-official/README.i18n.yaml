@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-brand-official/README.md
 /:
-  en: 5b6a45c234731637
-  zh: 73ac484f8b6bdf6a
+  en: 2730f4014423bf1f
+  zh: f5b57ab38367368a
 /deepseek-ai-dsh-client-ui-brand-official:
   en: 7cee1be833cea807
   zh: 9953e1b38cb23d34
 /deepseek-ai-dsh-client-ui-brand-official/summary:
-  en: eadf844b0b617d21
-  zh: 19ed197764bc5dbc
+  en: b503cd6d946ec66b
+  zh: 48db7c4732a622a7
 /deepseek-ai-dsh-client-ui-brand-official/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -18,8 +18,8 @@
   en: 59f60f9b93d983ee
   zh: 32bd4ac6d4d3f7aa
 /deepseek-ai-dsh-client-ui-brand-official/understand-the-implementation:
-  en: e0f43fa90798630f
-  zh: 934764bba92428a8
+  en: 94519aafa9d3ef88
+  zh: dcc16c71db3f9181
 /deepseek-ai-dsh-client-ui-brand-official/further-exploration:
   en: 7c1a3e46feebcc5c
   zh: fd384d8989857ad7
@@ -30,8 +30,8 @@
   en: ca75c51c89c2c9b0
   zh: f57cc48a1b5cbfa9
 /deepseek-ai-dsh-client-ui-brand-official/known-limitations-and-deferred-work:
-  en: 52913a93de4b54b5
-  zh: be5ce3b7de7b6b80
+  en: 1103f96fe8ca2c7e
+  zh: 967cbd3a551c4ff9
 /deepseek-ai-dsh-client-ui-brand-official/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

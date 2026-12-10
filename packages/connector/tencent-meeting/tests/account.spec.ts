@@ -195,7 +195,7 @@ describe('Tencent Meeting guide a check waits for', () => {
 
   beforeEach(async () => {
     home = await mkdtemp(join(tmpdir(), 'dsh-tencent-meeting-home-'))
-    vi.stubEnv('DSH_HOME', home)
+    vi.stubEnv('WISH_HOME', home)
     vi.stubGlobal('fetch', (_url: string, init: { signal: AbortSignal }) => archive(init.signal))
   })
 

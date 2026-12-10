@@ -13,7 +13,7 @@ export const en = {
   timeoutTitle: 'Sign in timed out', timeoutDescription: 'Sign in again to continue.',
   failureTitle: 'Could not sign in',
   platformFailed: 'Could not complete the operation. Try again.', platformRetry: 'Retry',
-  loading: 'Loading…', backToHarness: 'Back to Wish Code',
+  loading: 'Loading…', backToHarness: 'Back to Wish',
   settings: 'Settings', contactUs: 'Feedback', menu: 'Account menu',
   nav: 'Account', signedIn: 'Signed in to DeepSeek', signedOut: 'Not signed in',
   signIn: 'Sign in', signOut: 'Sign out',
@@ -31,7 +31,7 @@ export const en = {
   balance: 'Topped-up balance', bonusBalance: 'Granted balance', balanceUnavailable: 'View on Platform', balanceSignedOut: 'Sign in to view',
   accountInfo: 'More account information', more: 'More', usage: 'View usage', topUp: 'Top up',
   quotaTitle: 'No balance available',
-  quotaDescription: 'Wish Code cannot start a new task with this account when no balance is available. Would you like to top up? You can also top up later in Settings → Account.',
+  quotaDescription: 'Wish cannot start a new task with this account when no balance is available. Would you like to top up? You can also top up later in Settings → Account.',
   quotaTopUp: 'Top up',
 } as const
 /** Account locale keys. */
@@ -48,7 +48,7 @@ export const zh: Record<AccountKey, string> = {
   timeoutTitle: '登录已超时', timeoutDescription: '请重新登录后继续操作。',
   failureTitle: '登录失败',
   platformFailed: '操作未完成，请重试', platformRetry: '重试',
-  loading: '加载中…', backToHarness: '返回 Wish Code',
+  loading: '加载中…', backToHarness: '返回 Wish',
   settings: '设置', contactUs: '意见反馈', menu: '账号菜单',
   nav: '账号与余额', signedIn: '已登录 DeepSeek', signedOut: '尚未登录',
   signIn: '登录', signOut: '退出登录',
@@ -66,7 +66,7 @@ export const zh: Record<AccountKey, string> = {
   balance: '充值余额', bonusBalance: '赠金余额', balanceUnavailable: '前往开放平台查看', balanceSignedOut: '登录后查看',
   accountInfo: '更多账号信息', more: '更多', usage: '查询用量', topUp: '充值',
   quotaTitle: '当前无可用余额',
-  quotaDescription: '没有可用额度时，Wish Code 无法开始新的任务，是否前往充值？或者可以稍后前往 设置 → 账号与余额 进行充值。',
+  quotaDescription: '没有可用额度时，Wish 无法开始新的任务，是否前往充值？或者可以稍后前往 设置 → 账号与余额 进行充值。',
   quotaTopUp: '去充值',
 }
 
@@ -92,7 +92,7 @@ export const ja = {
   'platformFailed': '操作を完了できませんでした。再試行してください。',
   'platformRetry': '再試行',
   'loading': '読み込み中…',
-  'backToHarness': 'Wish Code に戻る',
+  'backToHarness': 'Wish に戻る',
   'settings': '設定',
   'contactUs': 'フィードバック',
   'menu': 'アカウントメニュー',
@@ -125,7 +125,7 @@ export const ja = {
   'usage': '利用状況を表示',
   'topUp': 'チャージ',
   'quotaTitle': '残高がありません',
-  'quotaDescription': '残高がない場合、Wish Code はこのアカウントで新しいタスクを開始できません。チャージしますか？後から設定 → アカウントでチャージすることもできます。',
+  'quotaDescription': '残高がない場合、Wish はこのアカウントで新しいタスクを開始できません。チャージしますか？後から設定 → アカウントでチャージすることもできます。',
   'quotaTopUp': 'チャージ',
 } satisfies Record<keyof typeof en, string>
 
@@ -141,7 +141,7 @@ export const es = {
   timeoutTitle: 'Se agotó el tiempo de inicio de sesión', timeoutDescription: 'Inicia sesión nuevamente para continuar.',
   failureTitle: 'No se pudo iniciar sesión',
   platformFailed: 'No se pudo completar la operación. Intentar otra vez.', platformRetry: 'Reintentar',
-  loading: 'Cargando…', backToHarness: 'Volver a Wish Code',
+  loading: 'Cargando…', backToHarness: 'Volver a Wish',
   settings: 'Configuración', contactUs: 'Comentarios', menu: 'Menú de cuenta',
   nav: 'Cuenta', signedIn: 'Iniciado sesión en DeepSeek', signedOut: 'No iniciado sesión',
   signIn: 'Iniciar sesión', signOut: 'Cerrar sesión',
@@ -159,7 +159,7 @@ export const es = {
   balance: 'Saldo recargado', bonusBalance: 'Saldo concedido', balanceUnavailable: 'Ver en plataforma', balanceSignedOut: 'Inicia sesión para ver',
   accountInfo: 'Más información de la cuenta', more: 'Más', usage: 'Ver uso', topUp: 'Recargar',
   quotaTitle: 'No hay saldo disponible',
-  quotaDescription: 'Wish Code no puede iniciar una nueva tarea con esta cuenta cuando no hay saldo disponible. ¿Quieres recargar? También puedes recargar más tarde en Configuración → Cuenta.',
+  quotaDescription: 'Wish no puede iniciar una nueva tarea con esta cuenta cuando no hay saldo disponible. ¿Quieres recargar? También puedes recargar más tarde en Configuración → Cuenta.',
   quotaTopUp: 'Recargar',
 } satisfies Record<keyof typeof en, string>
 
@@ -175,7 +175,7 @@ export const fr = {
   timeoutTitle: 'La connexion a expiré', timeoutDescription: 'Connectez-vous à nouveau pour continuer.',
   failureTitle: 'Impossible de se connecter',
   platformFailed: "Impossible de terminer l'opération. Essayer à nouveau.", platformRetry: 'Réessayer',
-  loading: 'Chargement…', backToHarness: 'Retour à Wish Code',
+  loading: 'Chargement…', backToHarness: 'Retour à Wish',
   settings: 'Paramètres', contactUs: 'Commentaires', menu: 'Menu du compte',
   nav: 'Compte', signedIn: 'Connecté à DeepSeek', signedOut: 'Non connecté',
   signIn: 'Connectez-vous', signOut: 'Se déconnecter',
@@ -193,7 +193,7 @@ export const fr = {
   balance: 'Solde rechargé', bonusBalance: 'Solde accordé', balanceUnavailable: 'Afficher sur la plateforme', balanceSignedOut: 'Connectez-vous pour voir',
   accountInfo: "Plus d'informations sur le compte", more: 'Plus', usage: "Afficher l'utilisation", topUp: 'Recharger',
   quotaTitle: 'Aucun solde disponible',
-  quotaDescription: "Wish Code ne peut pas démarrer une nouvelle tâche avec ce compte lorsqu'aucun solde n'est disponible. Souhaitez-vous recharger ? Vous pouvez également recharger plus tard dans Paramètres → Compte.",
+  quotaDescription: "Wish ne peut pas démarrer une nouvelle tâche avec ce compte lorsqu'aucun solde n'est disponible. Souhaitez-vous recharger ? Vous pouvez également recharger plus tard dans Paramètres → Compte.",
   quotaTopUp: 'Recharger',
 } satisfies Record<keyof typeof en, string>
 
@@ -209,7 +209,7 @@ export const de = {
   timeoutTitle: 'Zeitüberschreitung bei der Anmeldung', timeoutDescription: 'Melden Sie sich erneut an, um fortzufahren.',
   failureTitle: 'Konnte mich nicht anmelden',
   platformFailed: 'Der Vorgang konnte nicht abgeschlossen werden. Versuchen Sie es erneut.', platformRetry: 'Erneut versuchen',
-  loading: 'Laden…', backToHarness: 'Zurück zu Wish Code',
+  loading: 'Laden…', backToHarness: 'Zurück zu Wish',
   settings: 'Einstellungen', contactUs: 'Rückmeldung', menu: 'Kontomenü',
   nav: 'Konto', signedIn: 'Angemeldet bei DeepSeek', signedOut: 'Nicht angemeldet',
   signIn: 'Melden Sie sich an', signOut: 'Abmelden',
@@ -227,7 +227,7 @@ export const de = {
   balance: 'Aufgeladenes Guthaben', bonusBalance: 'Gewährte Balance', balanceUnavailable: 'Auf der Plattform ansehen', balanceSignedOut: 'Melden Sie sich an, um es anzuzeigen',
   accountInfo: 'Weitere Kontoinformationen', more: 'Mehr', usage: 'Nutzung anzeigen', topUp: 'Auffüllen',
   quotaTitle: 'Kein Guthaben verfügbar',
-  quotaDescription: 'Wish Code kann mit diesem Konto keine neue Aufgabe starten, wenn kein Guthaben verfügbar ist. Möchten Sie aufladen? Sie können das Guthaben auch später unter Einstellungen → Konto aufladen.',
+  quotaDescription: 'Wish kann mit diesem Konto keine neue Aufgabe starten, wenn kein Guthaben verfügbar ist. Möchten Sie aufladen? Sie können das Guthaben auch später unter Einstellungen → Konto aufladen.',
   quotaTopUp: 'Auffüllen',
 } satisfies Record<keyof typeof en, string>
 
@@ -243,7 +243,7 @@ export const ru = {
   timeoutTitle: 'Время входа в систему истекло', timeoutDescription: 'Войдите еще раз, чтобы продолжить.',
   failureTitle: 'Не удалось войти в систему',
   platformFailed: 'Не удалось завершить операцию. Попробуйте еще раз.', platformRetry: 'Повторить',
-  loading: 'Загрузка…', backToHarness: 'Вернуться к Wish Code',
+  loading: 'Загрузка…', backToHarness: 'Вернуться к Wish',
   settings: 'Настройки', contactUs: 'Обратная связь', menu: 'Меню аккаунта',
   nav: 'Аккаунт', signedIn: 'Вошёл в DeepSeek', signedOut: 'Не авторизован',
   signIn: 'Войти', signOut: 'Выйти',
@@ -261,7 +261,7 @@ export const ru = {
   balance: 'Пополненный баланс', bonusBalance: 'Предоставленный баланс', balanceUnavailable: 'Посмотреть на платформе', balanceSignedOut: 'Войдите, чтобы просмотреть',
   accountInfo: 'Дополнительная информация об аккаунте', more: 'Ещё', usage: 'Посмотреть использование', topUp: 'Пополнить',
   quotaTitle: 'Нет доступного баланса',
-  quotaDescription: 'Wish Code не может запустить новую задачу с этой учетной записью, если на ней нет баланса. Хотите пополнить счет? Вы также можете пополнить счет позже в «Настройки» → «Аккаунт».',
+  quotaDescription: 'Wish не может запустить новую задачу с этой учетной записью, если на ней нет баланса. Хотите пополнить счет? Вы также можете пополнить счет позже в «Настройки» → «Аккаунт».',
   quotaTopUp: 'Пополнить',
 } satisfies Record<keyof typeof en, string>
 
@@ -277,7 +277,7 @@ export const pt = {
   timeoutTitle: 'O tempo limite de login expirou', timeoutDescription: 'Faça login novamente para continuar.',
   failureTitle: 'Não foi possível fazer login',
   platformFailed: 'Não foi possível concluir a operação. Tente novamente.', platformRetry: 'Tentar novamente',
-  loading: 'Carregando…', backToHarness: 'Voltar para Wish Code',
+  loading: 'Carregando…', backToHarness: 'Voltar para Wish',
   settings: 'Configurações', contactUs: 'Comentários', menu: 'Menu da conta',
   nav: 'Conta', signedIn: 'Conectado em DeepSeek', signedOut: 'Não conectado',
   signIn: 'Faça login', signOut: 'Sair',
@@ -295,6 +295,6 @@ export const pt = {
   balance: 'Saldo reabastecido', bonusBalance: 'Saldo concedido', balanceUnavailable: 'Ver na plataforma', balanceSignedOut: 'Faça login para ver',
   accountInfo: 'Mais informações da conta', more: 'Mais', usage: 'Ver uso', topUp: 'Recarregar',
   quotaTitle: 'Nenhum saldo disponível',
-  quotaDescription: 'Wish Code não pode iniciar uma nova tarefa com esta conta quando não houver saldo disponível. Você gostaria de recarregar? Você também pode recarregar mais tarde em Configurações → Conta.',
+  quotaDescription: 'Wish não pode iniciar uma nova tarefa com esta conta quando não houver saldo disponível. Você gostaria de recarregar? Você também pode recarregar mais tarde em Configurações → Conta.',
   quotaTopUp: 'Recarregar',
 } satisfies Record<keyof typeof en, string>

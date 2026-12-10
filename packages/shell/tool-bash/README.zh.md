@@ -9,7 +9,7 @@ kind: "package-reference"
 
 ## 概述
 
-`dsh-tool-bash` 运行 Bash 命令并返回 stdout、stderr 与退出标记。每次调用使用全新 shell；cwd、变量和函数不会保留。组合中有 job 注册表时，每条命令从启动起就是一个 job：`run_in_background` 立即返回 id，超过超时仍在运行的前台命令返回同一个 id，`job_output`/`job_kill` 收集并停止它。命令获得受管 `DSH_*` 环境；沙箱拒绝可携带更宽的 `sandbox_permissions`、一句 `justification` 与用户批准重试一次。非零退出是供 agent（智能体）解读的结果。请将 `dsh-bash-local` 或 `dsh-bash-sandbox` 等执行器与 `dsh-shell-env` 一起挂载。
+`dsh-tool-bash` 运行 Bash 命令并返回 stdout、stderr 与退出标记。每次调用使用全新 shell；cwd、变量和函数不会保留。组合中有 job 注册表时，每条命令从启动起就是一个 job：`run_in_background` 立即返回 id，超过超时仍在运行的前台命令返回同一个 id，`job_output`/`job_kill` 收集并停止它。命令获得受管 `WISH_*` 环境；沙箱拒绝可携带更宽的 `sandbox_permissions`、一句 `justification` 与用户批准重试一次。非零退出是供 agent（智能体）解读的结果。请将 `dsh-bash-local` 或 `dsh-bash-sandbox` 等执行器与 `dsh-shell-env` 一起挂载。
 
 ## 目录
 
@@ -72,7 +72,7 @@ kind: "package-reference"
 <a id="running-in-a-remote-execution-environment"></a>
 ### 在远程执行环境中运行
 
-`bash` 声明 `environment: 'bound'`，因此当调用的 `exec.environment` 指向非本地环境（例如用 `change_host` 选中的环境）时，调用经 `@deepseek-ai/dsh-environment`（仅以类型导入的开发依赖，由提供远程环境的组合加载）在该环境中运行。一次远程函数运行以空设备作为 stdin 执行 `/usr/bin/env bash -c <command>`。工作目录是相对目标 `cwd` 解析的 `workdir`；目标没有 `cwd` 时使用 daemon 的工作目录；目录不存在时以 `invalid arguments: workdir "<path>" is not a directory in environment "<id>"` 失败。命令继承 daemon 的环境变量；受管 `DSH_*` 变量描述本地 harness，不会设置。执行器解析出的 `timeoutMs` 与 `maxOutputBytes` 仍然生效：无论命令输出多少，它都会运行到退出；每条流保留最后 `maxOutputBytes` 字节，并进一步受限以使结果放进环境的 `maxMessageBytes`；由于没有 spill 文件，截断通知报告 `(unavailable)`。前台调用的结果值与文本和本地运行相同，都是 `foreground` 结果；挂载了沙箱策略的组合还会带上同样的 `sandbox` 事实。远程调用有以下限制：
+`bash` 声明 `environment: 'bound'`，因此当调用的 `exec.environment` 指向非本地环境（例如用 `change_host` 选中的环境）时，调用经 `@deepseek-ai/dsh-environment`（仅以类型导入的开发依赖，由提供远程环境的组合加载）在该环境中运行。一次远程函数运行以空设备作为 stdin 执行 `/usr/bin/env bash -c <command>`。工作目录是相对目标 `cwd` 解析的 `workdir`；目标没有 `cwd` 时使用 daemon 的工作目录；目录不存在时以 `invalid arguments: workdir "<path>" is not a directory in environment "<id>"` 失败。命令继承 daemon 的环境变量；受管 `WISH_*` 变量描述本地 harness，不会设置。执行器解析出的 `timeoutMs` 与 `maxOutputBytes` 仍然生效：无论命令输出多少，它都会运行到退出；每条流保留最后 `maxOutputBytes` 字节，并进一步受限以使结果放进环境的 `maxMessageBytes`；由于没有 spill 文件，截断通知报告 `(unavailable)`。前台调用的结果值与文本和本地运行相同，都是 `foreground` 结果；挂载了沙箱策略的组合还会带上同样的 `sandbox` 事实。远程调用有以下限制：
 
 - **没有流式或部分输出。** 输出只在命令退出后到达。到达超时的前台命令会被杀掉，结果为 `[output truncated; full output: (unavailable)]`、`[timed out after <timeoutMs>ms]` 与 `[exit code: null]`；超时从不把命令转为任务。
 - **只返回输出的尾部。** 超出所保留尾部的输出会被丢弃，不会保存；需要完整输出时，请把输出重定向到文件并分段读取。
@@ -149,7 +149,7 @@ kind: "package-reference"
 
 - [shell 包映射](../README.zh.md)——bash 能力家族及其角色。
 - [Bash 执行器子系统](../../../docs/subsystems/shell.zh.md)——请求／spec 词汇、结果与后台进程。
-- [shell-env](../shell-env/README.zh.md)——每次调用都会收到的受管 `DSH_*` 环境。
+- [shell-env](../shell-env/README.zh.md)——每次调用都会收到的受管 `WISH_*` 环境。
 - [tool-jobs](../../jobs/tool-jobs/README.zh.md)——后台运行的 `job_output`、`job_list` 与 `job_kill` 控制。
 - [历史沙箱 Agent Note](../../../.agents/notes/archived/feature/2026-07-06-sandbox.md)——升权与模式切换的理由。
 - [生成的工具目录](../../../docs/tool-catalog.zh.md#deepseek-aidsh-tool-bash)——`bash` 参数 schema 的确切内容。

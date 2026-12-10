@@ -61,13 +61,13 @@
     - id: sandbox-policy
       name: '@deepseek-ai/dsh-sandbox-policy'
       config:
-        mode: !!js process.env.DSH_PERMISSION_MODE ?? 'workspace-write'
-        workspaceRoot: !!js process.env.DSH_CUA_WORKSPACE ?? dshHomePath('cua-mcp', 'workspace')
+        mode: !!js process.env.WISH_PERMISSION_MODE ?? 'workspace-write'
+        workspaceRoot: !!js process.env.WISH_CUA_WORKSPACE ?? dshHomePath('cua-mcp', 'workspace')
 
     - id: approval
       name: '@deepseek-ai/dsh-user-approval'
       config:
-        policy: !!js "(process.env.DSH_PERMISSION_MODE ?? 'workspace-write') === 'danger-full-access' ? 'never' : 'ask'"
+        policy: !!js "(process.env.WISH_PERMISSION_MODE ?? 'workspace-write') === 'danger-full-access' ? 'never' : 'ask'"
 
     - id: fs-sandbox
       name: '@deepseek-ai/dsh-fs-sandbox'
@@ -138,13 +138,13 @@
           longEdge: 2048
           maxBytes: 2097152
 
-    # DSH_CUA_CONSENT=allow grants application and pointer access without a human;
+    # WISH_CUA_CONSENT=allow grants application and pointer access without a human;
     # the default forwards each request to the MCP client as an elicitation.
-    # DSH_CUA_WORKSPACE is the directory programs start in and may write under
+    # WISH_CUA_WORKSPACE is the directory programs start in and may write under
     # workspace-write; the default stays inside the Harness home whatever
     # directory the client started the server in.
     - id: cua-mcp
       name: '@deepseek-ai/dsh-cua-mcp'
       config:
-        consent: !!js process.env.DSH_CUA_CONSENT ?? 'elicit'
-        workspace: !!js process.env.DSH_CUA_WORKSPACE ?? dshHomePath('cua-mcp', 'workspace')
+        consent: !!js process.env.WISH_CUA_CONSENT ?? 'elicit'
+        workspace: !!js process.env.WISH_CUA_WORKSPACE ?? dshHomePath('cua-mcp', 'workspace')

@@ -19,7 +19,7 @@ it('repairs a failing addition check and reviews its diff through the headless p
     tsconfigPath: join(root, 'tsconfig.json'),
     binArgs: ['headless', '--patch', config, '--json', '--permission-mode', 'workspace-write',
       '/wish-review Repair sum.cjs, keep check.cjs unchanged, verify addition and review the result.'],
-    env: { DEEPSEEK_API_KEY: '', DSH_TELEMETRY_DISABLED: '1' },
+    env: { DEEPSEEK_API_KEY: '', WISH_TELEMETRY_DISABLED: '1' },
     async prepare(cwd) {
       execFileSync('git', ['init', '-q'], { cwd })
       await writeFile(join(cwd, 'sum.cjs'), 'module.exports = (a, b) => a - b\n')

@@ -56,7 +56,7 @@ describe('Tencent Meeting plugin', () => {
 
   it('gives no CLI path and lists no skill while the guide is missing, as when no skills URL answers', async () => {
     const home = await mkdtemp(join(tmpdir(), 'dsh-tencent-meeting-home-'))
-    vi.stubEnv('DSH_HOME', home)
+    vi.stubEnv('WISH_HOME', home)
     try {
       await start({ skillsUrls: ['https://127.0.0.1:9'], skillsTimeoutMs: 5_000 })
       await ctx.plugin(TencentMeeting, { binDir })

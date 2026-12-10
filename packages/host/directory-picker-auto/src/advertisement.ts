@@ -9,11 +9,11 @@
 import type { DirectoryPickerKind } from './types.ts'
 
 /**
- * Page-global property carrying the advertisement. `__DSH_DIRECTORY_PICKER__`
+ * Page-global property carrying the advertisement. `__WISH_DIRECTORY_PICKER__`
  * already names the desktop preload's directory-picker bridge and must not be
  * reused here.
  */
-export const DIRECTORY_PICKER_BACKEND_KEY = '__DSH_DIRECTORY_PICKER_BACKEND__'
+export const DIRECTORY_PICKER_BACKEND_KEY = '__WISH_DIRECTORY_PICKER_BACKEND__'
 
 /** Value assigned to {@link DIRECTORY_PICKER_BACKEND_KEY} for every rendered page. */
 export interface DirectoryPickerAdvertisement {

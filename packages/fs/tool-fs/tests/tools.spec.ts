@@ -1219,7 +1219,7 @@ describe('filesystem guidance registered with its tools', () => {
 
 /** Preserve the default persona and exact section separators in the oracle. */
 function withPersona(...sections: string[]): string {
-  return ['You are Wish Code, an AI coding agent from hermon.ai. Ground changes in the project, preserve user work, and report what you verified and what remains uncertain.', ...sections].join('\n\n')
+  return ['You are Wish, an AI coding agent from hermon.ai. Ground changes in the project, preserve user work, and report what you verified and what remains uncertain.', ...sections].join('\n\n')
 }
 
 /** Schema assembly only: these cases never execute user code. */

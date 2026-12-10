@@ -178,7 +178,7 @@ describe('compiler resolution', () => {
   })
 
   it('ignores the build profile and every other variable', () => {
-    const others = { DSH_BUILD_CLIENT_PROFILE: 'official', GOGC: '50', GOMEMLIMIT: '6GiB', NODE_ENV: 'production' }
+    const others = { WISH_BUILD_CLIENT_PROFILE: 'official', GOGC: '50', GOMEMLIMIT: '6GiB', NODE_ENV: 'production' }
     expect(resolveCompiler({ ...others, [COMPILER_SELECTOR]: 'tsrs' })).toBe('tsrs')
     expect(resolveCompiler(others)).toBe('typescript6')
     expect(resolveCompiler({ ...others, CI: 'true' })).toBe('typescript6')

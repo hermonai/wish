@@ -1,6 +1,6 @@
 [
   {
-    "label": "About Wish Code",
+    "label": "About Wish",
     "role": "about"
   },
   {
@@ -32,7 +32,7 @@
   },
   {
     "role": "hide",
-    "label": "Hide Wish Code"
+    "label": "Hide Wish"
   },
   {
     "role": "hideOthers",
@@ -47,6 +47,6 @@
   },
   {
     "role": "quit",
-    "label": "Quit Wish Code"
+    "label": "Quit Wish"
   }
 ]

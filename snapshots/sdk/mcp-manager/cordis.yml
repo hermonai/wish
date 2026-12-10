@@ -16,7 +16,7 @@
   name: '@deepseek-ai/dsh-session-persistence-jsonl'
   config:
     root: !!js dshHomePath('sessions')
-    compression: !!js "process.env.DSH_SNAPSHOT === undefined ? 'zstd' : 'none'"
+    compression: !!js "process.env.WISH_SNAPSHOT === undefined ? 'zstd' : 'none'"
 
 - id: tool-subagent
   name: '@deepseek-ai/dsh-tool-subagent'
@@ -39,7 +39,7 @@
     servers:
       configured:
         transport: streamable-http
-        url: !!js process.env.DSH_MCP_DEMO_URL
+        url: !!js process.env.WISH_MCP_DEMO_URL
 
 # The installed Linear connector registers its OAuth server with the manager;
 # the snapshot seeds its saved grant.
@@ -47,5 +47,5 @@
     - id: linear
       name: '@deepseek-ai/dsh-linear'
       config:
-        url: !!js process.env.DSH_MCP_DEMO_URL
+        url: !!js process.env.WISH_MCP_DEMO_URL
         toolLoading: eager

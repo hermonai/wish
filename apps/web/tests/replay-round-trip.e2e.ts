@@ -7,8 +7,8 @@ import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
 // record cannot hang on a live model answering differently); assertion steps
 // run in replay/refresh only. Streaming fidelity is asserted from the durable
 // embedded Assistant stream, not transient DOM.
-// Record: DSH_SNAPSHOT=record writes the current Session generation, then a keyless
-// DSH_SNAPSHOT=refresh regenerates ui.expected.md.
+// Record: WISH_SNAPSHOT=record writes the current Session generation, then a keyless
+// WISH_SNAPSHOT=refresh regenerates ui.expected.md.
 // Suite setup (beforeAll, not per step): one fixed page clock
 // (page.clock.setFixedTime) and one routed Remote mux socket
 // (page.routeWebSocket) serve every step below, so the reconnect checkpoints
@@ -240,7 +240,7 @@ describe('web e2e: fresh round trip through the real assembly', () => {
     if (system === undefined) throw new Error('the settled Web request has no system prompt')
     const paragraphs = system.split('\n\n')
     expect(paragraphs.slice(0, 2)).toEqual([
-      'You are Wish Code, an AI coding agent from hermon.ai. Ground changes in the project, preserve user work, and report what you verified and what remains uncertain.',
+      'You are Wish, an AI coding agent from hermon.ai. Ground changes in the project, preserve user work, and report what you verified and what remains uncertain.',
       'You are a coding agent powered by the deepseek-v4-flash model.',
     ])
     const cwd = agent.session.header.cwd
@@ -273,7 +273,7 @@ describe('web e2e: fresh round trip through the real assembly', () => {
           callId: brandString<ToolCallId>('web-url-probe'),
           name: 'bash',
           arguments: {
-            command: 'printf \'%s\\n\' "$DSH_WEB_URL"',
+            command: 'printf \'%s\\n\' "$WISH_WEB_URL"',
             description: 'Print current Web runtime',
           },
           agent: handle.agent,

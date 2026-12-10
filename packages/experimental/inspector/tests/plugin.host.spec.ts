@@ -52,8 +52,8 @@ describe('experimental Inspector Host plugin', () => {
 
     const rows: IndexInjection[] = []
     context.emit('webserver/index-inject', rows, connection.browserPeer)
-    const bootstrap = rows.find(row => row.kind === 'global' && row.name === '__DSH_INSPECTOR__')
-    expect(bootstrap).toMatchObject({ kind: 'global', name: '__DSH_INSPECTOR__' })
+    const bootstrap = rows.find(row => row.kind === 'global' && row.name === '__WISH_INSPECTOR__')
+    expect(bootstrap).toMatchObject({ kind: 'global', name: '__WISH_INSPECTOR__' })
     expect(log).toHaveBeenCalledWith(expect.stringMatching(/^dsh inspector: devtools:\/\//u))
     expect(context.inspector).toBeDefined()
     expect(registerRoute).toHaveBeenCalledWith(expect.objectContaining({ kind: 'prefix', path: '/inspector/devtools' }))
@@ -114,10 +114,10 @@ describe('experimental Inspector Host plugin', () => {
     await fiber.dispose()
     expect(releaseRoute).toHaveBeenCalledOnce()
     expect(releaseUpgrade).toHaveBeenCalledOnce()
-    expect(rows.filter(row => row.kind === 'global' && row.name === '__DSH_INSPECTOR__')).toHaveLength(1)
+    expect(rows.filter(row => row.kind === 'global' && row.name === '__WISH_INSPECTOR__')).toHaveLength(1)
     const afterDispose: IndexInjection[] = []
     context.emit('webserver/index-inject', afterDispose, connection.browserPeer)
-    expect(afterDispose.some(row => row.kind === 'global' && row.name === '__DSH_INSPECTOR__')).toBe(false)
+    expect(afterDispose.some(row => row.kind === 'global' && row.name === '__WISH_INSPECTOR__')).toBe(false)
     expect((await api.fetch(new Request(`http://localhost${INSPECTOR_BOOTSTRAP_PATH}`), connection.browserPeer)).status).toBe(404)
   })
 

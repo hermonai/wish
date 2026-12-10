@@ -28,12 +28,12 @@
  *
  * `tsrs` is both a command name and an implementation name. In command text an assignment contributes its
  * value as a word, so `tsc_js=node_modules/typescript/bin/tsc` locates a launcher. The value of
- * `DSH_TYPESCRIPT_COMPILER` is the exception when it names an implementation, as in
- * `DSH_TYPESCRIPT_COMPILER=tsrs tsc-compat -b`, also after `export`: it selects a compiler and starts none,
+ * `WISH_TYPESCRIPT_COMPILER` is the exception when it names an implementation, as in
+ * `WISH_TYPESCRIPT_COMPILER=tsrs tsc-compat -b`, also after `export`: it selects a compiler and starts none,
  * and the words after it are checked as any other command. A source literal that is exactly an implementation
  * name starts a compiler where it is an argument of a {@link PROCESS_STARTERS} call, directly or as an element
  * of an array literal argument, and selects one anywhere else, as in `implementationArgs('tsrs', …)` or
- * `DSH_TYPESCRIPT_COMPILER: 'tsrs'`. The scan recognizes those calls by name and does not follow a value into
+ * `WISH_TYPESCRIPT_COMPILER: 'tsrs'`. The scan recognizes those calls by name and does not follow a value into
  * another function: an implementation name passed to one of the repository's own wrappers, or to a process
  * function under another name, reads as a selection.
  */
@@ -172,7 +172,7 @@ function shellWords(text: string): ShellWord[] {
  * @param commandText - Whether `text` is known to be shell command text and not a source literal that may be prose.
  * @returns Each launcher path, and each bare compiler command name that ends its command or precedes an option
  *   or, in command text, starts its command or follows a runner. In command text, also each path that names the
- *   entry module. An assignment contributes its value, except that a value of `DSH_TYPESCRIPT_COMPILER` that
+ *   entry module. An assignment contributes its value, except that a value of `WISH_TYPESCRIPT_COMPILER` that
  *   names an implementation selects one and starts nothing; a quoted multi-word section is searched as a
  *   command line of its own.
  */

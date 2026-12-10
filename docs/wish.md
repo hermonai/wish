@@ -1,21 +1,23 @@
-# Wish Code fork and migration notes
+# Wish fork and migration notes
 
-English | [中文](wish-code.zh.md)
+English | [中文](wish.zh.md)
 
-This checkout started at DeepSeek Harness release merge PR #9900 (0.2.3-alpha.4). The legacy Wish Code checkout used for comparison is `hermonai/wishcode` at `b510432`. Both working trees started clean. The inherited CLI help at that revision advertised `dsh` and DeepSeek Harness. The legacy Electron application used its own in-process tools, provider adapters and persistence. The fork uses Cordis registration, profile patches, the existing permission system and event-backed sessions.
+This checkout started at DeepSeek Harness release merge PR #9900 (0.2.3-alpha.4). The legacy Wish checkout used for comparison is `hermonai/wishcode` at `b510432`. Both working trees started clean. The inherited CLI help at that revision advertised `dsh` and DeepSeek Harness. The legacy Electron application used its own in-process tools, provider adapters and persistence. The fork uses Cordis registration, profile patches, the existing permission system and event-backed sessions.
 
 ## Identity and compatibility
 
-| Surface | Wish Code behavior | How to check |
+| Surface | Wish behavior | How to check |
 |---|---|---|
-| Source and packaged CLI | `wish-code` launches the existing profile stack. The default home is `~/.wish-code`. The compatibility entry `dsh` keeps `~/.dsh`. A nonblank `DSH_HOME` overrides either default. | Compare both launchers with isolated home directories. Run `pnpm wish-code --help`. |
-| Web, PWA, desktop, installer | Web title, installable manifest, sidebar mark, desktop welcome, app icon and installer copy use Wish Code. Desktop keeps the existing language selector and OS preference resolution. | Run `pnpm run verify:wish-brand` and `pnpm run check:i18n`. |
-| Model and tools | The system prompt identifies the product as Wish Code from hermon.ai. Provider routes, model IDs, credentials and external protocols retain their actual names. | Inspect the system prompt from a recorded session. |
+| Source and packaged CLI | `wish` launches the existing profile stack. The default home is `~/.wish`. The compatibility entry `dsh` keeps `~/.wish`. A nonblank `WISH_HOME` overrides either default. | Compare both launchers with isolated home directories. Run `pnpm wish --help`. |
+| Web, PWA, desktop, installer | Web title, installable manifest, sidebar mark, desktop welcome, app icon and installer copy use Wish. Desktop keeps the existing language selector and OS preference resolution. | Run `pnpm run verify:wish-brand` and `pnpm run check:i18n`. |
+| Model and tools | The system prompt identifies the product as Wish from hermon.ai. Provider routes, model IDs, credentials and external protocols retain their actual names. | Inspect the system prompt from a recorded session. |
 | Integrations | Existing workspace packages, imports, plugin IDs, profile names, SDKs and session format remain compatible. The package scope is an upstream identifier. Local build inputs use the committed lockfile. | Use the frozen install and build in the root README. |
-| Release | Local desktop package settings use the Wish Code name and a separate application identifier. Production update destinations require explicit configuration. Default host telemetry and session uploads are disabled. The fork's release jobs for upstream package namespaces are fenced. | Run the desktop packaging and telemetry tests using their local fixtures. |
+| Release | Local desktop package settings use the Wish name and a separate application identifier. Production update destinations require explicit configuration. Default host telemetry and session uploads are disabled. The fork's release jobs for upstream package namespaces are fenced. | Run the desktop packaging and telemetry tests using their local fixtures. |
 | Notices | Upstream copyright, MIT text, vendor notices and historical citations identify their original owners. Reused Wish artwork comes from the hermon.ai legacy repository, whose manifest labels it proprietary. | Review the source inventory below before distributing artwork. |
 
-To reuse a compatible Harness home, stop both applications, make a private copy of the directory at a new location and launch with `DSH_HOME` pointing at that copy. A home may contain credentials and executable plugin configuration. The launcher performs no automatic import or merge. A legacy Wish Code Electron profile uses a different format and has no importer here. Publishing Wish Code under a new package scope, signing installers and configuring a public update channel remain release work.
+To reuse a compatible Harness home, stop both applications, make a private copy of the directory at a new location and launch with `WISH_HOME` pointing at that copy. A home may contain credentials and executable plugin configuration. The launcher performs no automatic import or merge. A legacy Wish Electron profile uses a different format and has no importer here. Publishing Wish under a new package scope, signing installers and configuring a public update channel remain release work.
+
+The supplied purple Wish icon is the primary artwork across Web, Desktop, installers and documentation. The pixel wordmark is reserved for CLI decoration or optional backgrounds. See the [home migration guide](upgrade-guide/v0.2.3-alpha.4/wish-home/guide.md).
 
 ## Legacy reuse
 
@@ -23,9 +25,7 @@ All source paths below refer to revision `b510432` in the legacy repository.
 
 | Source | Decision and destination | Evidence |
 |---|---|---|
-| `src/shell/branding/WMark.tsx`, `assets/logo.svg` | Adapt the pixel W to the theme foreground in `packages/client/ui-brand-official/src/client/Brand.tsx`. Use its vector geometry in the app tile. | The default Web composition includes the branding plugin. Desktop and Web share tile artwork via the icon renderer. |
-| `assets/wish-wordmark.svg` | Use the wordmark in welcome and documentation artwork. | See `apps/desktop/renderer/assets/welcome-brand.svg` and `website/public/wordmark.svg`. |
-| `assets/icon.png`, `assets/wish-wordmark.png`, `build/icon.{png,svg,icns}` | Keep vector originals as the source for new exports. The alternate icon and duplicate rasters are omitted. | `apps/web/scripts/render-app-icons.ts` produces the PWA icons from `apps/desktop/resources/icon.svg`. |
+| `assets/wish-wordmark.svg` | Retain for optional CLI or decorative backgrounds only. | Main product surfaces use the supplied Wish icon. |
 | `assets/hermon-logo.{png,svg}` | Adopt the original vector mark for the parent-brand link in the documentation navigation. Keep the product icon on the launcher and sidebar. | See `website/public/hermon-logo.svg` and the navigation configuration. |
 | `electron/native/tools/diff-review.ts`, `electron/native/skills/builtin/code-review.md` | Adapt review checks into the shipped `wish-review` skill. It reports staged and unstaged changes, untracked paths, line counts and bounded hints without including matched line content. | `packages/preset/agent-preset/skills/wish-review/` and its focused tests. |
 | `electron/native/project/detect.ts`, Electron tool loop, provider adapters, overlays | Defer the additional project detector and themes. Keep the existing Cordis providers, sandbox, clients and session log. | The headless fixture uses the shipped tool loop to repair a project and run its check. |

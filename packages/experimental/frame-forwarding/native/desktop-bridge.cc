@@ -375,7 +375,7 @@ napi_value attach(napi_env env, const napi_value* args, Bridge& bridge, std::wea
   if (napi_typeof(env, args[1], &type) != napi_ok || type != napi_external || napi_get_value_external(env, args[1], &data) != napi_ok || !data)
     return throw_error(env, "Expected a Desktop shared-texture sink external");
   auto sink = static_cast<dsh_shared_texture_sink_v2*>(data);
-  if (sink->magic != DSH_SHARED_TEXTURE_SINK_MAGIC || sink->version != DSH_SHARED_TEXTURE_SINK_VERSION)
+  if (sink->magic != WISH_SHARED_TEXTURE_SINK_MAGIC || sink->version != WISH_SHARED_TEXTURE_SINK_VERSION)
     return throw_error(env, "Unsupported Desktop shared-texture sink ABI");
   double timeout = 0;
   if (!integer(env, args[2], 1, kMaxTimeoutMs, timeout)) return throw_error(env, "Expected a presentation timeout of 1 to 30000 ms");

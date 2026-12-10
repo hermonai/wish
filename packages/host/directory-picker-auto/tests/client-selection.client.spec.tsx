@@ -108,7 +108,7 @@ describe('adaptive directory picker client half', () => {
 
   it('prefers the local desktop bridge over the Host chooser on a native advertisement', async () => {
     const pick = vi.fn(async () => '/desktop/workspace')
-    vi.stubGlobal('__DSH_DIRECTORY_PICKER__', { pick })
+    vi.stubGlobal('__WISH_DIRECTORY_PICKER__', { pick })
     const { runtime, pickDirectory } = await bench({ kind: 'native' })
     await declareHoles(runtime)
     const props = owner()

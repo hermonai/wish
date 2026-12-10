@@ -67,7 +67,7 @@ describe('SQLite persistence through the production headless profile', () => {
       libBinScript: driver,
       configPath,
       tsconfigPath: repoTsconfig,
-      env: { DSH_TEST_COLD: '1' },
+      env: { WISH_TEST_COLD: '1' },
     })
   }, LOADER_SMOKE_TEST_TIMEOUT_MS)
 })

@@ -3,8 +3,8 @@
 - id: web-deepseek-api
   name: '@deepseek-ai/dsh-web-deepseek-api'
   config:
-    searchApiKeyEnv: DSH_SNAPSHOT_UNSET_SEARCH_KEY
+    searchApiKeyEnv: WISH_SNAPSHOT_UNSET_SEARCH_KEY
 
 - id: web-search-deepseek
   config:
-    apiKeyEnv: DSH_SNAPSHOT_UNSET_SEARCH_KEY
+    apiKeyEnv: WISH_SNAPSHOT_UNSET_SEARCH_KEY

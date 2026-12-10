@@ -74,7 +74,7 @@ describe('coverage shard blob filter', () => {
   it('rejects an invalid marker even when the payload is valid', () => {
     vi.stubEnv(COVERAGE_FULL_MAP_ENV, 'yes')
     expect(() => { new CoverageShardBlobReporter({}).onCoverage(coverageMap().map) })
-      .toThrow(/DSH_COVERAGE_FULL_MAP must be '1' or unset/)
+      .toThrow(/WISH_COVERAGE_FULL_MAP must be '1' or unset/)
   })
 
   it('validates retained maps before the full-map reporter stores them', () => {

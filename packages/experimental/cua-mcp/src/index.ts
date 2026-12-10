@@ -36,7 +36,7 @@ export interface Config {
   workspace: string
 }
 
-/** Validate the consent mode and require a workspace; the bundle patch maps `DSH_CUA_CONSENT` and `DSH_CUA_WORKSPACE` onto them. */
+/** Validate the consent mode and require a workspace; the bundle patch maps `WISH_CUA_CONSENT` and `WISH_CUA_WORKSPACE` onto them. */
 export const Config: Schema<Partial<Config>, Config> = Schema.object({
   consent: Schema.union([Schema.const('allow'), Schema.const('elicit')]).default('elicit'),
   workspace: Schema.string().required(),
@@ -50,10 +50,10 @@ export const Config: Schema<Partial<Config>, Config> = Schema.object({
  */
 async function prepareWorkspace(workspace: string): Promise<void> {
   if (!isAbsolute(workspace)) {
-    throw new Error(`the workspace ${JSON.stringify(workspace)} is not an absolute directory path; set DSH_CUA_WORKSPACE to an absolute path`)
+    throw new Error(`the workspace ${JSON.stringify(workspace)} is not an absolute directory path; set WISH_CUA_WORKSPACE to an absolute path`)
   }
   await mkdir(workspace, { recursive: true }).catch((error: unknown) => {
-    throw new Error(`the workspace directory ${JSON.stringify(workspace)} cannot be created (${String(error)}); set DSH_CUA_WORKSPACE to a writable location`, { cause: error })
+    throw new Error(`the workspace directory ${JSON.stringify(workspace)} cannot be created (${String(error)}); set WISH_CUA_WORKSPACE to a writable location`, { cause: error })
   })
 }
 
@@ -77,8 +77,8 @@ export function apply(ctx: Context, config: Config): void {
     .addHelpText('after', `
 Examples:
   ${commandName}                          serve one MCP client until it closes stdin
-  DSH_CUA_CONSENT=allow ${commandName}    grant application access without a human
-  DSH_CUA_WORKSPACE=/work ${commandName}  start programs in /work and let them write there
+  WISH_CUA_CONSENT=allow ${commandName}    grant application access without a human
+  WISH_CUA_WORKSPACE=/work ${commandName}  start programs in /work and let them write there
 `)
   let accepted: true | undefined
   program.action(() => { accepted = true })

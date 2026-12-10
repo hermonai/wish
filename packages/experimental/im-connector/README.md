@@ -130,7 +130,7 @@ The connector adds no text of its own; the IM host and the dispatcher session it
 
 The following constraints apply to `@deepseek-ai/dsh-im-connector`:
 
-- **Single-process ownership** — two processes sharing one `$DSH_HOME` both run every enabled bot, and the platform splits events between their connections.
+- **Single-process ownership** — two processes sharing one `$WISH_HOME` both run every enabled bot, and the platform splits events between their connections.
 - **Conflicts are checked at start** — a static adapter row that mounts the same Satori id after a connector bot started is not detected.
 
 <a id="dev-note"></a>

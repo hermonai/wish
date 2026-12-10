@@ -5,75 +5,75 @@
 /:
   en: 0d36989eb614345d
   zh: a0a1a18c07621393
-/wish-code-desktop:
-  en: 9493a4c3daa3acda
-  zh: 71602a2c464e3c2d
-/wish-code-desktop/summary:
+/wish-desktop:
+  en: cb836e8bc6069ca6
+  zh: 2b6f3f10e8fce893
+/wish-desktop/summary:
   en: 7bc8bf30de693222
   zh: e85993d8852b6cab
-/wish-code-desktop/table-of-contents:
+/wish-desktop/table-of-contents:
   en: 127ea90553cb6af7
   zh: 7b1c5aec8558c684
-/wish-code-desktop/application-overview:
-  en: 4f70120ed308ea21
-  zh: 6d854dbb91927954
-/wish-code-desktop/terminal-command:
+/wish-desktop/application-overview:
+  en: bd3c672ca09b9ac2
+  zh: a274b94d0905b7e6
+/wish-desktop/terminal-command:
   en: 988bf8bb84cf7c9a
   zh: 28cefc949c7f52ce
-/wish-code-desktop/closing-the-window-and-quitting:
-  en: 9411bf1f33a56c88
-  zh: df138de33df9eeac
-/wish-code-desktop/key-technical-decisions:
-  en: 19642526da04f108
-  zh: 506ea427d46bb38f
-/wish-code-desktop/key-technical-decisions/bundled-workspace-dependencies:
-  en: 52a1645f1d501159
-  zh: 6ea37bf5fec8db8b
-/wish-code-desktop/bundled-command-runtime:
+/wish-desktop/closing-the-window-and-quitting:
+  en: a609495bb35924b0
+  zh: 55b6aa7300a46835
+/wish-desktop/key-technical-decisions:
+  en: 2a5fb871c2cd921a
+  zh: 8b2ab89f5b7fb1e1
+/wish-desktop/key-technical-decisions/bundled-workspace-dependencies:
+  en: 4d476b8423802723
+  zh: f0b0489a2541c32f
+/wish-desktop/bundled-command-runtime:
   en: 372297005b57a08b
   zh: 074a635ac17e4362
-/wish-code-desktop/installation-ownership:
-  en: b9eff63ca25bb96d
-  zh: 50feb6af9cb8c54d
-/wish-code-desktop/installation-ownership/runtime-and-plugin-activation:
+/wish-desktop/installation-ownership:
+  en: 06729d4da60ae0e8
+  zh: fb1497129ad62c0e
+/wish-desktop/installation-ownership/runtime-and-plugin-activation:
   en: 4951cd3ee659eb33
   zh: 96bdd6358dad587a
-/wish-code-desktop/installation-ownership/host-environment:
-  en: 98cf848762482d48
-  zh: 74f9100a39ec8c2f
-/wish-code-desktop/develop:
-  en: cf7f2e729385a46a
-  zh: bf99367f070cf0de
-/wish-code-desktop/develop/startup-onboarding:
-  en: 094cdc6057d7881f
-  zh: 53cb55388ddb8c8a
-/wish-code-desktop/develop/welcome-window-appearance:
+/wish-desktop/installation-ownership/host-environment:
+  en: f48c21806ec87e65
+  zh: d83c8dd0147728a5
+/wish-desktop/develop:
+  en: 82ea52d583c50741
+  zh: 5cbbdf1a337be3fb
+/wish-desktop/develop/startup-onboarding:
+  en: dc08b80c75f7ce67
+  zh: 38c212283e546cfb
+/wish-desktop/develop/welcome-window-appearance:
   en: 617a89aeb28131b9
   zh: 4d84bd5d86501c86
-/wish-code-desktop/package:
+/wish-desktop/package:
   en: 7200a35dbed997c3
   zh: 511d6961530757f1
-/wish-code-desktop/windows-installer-interface:
-  en: b40af73738b6120b
-  zh: e2eea3e69bec4cdf
-/wish-code-desktop/updates:
-  en: 67f615edb169c8c9
-  zh: a03f706c65005486
-/wish-code-desktop/updates/local-desktop-settings:
-  en: 4309fec655fed1a7
-  zh: 776a10e90a9ce5da
-/wish-code-desktop/updates/mandatory-update-policy:
-  en: 27992faa0c2fc30b
-  zh: d0fcf60a3c776553
-/wish-code-desktop/updates/local-updater-qualification:
-  en: 46e16d14db4d3382
-  zh: 661c49dda2706a8b
-/wish-code-desktop/low-level-development-overrides:
-  en: 8264b135871e8978
-  zh: 0939aafb1b2961fc
-/wish-code-desktop/known-limitations:
-  en: d5385339058a27ad
-  zh: 424b3b0c441cbc15
-/wish-code-desktop/dev-note:
+/wish-desktop/windows-installer-interface:
+  en: 77f60c221491ea53
+  zh: 028aaaec1a09ca8d
+/wish-desktop/updates:
+  en: 3e3cf610c6f2d71d
+  zh: a66a3777acafb10e
+/wish-desktop/updates/local-desktop-settings:
+  en: 0c7c4de99aa2b3ab
+  zh: a2e641c2a847ca36
+/wish-desktop/updates/mandatory-update-policy:
+  en: 75303eb1b150d864
+  zh: c8e43a7e543a9227
+/wish-desktop/updates/local-updater-qualification:
+  en: b8c0408ad9d17164
+  zh: 87ad54a1e025e110
+/wish-desktop/low-level-development-overrides:
+  en: 620cd8b6e2a6a779
+  zh: 1ac6da6af2875497
+/wish-desktop/known-limitations:
+  en: 1e988a27d922505c
+  zh: 32486e3da2cc959b
+/wish-desktop/dev-note:
   en: 8e26b460ba31f21b
   zh: fbcd0307b3867125

@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url'
 /** Prepare an equivalent bridge at a workspace-owned URL and remove it when the fixture closes. */
 export async function installCuaBridge(ctx) {
   const bridge = join(process.cwd(), 'cua-bridge.mjs')
-  const face = process.env.DSH_EXAMPLE_MODE === 'lib' ? 'lib/bridge.js' : 'src/bridge.ts'
+  const face = process.env.WISH_EXAMPLE_MODE === 'lib' ? 'lib/bridge.js' : 'src/bridge.ts'
   const source = new URL('../../../packages/experimental/cua/' + face, import.meta.url).href
   await writeFile(bridge, `export { connectCua } from ${JSON.stringify(source)}\n`)
   ctx.effect(() => () => unlink(bridge))

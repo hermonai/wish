@@ -14,10 +14,10 @@ import {
   type RegistryIndex,
 } from './benchmark-npm-resolution.ts'
 
-const DSH_PACKAGE = '@deepseek-ai/dsh'
+const WISH_PACKAGE = '@deepseek-ai/dsh'
 const CORDIS_PACKAGE = '@deepseek-ai/cordis'
-const NESTED_DSH_ALIAS = 'dsh-previous'
-const NESTED_DSH_PATH = `node_modules/${NESTED_DSH_ALIAS}`
+const NESTED_WISH_ALIAS = 'dsh-previous'
+const NESTED_WISH_PATH = `node_modules/${NESTED_WISH_ALIAS}`
 const DEPENDENCY_FIELDS = ['dependencies', 'optionalDependencies', 'peerDependencies'] as const
 /** External package that about a hundred DSH packages pin to one version; each installation is about 9 MB. */
 const SHARED_EXTERNAL_PACKAGE = 'zod'
@@ -58,7 +58,7 @@ const NPM_HANG_GUARD_MS = Math.round(
 )
 
 /** Synthetic incompatible versions used to expose cross-release placement errors. */
-export const SYNTHETIC_DSH_VERSIONS = ['0.1.0', '0.2.0'] as const
+export const SYNTHETIC_WISH_VERSIONS = ['0.1.0', '0.2.0'] as const
 
 interface MutableRegistryManifest {
   name: string
@@ -76,7 +76,7 @@ export interface DshInstallLayoutSummary {
 }
 
 function isDshPackage(name: string): boolean {
-  return name === DSH_PACKAGE || name.startsWith(`${DSH_PACKAGE}-`)
+  return name === WISH_PACKAGE || name.startsWith(`${WISH_PACKAGE}-`)
 }
 
 function cloneForVersion(manifest: object, version: string): MutableRegistryManifest {
@@ -109,7 +109,7 @@ export function buildDualDshRegistry(index: RegistryIndex, sourceVersion: string
     const source = versions.get(sourceVersion)
     if (source === undefined) throw new Error(`${name} has no workspace version ${sourceVersion}`)
     dshPackages++
-    output.set(name, new Map(SYNTHETIC_DSH_VERSIONS.map(version => [
+    output.set(name, new Map(SYNTHETIC_WISH_VERSIONS.map(version => [
       version,
       cloneForVersion(source, version),
     ])))
@@ -155,7 +155,7 @@ function setDifference(left: ReadonlySet<string>, right: ReadonlySet<string>): s
  * @returns Counts for the verified DSH packages and dependency edges.
  */
 export function assertDualDshInstallLayout(packageLock: NpmPackageLock): DshInstallLayoutSummary {
-  const [nestedVersion, rootVersion] = SYNTHETIC_DSH_VERSIONS
+  const [nestedVersion, rootVersion] = SYNTHETIC_WISH_VERSIONS
   const errors: string[] = []
   const namesByVersion = new Map<string, Set<string>>([
     [nestedVersion, new Set()],
@@ -178,9 +178,9 @@ export function assertDualDshInstallLayout(packageLock: NpmPackageLock): DshInst
     namesByVersion.get(version)?.add(name)
     const expectedPath = version === rootVersion
       ? `node_modules/${name}`
-      : name === DSH_PACKAGE
-        ? NESTED_DSH_PATH
-        : `${NESTED_DSH_PATH}/node_modules/${name}`
+      : name === WISH_PACKAGE
+        ? NESTED_WISH_PATH
+        : `${NESTED_WISH_PATH}/node_modules/${name}`
     if (path !== expectedPath) {
       errors.push(`${path}: expected ${name}@${version} at ${expectedPath}`)
     }
@@ -209,8 +209,8 @@ export function assertDualDshInstallLayout(packageLock: NpmPackageLock): DshInst
 
   const nestedNames = namesByVersion.get(nestedVersion) ?? new Set<string>()
   const rootNames = namesByVersion.get(rootVersion) ?? new Set<string>()
-  if (!nestedNames.has(DSH_PACKAGE)) errors.push(`${NESTED_DSH_PATH}: missing ${DSH_PACKAGE}@${nestedVersion}`)
-  if (!rootNames.has(DSH_PACKAGE)) errors.push(`node_modules/${DSH_PACKAGE}: missing ${DSH_PACKAGE}@${rootVersion}`)
+  if (!nestedNames.has(WISH_PACKAGE)) errors.push(`${NESTED_WISH_PATH}: missing ${WISH_PACKAGE}@${nestedVersion}`)
+  if (!rootNames.has(WISH_PACKAGE)) errors.push(`node_modules/${WISH_PACKAGE}: missing ${WISH_PACKAGE}@${rootVersion}`)
   const onlyNested = setDifference(nestedNames, rootNames)
   const onlyRoot = setDifference(rootNames, nestedNames)
   if (onlyNested.length > 0) errors.push(`only ${nestedVersion} contains: ${onlyNested.join(', ')}`)
@@ -347,16 +347,16 @@ async function main(): Promise<void> {
   assertRequiredPeerDeclared(release, SHARED_EXTERNAL_PACKAGE)
   const shared = await resolveNpmPackageLock(
     withNewerExternalRelease(release, SHARED_EXTERNAL_PACKAGE),
-    { [DSH_PACKAGE]: version },
+    { [WISH_PACKAGE]: version },
     NPM_HANG_GUARD_MS,
     'npm resolution hang guard',
   )
   assertSingleExternalInstallation(shared.packageLock, SHARED_EXTERNAL_PACKAGE)
   const index = buildDualDshRegistry(release, version)
-  const [nestedVersion, rootVersion] = SYNTHETIC_DSH_VERSIONS
+  const [nestedVersion, rootVersion] = SYNTHETIC_WISH_VERSIONS
   const result = await resolveNpmPackageLock(index, {
-    [DSH_PACKAGE]: rootVersion,
-    [NESTED_DSH_ALIAS]: `npm:${DSH_PACKAGE}@${nestedVersion}`,
+    [WISH_PACKAGE]: rootVersion,
+    [NESTED_WISH_ALIAS]: `npm:${WISH_PACKAGE}@${nestedVersion}`,
   }, NPM_HANG_GUARD_MS, 'npm resolution hang guard')
   if (result.archiveRequests !== 0) throw new Error(`npm requested ${String(result.archiveRequests)} package archive(s)`)
   const summary = assertDualDshInstallLayout(result.packageLock)

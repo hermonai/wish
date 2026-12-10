@@ -71,7 +71,7 @@ async function runtime(options: { nested?: boolean; native?: unknown; failBuild?
     mkdirSync(directory, { recursive: true })
     writeFileSync(directory + '/addon.node', bytes)
     writeFileSync(directory + '/addon.json', JSON.stringify({ platform: 'darwin-' + arch, sha256: createHash('sha256').update(bytes).digest('hex') }))
-    writeFileSync(directory + '/headers.txt', process.env.DSH_NODE_API_HEADERS ?? '')
+    writeFileSync(directory + '/headers.txt', process.env.WISH_NODE_API_HEADERS ?? '')
   `)
   return { runtimeRoot, packageRoot }
 }
@@ -138,9 +138,9 @@ describe('build environment', () => {
     expect(() => parseDeveloperEnvironment('[ERROR:vcvarsall.bat] Invalid argument found')).toThrow('printed no environment')
   })
   it.skipIf(process.platform === 'win32')('keeps the packaging environment outside Windows and names Desktop\'s Node-API headers', () => {
-    const { DSH_NODE_API_HEADERS: headers, ...rest } = nativeBuildEnvironment('arm64', { PATH: '/usr/bin' })
+    const { WISH_NODE_API_HEADERS: headers, ...rest } = nativeBuildEnvironment('arm64', { PATH: '/usr/bin' })
     expect(rest).toEqual({ PATH: '/usr/bin' })
-    if (headers === undefined) throw new Error('DSH_NODE_API_HEADERS is unset')
+    if (headers === undefined) throw new Error('WISH_NODE_API_HEADERS is unset')
     expect(headers).toMatch(/node-api-headers$/u)
     expect(existsSync(join(headers, 'include', 'node_api.h'))).toBe(true)
     expect(existsSync(join(headers, 'def', 'node_api.def'))).toBe(true)
@@ -182,9 +182,9 @@ describe('build environment', () => {
     expect(() => parseDeveloperEnvironment('[ERROR:vcvarsall.bat] Invalid argument found')).toThrow('printed no environment')
   })
   it('keeps an environment already set up for the target and names Desktop\'s Node-API headers', () => {
-    const { DSH_NODE_API_HEADERS: headers, ...rest } = nativeBuildEnvironment('arm64', { PATH: 'fixture', VSCMD_ARG_TGT_ARCH: 'arm64' })
+    const { WISH_NODE_API_HEADERS: headers, ...rest } = nativeBuildEnvironment('arm64', { PATH: 'fixture', VSCMD_ARG_TGT_ARCH: 'arm64' })
     expect(rest).toEqual({ PATH: 'fixture', VSCMD_ARG_TGT_ARCH: 'arm64' })
-    if (headers === undefined) throw new Error('DSH_NODE_API_HEADERS is unset')
+    if (headers === undefined) throw new Error('WISH_NODE_API_HEADERS is unset')
     expect(headers).toMatch(/node-api-headers$/u)
     expect(existsSync(join(headers, 'include', 'node_api.h'))).toBe(true)
     expect(existsSync(join(headers, 'def', 'node_api.def'))).toBe(true)

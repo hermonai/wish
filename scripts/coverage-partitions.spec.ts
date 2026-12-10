@@ -807,7 +807,7 @@ describe('coverage file shards', () => {
   })
 
   it.each(['3/2', '0/2', '1/0', 'a/b', '1'])('rejects %j', (raw) => {
-    expect(() => parseCoverageShard(raw)).toThrow(/DSH_COVERAGE_SHARD must be <index>\/<count>/)
+    expect(() => parseCoverageShard(raw)).toThrow(/WISH_COVERAGE_SHARD must be <index>\/<count>/)
   })
 
   const sizes = new Map([['a.spec.ts', 90], ['b.spec.ts', 60], ['c.spec.ts', 50], ['d.spec.ts', 30], ['e.spec.ts', 20], ['f.spec.ts', 20]])

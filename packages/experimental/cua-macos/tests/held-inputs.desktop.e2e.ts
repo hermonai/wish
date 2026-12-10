@@ -22,7 +22,7 @@ import { z } from 'zod'
 import * as Provider from '../src/index.ts'
 
 const run = promisify(execFile)
-const helperPath = process.env.DSH_CUA_TEST_HELPER
+const helperPath = process.env.WISH_CUA_TEST_HELPER
 const State = z.object({
   pid: z.number(), windowId: z.string().nullable(), active: z.boolean(), keyWindow: z.boolean(),
   pad: z.tuple([z.number(), z.number(), z.number(), z.number()]),
@@ -32,7 +32,7 @@ const State = z.object({
 // These cases share the real desktop and deliberately run in order. Run this opt-in file alone.
 it.skipIf(process.platform !== 'darwin' || helperPath === undefined).each(['completed', 'error', 'thinking-stop', 'tool-stop'] as const)(
   'receives mixed releases after %s through cua_run_code', async (ending) => {
-    if (helperPath === undefined) throw new Error('Set DSH_CUA_TEST_HELPER to a signed helper application executable')
+    if (helperPath === undefined) throw new Error('Set WISH_CUA_TEST_HELPER to a signed helper application executable')
     const directory = await mkdtemp(join(tmpdir(), 'dsh-turn-input-desktop-'))
     const appDirectory = join(directory, 'Input Receiver.app')
     const executable = join(appDirectory, 'Contents/MacOS/InputReceiver')

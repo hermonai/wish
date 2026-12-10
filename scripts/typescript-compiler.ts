@@ -1,13 +1,13 @@
 /**
  * Select and start the TypeScript compiler that emits and type-checks this repository.
  *
- * `DSH_TYPESCRIPT_COMPILER` names one of three interchangeable implementations: `typescript6`, the JavaScript
+ * `WISH_TYPESCRIPT_COMPILER` names one of three interchangeable implementations: `typescript6`, the JavaScript
  * compiler of the `typescript` dependency; `typescript7`, the official native compiler installed under that
  * alias; and `tsrs`, the Rust port of the same TypeScript 7 release. Every command-line compilation in the
  * repository starts the selected one with the same arguments.
  *
  * {@link resolveCompilerSelection} is the only decision, and applies three rules in order. The variable names
- * the implementation on any machine. Without it, `DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER=1` selects the
+ * the implementation on any machine. Without it, `WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER=1` selects the
  * {@link EXPERIMENTAL_COMPILERS} entry of the machine. Without either, every machine compiles with
  * {@link DEFAULT_COMPILER}, as it did before the native compilers were installed. A command resolves once,
  * where it starts. Each of its steps that compiles then starts that implementation with
@@ -37,13 +37,13 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 /** Environment variable that names the compiler implementation. */
-export const COMPILER_SELECTOR = 'DSH_TYPESCRIPT_COMPILER'
+export const COMPILER_SELECTOR = 'WISH_TYPESCRIPT_COMPILER'
 
 /**
  * Environment variable that, set to `1`, selects {@link EXPERIMENTAL_COMPILERS} where
- * `DSH_TYPESCRIPT_COMPILER` names no implementation. Unset or empty is off, and any other value is an error.
+ * `WISH_TYPESCRIPT_COMPILER` names no implementation. Unset or empty is off, and any other value is an error.
  */
-export const EXPERIMENTAL_COMPILER_SWITCH = 'DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER'
+export const EXPERIMENTAL_COMPILER_SWITCH = 'WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER'
 
 /** How one compiler implementation starts. */
 export interface CompilerImplementation {
@@ -60,7 +60,7 @@ export interface CompilerImplementation {
 }
 
 /**
- * The compiler implementations by the name `DSH_TYPESCRIPT_COMPILER` gives them. `typescript6` runs on the
+ * The compiler implementations by the name `WISH_TYPESCRIPT_COMPILER` gives them. `typescript6` runs on the
  * V8 heap, and the Host programs exceed Node's default heap limit. The native compilers reject the watch
  * options of `typescript6` and have no polling option of their own.
  */
@@ -99,7 +99,7 @@ export const EXPERIMENTAL_COMPILERS = {
 export interface CompilerSelection {
   readonly compiler: TypeScriptCompiler
   /**
-   * `named` when `DSH_TYPESCRIPT_COMPILER` names the compiler, `experimental` when the experimental switch
+   * `named` when `WISH_TYPESCRIPT_COMPILER` names the compiler, `experimental` when the experimental switch
    * selected it, and `default` when the environment selects nothing. A process inside a command that already
    * resolved reads `named`, because the command names its result in the environment.
    */
@@ -125,11 +125,11 @@ function experimentalSwitchEnabled(env: NodeJS.ProcessEnv): boolean {
 /**
  * Resolve the compiler that the environment selects, and what selected it. No other code reads `CI` or the
  * experimental switch to choose a compiler.
- * @param env - Environment carrying `DSH_TYPESCRIPT_COMPILER`, `DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER`, and `CI`.
- * @returns The implementation `DSH_TYPESCRIPT_COMPILER` names. When that variable is unset or empty and the
+ * @param env - Environment carrying `WISH_TYPESCRIPT_COMPILER`, `WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER`, and `CI`.
+ * @returns The implementation `WISH_TYPESCRIPT_COMPILER` names. When that variable is unset or empty and the
  *   experimental switch is `1`, the {@link EXPERIMENTAL_COMPILERS} entry of the machine: `ci` with `CI=true`,
  *   `local` otherwise. When neither selects, {@link DEFAULT_COMPILER}.
- * @throws If `DSH_TYPESCRIPT_COMPILER` names no implementation, or if the experimental switch has a value other
+ * @throws If `WISH_TYPESCRIPT_COMPILER` names no implementation, or if the experimental switch has a value other
  *   than `1`, whether or not an implementation is named.
  */
 export function resolveCompilerSelection(env: NodeJS.ProcessEnv = process.env): CompilerSelection {
@@ -159,7 +159,7 @@ export function resolveCompiler(env: NodeJS.ProcessEnv = process.env): TypeScrip
 /**
  * Resolve the compiler of the command that this process runs, and name it in the environment. Every process
  * the command starts, including a package script that runs `tsc-compat`, then compiles with the same implementation.
- * @param env - Environment of this process; receives the resolved name in `DSH_TYPESCRIPT_COMPILER`.
+ * @param env - Environment of this process; receives the resolved name in `WISH_TYPESCRIPT_COMPILER`.
  * @returns The resolved implementation.
  * @throws As {@link resolveCompiler}.
  */

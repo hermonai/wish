@@ -679,10 +679,10 @@ struct Connection : std::enable_shared_from_this<Connection> {
       if (packet.marker != magic || !std::memchr(packet.text, 0, sizeof(packet.text))) {
         release_resource(received.resource); fail_connection("Frame-forwarding producer sent an invalid packet"); break;
       }
-      if (packet.version != DSH_FRAME_FORWARDING_PROTOCOL_VERSION) {
+      if (packet.version != WISH_FRAME_FORWARDING_PROTOCOL_VERSION) {
         release_resource(received.resource);
         fail_connection("Frame-forwarding protocol mismatch: producer version " + std::to_string(packet.version)
-          + ", receiver version " + std::to_string(DSH_FRAME_FORWARDING_PROTOCOL_VERSION));
+          + ", receiver version " + std::to_string(WISH_FRAME_FORWARDING_PROTOCOL_VERSION));
         break;
       }
       if (packet.kind == allocate && !received.resource) {
@@ -874,9 +874,9 @@ struct Receiver {
   std::string authenticate(const Candidate& candidate) const {
     const auto& packet = candidate.hello.packet;
     if (packet.marker != magic || packet.kind != hello || !std::memchr(packet.text, 0, sizeof(packet.text))) return reject_credential;
-    if (packet.version != DSH_FRAME_FORWARDING_PROTOCOL_VERSION)
+    if (packet.version != WISH_FRAME_FORWARDING_PROTOCOL_VERSION)
       return std::string(reject_protocol) + ": producer version " + std::to_string(packet.version)
-        + ", receiver version " + std::to_string(DSH_FRAME_FORWARDING_PROTOCOL_VERSION);
+        + ", receiver version " + std::to_string(WISH_FRAME_FORWARDING_PROTOCOL_VERSION);
     if (!same_secret(packet.token, endpoint.token)) return reject_credential;
     if (!(packet.max_frames & hello_transferable)) return reject_capability;
     if (!(packet.max_frames & hello_producer_local_handles)) return reject_local_handles;

@@ -235,7 +235,7 @@ test('removes every write credential from the environment before evaluation', as
   const { nodeOptions, output } = await credentialProbe(box.directory)
   const result = await runCli(stub, eventPath, {
     NODE_OPTIONS: nodeOptions,
-    DSH_CREDENTIAL_PROBE: output,
+    WISH_CREDENTIAL_PROBE: output,
     APPROVAL_TOKEN: 'machine-test-token',
     COMMENT_TOKEN: 'comment-test-token',
     DECISION_TOKEN: 'decision-test-token',

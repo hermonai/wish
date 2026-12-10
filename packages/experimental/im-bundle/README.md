@@ -37,7 +37,7 @@ A bot's `access` decides which chats and senders it admits, whether hosted sessi
 
 Each message delivered to a dispatcher session carries an `<im-chat key="…" />` header naming its chat, and the session answers in that chat with `im_reply` or `im_send`. The session publishes nothing else: no turn renderer is mounted, so a user sees an answer only when the agent calls `im_send`, `im_reply`, or `im_send_file`. `delivery: steer` (the default) delivers messages that arrive during a running turn into that turn's next step, `followup` queues a new turn, and `inject` adds context without waking an idle session. Users in the chat can send `/stop` to cancel the running turn, `/clear` or `/new` to reset the session from its home chat, `/status` to inspect session state, `/help` to list commands, and `/compact` to compact the session history (all handled by [`session-commands`](../im-session-commands/README.md)).
 
-Keep `$DSH_HOME` on persistent storage across restarts so Session logs, bot records and the `im_*` storage domains recover together. The profile's sandbox and approval policies apply to every dispatcher session; an approval request waits for the profile's own approval surface. When the `im` row activates, it recovers pending deliveries from its storage domains before it admits new messages. Disposing the profile shuts down the adapters, agents, and storage domains.
+Keep `$WISH_HOME` on persistent storage across restarts so Session logs, bot records and the `im_*` storage domains recover together. The profile's sandbox and approval policies apply to every dispatcher session; an approval request waits for the profile's own approval surface. When the `im` row activates, it recovers pending deliveries from its storage domains before it admits new messages. Disposing the profile shuts down the adapters, agents, and storage domains.
 
 -----
 
@@ -79,7 +79,7 @@ The bundle adds no text of its own; the mounted services and preset own request 
 The following constraints apply to this bundle:
 
 - **WebSocket long connections only** — the bundle does not include an incoming webhook server or automatic history backfill.
-- **Single-process ownership** — each `$DSH_HOME`, its bots and its IM storage domains must be used by one process at a time; two processes would split each bot's events between their connections.
+- **Single-process ownership** — each `$WISH_HOME`, its bots and its IM storage domains must be used by one process at a time; two processes would split each bot's events between their connections.
 
 <a id="dev-note"></a>
 ### Dev Note

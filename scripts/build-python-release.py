@@ -97,7 +97,7 @@ def main() -> None:
         else:
             platform_tag, executable_name = PLATFORMS[args.platform]
             stage_runtime(staging, wheel_version, args.runtime_exe.resolve(), executable_name)
-            environment = {"DSH_RUNTIME_PLATFORM_TAG": platform_tag}
+            environment = {"WISH_RUNTIME_PLATFORM_TAG": platform_tag}
             expected = output_dir / wheel_filename(RUNTIME_DISTRIBUTION, wheel_version, platform_tag)
         command = ["uv", "build", "--wheel", "--out-dir", str(output_dir), str(staging)]
         subprocess.run(command, cwd=ROOT, env=None if environment is None else {**os.environ, **environment}, check=True)

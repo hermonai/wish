@@ -54,7 +54,7 @@ function catalogCardSkills(body: unknown): readonly string[] {
 async function openClient(server: MockLlmServer) {
   const root = await mkdtemp(join(tmpdir(), 'dsh-card-switch-browser-'))
   onTestFinished(() => rm(root, { recursive: true, force: true }))
-  const key = credentialRef('DSH_CARD_SWITCH_BROWSER_KEY')
+  const key = credentialRef('WISH_CARD_SWITCH_BROWSER_KEY')
   const overlay = join(root, 'cards.yml')
   await writeFile(overlay, JSON.stringify([
     { id: 'llm-deepseek', config: { baseURL: server.baseURL, apiKeyEnv: key } },

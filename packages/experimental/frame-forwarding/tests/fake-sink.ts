@@ -30,8 +30,8 @@ export interface FakeSinkAddon {
   /** Run the presentation's delivery (error text or null) or settlement (`invalidated`) callback on a native thread. */
   answer(native: object, id: string, kind: 'delivered' | 'settled', value: string | null | boolean): void
   /**
-   * Refuse the next presentation with `reason`: `code` 1 (`DSH_SHARED_TEXTURE_PRESENT_REJECTED`, the default) refuses
-   * only that frame, 2 (`DSH_SHARED_TEXTURE_PRESENT_DISCONNECTED`) reports that the sink lost its connection.
+   * Refuse the next presentation with `reason`: `code` 1 (`WISH_SHARED_TEXTURE_PRESENT_REJECTED`, the default) refuses
+   * only that frame, 2 (`WISH_SHARED_TEXTURE_PRESENT_DISCONNECTED`) reports that the sink lost its connection.
    */
   refuseNext(native: object, reason: string, code?: 1 | 2): void
   /** Deliver and release later presentations inside `present`. */
@@ -52,7 +52,7 @@ const desktopSinkHeaders = fileURLToPath(new URL('../../../../apps/desktop/nativ
  */
 export function buildFakeSink(directory: string): { fakes: FakeSinkAddon; run: (command: string, args: string[]) => void } {
   const environment = nativeBuildEnvironment(process.arch)
-  const headers = environment.DSH_NODE_API_HEADERS ?? ''
+  const headers = environment.WISH_NODE_API_HEADERS ?? ''
   const run = (command: string, args: string[]): void => {
     const result = spawnSync(command, args, { cwd: directory, env: environment, encoding: 'utf8', timeout: 120_000 })
     expect(result.error).toBeUndefined()
