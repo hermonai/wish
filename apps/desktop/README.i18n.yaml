@@ -15,8 +15,8 @@
   en: 127ea90553cb6af7
   zh: 7b1c5aec8558c684
 /wish-desktop/application-overview:
-  en: bd3c672ca09b9ac2
-  zh: a274b94d0905b7e6
+  en: 2325694a95e12056
+  zh: 791732ce823d2ae3
 /wish-desktop/terminal-command:
   en: 988bf8bb84cf7c9a
   zh: 28cefc949c7f52ce
@@ -24,11 +24,11 @@
   en: a609495bb35924b0
   zh: 55b6aa7300a46835
 /wish-desktop/key-technical-decisions:
-  en: 2a5fb871c2cd921a
-  zh: 8b2ab89f5b7fb1e1
+  en: 828a28b7346f8066
+  zh: b4ed62e47096f00b
 /wish-desktop/key-technical-decisions/bundled-workspace-dependencies:
-  en: 4d476b8423802723
-  zh: f0b0489a2541c32f
+  en: 37c44706fdf2605f
+  zh: 24c3dbd831c22fd0
 /wish-desktop/bundled-command-runtime:
   en: 372297005b57a08b
   zh: 074a635ac17e4362
@@ -36,8 +36,8 @@
   en: 06729d4da60ae0e8
   zh: fb1497129ad62c0e
 /wish-desktop/installation-ownership/runtime-and-plugin-activation:
-  en: 4951cd3ee659eb33
-  zh: 96bdd6358dad587a
+  en: dbf798f33f42d263
+  zh: 97d728554b256f5c
 /wish-desktop/installation-ownership/host-environment:
   en: f48c21806ec87e65
   zh: d83c8dd0147728a5
@@ -48,8 +48,8 @@
   en: dc08b80c75f7ce67
   zh: 38c212283e546cfb
 /wish-desktop/develop/welcome-window-appearance:
-  en: 617a89aeb28131b9
-  zh: 4d84bd5d86501c86
+  en: 33f9a804c5b58f5b
+  zh: e07ad738d58b53d3
 /wish-desktop/package:
   en: 7200a35dbed997c3
   zh: 511d6961530757f1
@@ -66,8 +66,8 @@
   en: 75303eb1b150d864
   zh: c8e43a7e543a9227
 /wish-desktop/updates/local-updater-qualification:
-  en: b8c0408ad9d17164
-  zh: 87ad54a1e025e110
+  en: c79cd608212b70f2
+  zh: b892aad11c18092f
 /wish-desktop/low-level-development-overrides:
   en: 620cd8b6e2a6a779
   zh: 1ac6da6af2875497

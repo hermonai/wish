@@ -9,8 +9,8 @@
   en: a318a892d71ca0f5
   zh: 4a1eac9f44cb2e7b
 /wish-cli-help/contents:
-  en: 5854bef43ab521e9
-  zh: d3db9a4497e4e22b
+  en: 4fe1fc7048973c40
+  zh: 7b5ce16b51092e17
 /wish-cli-help/wish:
   en: 285cbbca432d75c5
   zh: 2213c50065c97598
@@ -18,8 +18,11 @@
   en: 227f7bd2b975054e
   zh: 0754a3b9f4fb0a90
 /wish-cli-help/wish-acp:
-  en: f5a9e64af22e3333
-  zh: 1d40cd10a18cc0b5
+  en: 207c9caa00ecbd44
+  zh: 1e64629514c2c20b
+/wish-cli-help/wish-cua-mcp:
+  en: 56b76a9a3fbce978
+  zh: 0c3a59978099a898
 /wish-cli-help/wish-headless:
   en: eb8744863d7a3269
   zh: f79dc92b4d0b742c
@@ -27,8 +30,11 @@
   en: 815fa1e48b4f1756
   zh: 6463676cc85d214f
 /wish-cli-help/wish-sdk-minimal:
-  en: 4e623ab729206914
-  zh: b6e561573268e3d6
+  en: 3cbb4c40480002e6
+  zh: 4f00a1676ce8f2b9
+/wish-cli-help/wish-sdk-preset:
+  en: 111f4e42d1f34ba7
+  zh: 1e91850c23452983
 /wish-cli-help/wish-web:
   en: 01b6b18a3d54f298
   zh: 3c69b0e05af1ce5e

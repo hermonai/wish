@@ -14,9 +14,11 @@
 - [`wish`](#wish)
 - [`wish plugin`](#wish-plugin)
 - [`wish acp`](#wish-acp)
+- [`wish cua-mcp`](#wish-cua-mcp)
 - [`wish headless`](#wish-headless)
 - [`wish sdk`](#wish-sdk)
 - [`wish sdk-minimal`](#wish-sdk-minimal)
+- [`wish sdk-preset`](#wish-sdk-preset)
 - [`wish web`](#wish-web)
 
 <a id="wish"></a>
@@ -98,7 +100,27 @@ Example:
 
 ```
 
-<a id="wish-headless"></a>
+<a id="dsh-cua-mcp"></a>
+## `wish cua-mcp`
+
+调用方式: `wish cua-mcp --help`, `wish --profile cua-mcp --help`
+
+```text
+Usage: wish --profile cua-mcp [options]
+
+Serve Wish Computer Use to an MCP client over stdio.
+
+Options:
+  -h, --help  display help for command
+
+Examples:
+  wish --profile cua-mcp                          serve one MCP client until it closes stdin
+  WISH_CUA_CONSENT=allow wish --profile cua-mcp    grant application access without a human
+  WISH_CUA_WORKSPACE=/work wish --profile cua-mcp  start programs in /work and let them write there
+
+```
+
+<a id="dsh-headless"></a>
 ## `wish headless`
 
 调用方式: `wish headless --help`, `wish --profile headless --help`
@@ -171,7 +193,25 @@ Example:
 
 ```
 
-<a id="wish-web"></a>
+<a id="dsh-sdk-preset"></a>
+## `wish sdk-preset`
+
+调用方式: `wish sdk-preset --help`, `wish --profile sdk-preset --help`
+
+```text
+Usage: wish --profile sdk-preset [options]
+
+Serve Wish SDK clients over stdio JSON-RPC.
+
+Options:
+  -h, --help  show this help
+
+Example:
+  wish --profile sdk-preset     serve one SDK runtime until its client disconnects
+
+```
+
+<a id="dsh-web"></a>
 ## `wish web`
 
 调用方式: `wish web --help`, `wish --profile web --help`

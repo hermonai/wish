@@ -1,0 +1,58 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/computer-use/cua-mcp/README.md
+/:
+  en: 837f60ce18bd6470
+  zh: cb329560601b38a4
+/deepseek-ai-dsh-cua-mcp:
+  en: 241b9ac119183e56
+  zh: 6519d7639ac0bb6a
+/deepseek-ai-dsh-cua-mcp/summary:
+  en: 8e5193238d532b53
+  zh: ae61f98319c6dd2c
+/deepseek-ai-dsh-cua-mcp/table-of-contents:
+  en: dcb583a860af8206
+  zh: 0a0d02b6e7e4e0b6
+/deepseek-ai-dsh-cua-mcp/use-this-package:
+  en: bbff250eba0f1b89
+  zh: 0a618f05cc88ee2b
+/deepseek-ai-dsh-cua-mcp/use-this-package/start-the-server:
+  en: 3eb57b5cb0872146
+  zh: 7cf8fb0171d006c1
+/deepseek-ai-dsh-cua-mcp/use-this-package/connect-a-client:
+  en: ae9811a08096e02f
+  zh: 867e479fc5fcb1b2
+/deepseek-ai-dsh-cua-mcp/use-this-package/what-you-get:
+  en: 97620c4220b41d52
+  zh: 15ea0c224864d12a
+/deepseek-ai-dsh-cua-mcp/configuration:
+  en: 20dd90ecce622c4d
+  zh: 8d7c2a339bc87fd9
+/deepseek-ai-dsh-cua-mcp/understand-the-implementation:
+  en: 669750a9c57b7406
+  zh: 8197272b5bbb7f87
+/deepseek-ai-dsh-cua-mcp/further-exploration:
+  en: 78176e53e2227754
+  zh: 205adae751d01c6e
+/deepseek-ai-dsh-cua-mcp/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-cua-mcp/model-experience/external-harness-model:
+  en: 75ba5b40dac5fdbc
+  zh: 690d784248b15542
+/deepseek-ai-dsh-cua-mcp/model-experience/external-harness-model/what-the-model-sees:
+  en: da0a4a7a05b9cdf6
+  zh: ae730828b5782363
+/deepseek-ai-dsh-cua-mcp/model-experience/external-harness-model/token-effect:
+  en: a1e565f3662c01d9
+  zh: 26467072decb772b
+/deepseek-ai-dsh-cua-mcp/model-experience/external-harness-model/kv-cache-effect:
+  en: 0b0c63281111993b
+  zh: 45716a56b5a5ad12
+/deepseek-ai-dsh-cua-mcp/known-limitations-and-deferred-work:
+  en: e714ac280b4298f0
+  zh: f2966b01503e245e
+/deepseek-ai-dsh-cua-mcp/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 8ec3e73528ddb1a6

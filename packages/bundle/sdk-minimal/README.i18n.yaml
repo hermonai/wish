@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/bundle/sdk-minimal/README.md
 /:
-  en: b2fce08b0fa865da
-  zh: 97e214d87ded4b54
+  en: fc5b41208f75ea67
+  zh: 787c784d813be1dc
 /deepseek-ai-dsh-sdk-minimal:
   en: 807c43eedba7d53e
   zh: 9f1efe5d6ac393f7
@@ -15,11 +15,11 @@
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /deepseek-ai-dsh-sdk-minimal/use-this-package:
-  en: 7f8869827df8f4ff
-  zh: 1e626b0faf2200c8
+  en: 235ed83032d377f3
+  zh: dd3a10cbaaa45230
 /deepseek-ai-dsh-sdk-minimal/understand-the-implementation:
-  en: d0be2b3d63c723b5
-  zh: c1084c2e69590e41
+  en: cfea457c4ed08784
+  zh: b444234ab44bd6b7
 /deepseek-ai-dsh-sdk-minimal/understand-the-implementation/source-map:
   en: 3784c554e96ab004
   zh: 0a05d4fe1e26b3b1
