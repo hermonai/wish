@@ -60,7 +60,9 @@ test('loads the repository approval score policy', () => {
     '!packages/core/**/*',
     '!packages/test-support/**/*',
     '!packages/typert/**/*',
-    '!packages/experimental/exec-host*/**/*',
+    '!packages/experimental/exec-host/**/*',
+    '!packages/experimental/exec-host-local/**/*',
+    '!packages/experimental/exec-host-ssh*/**/*',
     '!packages/experimental/im/**/*',
     '!packages/experimental/im-*/**/*',
     '!**/slot-catalog.ts',
@@ -88,7 +90,7 @@ test('rejects invalid approval score policies', () => {
   }
 })
 
-test('parses DSH_PRODUCT_APPROVAL_TEAM slugs and rejects malformed entries', () => {
+test('parses WISH_PRODUCT_APPROVAL_TEAM slugs and rejects malformed entries', () => {
   assert.equal(parseProductApprovalTeam(undefined), null)
   assert.equal(parseProductApprovalTeam(''), null)
   assert.equal(parseProductApprovalTeam('  \n\t '), null)
@@ -1072,7 +1074,7 @@ const teamApiOf = (...logins) => async path => {
   return logins.map((login, index) => ({ id: 2000 + index, login }))
 }
 
-test('skips Product Approval team lookup and diff inspection when DSH_PRODUCT_APPROVAL_TEAM is unset', async () => {
+test('skips Product Approval team lookup and diff inspection when WISH_PRODUCT_APPROVAL_TEAM is unset', async () => {
   let diffCalls = 0
   let teamCalls = 0
   const result = await evaluateApproval({

@@ -4,7 +4,7 @@
 
 ## 概述
 
-编写 DeepSeek Harness 代码的规则，风格沿用 [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)。每条规则有一个稳定编号，以及 [G.1](general.zh.md#g1) 规定的各个部分。
+编写 Wish 代码的规则，风格沿用 [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)。每条规则有一个稳定编号，以及 [G.1](general.zh.md#g1) 规定的各个部分。
 
 ## 分组
 
@@ -17,6 +17,7 @@
   - [G.6：不在基础设施中实现特定业务的诉求](general.zh.md#g6)
   - [G.7：在集成处将外部数据转换为领域类型](general.zh.md#g7)
   - [G.8：让类型无法表示无效状态](general.zh.md#g8)
+  - [G.9：变更输入后，按旧值的效果分级处理](general.zh.md#g9)
 - [F：前端](frontend.zh.md)
   - [F.1：布局和动画优先用 CSS 与浏览器机制，不用 JS 实时标定](frontend.zh.md#f1)
 - [B：后端](backend.zh.md)
@@ -28,7 +29,7 @@
 
 ## 地位与范围
 
-本准则之于 DeepSeek Harness，相当于 C++ Core Guidelines 之于 C++：它是本仓库关于“如何写代码”的编码标准，与代码实现什么功能无关。
+本准则之于 Wish，相当于 C++ Core Guidelines 之于 C++：它是本仓库关于“如何写代码”的编码标准，与代码实现什么功能无关。
 
 一条规则若在代码实现其他功能时依然适用，就属于本准则。例如关于接口、类型、错误、资源所有权、并发、状态、组件结构和数据格式的规则。
 

@@ -40,7 +40,7 @@ import { FsError, FsVersion } from '@deepseek-ai/dsh-fs'
 import { LocalFileSystem } from '@deepseek-ai/dsh-fs-local'
 import { createAssistantMessage, createUserMessage, type ToolCallId } from '@deepseek-ai/dsh-llm'
 import type { SessionId, UserMessage } from '@deepseek-ai/dsh-session'
-import type { ToolExecHostService } from '@deepseek-ai/dsh-tool-exec-host'
+import type { ExecHostPolicyService } from '@deepseek-ai/dsh-exec-host-policy'
 import type { ToolHostId, ToolExecution, ToolExecutionToken } from '@deepseek-ai/dsh-tools'
 
 /** Every temp dir created by this file, removed after each test. */
@@ -84,15 +84,15 @@ async function checkouts(): Promise<{ local: string; remote: string; hostHome: s
 
 /** The user-global instruction files in a home directory of the execution host, as headings show them. */
 function homeFilesOf(hostHome: string): { dsh: string; agents: string } {
-  return { dsh: join(hostHome, '.dsh', 'AGENTS.md'), agents: join(hostHome, '.agents', 'AGENTS.md') }
+  return { dsh: join(hostHome, '.wish', 'AGENTS.md'), agents: join(hostHome, '.agents', 'AGENTS.md') }
 }
 
 /**
  * Give this machine the default user-global roots of the execution host's home directory, as when both machines give
- * the user one home path; this machine's files then show as `~/.dsh/AGENTS.md` and `~/.agents/AGENTS.md`.
+ * the user one home path; this machine's files then show as `~/.wish/AGENTS.md` and `~/.agents/AGENTS.md`.
  */
 function shareHomePath(hostHome: string): void {
-  vi.stubEnv('WISH_HOME', join(hostHome, '.dsh'))
+  vi.stubEnv('WISH_HOME', join(hostHome, '.wish'))
   vi.stubEnv('WISH_AGENTS_HOME', join(hostHome, '.agents'))
 }
 
@@ -122,8 +122,17 @@ const inProcess: ExecHostTransport = {
   },
 }
 
-/** What the instructions read from `ctx.toolExecHosts`; a test changes `allowHostSwitch` between requests. */
-type HostSwitch = { -readonly [Key in 'allowHostSwitch' | 'localAlias']: ToolExecHostService[Key] }
+/** What the instructions reads from `ctx.execHostPolicy`; a test changes `canSwitch` between requests. */
+interface HostSwitch extends Pick<ExecHostPolicyService, 'canSwitchHosts' | 'localAlias'> {
+  /** Whether the model of every Session can switch hosts. */
+  canSwitch: boolean
+}
+
+/** A `ctx.execHostPolicy` double that names the local host `local`. */
+function hostSwitching(canSwitch: boolean): HostSwitch {
+  const double: HostSwitch = { canSwitch, localAlias: 'local', canSwitchHosts: () => double.canSwitch }
+  return double
+}
 
 async function setup(
   local: string,
@@ -135,7 +144,7 @@ async function setup(
   let disposeHost: (() => void) | undefined
   await mountAgentLoopTestDependencies(ctx, { workingDirectory: true })
   // The service reports what the instructions read; the switch-style plugin around it is not needed here.
-  if (options?.hostSwitch !== undefined) ctx.provide('toolExecHosts', options.hostSwitch)
+  if (options?.hostSwitch !== undefined) ctx.provide('execHostPolicy', options.hostSwitch)
   if (transport !== undefined) {
     await ctx.plugin(ExecHostRegistry, {
       maxFrameBytes: Math.min(64 * 1024, options?.maxMessageBytes ?? 1024 * 1024),
@@ -168,10 +177,10 @@ async function setup(
 }
 
 /** Host switching on, with the local host named `local`. */
-const named = (): HostSwitch => ({ allowHostSwitch: true, localAlias: 'local' })
+const named = (): HostSwitch => hostSwitching(true)
 
 /** Host switching off: a selected execution host is the agent's only machine. */
-const single = (): HostSwitch => ({ allowHostSwitch: false, localAlias: 'local' })
+const single = (): HostSwitch => hostSwitching(false)
 
 /** Create a real LocalFileSystem rooted at `cwd` and a disposer for direct snapshot unit tests. */
 async function localFiles(cwd: string): Promise<{ files: LocalFileSystem; dispose: () => Promise<void> }> {
@@ -377,7 +386,7 @@ describe('workspace instructions of the selected checkout', () => {
       expect(text(await step(ctx, agent))).not.toContain('host home rule')
 
       // The visible instructions stay as they were sent, and the home file joins them as a user-global instruction.
-      hostSwitch.allowHostSwitch = false
+      hostSwitch.canSwitch = false
       const joined = await step(ctx, agent)
       expect(joined[0]?.source).not.toMatchObject({ baseline: true })
       expect(text(joined)).not.toContain('Updated instructions from:')
@@ -386,10 +395,10 @@ describe('workspace instructions of the selected checkout', () => {
       )
       const source = joined[0]?.source
       expect(source?.kind === 'agent-instructions' ? source.changes : []).toContainEqual({
-        action: 'set', scope: `${join(hostHome, '.dsh')}\u0000AGENTS.md`, path: home.dsh, digest: instructionContentSha1('host home rule'),
+        action: 'set', scope: `${join(hostHome, '.wish')}\u0000AGENTS.md`, path: home.dsh, digest: instructionContentSha1('host home rule'),
       })
 
-      hostSwitch.allowHostSwitch = true
+      hostSwitch.canSwitch = true
       const switched = text(await step(ctx, agent))
       expect(switched).toContain(`Instructions removed: ${home.dsh}\n`)
       expect(switched).not.toContain('host home rule')
@@ -425,7 +434,7 @@ describe('workspace instructions of the selected checkout', () => {
       const back = await step(ctx, agent)
       const source = back[0]?.source
       expect(source?.kind === 'agent-instructions' ? source.changes : []).toContainEqual({
-        action: 'remove', scope: `${join(hostHome, '.dsh')}\u0000AGENTS.md`, path: home.dsh,
+        action: 'remove', scope: `${join(hostHome, '.wish')}\u0000AGENTS.md`, path: home.dsh,
       })
       expect(text(back)).toContain(`Instructions removed: ${home.dsh}\n`)
       expect(text(back)).toContain('Updated instructions from: AGENTS.md\n')
@@ -488,26 +497,26 @@ describe('workspace instructions of the selected checkout', () => {
     const home = homeFilesOf(hostHome)
     const thisMachine = join(hostHome, '..', 'this-machine')
     shareHomePath(hostHome)
-    await write(join(thisMachine, '.dsh', 'AGENTS.md'), 'this machine home rule')
+    await write(join(thisMachine, '.wish', 'AGENTS.md'), 'this machine home rule')
     await write(home.dsh, 'host home rule')
     const { ctx, agent } = await setup(local, inProcess, { hostSwitch: single() })
     separateMachines(ctx, hostHome, thisMachine)
     try {
       agent.session.append('workspace-root/change', { cwd: local, host: { id: 'build', cwd: remote } })
       expect(text(await step(ctx, agent))).toContain([
-        'Instructions from: ~/.dsh/AGENTS.md', '', 'this machine home rule', '',
+        'Instructions from: ~/.wish/AGENTS.md', '', 'this machine home rule', '',
         `Instructions from: ${home.dsh}`, '', 'host home rule', '',
         'Instructions from: AGENTS.md', '', 'remote checkout rule',
       ].join('\n'))
       expect(await step(ctx, agent)).toEqual([])
 
       // One request updates both files.
-      await write(join(thisMachine, '.dsh', 'AGENTS.md'), 'edited this machine home rule')
+      await write(join(thisMachine, '.wish', 'AGENTS.md'), 'edited this machine home rule')
       await write(home.dsh, 'edited host home rule')
       const replaced = 'This file changed after it was loaded. Use the following content instead of the previously loaded instructions from this file.'
       expect(text(await step(ctx, agent))).toBe([
         '<system-reminder>',
-        'Updated instructions from: ~/.dsh/AGENTS.md', '', replaced, '', 'edited this machine home rule', '',
+        'Updated instructions from: ~/.wish/AGENTS.md', '', replaced, '', 'edited this machine home rule', '',
         `Updated instructions from: ${home.dsh}`, '', replaced, '', 'edited host home rule',
         '</system-reminder>',
       ].join('\n'))
@@ -515,7 +524,7 @@ describe('workspace instructions of the selected checkout', () => {
       await write(home.dsh, 'host home rule edited again')
       const again = text(await step(ctx, agent))
       expect(again).toContain(`Updated instructions from: ${home.dsh}\n\n`)
-      expect(again).not.toContain('~/.dsh/AGENTS.md')
+      expect(again).not.toContain('~/.wish/AGENTS.md')
       expect(await step(ctx, agent)).toEqual([])
     } finally {
       await ctx.fiber.dispose()
@@ -531,14 +540,14 @@ describe('workspace instructions of the selected checkout', () => {
     try {
       agent.session.append('workspace-root/change', { cwd: local, host: { id: 'build', cwd: remote } })
       const first = text(await step(ctx, agent))
-      expect(first).toContain('Instructions from: ~/.dsh/AGENTS.md\n\nshared home rule')
+      expect(first).toContain('Instructions from: ~/.wish/AGENTS.md\n\nshared home rule')
       expect(first.split('shared home rule')).toHaveLength(2)
       expect(await step(ctx, agent)).toEqual([])
 
       await write(home.dsh, 'edited shared home rule')
       expect(text(await step(ctx, agent))).toBe([
         '<system-reminder>',
-        'Updated instructions from: ~/.dsh/AGENTS.md',
+        'Updated instructions from: ~/.wish/AGENTS.md',
         '',
         'This file changed after it was loaded. Use the following content instead of the previously loaded instructions from this file.',
         '',
@@ -556,14 +565,14 @@ describe('workspace instructions of the selected checkout', () => {
     const home = homeFilesOf(hostHome)
     const thisMachine = join(hostHome, '..', 'this-machine')
     shareHomePath(hostHome)
-    await write(join(thisMachine, '.dsh', 'AGENTS.md'), 'synced home rule')
+    await write(join(thisMachine, '.wish', 'AGENTS.md'), 'synced home rule')
     await write(home.dsh, '\nsynced home rule\n')
     const { ctx, agent } = await setup(local, inProcess, { hostSwitch: single() })
     separateMachines(ctx, hostHome, thisMachine)
     try {
       agent.session.append('workspace-root/change', { cwd: local, host: { id: 'build', cwd: remote } })
       const first = text(await step(ctx, agent))
-      expect(first).toContain('Instructions from: ~/.dsh/AGENTS.md\n\nsynced home rule')
+      expect(first).toContain('Instructions from: ~/.wish/AGENTS.md\n\nsynced home rule')
       expect(first).not.toContain(home.dsh)
       expect(await step(ctx, agent)).toEqual([])
 
@@ -583,7 +592,7 @@ describe('workspace instructions of the selected checkout', () => {
     }
   }, 30_000)
 
-  it('reads no home file of the execution host without the tool-exec-host service', async () => {
+  it('reads no home file of the execution host without the exec-host-policy service', async () => {
     const { local, remote, hostHome } = await checkouts()
     await write(homeFilesOf(hostHome).dsh, 'host home rule')
     const { ctx, agent, rpcCalls } = await setup(local, inProcess, { countRpcs: true })
@@ -599,7 +608,7 @@ describe('workspace instructions of the selected checkout', () => {
   it('removes a home file with its execution host, although this machine\'s checkout holds a file at that path', async () => {
     const { remote, hostHome } = await checkouts()
     // This machine works in the directory that is the `.dsh` home root of the execution host.
-    const local = join(hostHome, '.dsh')
+    const local = join(hostHome, '.wish')
     await write(join(local, 'AGENTS.md'), 'host home rule')
     const { ctx, agent } = await setup(local, inProcess, { hostSwitch: single() })
     try {
@@ -621,13 +630,13 @@ describe('workspace instructions of the selected checkout', () => {
 
   it('names hosts in the budget marker of a baseline', () => {
     const files = [
-      { absolutePath: '/home/u/.dsh/AGENTS.md', displayPath: '~/.dsh/AGENTS.md', content: 'user rule' },
+      { absolutePath: '/home/u/.dsh/AGENTS.md', displayPath: '~/.wish/AGENTS.md', content: 'user rule' },
       { absolutePath: '/repo/AGENTS.md', displayPath: 'AGENTS.md', content: 'r'.repeat(400) },
       { absolutePath: '/repo/sub/AGENTS.md', displayPath: 'sub/AGENTS.md', content: 's'.repeat(900) },
     ]
     const { rendered } = renderAgentInstructionSet(files, { maxBytes: 700, hosts: { userGlobal: 'local', project: 'build' } })
     expect(rendered.text).toContain('budget 700 bytes: omitted AGENTS.md on host "build"; truncated sub/AGENTS.md on host "build" from 900 to ')
-    expect(rendered.text).toContain('Instructions from: ~/.dsh/AGENTS.md on host "local"\n\nuser rule')
+    expect(rendered.text).toContain('Instructions from: ~/.wish/AGENTS.md on host "local"\n\nuser rule')
   })
 
   it('names hosts in the budget marker of a change batch', () => {
@@ -1605,7 +1614,7 @@ describe('execution-host home scopes', () => {
 
   it('renders files that share an absolute path on two machines as separate sections when the chains are budgeted apart', () => {
     const files = [
-      { absolutePath: '/home/u/.dsh/AGENTS.md', displayPath: '~/.dsh/AGENTS.md', content: 'this machine rule' },
+      { absolutePath: '/home/u/.dsh/AGENTS.md', displayPath: '~/.wish/AGENTS.md', content: 'this machine rule' },
       { absolutePath: '/home/u/.dsh/AGENTS.md', displayPath: '/home/u/.dsh/AGENTS.md', content: 'host home rule' },
       { absolutePath: '/repo/AGENTS.md', displayPath: 'AGENTS.md', content: 'project rule' },
     ]
@@ -1614,7 +1623,7 @@ describe('execution-host home scopes', () => {
     const { rendered, included } = renderAgentInstructionSet(files, { maxBytes })
     expect(Buffer.byteLength(renderAgentInstructionSet(files, { maxBytes: 65536 }).rendered.text)).toBeGreaterThan(maxBytes)
     expect(rendered.text).toContain([
-      'Instructions from: ~/.dsh/AGENTS.md', '', 'this machine rule', '',
+      'Instructions from: ~/.wish/AGENTS.md', '', 'this machine rule', '',
       'Instructions from: /home/u/.dsh/AGENTS.md', '', 'host home rule', '',
       'Instructions from: AGENTS.md', '', 'project rule',
     ].join('\n'))
@@ -1623,14 +1632,14 @@ describe('execution-host home scopes', () => {
 
   it('budgets a home file of the execution host with the user-global chain', () => {
     const files = [
-      { absolutePath: '/this/.dsh/AGENTS.md', displayPath: '~/.dsh/AGENTS.md', content: 'l'.repeat(100) },
+      { absolutePath: '/this/.dsh/AGENTS.md', displayPath: '~/.wish/AGENTS.md', content: 'l'.repeat(100) },
       { absolutePath: '/home/u/.dsh/AGENTS.md', displayPath: '/home/u/.dsh/AGENTS.md', content: 'h'.repeat(500) },
       { absolutePath: '/repo/AGENTS.md', displayPath: 'AGENTS.md', content: 'p'.repeat(300) },
     ]
     // One byte short of the two user-global files: their chain drops its broadest file, and the project chain fits.
     const maxBytes = Buffer.byteLength(renderAgentInstructionSet(files.slice(0, 2), { maxBytes: 65536 }).rendered.text) - 1
     const { rendered } = renderAgentInstructionSet(files, { maxBytes })
-    expect(rendered.omitted.map(file => file.displayPath)).toEqual(['~/.dsh/AGENTS.md'])
+    expect(rendered.omitted.map(file => file.displayPath)).toEqual(['~/.wish/AGENTS.md'])
     expect(rendered.text).toContain(`Instructions from: /home/u/.dsh/AGENTS.md\n\n${'h'.repeat(500)}`)
     expect(rendered.text).toContain(`Instructions from: AGENTS.md\n\n${'p'.repeat(300)}`)
   })

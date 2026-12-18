@@ -4,7 +4,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Rules for writing DeepSeek Harness code, in the style of the [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines). Each rule has a stable ID and the parts that [G.1](general.md#g1) defines.
+Rules for writing Wish code, in the style of the [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines). Each rule has a stable ID and the parts that [G.1](general.md#g1) defines.
 
 ## Sections
 
@@ -17,6 +17,7 @@ Rules for writing DeepSeek Harness code, in the style of the [C++ Core Guideline
   - [G.6: Do not implement a specific business need inside infrastructure](general.md#g6)
   - [G.7: Translate external data into domain types at the integration point](general.md#g7)
   - [G.8: Make invalid states unrepresentable](general.md#g8)
+  - [G.9: After changing an input, classify each old value by its effect](general.md#g9)
 - [F: Frontend](frontend.md)
   - [F.1: Use CSS and browser mechanisms for layout and animation instead of real-time JS calibration](frontend.md#f1)
 - [B: Backend](backend.md)
@@ -28,7 +29,7 @@ Rules for writing DeepSeek Harness code, in the style of the [C++ Core Guideline
 
 ## Status and scope
 
-These guidelines are to DeepSeek Harness what the C++ Core Guidelines are to C++: the repository's coding standard for how to write code, independent of what the code does.
+These guidelines are to Wish what the C++ Core Guidelines are to C++: the repository's coding standard for how to write code, independent of what the code does.
 
 A rule belongs here when it would still apply if the code implemented a different feature. Examples are rules about interfaces, types, errors, resource ownership, concurrency, state, component structure, and data formats.
 

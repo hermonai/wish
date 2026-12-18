@@ -1,13 +1,13 @@
 {
   "name": "@deepseek-ai/dsh-host-environment",
   "description": "Static host facts (OS version/build, architecture, CPU, memory) shared by telemetry reporting channels",
-  "version": "0.3.0-rc.2",
+  "version": "0.3.0-rc.4",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/hermonai/wish.git",
     "directory": "packages/telemetry/host-environment"
   },
   "type": "module",

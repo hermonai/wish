@@ -240,9 +240,9 @@ interface FixtureFollowRequest {
   readonly assistantStream?: true
 }
 
-interface FixturePageRequest {
+interface FixtureEventsRequest {
   readonly address: FixtureSessionAddress
-  readonly throughSeq: number
+  readonly throughSeq?: number
   readonly beforeSeq?: number
   readonly maxMessages?: number
   readonly turnWindow?: FixtureTurnWindow
@@ -432,7 +432,7 @@ const FIXTURE_SESSION_READS = [
   'commands/list', 'fileReferences/list', 'goals/get', 'goals/edit',
   'goals/clear', 'goals/complete', 'goals/create', 'goals/pause', 'goals/resume', 'job/list', 'job/follow',
   'session/attachment', 'session/control', 'session/follow', 'session/list',
-  'session/page', 'session/projections', 'sessionReferenceResolver/candidates', 'skills/list',
+  'session/events', 'session/projections', 'sessionReferenceResolver/candidates', 'skills/list',
   'userQuestions/answer', 'userQuestions/attachWait', 'workspace/follow',
 ] as const
 
@@ -481,13 +481,7 @@ interface FixtureSessionApi {
   }): Promise<ConnectionRpcResult<unknown>>
   rename(request: { readonly sessionId: SessionId; readonly title: string }): Promise<ConnectionRpcResult<unknown>>
   fork(request: { readonly sessionId: SessionId; readonly atSeq?: number }): Promise<ConnectionRpcResult<unknown>>
-  history(request: {
-    readonly sessionId: SessionId
-    readonly throughSeq?: number
-    readonly beforeSeq?: number
-    readonly maxMessages?: number
-    readonly turnWindow?: FixtureTurnWindow
-  }): Promise<ConnectionRpcResult<unknown>>
+  events(request: FixtureEventsRequest): Promise<ConnectionRpcResult<unknown>>
   selectModel(request: {
     readonly sessionId: SessionId
     readonly provider: string
@@ -754,11 +748,11 @@ const READ_SAMPLE_TEXT = [
  * titled source without a snippet; `truncated` exercises the capped indicator.
  */
 const WEB_SEARCH_META = {
-  answer: 'DeepSeek Harness is a plugin-based agent harness on vendored Cordis where **every capability is a plugin**.',
+  answer: 'Wish is a plugin-based agent harness on vendored Cordis where **every capability is a plugin**.',
   sources: [
     {
       url: 'https://github.com/deepseek-ai/deepseek-harness',
-      title: 'DeepSeek Harness — plugin-based agent harness',
+      title: 'Wish — plugin-based agent harness',
       snippet: 'Everything is a plugin: session, tools, agent-loop, and LLM adapters all mount on the same Cordis context.',
       publishedAt: '2026-07-01',
     },
@@ -875,7 +869,7 @@ function fixtureSettledStream(
 }
 
 /** Rendered system prompt of the fx-alpha history: surface node 0. */
-const FIXTURE_SYSTEM_PROMPT = '你是 DeepSeek Harness 的 fixture 助手。用简洁的中文回答，并在需要时调用工具。'
+const FIXTURE_SYSTEM_PROMPT = '你是 Wish 的 fixture 助手。用简洁的中文回答，并在需要时调用工具。'
 
 /** fx-alpha history script: 75 turns (~150+ messages -> 4 pages at PAGE_MESSAGES=50),
  *  mixing reasoning blocks / tool call+result / context. */
@@ -3433,8 +3427,9 @@ function createFixtureWorld(options: FixtureOptions): FixtureWorld {
       }
       return sessionOk({ sessionId: child.sessionId })
     },
-    history: async (request) => {
-      const log = logs.get(request.sessionId) ?? []
+    events: async (request) => {
+      const sessionId = request.address.kind === 'session' ? request.address.sessionId : request.address.childSessionId
+      const log = logs.get(sessionId) ?? []
       const throughSeq = request.throughSeq ?? log.length - 1
       const boundedLog = log.slice(0, throughSeq + 1)
       // Snapshot at request time, then deliver after the transit delay.
@@ -3444,7 +3439,7 @@ function createFixtureWorld(options: FixtureOptions): FixtureWorld {
       const delay = historyDelayMs
       if (delay > 0) await new Promise(resolve => setTimeout(resolve, delay))
       if (doomed) throw new Error('fixture: simulated history transport failure')
-      return sessionOk(page)
+      return sessionOk({ cursor: throughSeq, ...page })
     },
     selectModel: (request) => {
       const selected: ModelSelection = {
@@ -4177,19 +4172,7 @@ function createFixtureWorld(options: FixtureOptions): FixtureWorld {
         case 'session/cancel': return sessionApi.cancel(
           request as Parameters<FixtureSessionApi['cancel']>[0],
         )
-        case 'session/page': {
-          const page = request as FixturePageRequest
-          const pageSessionId = page.address.kind === 'session'
-            ? page.address.sessionId
-            : page.address.childSessionId
-          return sessionApi.history({
-            sessionId: pageSessionId,
-            throughSeq: page.throughSeq,
-            ...page.beforeSeq === undefined ? {} : { beforeSeq: page.beforeSeq },
-            ...page.maxMessages === undefined ? {} : { maxMessages: page.maxMessages },
-            ...page.turnWindow === undefined ? {} : { turnWindow: page.turnWindow },
-          })
-        }
+        case 'session/events': return sessionApi.events(request as FixtureEventsRequest)
         case '$events/result': return Promise.resolve(answerRemoteEvent(parseFixtureRemoteEventResult(args)))
         case 'workspace/create': return workspaceApi.create(request as WorkspaceCreateRequest)
         case 'workspace/rename': return workspaceApi.rename(request as WorkspaceRenameRequest)

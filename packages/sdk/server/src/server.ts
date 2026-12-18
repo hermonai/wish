@@ -147,14 +147,14 @@ export class HarnessSdkJsonRpcServer {
   private model = 'deepseek-official'
   private reasoningEffort: ReasoningEffortId | undefined
   private maxTokens: number | undefined
-  private llmFiber: { dispose(): Promise<void> } | undefined
-  private authFiber: { dispose(): Promise<void> } | undefined
+  private llmFiber: Pick<Fiber, 'dispose'> | undefined
+  private authFiber: Pick<Fiber, 'dispose'> | undefined
   private readonly sessions = new Map<string, SessionRecord>()
   private readonly sessionCreations = new Map<string, Promise<SessionRecord>>()
   private readonly commandTasks = new Set<Promise<CommandExecution | undefined>>()
   private readonly queryInvocation = new AsyncLocalStorage<QueryActivity>()
   private readonly queryActivities = new Set<QueryActivity>()
-  private readonly goalLifetime: { dispose(): Promise<void> }
+  private readonly goalLifetime: Pick<Fiber, 'dispose'>
   private readonly disposers: (() => void)[] = []
   private shutdownTask: Promise<Record<string, never>> | undefined
   private shuttingDown = false
@@ -699,7 +699,7 @@ export class HarnessSdkJsonRpcServer {
       case 'shutdown':
         return this.shutdown()
       default:
-        throw new Error(`unknown DeepSeek Harness SDK runtime method: ${method}`)
+        throw new Error(`unknown Wish SDK runtime method: ${method}`)
     }
   }
 

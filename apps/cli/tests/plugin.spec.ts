@@ -3,8 +3,8 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it, onTestFinished, vi } from 'vitest'
-import { getDshRuntimeVersion, initProfile, readProfileVersionExemptions } from '@deepseek-ai/dsh-app-boot'
-import { PROFILE_TEMPLATES } from '@deepseek-ai/dsh-official-bundles'
+import { getDshRuntimeVersion, initProfile, readProfileManifest, readProfileVersionExemptions } from '@deepseek-ai/dsh-app-boot'
+import { DEFAULT_PROFILE_BUNDLES, PROFILE_TEMPLATES } from '@deepseek-ai/dsh-official-bundles'
 import { runPluginCommand, runProfilePnpm } from '@deepseek-ai/dsh-plugin-manager/operations'
 import { runPlugin } from '../src/plugin.ts'
 
@@ -66,9 +66,13 @@ it.each([
   expect(runPluginCommand).not.toHaveBeenCalled()
 })
 
-it('uses shipped profile defaults when listing a missing profile', async () => {
-  fixture()
-  expect(await runPlugin('web', ['version-exemptions'])).toBe(0)
+it.each([
+  ['web', PROFILE_TEMPLATES.web.bundles],
+  ['custom', DEFAULT_PROFILE_BUNDLES],
+] as const)('initializes the expected bundles when listing exemptions for %s', async (profile, bundles) => {
+  const { home } = fixture()
+  expect(await runPlugin(profile, ['version-exemptions'])).toBe(0)
+  expect(readProfileManifest(profile, join(home, 'profiles', profile)).dsh?.profile?.bundles).toEqual(bundles)
   expect(runPluginCommand).not.toHaveBeenCalled()
 })
 
@@ -131,7 +135,7 @@ it.each([
   const args = arguments_.map(value => value === 'CURRENT' ? getDshRuntimeVersion() : value)
   expect(await runPlugin('desktop', args)).toBe(1)
   expect(stderr.mock.calls.map(call => call[0]).join('')).toMatchInlineSnapshot(`
-    "dsh: Error: Open DeepSeek Harness Desktop once to initialize its profile, then fully quit it before running dsh plugin --profile desktop.
+    "dsh: Error: Open Wish Desktop once to initialize its profile, then fully quit it before running dsh plugin --profile desktop.
     "
   `)
   expect(existsSync(join(home, 'profiles', 'desktop'))).toBe(false)
@@ -142,7 +146,7 @@ it.each([
 it('runs Desktop package operations under the shared writer lock with bundled pnpm', async () => {
   const { home } = fixture()
   const dir = join(home, 'profiles', 'desktop')
-  initProfile(dir, PROFILE_TEMPLATES.web!.bundles)
+  initProfile(dir, PROFILE_TEMPLATES.web.bundles)
   const manifest = readFileSync(join(dir, 'package.json'), 'utf8')
   const packageManager = { command: '/installation/electron', args: ['/installation/pnpm.mjs'], env: { ELECTRON_RUN_AS_NODE: '1' } }
   vi.mocked(runProfilePnpm).mockImplementation(async (context, args, options) => {
@@ -163,7 +167,7 @@ it('runs Desktop package operations under the shared writer lock with bundled pn
 it('applies version approvals to the existing Desktop profile without replacing its bundle selection', async () => {
   const { home } = fixture()
   const dir = join(home, 'profiles', 'desktop')
-  initProfile(dir, PROFILE_TEMPLATES.web!.bundles)
+  initProfile(dir, PROFILE_TEMPLATES.web.bundles)
   const manifest = readFileSync(join(dir, 'package.json'), 'utf8')
   const runtime = getDshRuntimeVersion()
   expect(await runPlugin('desktop', ['allow-version', 'example-plugin@1.2.3', '--dsh-version', runtime, '--accept-risk'])).toBe(0)

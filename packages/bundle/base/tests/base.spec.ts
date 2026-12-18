@@ -31,9 +31,7 @@ describe('dsh-base bundle', () => {
     expect(rows.find(row => row.id === 'session-telemetry-otel')?.disabled).toEqual({
       __jsExpr: '!process.env.WISH_TELEMETRY_OTLP_URL?.trim()',
     })
-    expect(rows.find(row => row.id === 'session-telemetry-otel')?.config?.['mode']).toEqual({
-      __jsExpr: "process.env.WISH_TELEMETRY_MODE || 'FEEDBACK_ONLY'",
-    })
+    expect(rows.find(row => row.id === 'session-telemetry-otel')?.config?.['mode']).toBe('FEEDBACK_ONLY')
     expect(rows.find(row => row.id === 'hmr')).toMatchObject({
       config: { root: [] },
     })

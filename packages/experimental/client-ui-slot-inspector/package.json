@@ -1,13 +1,13 @@
 {
   "name": "@deepseek-ai/dsh-client-ui-slot-inspector",
   "description": "Experimental Slot and Factory tree inspector tab in the Developer tools bottom panel",
-  "version": "0.3.0-rc.2",
+  "version": "0.3.0-rc.4",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/hermonai/wish.git",
     "directory": "packages/experimental/client-ui-slot-inspector"
   },
   "type": "module",

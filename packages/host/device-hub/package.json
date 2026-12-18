@@ -1,13 +1,13 @@
 {
   "name": "@deepseek-ai/dsh-device-hub",
   "description": "Host device identities, authenticated presence, and the device directory",
-  "version": "0.3.0-rc.2",
+  "version": "0.3.0-rc.4",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/hermonai/wish.git",
     "directory": "packages/host/device-hub"
   },
   "type": "module",

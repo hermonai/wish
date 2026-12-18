@@ -35,7 +35,8 @@ const address = server.address()
 if (address === null || typeof address === 'string') throw new Error('collector has no port')
 process.env.WISH_TELEMETRY_E2E_URL = `http://127.0.0.1:${address.port}/v1/logs`
 process.env.WISH_TELEMETRY_OTLP_URL = process.env.WISH_TELEMETRY_E2E_URL
-process.env.WISH_TELEMETRY_MODE = process.env.WISH_TELEMETRY_E2E_MODE ?? 'FEEDBACK_ONLY'
+delete process.env.WISH_TELEMETRY_DISABLED
+process.env.WISH_TELEMETRY_MODE = process.env.WISH_TELEMETRY_E2E_MODE ?? 'FEEDBACK,PRODUCT'
 
 try {
   const ctx = await bootProductionProfile({
