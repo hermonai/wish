@@ -1,1 +1,1 @@
-在使用官方模型 API 时上传 Session Log帮助改进 DeepSeek 模型与产品
+在使用官方模型 API 时上传 Session LogWish 会随官方 API 请求把会话日志发送给模型服务商 DeepSeek，用于改进其模型。

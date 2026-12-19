@@ -41,7 +41,7 @@ release ID 取自原打包产物清单。打包时优先使用表单 `test_relea
 | --- | --- | --- |
 | <a href="https&#58;//example.com/dsh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bin/win-x64/wish-1.0.0-win-x64.exe">wish-1.0.0-win-x64.exe</a> | 23 字节 | <code>7039e7b3e00d39fbfb2948ba31b6216ac9ffff01b4117a1cec08025255d9ad10</code> |
 | <a href="https&#58;//example.com/dsh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bin/win-x64/wish-1.0.0-win-x64.exe.blockmap">wish-1.0.0-win-x64.exe.blockmap</a> | 16 字节 | <code>4fd6c7d73e713d7f54f173dfc845d046d267f9e62c80a92670b0696131bfb74a</code> |
-| <a href="https&#58;//example.com/dsh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/feeds/win-x64/nightly.yml">nightly.yml</a> | 265 字节 | <code>66fd9b1f8e1e23c490432cce19c1edfb623d96613ee2f4d64b842e418cad669b</code> |
+| <a href="https&#58;//example.com/dsh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/feeds/win-x64/nightly.yml">nightly.yml</a> | 260 字节 | <code>ee8a27491e7521e1d6931bd325b8d3f4fac6c0c8ea62efd736b1a44867520622</code> |
 
 </details>
 
