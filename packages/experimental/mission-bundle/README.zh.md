@@ -44,7 +44,7 @@ kind: "package-bundle"
 <a id="further-exploration"></a>
 ## 进一步探索
 
-[Wish 软件架构](../../../docs/wish/architecture/README.md)
+[任务服务](../mission/README.zh.md)
 
 -----
 

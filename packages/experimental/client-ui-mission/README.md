@@ -46,7 +46,7 @@ The Compare view shows eligibility with its reasons, each check's result, each c
 <a id="further-exploration"></a>
 ## Further Exploration
 
-[WSA-002 Attention Inbox](../../../docs/wish/architecture/WSA-002-attention-inbox.md)
+[Mission service](../mission/README.md)
 
 -----
 

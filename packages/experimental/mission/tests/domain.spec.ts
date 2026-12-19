@@ -91,7 +91,7 @@ describe('eligibility', () => {
   it('is eligible when required checks pass and hard constraints hold', () => {
     const a = candidate('a')
     const verdict = evaluateEligibility(mission({ constraints: [constraint()] }), a, run(a, [result('c1', 'passed', { work: 50 })]), undefined)
-    expect(verdict).toEqual({ eligibility: 'eligible', reasons: [{ code: 'satisfied', message: expect.any(String) }] })
+    expect(verdict).toEqual({ eligibility: 'eligible', reasons: [{ code: 'satisfied', message: expect.any(String) as string }] })
   })
 
   it('makes a failed required check or a violated hard constraint ineligible, whatever else holds', () => {
@@ -139,6 +139,14 @@ describe('eligibility', () => {
     const baselineRun = run(base, [result('c1', 'passed', { work: 100 })])
     expect(evaluateEligibility(relative, a, run(a, [result('c1', 'passed', { work: 50 })]), baselineRun).eligibility).toBe('eligible')
     expect(evaluateEligibility(relative, a, run(a, [result('c1', 'passed', { work: 51 })]), baselineRun).reasons[0]?.message).toBe('Work: work = 51, required <= 50')
+  })
+
+  it('does not hold the baseline to a constraint that is relative to itself', () => {
+    const base = candidate('base', { baseline: true })
+    const relative = mission({ constraints: [constraint({ relativeToBaseline: true, value: 0.5 })] })
+    const baselineRun = run(base, [result('c1', 'passed', { work: 100 })])
+    expect(evaluateEligibility(relative, base, baselineRun, baselineRun).eligibility).toBe('eligible')
+    expect(evaluateEligibility(relative, base, baselineRun, undefined).eligibility).toBe('eligible')
   })
 
   it('leaves a required manual criterion incomplete and ignores an optional one', () => {

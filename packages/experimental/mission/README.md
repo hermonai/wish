@@ -54,7 +54,7 @@ A revision is the tree id of the checkout's whole content, written through a tem
 <a id="further-exploration"></a>
 ## Further Exploration
 
-[WSA-001 Mission model](../../../docs/wish/architecture/WSA-001-mission-model.md)
+[Missions page](../client-ui-mission/README.md) · [Missions bundle](../mission-bundle/README.md)
 
 -----
 

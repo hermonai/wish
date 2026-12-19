@@ -54,7 +54,7 @@ kind: "package-reference"
 <a id="further-exploration"></a>
 ## 进一步探索
 
-[WSA-001 任务模型](../../../docs/wish/architecture/WSA-001-mission-model.md)
+[任务页面](../client-ui-mission/README.zh.md) · [任务 Bundle](../mission-bundle/README.zh.md)
 
 -----
 

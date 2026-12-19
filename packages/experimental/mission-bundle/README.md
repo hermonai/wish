@@ -44,7 +44,7 @@ The bundle inserts two rows: the [mission service](../mission/README.md) and the
 <a id="further-exploration"></a>
 ## Further Exploration
 
-[Wish software architecture](../../../docs/wish/architecture/README.md)
+[Mission service](../mission/README.md)
 
 -----
 

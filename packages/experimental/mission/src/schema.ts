@@ -62,7 +62,7 @@ const constraint = z.object({
   title: z.string().min(1),
   metric: metricName,
   op: z.enum(['<=', '>=', '<', '>', '==']),
-  value: z.number().finite(),
+  value: z.number(),
   hard: z.boolean(),
   relativeToBaseline: z.boolean(),
 }).strict()

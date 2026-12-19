@@ -28,7 +28,9 @@ export function MissionDetailView({ source, actions, t }: {
   readonly actions: MissionActions
   readonly t: T
 }) {
-  const followed = useSyncExternalStore(source.subscribe, source.getSnapshot)
+  const subscribe = useCallback((listener: () => void) => source.subscribe(listener), [source])
+  const snapshot = useCallback(() => source.getSnapshot(), [source])
+  const followed = useSyncExternalStore(subscribe, snapshot)
   const [tab, setTab] = useState<Tab>('candidates')
   const [reviewing, setReviewing] = useState<CandidateId | null>(null)
   const [busy, setBusy] = useState(false)

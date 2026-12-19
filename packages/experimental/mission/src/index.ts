@@ -1224,7 +1224,7 @@ export class MissionService extends Service {
         status = candidate.status === 'waiting' ? 'waiting' : 'running'
         break
       case 'turn/end':
-        change = { lastEvent: `turn ended (${event.data.reason})`, currentTool: null }
+        change = { lastEvent: 'turn ended', currentTool: null }
         status = 'idle'
         break
       case 'tool/call':
@@ -1686,7 +1686,7 @@ async function delay(ms: number, signal: AbortSignal): Promise<void> {
     const timer = setTimeout(resolveDelay, ms)
     signal.addEventListener('abort', () => {
       clearTimeout(timer)
-      rejectDelay(signal.reason)
+      rejectDelay(signal.reason instanceof Error ? signal.reason : new Error('the wait was cancelled', { cause: signal.reason }))
     }, { once: true })
   })
 }

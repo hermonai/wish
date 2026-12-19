@@ -20,7 +20,7 @@ export function splitCommand(line: string): string[] | undefined {
       continue
     }
     if (char === '\\' && index + 1 < line.length) {
-      word += line[++index]
+      word += line.charAt(++index)
       started = true
       continue
     }

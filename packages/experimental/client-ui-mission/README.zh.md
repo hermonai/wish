@@ -46,7 +46,7 @@ kind: "package-reference"
 <a id="further-exploration"></a>
 ## 进一步探索
 
-[WSA-002 待办收件箱](../../../docs/wish/architecture/WSA-002-attention-inbox.md)
+[任务服务](../mission/README.zh.md)
 
 -----
 

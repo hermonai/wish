@@ -209,6 +209,8 @@ export function evaluateEligibility(
   const metrics = metricsOf(run)
   const baseline = metricsOf(baselineRun)
   for (const constraint of mission.constraints) {
+    // The baseline is the reference of a relative constraint, not subject to it.
+    if (candidate.baseline && constraint.relativeToBaseline) continue
     const reason = constraintReason(constraint, metrics, baseline, baselineRun !== undefined)
     if (reason !== undefined) reasons.push(reason)
   }

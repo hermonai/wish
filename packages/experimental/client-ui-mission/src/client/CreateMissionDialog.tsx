@@ -1,6 +1,6 @@
 /** The dialog that creates a mission with its acceptance checks and constraints. */
-import { useCallback, useRef, useState } from 'react'
-import type { ChangeEvent, FormEvent } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
+import type { ChangeEvent, SyntheticEvent } from 'react'
 import { Button, Input, Modal } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { ConstraintOperator, CreateMissionRequest, MissionId } from '../types.ts'
 import { splitCommand } from './argv.ts'
@@ -26,68 +26,58 @@ interface ConstraintDraft {
 }
 
 const OPERATORS: readonly ConstraintOperator[] = ['<=', '<', '>=', '>', '==']
-function CheckRow({ draft, onChange, onRemove, t }: {
-  readonly draft: CheckDraft
-  readonly onChange: (draft: CheckDraft) => void
+type KeysWith<D, V> = { [K in keyof D]: D[K] extends V ? K : never }[keyof D]
+
+/** Props of one editable draft row. */
+interface RowProps<D> {
+  readonly draft: D
+  readonly onChange: (draft: D) => void
   readonly onRemove: (key: number) => void
   readonly t: T
-}) {
-  const title = useCallback((event: ChangeEvent<HTMLInputElement>) => {
-    onChange({ ...draft, title: event.target.value })
-  }, [draft, onChange])
-  const command = useCallback((event: ChangeEvent<HTMLInputElement>) => {
-    onChange({ ...draft, command: event.target.value })
-  }, [draft, onChange])
-  const required = useCallback((event: ChangeEvent<HTMLInputElement>) => {
-    onChange({ ...draft, required: event.target.checked })
-  }, [draft, onChange])
-  const remove = useCallback(() => { onRemove(draft.key) }, [draft.key, onRemove])
+}
+
+/** Change handlers that write one input's value or checked state into a draft row, and its removal. */
+function useDraftFields<D extends { readonly key: number }>({ draft, onChange, onRemove }: RowProps<D>) {
+  return useMemo(() => ({
+    text: (key: KeysWith<D, string>) => (event: ChangeEvent<HTMLInputElement>) => { onChange({ ...draft, [key]: event.target.value }) },
+    flag: (key: KeysWith<D, boolean>) => (event: ChangeEvent<HTMLInputElement>) => { onChange({ ...draft, [key]: event.target.checked }) },
+    remove: () => { onRemove(draft.key) },
+  }), [draft, onChange, onRemove])
+}
+
+function CheckRow(props: RowProps<CheckDraft>) {
+  const { draft, t } = props
+  const fields = useDraftFields(props)
   return (
     <div className={css.draftRow}>
-      <Input aria-label={t('create.criterionTitle')} placeholder={t('create.criterionTitle')} value={draft.title} onChange={title} />
-      <Input aria-label={t('create.command')} placeholder={t('create.command')} value={draft.command} onChange={command} className={clsx(css.wide)} />
-      <label className={css.inline}><input type="checkbox" checked={draft.required} onChange={required} />{t('create.required')}</label>
-      <Button variant="ghost" size="sm" onClick={remove}>{t('create.remove')}</Button>
+      <Input aria-label={t('create.criterionTitle')} placeholder={t('create.criterionTitle')} value={draft.title} onChange={fields.text('title')} />
+      <Input
+        aria-label={t('create.command')} placeholder={t('create.command')} value={draft.command}
+        onChange={fields.text('command')} className={clsx(css.wide)}
+      />
+      <label className={css.inline}><input type="checkbox" checked={draft.required} onChange={fields.flag('required')} />{t('create.required')}</label>
+      <Button variant="ghost" size="sm" onClick={fields.remove}>{t('create.remove')}</Button>
     </div>
   )
 }
 
-function ConstraintRow({ draft, onChange, onRemove, t }: {
-  readonly draft: ConstraintDraft
-  readonly onChange: (draft: ConstraintDraft) => void
-  readonly onRemove: (key: number) => void
-  readonly t: T
-}) {
-  const title = useCallback((event: ChangeEvent<HTMLInputElement>) => {
-    onChange({ ...draft, title: event.target.value })
-  }, [draft, onChange])
-  const metric = useCallback((event: ChangeEvent<HTMLInputElement>) => {
-    onChange({ ...draft, metric: event.target.value })
-  }, [draft, onChange])
+function ConstraintRow(props: RowProps<ConstraintDraft>) {
+  const { draft, onChange, t } = props
+  const fields = useDraftFields(props)
   const op = useCallback((event: ChangeEvent<HTMLSelectElement>) => {
-    onChange({ ...draft, op: event.target.value as ConstraintOperator })
+    onChange({ ...draft, op: OPERATORS.find(operator => operator === event.target.value) ?? draft.op })
   }, [draft, onChange])
-  const value = useCallback((event: ChangeEvent<HTMLInputElement>) => {
-    onChange({ ...draft, value: event.target.value })
-  }, [draft, onChange])
-  const relative = useCallback((event: ChangeEvent<HTMLInputElement>) => {
-    onChange({ ...draft, relative: event.target.checked })
-  }, [draft, onChange])
-  const hard = useCallback((event: ChangeEvent<HTMLInputElement>) => {
-    onChange({ ...draft, hard: event.target.checked })
-  }, [draft, onChange])
-  const remove = useCallback(() => { onRemove(draft.key) }, [draft.key, onRemove])
   return (
     <div className={css.draftRow}>
-      <Input aria-label={t('create.criterionTitle')} placeholder={t('create.criterionTitle')} value={draft.title} onChange={title} />
-      <Input aria-label={t('create.metric')} placeholder={t('create.metric')} value={draft.metric} onChange={metric} />
+      <Input aria-label={t('create.criterionTitle')} placeholder={t('create.criterionTitle')} value={draft.title} onChange={fields.text('title')} />
+      <Input aria-label={t('create.metric')} placeholder={t('create.metric')} value={draft.metric} onChange={fields.text('metric')} />
       <select className={css.select} aria-label={t('create.operator')} value={draft.op} onChange={op}>
         {OPERATORS.map(operator => <option key={operator} value={operator}>{operator}</option>)}
       </select>
-      <Input aria-label={t('create.bound')} inputMode="decimal" value={draft.value} onChange={value} className={clsx(css.narrow)} />
-      <label className={css.inline}><input type="checkbox" checked={draft.relative} onChange={relative} />{t('create.relative')}</label>
-      <label className={css.inline}><input type="checkbox" checked={draft.hard} onChange={hard} />{t('create.hard')}</label>
-      <Button variant="ghost" size="sm" onClick={remove}>{t('create.remove')}</Button>
+      <Input aria-label={t('create.bound')} inputMode="decimal" value={draft.value} onChange={fields.text('value')} className={clsx(css.narrow)} />
+      <label className={css.inline}><input type="checkbox" checked={draft.relative} onChange={fields.flag('relative')} />{t('create.relative')}</label>
+      <label className={css.inline}><input type="checkbox" checked={draft.hard} onChange={fields.flag('hard')} />{t('create.hard')}</label>
+      <Button variant="ghost" size="sm" onClick={fields.remove}>{t('create.remove')}</Button>
     </div>
   )
 }
@@ -125,7 +115,7 @@ export function CreateMissionDialog({ actions, t, onClose, onCreated }: {
   const addConstraint = useCallback(() => {
     setConstraints(rows => [...rows, { key: keys.current++, title: '', metric: '', op: '<=', value: '', relative: false, hard: true }])
   }, [])
-  const submit = useCallback((event: FormEvent) => {
+  const submit = useCallback((event: SyntheticEvent) => {
     event.preventDefault()
     const criteria: NonNullable<CreateMissionRequest['acceptanceCriteria']>[number][] = []
     for (const check of checks.filter(row => row.title.trim().length > 0)) {

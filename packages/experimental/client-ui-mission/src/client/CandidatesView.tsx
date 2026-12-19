@@ -1,6 +1,6 @@
 /** Candidate cards with live agent activity, and the form that adds a candidate. */
 import { useCallback, useState } from 'react'
-import type { ChangeEvent, FormEvent } from 'react'
+import type { ChangeEvent, SyntheticEvent } from 'react'
 import { Button, Input, StateDot, Tag } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { CandidateExecutor, CandidateId, MissionDetail, SolutionCandidate } from '../types.ts'
 import type { MissionActions, Outcome, T } from './face.ts'
@@ -29,7 +29,7 @@ function AddCandidateForm({ detail, actions, t }: { readonly detail: MissionDeta
   const onLabel = useCallback((event: ChangeEvent<HTMLInputElement>) => { setLabel(event.target.value) }, [])
   const onApproach = useCallback((event: ChangeEvent<HTMLInputElement>) => { setApproach(event.target.value) }, [])
   const onName = useCallback((event: ChangeEvent<HTMLInputElement>) => { setName(event.target.value) }, [])
-  const submit = useCallback((event: FormEvent) => {
+  const submit = useCallback((event: SyntheticEvent) => {
     event.preventDefault()
     const executor: CandidateExecutor = kind === 'baseline'
       ? { kind: 'baseline' }
@@ -43,7 +43,7 @@ function AddCandidateForm({ detail, actions, t }: { readonly detail: MissionDeta
           setLabel('')
           setApproach('')
           setName('')
-          if (kind === 'baseline') setKind('session')
+          setKind(current => current === 'baseline' ? 'session' : current)
         }
       })
   }, [actions, approach, detail.mission.id, kind, label, name, t])
