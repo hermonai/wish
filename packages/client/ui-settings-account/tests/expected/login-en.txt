@@ -1,1 +1,1 @@
-Get startedSign in to your DeepSeek account or add an API Key to get started. Your projects and files are stored locally.Add API KeySign in
+Welcome to WishChoose how Wish reaches a model: sign in with a DeepSeek account or add an API key. Your projects and files stay on this computer.Add API KeySign in

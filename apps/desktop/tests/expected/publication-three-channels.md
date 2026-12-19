@@ -41,15 +41,15 @@ COS 存储桶：<code>prod-1250000000</code>
 | <a href="https&#58;//downloads.example.com/dsh-desk/bin/mac-arm64/stable/wish-1.0.0-mac-arm64.dmg">wish-1.0.0-mac-arm64.dmg</a> | 11 字节 | <code>eac5da462cb16554774d722fa4093739ffc9ade2f4c6e8ee54041e71908f1408</code> |
 | <a href="https&#58;//downloads.example.com/dsh-desk/bin/mac-arm64/stable/wish-1.0.0-mac-arm64.zip">wish-1.0.0-mac-arm64.zip</a> | 17 字节 | <code>2a0b19afdfe6ba2d01a822bf194bf3a6e59fb0cf1dd907141a6f081a735bfd88</code> |
 | <a href="https&#58;//downloads.example.com/dsh-desk/bin/mac-arm64/stable/wish-1.0.0-mac-arm64.zip.blockmap">wish-1.0.0-mac-arm64.zip.blockmap</a> | 16 字节 | <code>4fd6c7d73e713d7f54f173dfc845d046d267f9e62c80a92670b0696131bfb74a</code> |
-| <a href="https&#58;//downloads.example.com/dsh-desk/feeds/mac-arm64/stable-mac.yml">stable-mac.yml</a> | 275 字节 | <code>268aad7b046d3609caa748e861e5c27671976450fb19b50bb971afddf93374f3</code> |
+| <a href="https&#58;//downloads.example.com/dsh-desk/feeds/mac-arm64/stable-mac.yml">stable-mac.yml</a> | 270 字节 | <code>7cde4838bf35c8a62e501730e58a95510db23d558baa0bd4133aa1f52931f76a</code> |
 | <a href="https&#58;//downloads.example.com/dsh-desk/bin/mac-arm64/develop/wish-1.0.0-mac-arm64.dmg">wish-1.0.0-mac-arm64.dmg</a> | 11 字节 | <code>eac5da462cb16554774d722fa4093739ffc9ade2f4c6e8ee54041e71908f1408</code> |
 | <a href="https&#58;//downloads.example.com/dsh-desk/bin/mac-arm64/develop/wish-1.0.0-mac-arm64.zip">wish-1.0.0-mac-arm64.zip</a> | 17 字节 | <code>2a0b19afdfe6ba2d01a822bf194bf3a6e59fb0cf1dd907141a6f081a735bfd88</code> |
 | <a href="https&#58;//downloads.example.com/dsh-desk/bin/mac-arm64/develop/wish-1.0.0-mac-arm64.zip.blockmap">wish-1.0.0-mac-arm64.zip.blockmap</a> | 16 字节 | <code>4fd6c7d73e713d7f54f173dfc845d046d267f9e62c80a92670b0696131bfb74a</code> |
-| <a href="https&#58;//downloads.example.com/dsh-desk/feeds/mac-arm64/develop-mac.yml">develop-mac.yml</a> | 276 字节 | <code>c5df39b0ba47c48f6573dbff473579f6a56200e1bb8610eb0af3e2f984c43bd5</code> |
+| <a href="https&#58;//downloads.example.com/dsh-desk/feeds/mac-arm64/develop-mac.yml">develop-mac.yml</a> | 271 字节 | <code>1dc480cb6b04b37b64e1b845d09cb1d37e62759694099831bb90728491557160</code> |
 | <a href="https&#58;//downloads.example.com/dsh-desk/bin/mac-arm64/wish-1.0.0-mac-arm64.dmg">wish-1.0.0-mac-arm64.dmg</a> | 11 字节 | <code>eac5da462cb16554774d722fa4093739ffc9ade2f4c6e8ee54041e71908f1408</code> |
 | <a href="https&#58;//downloads.example.com/dsh-desk/bin/mac-arm64/wish-1.0.0-mac-arm64.zip">wish-1.0.0-mac-arm64.zip</a> | 17 字节 | <code>2a0b19afdfe6ba2d01a822bf194bf3a6e59fb0cf1dd907141a6f081a735bfd88</code> |
 | <a href="https&#58;//downloads.example.com/dsh-desk/bin/mac-arm64/wish-1.0.0-mac-arm64.zip.blockmap">wish-1.0.0-mac-arm64.zip.blockmap</a> | 16 字节 | <code>4fd6c7d73e713d7f54f173dfc845d046d267f9e62c80a92670b0696131bfb74a</code> |
-| <a href="https&#58;//downloads.example.com/dsh-desk/feeds/mac-arm64/nightly-mac.yml">nightly-mac.yml</a> | 268 字节 | <code>0d28e79684d1787cbb499ed3d605479f9edaceb1a4b13f992ade9d357bdad16f</code> |
+| <a href="https&#58;//downloads.example.com/dsh-desk/feeds/mac-arm64/nightly-mac.yml">nightly-mac.yml</a> | 263 字节 | <code>d9e4f30c89faf51a3de283796c092049debe794ed6b7c7f59c0c9e8a30ef1a82</code> |
 
 </details>
 

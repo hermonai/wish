@@ -1,7 +1,7 @@
 Wish
 Wish
 Add an API key to get started
-Configure official DeepSeek models to start using Wish
+Connect a model provider to start using Wish
 Enter API key [password]
 Save and continue [disabled]
 Set up later
