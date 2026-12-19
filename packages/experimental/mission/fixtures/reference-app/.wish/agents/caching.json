@@ -1,0 +1,16 @@
+{
+  "schema": "wish.scripted-agent/v1",
+  "description": "Candidate B: caches primality per candidate, but its first version skips the last candidate below the limit; its revision fixes the bound.",
+  "steps": [
+    { "kind": "say", "text": "Adding a primality cache shared across calls." },
+    { "kind": "edit", "path": "src/primes.js", "find": "export const work = { units: 0 }", "replace": "export const work = { units: 0 }\n\nconst cache = new Map()" },
+    { "kind": "edit", "path": "src/primes.js", "find": "  for (let candidate = 2; candidate < limit; candidate++) {\n    let prime = true\n    for (let divisor = 2; divisor < candidate; divisor++) {", "replace": "  for (let candidate = 2; candidate < limit - 1; candidate++) {\n    if (cache.has(candidate)) {\n      if (cache.get(candidate)) count++\n      continue\n    }\n    let prime = true\n    for (let divisor = 2; divisor * divisor <= candidate; divisor++) {" },
+    { "kind": "edit", "path": "src/primes.js", "find": "    if (prime) count++", "replace": "    cache.set(candidate, prime)\n    if (prime) count++" }
+  ],
+  "revisions": [
+    [
+      { "kind": "say", "text": "Fixing the loop bound reported in review." },
+      { "kind": "edit", "path": "src/primes.js", "find": "candidate < limit - 1;", "replace": "candidate < limit;" }
+    ]
+  ]
+}

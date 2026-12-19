@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Missionen",
+    "description": "Gib ein technisches Ziel an mehrere Kandidaten in getrennten Git-Worktrees, prüfe jeden mit deinen eigenen Prüfungen, vergleiche die Belege, reviewe Zeilen und entscheide in einem Posteingang. Kandidaten sind Wish-Sitzungen oder reine Daten-Skriptagenten ohne Modell."
+  }
+}

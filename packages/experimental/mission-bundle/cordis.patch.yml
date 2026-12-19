@@ -1,0 +1,5 @@
+- insert:
+    - id: missions
+      name: '@deepseek-ai/dsh-mission'
+    - id: ui-missions
+      name: '@deepseek-ai/dsh-client-ui-mission'
