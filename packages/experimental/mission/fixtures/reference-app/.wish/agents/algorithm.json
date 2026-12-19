@@ -1,0 +1,10 @@
+{
+  "schema": "wish.scripted-agent/v1",
+  "description": "Candidate A: replaces trial division by all smaller numbers with trial division up to the square root, after confirming the API constraint.",
+  "steps": [
+    { "kind": "say", "text": "Reading src/primes.js: trial division tests every smaller divisor." },
+    { "kind": "ask", "question": "Must countPrimes keep throwing TypeError for invalid limits?", "options": ["Yes, keep the current contract", "No, return 0 instead"] },
+    { "kind": "edit", "path": "src/primes.js", "find": "for (let divisor = 2; divisor < candidate; divisor++) {", "replace": "for (let divisor = 2; divisor * divisor <= candidate; divisor++) {" },
+    { "kind": "say", "text": "Trial division now stops at the square root; the public API is unchanged." }
+  ]
+}

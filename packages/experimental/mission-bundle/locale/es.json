@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Misiones",
+    "description": "Asigna un objetivo de ingeniería a varios candidatos en worktrees de Git separados, verifica cada uno con tus propias comprobaciones, compara la evidencia, revisa líneas y decide desde una bandeja de entrada. Los candidatos son sesiones de Wish o agentes con guion de solo datos que no usan ningún modelo."
+  }
+}
