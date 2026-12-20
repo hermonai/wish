@@ -40,9 +40,13 @@ Discovery reads the listing formats common gateways publish, but not every endpo
 
 ## Select a model
 
+The optional Glide reviewer previews commands without executing them. Set `WISH_GLIDE_REVIEW` to the absolute path to a trusted reviewer to override discovery.
+
+Start Ollama with a local chat model before running `pnpm wish:voice`. Click the microphone to record, then stop to place the transcript in an editable draft. You can cancel the recording. The model receives the message only when you send it. Text input stays available if local speech is unavailable. Installation grants no system permissions and starts no desktop controller.
+
 Use `pnpm wish:assistant --list` to inspect installed Ollama chat models on port 11434. Launch with `pnpm wish:assistant` or pin an exact tag with `WISH_OLLAMA_MODEL`. For a native text model, set only `WISH_HERMON_MODEL` to an installed alias. Wish checks that alias by sending a synthetic greeting to the local Hermon preheat endpoint on port 11435. This preview budgets 512 context tokens and up to 128 reply tokens for Hermon. Start a new chat if the history no longer fits. Discovery never installs models. A failed pin stops startup without trying another provider.
 
-The source commands `pnpm wish:local` and `pnpm wish:task` query `127.0.0.1:11434` at launch. Automatic selection requires an installed local chat model with vision and tools whose file size is below 70% of physical memory. Set `WISH_OLLAMA_MODEL` to an exact tag to override the size limit and ranking. Launch stops if no model qualifies. The profile overlays supply the default model and Glider server for this launch. Use the regular `pnpm wish web` command to manage a separate provider configuration. Sessions record tool inputs and results.
+The source commands `pnpm wish:local` and `pnpm wish:task` query `127.0.0.1:11434` at launch. Automatic selection requires an installed local chat model with vision and tools whose file size is below 70% of physical memory. Set `WISH_OLLAMA_MODEL` to an exact tag to override the size limit and ranking. Launch stops if no model qualifies. The profile overlays supply the default model and optional Glide preview server for this launch. Use the regular `pnpm wish web` command to manage a separate provider configuration. Sessions record tool inputs and results.
 
 Configured providers appear in the model picker. Selecting a model also makes it the default for new sessions. A session that has already sent a request retains the model recorded in its own log.
 

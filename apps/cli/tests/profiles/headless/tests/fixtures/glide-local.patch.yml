@@ -4,4 +4,4 @@
     model: rehearsal
 - insert:
     - id: local-fixture
-      name: './glider-local.mjs'
+      name: './glide-local.mjs'

@@ -1,0 +1,13 @@
+# Explicitly selected local speech only. No cloud fallback or computer-control plugins.
+- insert:
+    - id: speech-to-text
+      name: '@deepseek-ai/dsh-experimental-speech-to-text'
+      config:
+        defaultProvider: wish-local
+        autoOrder: [wish-local]
+    - id: wish-local-dictation
+      name: './voice.mjs'
+    - id: api-speech-to-text
+      name: '@deepseek-ai/dsh-experimental-api-speech-to-text'
+    - id: ui-voice-input
+      name: '@deepseek-ai/dsh-experimental-client-ui-voice-input'

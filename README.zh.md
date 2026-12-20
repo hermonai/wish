@@ -27,16 +27,29 @@ pnpm wish web --no-open
 
 构建后先启动本机可信的 Ollama 服务并确保已安装对话模型。执行 `pnpm wish:assistant` 即可对话，无需选择代码仓库。启动器只监听本机回环地址，采用只读权限，不向模型提供工具。会话保存在 `~/.wish-assistant`，也可用 `WISH_ASSISTANT_HOME` 指定独立目录。Web 服务仍有设置和插件管理功能，请勿对外开放。编程时另行运行 `pnpm wish web`。
 
-## 使用本地 Ollama 和 Glider
+## 在 Mac 上安装 Glide
 
-构建完成后，在本机启动 Ollama，并安装支持工具调用的视觉模型。请使用支持 `mcp --offline` 的可信 Glider 版本。启动器会在同级 Glider 仓库中查找 Mac 应用，也可通过 `WISH_GLIDER` 指定可执行文件的绝对路径。
+完成构建后，在 macOS 终端运行以下命令。安装器会检查同级的 [Glide](https://github.com/mapleaiorg/glide) 仓库。若没有该仓库，安装器会检出指定版本，按需构建并验证应用，然后安装到 `~/Applications/Glide.app`。已有其他版本时不会覆盖。
+
+```sh
+pnpm wish:install
+pnpm wish:voice
+```
+
+保留 Glide 源码目录供本机使用。离线听写需要 Python 3.12 或 3.13，可在 Glide 的语音设置中安装 Whisper Small。用 `WISH_GLIDE_PYTHON` 指定装有 Glide 的 Python 解释器的绝对路径。
+
+启动本机 Ollama 并安装对话模型后，用 `pnpm wish:voice` 打开语音助手。点击录音按钮开始，停止后文字会写入可编辑的草稿。可以取消录音。只有手动发送后，模型才会收到消息。语音识别不可用时仍可输入文字。安装器不会启动桌面控制，也不会授予系统权限。
+
+## 本地编程和任务预览
+
+使用 `pnpm wish:local` 需要已安装支持视觉和工具调用的 Ollama 模型。该模式提供 Missions，工具仍受各自的权限控制。
 
 ```sh
 pnpm wish:local
-pnpm wish:task --permission-mode read-only "Use mcp__glider__rehearse to preview Open Chrome"
+pnpm wish:task --permission-mode read-only "Use mcp__glide__review to preview opening Google Chrome"
 ```
 
-Web 配置启用 **Missions**，可在独立工作树中比较候选方案、运行检查、审阅改动和查看收件箱。两个命令均使用 `~/.wish-local` 或 `WISH_LOCAL_HOME`。Glider 可以检查步骤、预演目标、分析提供的文本和预览三维草稿。离线桥接无法查看桌面或发送输入。Wish 的其他工具仍沿用各自的权限。[模型选择](docs/user/guide/providers.zh.md)
+可选的 Glide 预览器仅检查命令，不执行操作。可通过 `WISH_GLIDE_REVIEW` 指定可信可执行文件的绝对路径。 默认目录为 `~/.wish-local`，可通过 `WISH_LOCAL_HOME` 修改。
 
 ## 兼容性与开发
 

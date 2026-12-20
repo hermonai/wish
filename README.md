@@ -27,16 +27,29 @@ Open the loopback URL printed by the launcher. In **Settings → Models**, confi
 
 Run `pnpm wish:assistant` after building to chat without selecting a repository. Start a trusted local Ollama service with an installed chat model first. The launcher binds to loopback, sets read-only permissions and gives the model no tools. Sessions live in `~/.wish-assistant`. Set `WISH_ASSISTANT_HOME` to use another dedicated home. The Web host still has settings and plugin controls. Keep it private. Use `pnpm wish web` separately for coding.
 
-## Run with local Ollama and Glider
+## Install Glide on macOS
 
-After the build, start Ollama on this machine and install a vision model with tool support. Use a trusted Glider build that supports `mcp --offline`. The launcher looks for the Mac app in a sibling Glider checkout or accepts its executable path in `WISH_GLIDER`.
+After building Wish, run these commands on your Mac. The installer reuses the sibling [Glide](https://github.com/mapleaiorg/glide) checkout or clones a pinned revision. It builds missing components, verifies the app and installs it in `~/Applications/Glide.app`. An existing different build is left in place.
+
+```sh
+pnpm wish:install
+pnpm wish:voice
+```
+
+Keep the Glide checkout for its runtime. Local dictation requires Python 3.12 or 3.13. Install Whisper Small in Glide voice settings. To use another Python environment containing Glide, set `WISH_GLIDE_PYTHON` to its absolute interpreter path.
+
+Start Ollama with a local chat model before running `pnpm wish:voice`. Click the microphone to record, then stop to place the transcript in an editable draft. You can cancel the recording. The model receives the message only when you send it. Text input stays available if local speech is unavailable. Installation grants no system permissions and starts no desktop controller.
+
+## Local coding and task previews
+
+Use `pnpm wish:local` with an installed Ollama model that supports vision and tools. This profile includes Missions. Each tool keeps its own permissions.
 
 ```sh
 pnpm wish:local
-pnpm wish:task --permission-mode read-only "Use mcp__glider__rehearse to preview Open Chrome"
+pnpm wish:task --permission-mode read-only "Use mcp__glide__review to preview opening Google Chrome"
 ```
 
-The Web profile enables **Missions** for worktree candidates, checks, review and the Inbox. Both commands use `~/.wish-local` or `WISH_LOCAL_HOME`. Glider can review a flight, rehearse a goal, analyze supplied text and preview a 3D draft. The offline bridge cannot inspect your desktop or send input. Wish’s other tools retain their own permissions. [Model selection](docs/user/guide/providers.md)
+The optional Glide reviewer previews commands without executing them. Set `WISH_GLIDE_REVIEW` to the absolute path to a trusted reviewer to override discovery. The default home is `~/.wish-local`. Override it with `WISH_LOCAL_HOME`.
 
 ## Compatibility and development
 
