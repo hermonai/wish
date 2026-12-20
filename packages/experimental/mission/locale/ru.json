@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Missions",
-    "description": "Durable engineering missions with parallel worktree candidates, independent verification, review, and an attention Inbox."
+    "title": "Миссии",
+    "description": "Инженерные задачи с сохранением прогресса, параллельными решениями в отдельных рабочих деревьях Git, независимой проверкой, рецензированием и списком ожидающих решений."
   }
 }
