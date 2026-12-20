@@ -1,13 +1,14 @@
 /** The Missions page: the mission list and Inbox beside the selected mission. */
 import { useCallback, useState } from 'react'
 import clsx from 'clsx'
-import { Button, IconGoalOutlineRegular, IconMailUnreadOutlineRegular, IconPlusOutlineRegular, Tag } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { Button, IconMailUnreadOutlineRegular, IconPlusOutlineRegular, Tag } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
 import type { MissionBoard, MissionId, MissionSummary } from '../types.ts'
 import { CreateMissionDialog } from './CreateMissionDialog.tsx'
 import type { MissionPageInjected, T } from './face.ts'
 import { InboxList } from './InboxList.tsx'
+import { MapleMark } from './MissionsIcon.tsx'
 import { MissionDetailView } from './MissionDetailView.tsx'
 import { statusTone } from './format.ts'
 import type { Followed } from './source.ts'
@@ -46,7 +47,7 @@ function MissionRow({ mission, selected, onSelect, t }: {
 function EmptyState({ t, onCreate }: { readonly t: T; readonly onCreate: () => void }) {
   return (
     <div className={css.empty}>
-      <IconGoalOutlineRegular size={32} className={css.emptyGlyph} />
+      <MapleMark size={44} />
       <h2>{t('page.empty.title')}</h2>
       <p>{t('page.empty.body')}</p>
       <Button variant="primary" icon={<IconPlusOutlineRegular size={16} />} onClick={onCreate}>{t('page.new')}</Button>

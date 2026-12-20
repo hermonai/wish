@@ -7,3 +7,12 @@
         command: !!js process.env.WISH_GLIDER
         args: [mcp, --offline]
         failOnStartupError: true
+    - id: glide-review-local
+      name: '@deepseek-ai/dsh-mcp-client'
+      disabled: !!js "!process.env.WISH_GLIDE_REVIEW"
+      config:
+        serverName: glide
+        transport: stdio
+        command: !!js process.execPath
+        args: !!js "[process.env.WISH_GLIDE_BRIDGE, process.env.WISH_GLIDE_REVIEW]"
+        failOnStartupError: true

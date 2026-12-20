@@ -1,6 +1,11 @@
 - id: mcp-manager
   config:
     servers:
+      glide:
+        enabled: !!js Boolean(process.env.WISH_GLIDE_REVIEW)
+        transport: stdio
+        command: !!js process.execPath
+        args: !!js "[process.env.WISH_GLIDE_BRIDGE, process.env.WISH_GLIDE_REVIEW]"
       glider:
         transport: stdio
         command: !!js process.env.WISH_GLIDER

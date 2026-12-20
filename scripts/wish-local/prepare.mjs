@@ -42,3 +42,16 @@ process.env.WISH_OLLAMA_MODEL = selected
 // Ollama ignores the OpenAI client’s required authorization placeholder.
 process.env.WISH_OLLAMA_LOCAL = 'ollama'
 console.error('Wish local · ' + selected + ' · Glider offline')
+
+const reviewer = process.env.WISH_GLIDE_REVIEW || fileURLToPath(new URL('../../../glide/clients/target/release/glide-review', import.meta.url))
+if (!isAbsolute(reviewer)) throw new Error('WISH_GLIDE_REVIEW must be an absolute path.')
+process.env.WISH_GLIDE_BRIDGE = fileURLToPath(new URL('./glide-review.mjs', import.meta.url))
+try {
+  await access(reviewer, constants.X_OK)
+  if (!(await stat(reviewer)).isFile()) throw new Error('Expected a regular Glide reviewer executable.')
+  process.env.WISH_GLIDE_REVIEW = await realpath(reviewer)
+  console.error('Glide preview enabled')
+} catch (error) {
+  if (process.env.WISH_GLIDE_REVIEW || error.code !== 'ENOENT') throw error
+  process.env.WISH_GLIDE_REVIEW = ''
+}
