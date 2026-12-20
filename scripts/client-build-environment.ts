@@ -19,7 +19,7 @@ export const CLIENT_BUILD_PROFILE_SELECTOR = 'WISH_BUILD_CLIENT_PROFILE'
 /** Public client environment required by official DSH artifacts. */
 const OFFICIAL_CLIENT_BUILD_ENVIRONMENT = {
   WISH_CLIENT_BUILD_PROFILE: 'official',
-  WISH_CLIENT_TITLE: 'Wish',
+  WISH_CLIENT_TITLE: 'Hermon Wish',
 } as const
 
 /** Public variable carrying the source commit embedded in client artifacts. */

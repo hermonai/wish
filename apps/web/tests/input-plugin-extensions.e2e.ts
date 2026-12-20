@@ -109,7 +109,7 @@ it('shows shortcuts, a Plan outline, and Session review steps before restoring t
   await input.waitFor()
   await plugins.locator('[data-plugin-package="@fixture/composer-shortcuts"]').hover()
   await plugins.getByRole('switch', { name: 'Enable @fixture/composer-shortcuts', exact: true, checked: true }).click()
-  const homePrompt = 'Describe what you want to build, / commands, @ files or sessions'
+  const homePrompt = 'Ask a question or describe a task, / for commands'
   await page.getByRole('textbox', { name: homePrompt, exact: true }).waitFor()
   expect(await placeholder.innerText()).toBe(homePrompt)
   expect(await placeholder.locator('kbd').count()).toBe(0)

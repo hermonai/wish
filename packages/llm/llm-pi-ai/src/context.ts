@@ -239,7 +239,11 @@ function textOnlyContext(
       messages.push(toolResultOf(message, toolNames, textBlocks(message.content)))
       continue
     }
-    messages.push({ role: 'user', content: textBlocks(message.content), timestamp: 0 })
+    // The native Hermon chat endpoint accepts string content. Preserve
+    // block order and whitespace here, leaving durable history untouched.
+    const blocks = textBlocks(message.content)
+    const content = options.provider === 'hermon-local' ? blocks.map(block => block.text).join('\n\n') : blocks
+    messages.push({ role: 'user', content, timestamp: 0 })
   }
   return piContext(split.systemPrompt, options, messages)
 }

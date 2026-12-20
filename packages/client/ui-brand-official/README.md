@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Web and Desktop use the Wish pixel W in the sidebar and above the composer on an empty conversation.
+Web and Desktop use the Hermon Wish icon in the sidebar and above the composer on an empty conversation.
 
 ## Table of Contents
 

@@ -88,7 +88,7 @@ describe('official browser-brand plugin', () => {
 
   it('renders the official name independently from both requested mark sizes', () => {
     const name = render(<OfficialBrandName />)
-    expect(name.container.textContent).toBe('Wish')
+    expect(name.container.textContent).toBe('Hermon Wish')
     name.unmount()
 
     const mark = render(<OfficialBrandMark size={34} />)

@@ -5,12 +5,12 @@ import { resolveDesktopLocale } from '../apps/desktop/src/locale.ts'
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
 const manifest = JSON.parse(read('apps/web/public/manifest.webmanifest'))
-assert.equal(manifest.name, 'Wish')
-assert.equal(manifest.short_name, manifest.name)
+assert.equal(manifest.name, 'Hermon Wish')
+assert.equal(manifest.short_name, 'Wish')
 const cli = JSON.parse(read('apps/cli/package.json'))
 for (const command of ['wish', 'dsh']) assert.ok(cli.bin[command], command)
 for (const [file, required] of [
-  ['apps/web/index.html', '<title>Wish</title>'],
+  ['apps/web/index.html', '<title>Hermon Wish</title>'],
   ['apps/cli/src/args.ts', 'Wish'],
   ['packages/core/system-prompt/src/index.ts', 'You are Wish'],
   ['apps/desktop/scripts/electron-builder-config.mjs', "productName: 'Wish'"],

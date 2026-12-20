@@ -83,6 +83,16 @@ function history(role: 'system' | 'assistant', content: ContentBlock[]): Message
 }
 
 describe('pi-ai request context conversion', () => {
+  it('encodes only Hermon local text requests as strings without modifying the user message', () => {
+    const parts: ContentBlock[] = [{ type: 'text', text: '  first' }, { type: 'text', text: '第二 ' }]
+    const input = request([user(parts)])
+    expect(toPiContext({ ...input, provider: 'hermon-local' }).messages)
+      .toEqual([{ role: 'user', content: '  first\n\n第二 ', timestamp: 0 }])
+    expect(toPiContext(input).messages).toEqual([{ role: 'user', content: parts, timestamp: 0 }])
+    expect(() => toPiContext({ ...request([user([{ type: 'image', attachment: ref }])]), provider: 'hermon-local' }))
+      .toThrow(expect.objectContaining({ code: 'UNSUPPORTED_CONTENT' }))
+  })
+
   it.each(['user', 'system', 'assistant', 'tool'] as const)('rejects tool-change blocks in %s history', (role) => {
     for (const type of ['tool-addition', 'tool-removal'] as const) {
       const message = { id: 'invalid', role, source: { kind: 'test' }, content: [{ type, toolName: 'search' }] } as unknown as Message

@@ -1,4 +1,4 @@
-- textbox "Describe what you want to build, / commands, @ files or sessions":
+- textbox "Ask a question or describe a task, / for commands":
   - paragraph: Draft
 - button "Cancel activity"
 - button "Insert result"

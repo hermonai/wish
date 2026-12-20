@@ -9,7 +9,7 @@ kind: "package-reference"
 
 ## 概述
 
-Web 与桌面应用在侧边栏和空白会话输入框上方显示 Wish 的像素 W 标识。
+Web 与桌面应用在侧边栏和空白会话输入框上方显示 Hermon Wish 标识。
 
 ## 目录
 

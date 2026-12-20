@@ -1,4 +1,4 @@
-- textbox "Describe what you want to build, / commands, @ files or sessions"
+- textbox "Ask a question or describe a task, / for commands"
 - button "Cancel"
 - img "Recording…"
 - button "Stop and transcribe"

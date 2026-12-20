@@ -168,6 +168,8 @@ Config 更新严格验证发生变化的 provider。初始加载将已存储的�
 <a id="understand-the-implementation"></a>
 ## 理解实现
 
+助手配置为原生字符串输入保留 `hermon-local`。本地小窗口 OpenAI 兼容路由按比例预留空间，避免默认的 4096 个词元占满上下文。
+
 <details>
 <summary>实现细节——点击展开</summary>
 

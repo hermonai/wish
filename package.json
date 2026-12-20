@@ -231,6 +231,7 @@
     "release:pack": "tsx scripts/release/pack.ts",
     "release:verify-packed-install": "tsx scripts/release/verify-packed-install.ts",
     "release:publish": "tsx scripts/release/publish.ts",
+    "wish:assistant": "node --import tsx/esm scripts/wish-local/assistant.mjs",
     "wish:local": "node --import ./scripts/wish-local/prepare.mjs --import tsx/esm apps/cli/src/wish.ts web --patch scripts/wish-local/ollama.yml --patch scripts/wish-local/web.yml",
     "wish:task": "node --import ./scripts/wish-local/prepare.mjs --import tsx/esm apps/cli/src/wish.ts headless --patch scripts/wish-local/ollama.yml --patch scripts/wish-local/headless.yml",
     "wish": "node --heapsnapshot-near-heap-limit=1 --report-on-fatalerror --import tsx/esm apps/cli/src/wish.ts",

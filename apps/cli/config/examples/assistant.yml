@@ -1,0 +1,58 @@
+# Local, single-user Web only. The host still owns its settings and session APIs.
+- id: agent-default-model
+  config:
+    provider: !!js process.env.WISH_ASSISTANT_PROVIDER
+    model: !!js process.env.WISH_ASSISTANT_MODEL
+- id: llm-pi-ai
+  config:
+    providers: !!js JSON.parse(process.env.WISH_ASSISTANT_ROUTES)
+- id: llm-deepseek
+  disabled: true
+- id: llm-deepseek-account
+  disabled: true
+- id: working-directory-context
+  disabled: true
+- id: session-title-llm
+  disabled: true
+- id: ui-cua
+  disabled: true
+- id: cua-runtime
+  disabled: true
+- id: preset-standard
+  disabled: true
+- id: preset-cordis
+  disabled: true
+- id: preset-minimal
+  disabled: true
+- id: preset-ptc
+  disabled: true
+- id: agent-preset-registry
+  config:
+    default: chat
+# Reuse the localized chat entry. Replace its web tools and workspace
+# context with an empty native registry, including direct lookups by name.
+- id: preset-chat
+  config:
+    id: chat
+    order: 1
+    plugins:
+      - id: persona
+        name: '@deepseek-ai/dsh-persona'
+        config:
+          prefix: You are Hermon Wish, a conversational assistant. You have no tools or workspace access. Answer in the user's language.
+          complete: true
+          includeRuntimeContext: false
+      - id: tool-registry-native
+        name: '@deepseek-ai/dsh-tool-registry-native'
+        config:
+          allow: []
+      - id: compaction
+        name: cordis:group
+        group: true
+        isolate:
+          compaction: true
+        config:
+          - id: compaction-basic
+            name: '@deepseek-ai/dsh-compaction-basic'
+          - id: command-compact
+            name: '@deepseek-ai/dsh-command-compact'

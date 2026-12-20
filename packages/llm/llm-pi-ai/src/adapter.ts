@@ -18,7 +18,8 @@ import type {
   SimpleStreamOptions,
   ThinkingLevel,
 } from '@earendil-works/pi-ai'
-import { estimateTextAndImageContentTokens } from '@earendil-works/pi-ai/utils/estimate'
+import { estimateMessageTokens, estimateTextAndImageContentTokens } from '@earendil-works/pi-ai/utils/estimate'
+import { normalizeContext } from '@earendil-works/pi-ai/utils/transcript'
 import {
   attributionHeaders,
   contentHasImage,
@@ -498,7 +499,7 @@ export class PiAiAdapter extends LlmAdapter {
       // The last response decides: pi-ai reports each one, and a call it
       // resends ends on the response to the request it sent last.
       let lastResponse: ProviderResponse | undefined
-      const events = snapshot.models.streamSimple(model, context, {
+      const streamOptions: SimpleStreamOptions = {
         ...profileOptions(profile, reasoning, apiKey),
         onResponse: (response) => { lastResponse = response },
         ...options.temperature === undefined ? {} : { temperature: options.temperature },
@@ -506,7 +507,24 @@ export class PiAiAdapter extends LlmAdapter {
         ...options.sessionId === undefined ? {} : { sessionId: String(options.sessionId) },
         signal: watchdog.signal,
         headers: requestHeaders(profile.headers, options, model.baseUrl, this.config.prepareHeaders),
-      })
+      }
+      // streamSimple reserves 4096 tokens for estimation error. That leaves
+      // a one-token reply on small local engines. Use the same protocol with
+      // a proportional reserve and respect both the model and caller limits.
+      const smallLocal = (options.provider === 'hermon-local' || options.provider === 'ollama-local')
+        && model.api === 'openai-completions' && model.contextWindow <= 4096 && !model.reasoning
+      if (smallLocal) {
+        // Hermon can omit usage. Recount history instead of trusting zero totals.
+        const input = normalizeContext(context).messages.reduce((sum, message) => sum + estimateMessageTokens(message), 0)
+        const available = model.contextWindow - input - Math.max(64, Math.ceil(input * 0.15))
+        if (available < 1) {
+          throw new LlmError('Shorten the conversation or choose a model with a larger context.', 'CONTEXT_WINDOW_EXCEEDED')
+        }
+        streamOptions.maxTokens = Math.min(available, model.maxTokens, options.maxTokens ?? model.maxTokens)
+      }
+      const events = smallLocal
+        ? snapshot.models.stream(model, context, streamOptions)
+        : snapshot.models.streamSimple(model, context, streamOptions)
       const chunks = toStreamChunks(events, model.contextWindow, options.signal, model.id, digest, () => lastResponse)
       const iterator = chunks[Symbol.asyncIterator]()
       let exhausted = false

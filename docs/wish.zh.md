@@ -4,6 +4,10 @@
 
 本分支基于 DeepSeek Harness 发布合并 PR #9900（0.2.3-alpha.4）。用于比对的旧版 Wish 位于 `hermonai/wishcode` 的 `b510432`。开始时两个工作区均无未提交改动。上游启动器帮助显示 `dsh` 和 DeepSeek Harness。旧版 Electron 应用自带工具循环、模型适配器和存储格式。本分支使用 Cordis 插件、配置补丁、已有的权限系统和事件驱动的会话记录。
 
+`https://github.com/hermonai/wish.git` 的标准工作目录为 `~/MapleProjects/wish`。Hermon Wish 在现有启动器中保留简称 Wish。
+
+构建后先启动本机可信的 Ollama 服务并确保已安装对话模型。执行 `pnpm wish:assistant` 即可对话，无需选择代码仓库。启动器只监听本机回环地址，采用只读权限，不向模型提供工具。会话保存在 `~/.wish-assistant`，也可用 `WISH_ASSISTANT_HOME` 指定独立目录。Web 服务仍有设置和插件管理功能，请勿对外开放。编程时另行运行 `pnpm wish web`。
+
 ## 产品标识与兼容性
 
 | 位置 | Wish 行为 | 验证方式 |

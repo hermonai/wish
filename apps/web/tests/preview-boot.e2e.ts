@@ -360,7 +360,7 @@ async function bootPreview(site: Site, manifest: ImageManifest, browser: Browser
     await continueButton.click()
     // The image's profile patch starts new Agents on the keyless mock model and
     // keeps the API-key prompt closed, so a first prompt answers without a key.
-    const composer = page.locator('[data-composer-input][contenteditable="true"][data-placeholder="Describe what you want to build, / commands, @ files or sessions"]')
+    const composer = page.locator('[data-composer-input][contenteditable="true"][data-placeholder="Ask a question or describe a task, / for commands"]')
     await composer.waitFor({ timeout: 30_000 })
     await page.getByRole('button', { name: 'Mock model' }).waitFor({ timeout: 30_000 })
     expect(await page.getByRole('button', { name: 'Add API Key', exact: true }).count()).toBe(0)

@@ -4,6 +4,10 @@ English | [中文](wish.zh.md)
 
 This checkout started at DeepSeek Harness release merge PR #9900 (0.2.3-alpha.4). The legacy Wish checkout used for comparison is `hermonai/wishcode` at `b510432`. Both working trees started clean. The inherited CLI help at that revision advertised `dsh` and DeepSeek Harness. The legacy Electron application used its own in-process tools, provider adapters and persistence. The fork uses Cordis registration, profile patches, the existing permission system and event-backed sessions.
 
+Use `~/MapleProjects/wish` for the canonical checkout of `https://github.com/hermonai/wish.git`. Hermon Wish keeps the short name Wish for existing launchers.
+
+Run `pnpm wish:assistant` after building to chat without selecting a repository. Start a trusted local Ollama service with an installed chat model first. The launcher binds to loopback, sets read-only permissions and gives the model no tools. Sessions live in `~/.wish-assistant`. Set `WISH_ASSISTANT_HOME` to use another dedicated home. The Web host still has settings and plugin controls. Keep it private. Use `pnpm wish web` separately for coding.
+
 ## Identity and compatibility
 
 | Surface | Wish behavior | How to check |

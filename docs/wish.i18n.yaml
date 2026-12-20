@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/wish.md
 /wish-fork-and-migration-notes:
-  en: 2473d55963c8c0b8
-  zh: 0befa7973986609e
+  en: bfe092a6486c1cf4
+  zh: 8ee11b7aee44dec6
 /wish-fork-and-migration-notes/identity-and-compatibility:
   en: 0d37c1493bb94992
   zh: 0361b0a63b06e547

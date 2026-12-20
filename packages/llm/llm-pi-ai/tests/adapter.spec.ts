@@ -114,6 +114,29 @@ beforeEach(() => {
 })
 
 describe('PiAiAdapter provider routing', () => {
+  it.each(['hermon-local', 'ollama-local'])('budgets short %s requests without a one-token clamp', async (provider) => {
+    const server = await mockServer([{ events: textEvents }, { events: textEvents }])
+    const ctx = new Context()
+    await ctx.plugin(LlmRuntime)
+    ctx.llm.registerAdapter([provider], adapterOf({
+      [provider]: {
+        apiKeyEnv: 'PI_TEST_KEY', baseURL: server.url, api: 'openai-completions',
+        models: [{ id: 'small', contextWindow: 512, maxTokens: 128, compat: { maxTokensField: 'max_tokens' } }],
+      },
+    }))
+    const message = (text: string) => createUserMessage({
+      content: [{ type: 'text', text }], source: { kind: 'model', provider, model: 'small' },
+    })
+    const input = { provider, model: 'small', messages: [message('Hello')] }
+    await assemble(ctx, { ...input, maxTokens: 512 })
+    await assemble(ctx, { ...input, maxTokens: 17 })
+    expect(server.requests[0]).toMatchObject({ max_tokens: 128 })
+    expect(server.requests[1]).toMatchObject({ max_tokens: 17 })
+    await expect(assemble(ctx, { ...input, messages: [message('word '.repeat(2000))] }))
+      .resolves.toMatchObject({ finish: { kind: 'error', failure: { code: CONTEXT_WINDOW_EXCEEDED_CODE } } })
+    expect(server.requests).toHaveLength(2)
+  })
+
   it('resolves a catalog model dynamically and uses a private endpoint', async () => {
     const server = await mockServer([{ events: textEvents }])
     const ctx = await harness(server.url)

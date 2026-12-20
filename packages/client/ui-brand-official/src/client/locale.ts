@@ -1,2 +1,2 @@
 /** Product proper name, shared unchanged by all eight supported locales. */
-export const brandName = 'Wish'
+export const brandName = 'Hermon Wish'

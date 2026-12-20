@@ -176,7 +176,7 @@ it('samples one local environment at startup without validating watcher outputs'
     writeClientBuildRecord(root, {
       WISH_CLIENT_BUILD_PROFILE: 'official',
       WISH_CLIENT_COMMIT_HASH: 'fffffff',
-      WISH_CLIENT_TITLE: 'Wish',
+      WISH_CLIENT_TITLE: 'Hermon Wish',
       WISH_CLIENT_VERSION: '1.2.2',
     })
     await writeFile(join(root, 'packages/client/example/lib/client.js'), 'module.exports = { changed: true }\n')

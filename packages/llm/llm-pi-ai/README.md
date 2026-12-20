@@ -168,6 +168,8 @@ Model discovery resolves each route’s credential configuration. A missing requ
 <a id="understand-the-implementation"></a>
 ## Understand the implementation
 
+The Assistant overlay reserves `hermon-local` for native string input. Small local OpenAI-compatible routes use a proportional reserve so the standard 4096-token margin cannot consume the entire context.
+
 <details>
 <summary>Implementation internals — click to expand</summary>
 

@@ -2,18 +2,18 @@
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write README.md
-/wish:
-  en: bd1b10678de6f3bd
-  zh: d1db8ec07d5e9819
-/wish/run-from-source:
-  en: 32e67958764919a0
-  zh: 9c5e62bfcaaedb54
-/wish/run-with-local-ollama-and-glider:
+/hermon-wish:
+  en: a8ca2e75500f7626
+  zh: 0a4ee9a47fc67b17
+/hermon-wish/run-from-source:
+  en: 55b854dd383d515a
+  zh: 5803f354d5cf7fce
+/hermon-wish/run-with-local-ollama-and-glider:
   en: 7878277a8f2ad31a
   zh: 71f4f9bb35d53ea9
-/wish/compatibility-and-development:
+/hermon-wish/compatibility-and-development:
   en: cc977015a2796038
   zh: b8eb68ef91974d97
-/wish/credits:
+/hermon-wish/credits:
   en: e5b2f16bd46e4fc8
   zh: 5f6c016cde6d8bec

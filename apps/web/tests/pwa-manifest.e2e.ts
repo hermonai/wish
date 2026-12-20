@@ -64,7 +64,7 @@ it('ships install metadata with the built web application', async () => {
   expect(index).toContain('<link rel="manifest" href="./manifest.webmanifest" />')
   expect(index).toContain('<link rel="apple-touch-icon" href="./apple-touch-icon.png" />')
   expect(index).toContain('<meta name="mobile-web-app-capable" content="yes" />')
-  expect(index).toContain('<meta name="apple-mobile-web-app-title" content="Wish" />')
+  expect(index).toContain('<meta name="apple-mobile-web-app-title" content="Hermon Wish" />')
   // No `theme-color` here: `ThemePresenter` owns the single metadata node and
   // follows the resolved in-application theme, which a static media query
   // cannot. The manifest's `theme_color` covers the surrounding chrome before
@@ -75,7 +75,7 @@ it('ships install metadata with the built web application', async () => {
   // so only an absent `id`, which defaults to the resolved `start_url`, gives
   // each mount its own identity. `public-mount.e2e.ts` reads the resolved form.
   expect(manifest).toEqual({
-    name: 'Wish',
+    name: 'Hermon Wish',
     short_name: 'Wish',
     start_url: './',
     scope: './',
@@ -132,8 +132,11 @@ it('ships fixed-color favicons selected by document media queries', async () => 
   const light = await readFile(join(DIST_ROOT, 'favicon.svg'), 'utf8')
   const dark = await readFile(join(DIST_ROOT, 'favicon-dark.svg'), 'utf8')
   expect(light).not.toContain('<style>')
-  expect(light).toContain('fill="#fff"')
-  expect(light).toContain('fill="#6d28d9"')
+  // The two Web favicons embed the same Wish PNG as the desktop tile.
+  const source = await readFile(TILE_SOURCE, 'utf8')
+  const artwork = source.match(/<image [^>]+href="data:image\/png;base64,[A-Za-z0-9+/=]+"\/>/u)?.[0]
+  expect(artwork).toBeDefined()
+  expect(light.trim()).toBe(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">${artwork}</svg>`)
   expect(dark).toBe(light)
 })
 
