@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/user/guide/computer-use.md
 /computer-use:
-  en: 0d1a66214bc299f8
-  zh: 73ba9ba63939e298
+  en: 83b0b8bc246d9790
+  zh: 9fb6c53c70bf96fa
 /computer-use/table-of-contents:
   en: 17ccdedd7e96c52e
   zh: 3f6de61a617b0bed
@@ -27,8 +27,8 @@
   en: a959dfc0c8f6b8f8
   zh: 7cd7ae7f715c3177
 /computer-use/building-from-source-permissions-and-security/windows/use-the-signed-desktop-helper:
-  en: 2eebfd8d2c8bfa3a
-  zh: 0158a07ba33f6906
+  en: f23c5e0eb26368ad
+  zh: bd357c60387bf566
 /computer-use/limitations:
   en: db74f4fd9e58d518
   zh: a06168d76793cf6e
