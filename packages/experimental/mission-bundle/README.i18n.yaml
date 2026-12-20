@@ -24,9 +24,18 @@
   en: 7f6a93938fab6450
   zh: 8315d569593e965c
 /deepseek-ai-dsh-mission-bundle/model-experience:
-  en: 1c220c1db171dd48
-  zh: 87dc702dc4b5d79d
-/deepseek-ai-dsh-mission-bundle/model-experience/kv-cache-effect:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-mission-bundle/model-experience/candidate-session-prompts:
+  en: 9666014ae5fecd95
+  zh: aa25ca52e4e4baf3
+/deepseek-ai-dsh-mission-bundle/model-experience/candidate-session-prompts/what-the-model-sees:
+  en: c73bc3dfb1d8443f
+  zh: ae1c5c26bee0b545
+/deepseek-ai-dsh-mission-bundle/model-experience/candidate-session-prompts/token-effect:
+  en: 7bd212b0f5ac6a3b
+  zh: ff5c324fa57954cb
+/deepseek-ai-dsh-mission-bundle/model-experience/candidate-session-prompts/kv-cache-effect:
   en: e9c9df12ec775181
   zh: 07dda5147d098bd3
 /deepseek-ai-dsh-mission-bundle/known-limitations-and-deferred-work:

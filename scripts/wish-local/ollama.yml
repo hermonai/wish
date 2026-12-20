@@ -1,0 +1,19 @@
+- id: agent-default-model
+  config:
+    provider: ollama-local
+    model: !!js process.env.WISH_OLLAMA_MODEL
+- id: session-title-llm
+  disabled: true
+- id: llm-pi-ai
+  config:
+    providers:
+      ollama-local:
+        displayName: Ollama
+        apiKeyEnv: WISH_OLLAMA_LOCAL
+        api: openai-completions
+        baseURL: http://127.0.0.1:11434/v1
+        models:
+          - id: !!js process.env.WISH_OLLAMA_MODEL
+            contextWindow: 32768
+            maxTokens: 4096
+            input: [text, image]

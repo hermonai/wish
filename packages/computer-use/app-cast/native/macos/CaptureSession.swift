@@ -94,7 +94,7 @@ final class CaptureSession: NSObject, SCStreamOutput, SCStreamDelegate, @uncheck
                         guard let context else { return 1 }
                         return Unmanaged<CancellationFlag>.fromOpaque(context).takeUnretainedValue().cancelled ? 1 : 0
                     }
-                    var error = [CChar](repeating: 0, count: Int(WISH_FRAME_FORWARDING_TEXT_CAPACITY))
+                    var error = [CChar](repeating: 0, count: Int(DSH_FRAME_FORWARDING_TEXT_CAPACITY))
                     self.client = tx.withCString { dsh_frame_forwarding_connect_with_options($0, &options, &error, error.count) }
                     guard self.client != nil else {
                         try cancellation.check()

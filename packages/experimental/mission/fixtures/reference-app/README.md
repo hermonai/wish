@@ -1,11 +1,11 @@
 # Reference app
 
-A deterministic fixture for the mission reference demonstrator. `src/primes.js` counts primes below a limit and
-`src/report.js` renders the result as HTML. The checks in `checks/` are the mission's acceptance criteria:
+English | [中文](README.zh.md)
 
-- `node checks/test.mjs`: public API and correctness.
-- `node checks/a11y.mjs`: the rendered report keeps its accessible labels.
-- `node checks/bench.mjs`: reports `WISH_METRIC work_units=<n>`, a deterministic count of inner-loop iterations,
-  and `WISH_METRIC ops_per_sec=<n>`, a wall-clock measurement.
+The Missions demonstrator uses a repeatable fixture. `src/primes.js` counts primes below a limit and `src/report.js` renders an HTML report. Each candidate runs three acceptance checks.
 
-`.wish/agents/*.json` are data-only scripted agents. They replay fixed edits; they are not models.
+- `node checks/test.mjs` checks the public API and results.
+- `node checks/a11y.mjs` checks that the report retains its accessible labels.
+- `node checks/bench.mjs` reports the inner-loop count as `WISH_METRIC work_units=<n>` and wall-clock throughput as `WISH_METRIC ops_per_sec=<n>`.
+
+The files in `.wish/agents/*.json` replay fixed edits without calling a model.

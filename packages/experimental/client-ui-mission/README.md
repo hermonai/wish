@@ -53,7 +53,15 @@ The Compare view shows eligibility with its reasons, each check's result, each c
 <a id="model-experience"></a>
 ## Model Experience
 
-None directly; actions that reach a candidate Session are described in [the mission service](../mission/README.md#model-experience).
+### Candidate Session prompts
+
+#### What the model sees
+
+The candidate Session starts with a prompt containing `Objective: <objective>`. None directly; actions that reach a candidate Session are described in [the mission service](../mission/README.md#model-experience).
+
+#### Token effect
+
+Initial prompts and submitted review comments consume input tokens in Session candidates. Scripted candidates replay data files without a model call.
 
 #### KV Cache effect
 

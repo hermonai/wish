@@ -51,7 +51,15 @@ kind: "package-bundle"
 <a id="model-experience"></a>
 ## 模型体验
 
-会话候选方案会收到[任务服务](../mission/README.zh.md#model-experience)所述的提示。
+### 候选方案的会话提示
+
+#### 模型可见内容
+
+候选会话的启动提示包含 `Objective: <objective>`。会话候选方案会收到[任务服务](../mission/README.zh.md#model-experience)所述的提示。
+
+#### Token 影响
+
+会话候选方案的初始提示和评审意见占用输入 Token。脚本候选方案只回放数据文件。
 
 #### KV Cache 影响
 

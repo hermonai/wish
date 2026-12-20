@@ -51,7 +51,15 @@ The bundle inserts two rows: the [mission service](../mission/README.md) and the
 <a id="model-experience"></a>
 ## Model Experience
 
-Session candidates receive the prompts the [mission service](../mission/README.md#model-experience) describes.
+### Candidate Session prompts
+
+#### What the model sees
+
+The candidate Session starts with a prompt containing `Objective: <objective>`. Session candidates receive the prompts the [mission service](../mission/README.md#model-experience) describes.
+
+#### Token effect
+
+Initial prompts and submitted review comments consume input tokens in Session candidates. Scripted candidates replay data files without a model call.
 
 #### KV Cache effect
 

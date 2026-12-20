@@ -61,7 +61,15 @@ A revision is the tree id of the checkout's whole content, written through a tem
 <a id="model-experience"></a>
 ## Model Experience
 
-A Session candidate receives one prompt when it starts: the mission title and objective, the candidate's approach, its checkout and branch, the acceptance checks with their commands, and the constraints. A submitted review arrives as one later prompt that lists each comment with its file, line range, exact lines, and text. Both are ordinary user messages in the candidate's Session log.
+### Candidate Session prompts
+
+#### What the model sees
+
+The candidate Session starts with a prompt containing `Objective: <objective>`. A Session candidate receives one prompt when it starts: the mission title and objective, the candidate's approach, its checkout and branch, the acceptance checks with their commands, and the constraints. A submitted review arrives as one later prompt that lists each comment with its file, line range, exact lines, and text. Both are ordinary user messages in the candidate's Session log.
+
+#### Token effect
+
+Initial prompts and submitted review comments consume input tokens in Session candidates. Scripted candidates replay data files without a model call.
 
 #### KV Cache effect
 

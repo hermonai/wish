@@ -61,7 +61,7 @@ static void captureLoop(Request const& req, Job& job, bool& started) {
     options.timeout_ms = req.timeout;
     options.cancellation_context = &job;
     options.cancelled = [](void* ptr) { return static_cast<Job*>(ptr)->cancel.load() ? 1 : 0; };
-    char detail[WISH_FRAME_FORWARDING_TEXT_CAPACITY]{};
+    char detail[DSH_FRAME_FORWARDING_TEXT_CAPACITY]{};
     std::unique_ptr<dsh_frame_forwarding_client, decltype(&dsh_frame_forwarding_close)> connection(
         dsh_frame_forwarding_connect_with_options(req.tx.c_str(), &options, detail, sizeof(detail)), dsh_frame_forwarding_close);
     auto client = connection.get();

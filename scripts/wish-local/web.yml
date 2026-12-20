@@ -1,0 +1,12 @@
+- id: mcp-manager
+  config:
+    servers:
+      glider:
+        transport: stdio
+        command: !!js process.env.WISH_GLIDER
+        args: [mcp, --offline]
+- insert:
+    - id: missions
+      name: '@deepseek-ai/dsh-mission'
+    - id: ui-missions
+      name: '@deepseek-ai/dsh-client-ui-mission'

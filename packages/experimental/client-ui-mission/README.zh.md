@@ -53,7 +53,15 @@ kind: "package-reference"
 <a id="model-experience"></a>
 ## 模型体验
 
-没有直接影响；到达候选会话的操作见[任务服务](../mission/README.zh.md#model-experience)。
+### 候选方案的会话提示
+
+#### 模型可见内容
+
+候选会话的启动提示包含 `Objective: <objective>`。没有直接影响；到达候选会话的操作见[任务服务](../mission/README.zh.md#model-experience)。
+
+#### Token 影响
+
+会话候选方案的初始提示和评审意见占用输入 Token。脚本候选方案只回放数据文件。
 
 #### KV Cache 影响
 

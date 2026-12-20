@@ -25,6 +25,17 @@ pnpm wish web --no-open
 
 打开启动器输出的本地地址。在**设置 → 模型**中配置模型服务，选择工作区并发起会话。要在终端执行任务，可运行 `pnpm wish headless "Run the project tests and report any failures"`。模型请求需要先配置服务。[Web 界面指南](docs/user/guide/index.zh.md)
 
+## 使用本地 Ollama 和 Glider
+
+构建完成后，在本机启动 Ollama，并安装支持工具调用的视觉模型。请使用支持 `mcp --offline` 的可信 Glider 版本。启动器会在同级 Glider 仓库中查找 Mac 应用，也可通过 `WISH_GLIDER` 指定可执行文件的绝对路径。
+
+```sh
+pnpm wish:local
+pnpm wish:task --permission-mode read-only "Use mcp__glider__rehearse to preview Open Chrome"
+```
+
+Web 配置启用 **Missions**，可在独立工作树中比较候选方案、运行检查、审阅改动和查看收件箱。两个命令均使用 `~/.wish-local` 或 `WISH_LOCAL_HOME`。Glider 可以检查步骤、预演目标、分析提供的文本和预览三维草稿。离线桥接无法查看桌面或发送输入。Wish 的其他工具仍沿用各自的权限。[模型选择](docs/user/guide/providers.zh.md)
+
 ## 兼容性与开发
 
 仓库保留了 `dsh` 启动器、工作区包名、配置方案名称和会话格式。请为 Wish 使用独立的数据目录。旧版 Wish 桌面应用使用另一种数据格式。[分支与迁移说明](docs/wish.zh.md)

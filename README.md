@@ -25,6 +25,17 @@ pnpm wish web --no-open
 
 Open the loopback URL printed by the launcher. In **Settings → Models**, configure a provider, choose a workspace, and start a session. For a terminal task, use `pnpm wish headless "Run the project tests and report any failures"`. Model requests require a configured provider. [Web UI guide](docs/user/guide/index.md)
 
+## Run with local Ollama and Glider
+
+After the build, start Ollama on this machine and install a vision model with tool support. Use a trusted Glider build that supports `mcp --offline`. The launcher looks for the Mac app in a sibling Glider checkout or accepts its executable path in `WISH_GLIDER`.
+
+```sh
+pnpm wish:local
+pnpm wish:task --permission-mode read-only "Use mcp__glider__rehearse to preview Open Chrome"
+```
+
+The Web profile enables **Missions** for worktree candidates, checks, review and the Inbox. Both commands use `~/.wish-local` or `WISH_LOCAL_HOME`. Glider can review a flight, rehearse a goal, analyze supplied text and preview a 3D draft. The offline bridge cannot inspect your desktop or send input. Wish’s other tools retain their own permissions. [Model selection](docs/user/guide/providers.md)
+
 ## Compatibility and development
 
 The checkout keeps the `dsh` launcher, workspace package scopes, profile names and session format. Use a dedicated home for Wish. The earlier Wish Electron application stores data in a different format. [Fork and migration notes](docs/wish.md)

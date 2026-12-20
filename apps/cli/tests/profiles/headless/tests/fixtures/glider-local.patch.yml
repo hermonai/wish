@@ -1,0 +1,7 @@
+- id: agent-default-model
+  config:
+    provider: local-fixture
+    model: rehearsal
+- insert:
+    - id: local-fixture
+      name: './glider-local.mjs'
