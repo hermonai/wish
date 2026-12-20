@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { cp, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { expect, it } from 'vitest'
+import { assert, expect, it } from 'vitest'
 import { runLoaderSmoke } from '@deepseek-ai/dsh-loader-smoke'
 
 const root = fileURLToPath(new URL('../../../../../../', import.meta.url))
@@ -35,11 +35,13 @@ it('repairs a failing addition check and reviews its diff through the headless p
       expect(execFileSync('git', ['diff', '--name-only'], { cwd, encoding: 'utf8' }).trim()).toBe('sum.cjs')
     },
   })
-  const events = stdout.trim().split('\n').map(line => JSON.parse(line))
+  const events = stdout.trim().split('\n').map(line => JSON.parse(line) as Record<string, unknown>)
   const results = events.filter(event => event.type === 'tool_result')
   expect(results).toHaveLength(5)
-  expect(results[1].result).toContain('AssertionError')
-  expect(results[3].result).toContain('SUM_OK')
-  expect(results[4].result, results[4].result).toMatch(/^\{/u)
-  expect(JSON.parse(results[4].result).unstaged).toMatchObject({ files: 1, added: 1, deleted: 1, findingCount: 0 })
+  expect(results[1]!.result).toContain('AssertionError')
+  expect(results[3]!.result).toContain('SUM_OK')
+  const report = results[4]!.result
+  assert(typeof report === 'string')
+  expect(report, report).toMatch(/^\{/u)
+  expect(JSON.parse(report)).toMatchObject({ unstaged: { files: 1, added: 1, deleted: 1, findingCount: 0 } })
 }, 60_000)

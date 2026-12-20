@@ -9,8 +9,8 @@ const script = fileURLToPath(new URL('../skills/wish-review/review.mjs', import.
 
 function fixture(test: TestContext) {
   const cwd = mkdtempSync(join(tmpdir(), 'wish-review-'))
-  test.onTestFinished(() => rmSync(cwd, { recursive: true, force: true }))
-  const write = (file: string, text: string) => writeFileSync(join(cwd, file), text)
+  test.onTestFinished(() => { rmSync(cwd, { recursive: true, force: true }) })
+  const write = (file: string, text: string) => { writeFileSync(join(cwd, file), text) }
   const git = (...args: string[]) => execFileSync('git', args, { cwd, encoding: 'utf8' })
   const run = () => spawnSync(process.execPath, [script], { cwd, encoding: 'utf8' })
   return { cwd, write, git, run }
@@ -44,11 +44,12 @@ it('caps examples while retaining totals and reports clean evidence after a repa
   write('add.mjs', 'export const add = (a, b) => a - b\n')
   git('add', '--', 'add.mjs')
   write('add.mjs', 'console.debug(0)\n'.repeat(35))
-  const before = JSON.parse(run().stdout).unstaged
+  const { unstaged: before } = JSON.parse(run().stdout) as { unstaged: Record<string, unknown> }
   expect(before.findingCount).toBe(35)
   expect(before.findings).toHaveLength(30)
   write('add.mjs', 'export const add = (a, b) => a + b\n')
-  expect(JSON.parse(run().stdout).unstaged).toEqual({ files: 1, added: 1, deleted: 1, findings: [], findingCount: 0 })
+  const { unstaged } = JSON.parse(run().stdout) as Record<string, unknown>
+  expect(unstaged).toEqual({ files: 1, added: 1, deleted: 1, findings: [], findingCount: 0 })
 })
 
 it('reports unavailable Git evidence separately from empty findings', (test) => {
@@ -56,5 +57,6 @@ it('reports unavailable Git evidence separately from empty findings', (test) => 
   const result = run()
   expect(result.status).toBe(1)
   expect(result.stdout).toBe('')
-  expect(JSON.parse(result.stderr).error).toMatch(/^index: git exit /)
+  const { error } = JSON.parse(result.stderr) as Record<string, unknown>
+  expect(error).toMatch(/^index: git exit /)
 })
