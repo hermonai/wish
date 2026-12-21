@@ -31,7 +31,7 @@
   gap: 12px;
   padding: 28px 16px 16px;
   overflow: auto;
-  border-right: 1px solid var(--dsw-alias-border-l1);
+  border-right: 0.5px solid var(--dsw-alias-border-l1);
   box-sizing: border-box;
 }
 
@@ -79,10 +79,12 @@
   cursor: pointer;
 }
 
-.row:hover { background: var(--dsw-alias-interactive-bg-hover); }
+.selected { background: var(--dsw-alias-button-ghost-active-fill); }
 
-.selected,
-.selected:hover { background: var(--dsw-alias-button-ghost-active-fill); }
+@media (hover: hover) {
+  .row:hover { background: var(--dsw-alias-interactive-bg-hover); }
+  .selected:hover { background: var(--dsw-alias-button-ghost-active-fill); }
+}
 
 .rowTitle {
   flex: 1;
@@ -134,7 +136,7 @@
 
 .ask textarea {
   padding: 10px 12px;
-  border: 1px solid var(--dsw-alias-border-l2);
+  border: 0.5px solid var(--dsw-alias-border-l2);
   border-radius: 10px;
   color: inherit;
   background: transparent;
@@ -146,7 +148,7 @@
 .decision,
 .note {
   padding: 14px 16px;
-  border: 1px solid var(--dsw-alias-border-l2);
+  border: 0.5px solid var(--dsw-alias-border-l2);
   border-radius: 10px;
 }
 
@@ -247,6 +249,6 @@
 
 @media (max-width: 760px) {
   .page { flex-direction: column; overflow: auto; }
-  .rail { flex: none; border-right: 0; border-bottom: 1px solid var(--dsw-alias-border-l1); }
+  .rail { flex: none; border-right: 0; border-bottom: 0.5px solid var(--dsw-alias-border-l1); }
   .content { overflow: visible; }
 }
