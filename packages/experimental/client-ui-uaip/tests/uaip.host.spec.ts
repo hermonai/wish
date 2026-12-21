@@ -9,7 +9,7 @@ import { Context } from '@deepseek-ai/cordis'
 import { expect, it, onTestFinished } from 'vitest'
 import UaipPanelController from '../src/index.ts'
 import type { MissionView } from '../src/types.ts'
-import { loadProfile, UaipError, verifyApproval, verifyReceipt } from '../src/uaip.ts'
+import { loadProfile, sha256, UaipError, verifyApproval, verifyReceipt } from '../src/uaip.ts'
 
 interface Vectors {
   readonly key: string
@@ -103,6 +103,8 @@ it('accepts the published receipt and approval and refuses every altered one', (
     expect(() => verifyReceipt(receipt, key ?? vectors.key), why).toThrow(UaipError)
   }
   expect(() => verifyApproval({ ...vectors.approval, scope_text: `${vectors.approval.scope_text} ` })).toThrow('untrusted')
+  const unknown = vectors.approval.scope_text.replace('read-only/exact-approval-1', 'consequential/1')
+  expect(() => verifyApproval({ scope: sha256(unknown), scope_text: unknown })).toThrow('untrusted')
 })
 
 it('reads only an owner-only profile for a loopback gateway', async () => {

@@ -65,7 +65,9 @@ const receipt = z.object({ key: hex64, receipt: signedText, approval: signedText
 
 const person = z.object({ user: z.string() })
 const scopeBody = z.object({
-  agent: z.string(), tool: z.string(), policy: z.string(), version: z.string(), delegate: z.string(), initiator: person,
+  // A later policy may allow effects this page cannot describe, so an unknown one is refused.
+  policy: z.literal('read-only/exact-approval-1'),
+  agent: z.string(), tool: z.string(), version: z.string(), delegate: z.string(), initiator: person,
   model: z.object({ provider: z.string(), sha256: hex64 }),
   evidence: z.array(z.object({ source: z.string(), text: z.string() })),
 })
@@ -95,8 +97,12 @@ export type Frame =
   | { readonly kind: 'event'; readonly event: EventRecord }
   | { readonly kind: 'state'; readonly state: z.infer<typeof snapshot> }
 
-/** SHA-256 of a text, in hex. */
-function sha256(text: string): string {
+/**
+ * Digest of an exact text.
+ * @param text - the text as it was sent.
+ * @returns SHA-256 in lowercase hex.
+ */
+export function sha256(text: string): string {
   return createHash('sha256').update(text).digest('hex')
 }
 
