@@ -272,6 +272,7 @@
     { "path": "./packages/experimental/forge-bundle" },
     { "path": "./packages/experimental/client-ui-forge/tsconfig.host.json" },
     { "path": "./packages/experimental/client-ui-mission/tsconfig.host.json" },
+    { "path": "./packages/experimental/client-ui-uaip/tsconfig.host.json" },
     { "path": "./packages/experimental/client-ui-sidechat/tsconfig.host.json" },
     { "path": "./packages/session-query/tool-session-list" },
     { "path": "./packages/session/session-title-llm" },

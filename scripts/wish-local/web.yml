@@ -6,8 +6,17 @@
         transport: stdio
         command: !!js process.execPath
         args: !!js "[process.env.WISH_GLIDE_BRIDGE, process.env.WISH_GLIDE_REVIEW]"
+      maple:
+        enabled: !!js Boolean(process.env.WISH_UAIP_MCP)
+        transport: stdio
+        command: !!js process.env.WISH_UAIP_PYTHON
+        args: !!js "['-B', process.env.WISH_UAIP_MCP, process.env.WISH_UAIP_MCP_PROFILE]"
 - insert:
     - id: missions
       name: '@deepseek-ai/dsh-mission'
     - id: ui-missions
       name: '@deepseek-ai/dsh-client-ui-mission'
+    - id: ui-uaip
+      name: '@deepseek-ai/dsh-client-ui-uaip'
+      config:
+        profile: !!js process.env.WISH_UAIP_PROFILE

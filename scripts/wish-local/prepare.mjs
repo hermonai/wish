@@ -2,7 +2,7 @@
 import { constants } from 'node:fs'
 import { access, realpath, stat } from 'node:fs/promises'
 import { homedir, totalmem } from 'node:os'
-import { isAbsolute, join } from 'node:path'
+import { dirname, isAbsolute, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { candidates, supportsWorkspace } from './model.mjs'
 
@@ -45,4 +45,25 @@ try {
   if (process.env.WISH_GLIDE_REVIEW || error.code !== 'ENOENT') throw error
   process.env.WISH_GLIDE_REVIEW = ''
   console.error('Glide preview unavailable. Run pnpm wish:install on macOS. Continuing without review.')
+}
+
+// The Agents page and its chat tools stay off until a local MapleAI stack has written their profiles.
+const sibling = path => fileURLToPath(new URL('../../../' + path, import.meta.url))
+const present = path => access(path, constants.R_OK).then(() => true, () => false)
+const seats = join(homedir(), '.maple', 'nexus', 'seats')
+const uaip = process.env.WISH_UAIP_PROFILE || join(seats, 'wish.json')
+if (!isAbsolute(uaip)) throw new Error('WISH_UAIP_PROFILE must be an absolute path.')
+if (await present(uaip)) {
+  process.env.WISH_UAIP_PROFILE = uaip
+  process.env.WISH_UAIP_MCP_PROFILE ||= join(dirname(uaip), 'mcp.json')
+  process.env.WISH_UAIP_PYTHON ||= sibling('standing-evidence/venv/bin/python')
+  const tools = sibling('platform/uaip/mcp.py')
+  const ready = await Promise.all([tools, process.env.WISH_UAIP_MCP_PROFILE, process.env.WISH_UAIP_PYTHON].map(present))
+  process.env.WISH_UAIP_MCP = ready.every(Boolean) ? tools : ''
+  console.error('MapleAI agents enabled')
+} else {
+  if (process.env.WISH_UAIP_PROFILE) throw new Error('WISH_UAIP_PROFILE does not name a readable file.')
+  process.env.WISH_UAIP_PROFILE = ''
+  process.env.WISH_UAIP_MCP = ''
+  console.error('MapleAI agents unavailable. Start platform/uaip/stack.py to connect them.')
 }

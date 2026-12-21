@@ -231,6 +231,7 @@ const connectorsRemoteBuild = fileURLToPath(new URL('./packages/experimental/cli
 const sidechatRemoteBuild = fileURLToPath(new URL('./packages/experimental/client-ui-sidechat/lib/typert.remote-client.js', import.meta.url))
 const execHostRemoteBuild = fileURLToPath(new URL('./packages/experimental/client-ui-exec-host/lib/typert.remote-client.js', import.meta.url))
 const missionRemoteBuild = fileURLToPath(new URL('./packages/experimental/client-ui-mission/lib/typert.remote-client.js', import.meta.url))
+const uaipRemoteBuild = fileURLToPath(new URL('./packages/experimental/client-ui-uaip/lib/typert.remote-client.js', import.meta.url))
 const cuaRemoteBuild = fileURLToPath(new URL('./packages/computer-use/cua/lib/typert.remote-client.js', import.meta.url))
 const appCastRemoteBuild = fileURLToPath(new URL('./packages/computer-use/app-cast/lib/typert.remote-client.js', import.meta.url))
 const frameForwardingRemoteBuild = fileURLToPath(new URL('./packages/shared-texture/frame-forwarding/lib/typert.remote-client.js', import.meta.url))
@@ -255,6 +256,9 @@ const generatedRemoteAliases = {
   },
   ...existsSync(missionRemoteBuild) ? {} : {
     '@deepseek-ai/dsh-client-ui-mission/remote': fileURLToPath(new URL('./packages/experimental/client-ui-mission/tests/generated-remote-stub.ts', import.meta.url)),
+  },
+  ...existsSync(uaipRemoteBuild) ? {} : {
+    '@deepseek-ai/dsh-client-ui-uaip/remote': fileURLToPath(new URL('./packages/experimental/client-ui-uaip/tests/generated-remote-stub.ts', import.meta.url)),
   },
   ...existsSync(autoResumeRemoteBuild) ? {} : {
     '@deepseek-ai/dsh-session-auto-resume/remote': fileURLToPath(new URL('./packages/experimental/session-auto-resume/tests/generated-remote-stub.ts', import.meta.url)),

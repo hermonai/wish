@@ -100,6 +100,7 @@ Promotion requires a named product role, documented public behavior and limitati
 | [`mission`](mission/README.md) | Worktree candidates, checks, reviews and an attention Inbox | `ctx.missions` |
 | [`client-ui-mission`](client-ui-mission/README.md) | Mission comparison and Inbox page | — |
 | [`mission-bundle`](mission-bundle/README.md) | Enable the mission service and page together | — |
+| [`client-ui-uaip`](client-ui-uaip/README.md) | Industry agents and governed missions over UAIP | — |
 | [`im-bundle`](im-bundle/README.md) | Explicitly installed Feishu/Lark and QQ IM automation layer with run-time bots | — |
 | [`tool-worktree`](tool-worktree/README.md) | Optional bundle and model tool for creating and entering worktrees | `ctx.tools` |
 | [`webworker-packer`](webworker-packer/README.md) | Builds the gzip-compressed VFS image consumed by the browser worker preview | library and CLI — no ctx key |

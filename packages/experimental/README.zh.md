@@ -100,6 +100,7 @@ kind: "package-group"
 | [`mission`](mission/README.zh.md) | 工作树候选方案、检查、评审与待办收件箱 | `ctx.missions` |
 | [`client-ui-mission`](client-ui-mission/README.zh.md) | 任务比较与收件箱界面 | — |
 | [`mission-bundle`](mission-bundle/README.zh.md) | 一并启用任务服务与页面 | — |
+| [`client-ui-uaip`](client-ui-uaip/README.zh.md) | 基于 UAIP 的行业智能体与受治理任务 | — |
 | [`im-bundle`](im-bundle/README.zh.md) | 需显式安装的飞书/Lark 与 QQ IM 自动化层，机器人在运行时创建 | — |
 | [`tool-worktree`](tool-worktree/README.zh.md) | 创建并进入工作树的可选 bundle 与模型工具 | `ctx.tools` |
 | [`webworker-packer`](webworker-packer/README.zh.md) | 构建浏览器 worker 预览所消费的 gzip 压缩虚拟文件系统（VFS）镜像 | 库与 CLI（命令行界面），不使用 ctx key |

@@ -1022,6 +1022,26 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@deepseek-ai/dsh-client-ui-trajectory -->
 
+<!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-client-ui-uaip -->
+<a id="deepseek-aidsh-client-ui-uaip"></a>
+
+## `@deepseek-ai/dsh-client-ui-uaip`
+
+- `source`: [`packages/experimental/client-ui-uaip/src/index.ts`](../packages/experimental/client-ui-uaip/src/index.ts)
+
+```ts config-catalog
+/** Configuration of the Agents page. */
+export interface Config {
+  /** Absolute path of a `uaip/profile-1` file; empty leaves the page unconnected. */
+  profile?: string
+  /** The surface name MAPLE records with what a person says here. */
+  surface?: 'wish' | 'wish-pro'
+  /** Pause between reads of the mission list. */
+  refreshMs?: number
+}
+```
+<!-- END GENERATED config-catalog:@deepseek-ai/dsh-client-ui-uaip -->
+
 <!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-compaction-basic -->
 <a id="deepseek-aidsh-compaction-basic"></a>
 
@@ -3694,6 +3714,45 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@deepseek-ai/dsh-message-feedback -->
 
+<!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-mission -->
+<a id="deepseek-aidsh-mission"></a>
+
+## `@deepseek-ai/dsh-mission`
+
+- `inject`: `storageDomain` · `subprocess`
+- `source`: [`packages/experimental/mission/src/index.ts`](../packages/experimental/mission/src/index.ts)
+
+```ts config-catalog
+/** Configuration of the mission service. */
+export interface Config {
+  /** Git executable name or absolute path. */
+  gitCommand?: string
+  /** Deadline of one Git command. */
+  gitTimeoutMs?: number
+  /** Termination grace period for every process the service starts. */
+  graceMs?: number
+  /** Bound of collected Git output per stream. */
+  maxOutputBytes?: number
+  /** Bound of collected check output per stream. */
+  checkOutputBytes?: number
+  /** Default deadline of a check that declares none. */
+  defaultCheckTimeoutMs?: number
+  /** Candidate checkouts directory, relative to the repository top level. */
+  worktreeDirectory?: string
+  /** Prefix of candidate branch names. */
+  branchPrefix?: string
+  /** Default most candidates per mission. */
+  defaultMaxCandidates?: number
+  /** Default most concurrently running candidate agents per mission. */
+  defaultMaxConcurrentAgents?: number
+  /** Pause between steps of a scripted agent, so its activity is observable; 0 runs steps back to back. */
+  scriptStepDelayMs?: number
+  /** Most bytes of a file returned for review. */
+  maxReviewFileBytes?: number
+}
+```
+<!-- END GENERATED config-catalog:@deepseek-ai/dsh-mission -->
+
 <!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-notion -->
 <a id="deepseek-aidsh-notion"></a>
 
@@ -4730,7 +4789,7 @@ export interface Config extends SessionTitleLlmConfig {
 ```ts config-catalog
 /** Plugin config (all optional — the built-in facts resolve without defaults). */
 export interface Config {
-  /** Wish home directory exposed as `WISH_HOME`; defaults to `$WISH_HOME` or `~/.wish`. */
+  /** DeepSeek Harness home directory exposed as `WISH_HOME`; defaults to `$WISH_HOME` or `~/.wish`. */
   dshHome?: string
 }
 ```
@@ -6629,6 +6688,7 @@ export interface Config {
 | `@deepseek-ai/dsh-client-ui-jobs` | — | [`packages/client/ui-jobs/src/index.ts`](../packages/client/ui-jobs/src/index.ts) |
 | `@deepseek-ai/dsh-client-ui-layout` | — | [`packages/client/ui-layout/src/index.ts`](../packages/client/ui-layout/src/index.ts) |
 | `@deepseek-ai/dsh-client-ui-message-feedback` | — | [`packages/client/ui-message-feedback/src/index.ts`](../packages/client/ui-message-feedback/src/index.ts) |
+| `@deepseek-ai/dsh-client-ui-mission` | `missions` | [`packages/experimental/client-ui-mission/src/index.ts`](../packages/experimental/client-ui-mission/src/index.ts) |
 | `@deepseek-ai/dsh-client-ui-model-selection` | — | [`packages/client/ui-model-selection/src/index.ts`](../packages/client/ui-model-selection/src/index.ts) |
 | `@deepseek-ai/dsh-client-ui-open-in-app` | — | [`packages/client/ui-open-in-app/src/index.ts`](../packages/client/ui-open-in-app/src/index.ts) |
 | `@deepseek-ai/dsh-client-ui-permission-presets` | — | [`packages/client/ui-permission-presets/src/index.ts`](../packages/client/ui-permission-presets/src/index.ts) |
@@ -6798,6 +6858,7 @@ export interface Config {
 | `@deepseek-ai/dsh-llm-deepseek` | — | [`packages/llm/llm-deepseek/src/index.ts`](../packages/llm/llm-deepseek/src/index.ts) |
 | `@deepseek-ai/dsh-llm-mock-server` | — | [`packages/test-support/llm-mock-server/src/index.ts`](../packages/test-support/llm-mock-server/src/index.ts) |
 | `@deepseek-ai/dsh-loader-smoke` | — | [`packages/test-support/loader-smoke/src/index.ts`](../packages/test-support/loader-smoke/src/index.ts) |
+| `@deepseek-ai/dsh-mission-bundle` | — | [`packages/experimental/mission-bundle/src/index.ts`](../packages/experimental/mission-bundle/src/index.ts) |
 | `@deepseek-ai/dsh-native-command` | — | [`packages/util/native-command/src/index.ts`](../packages/util/native-command/src/index.ts) |
 | `@deepseek-ai/dsh-office-frame-forwarding-bundle` | — | [`packages/experimental/office-frame-forwarding-bundle/src/index.ts`](../packages/experimental/office-frame-forwarding-bundle/src/index.ts) |
 | `@deepseek-ai/dsh-official-bundles` | — | [`packages/util/official-bundles/src/index.ts`](../packages/util/official-bundles/src/index.ts) |
