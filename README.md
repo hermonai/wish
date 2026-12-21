@@ -49,7 +49,11 @@ pnpm wish:local
 pnpm wish:task --permission-mode read-only "Use mcp__glide__review to preview opening Google Chrome"
 ```
 
-The optional Glide reviewer previews commands without executing them. Set `WISH_GLIDE_REVIEW` to the absolute path to a trusted reviewer to override discovery. The default home is `~/.wish-local`. Override it with `WISH_LOCAL_HOME`.
+Wish reaches the desktop through Glide. Open Glide, turn it on and choose a mode in its own window. Then ask in a Wish chat, for example "Ask Glide to open TextEdit". Glide starts in dry-run, which plans the steps and does nothing on the screen. It pauses before risky steps in every mode. Wish can ask for a task, read its status and stop it. It cannot choose the mode, send clicks or keys, or read the screen. If Glide is closed, nothing is sent. While Glide is installed, this profile leaves out the built-in Computer Use.
+
+`mcp__glide__review` checks a list of commands without the app. Set `WISH_GLIDE_REVIEW` to the absolute path of a trusted reviewer to override discovery.
+
+The model stays loaded for 30 minutes after its last reply, and Wish has it read its instructions while the page opens. Wish keeps those instructions, never your messages, in `local-prompt.json` in its home. The default home is `~/.wish-local`. Override it with `WISH_LOCAL_HOME`.
 
 ## Compatibility and development
 

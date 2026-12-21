@@ -11,7 +11,7 @@
         displayName: Ollama
         apiKeyEnv: WISH_OLLAMA_LOCAL
         api: openai-completions
-        baseURL: http://127.0.0.1:11434/v1
+        baseURL: !!js process.env.WISH_OLLAMA_URL ?? 'http://127.0.0.1:11434/v1'
         models:
           - id: !!js process.env.WISH_OLLAMA_MODEL
             contextWindow: 32768

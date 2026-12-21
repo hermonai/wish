@@ -6,5 +6,5 @@
         serverName: glide
         transport: stdio
         command: !!js process.execPath
-        args: !!js "[process.env.WISH_GLIDE_BRIDGE, process.env.WISH_GLIDE_REVIEW]"
+        args: !!js "[process.env.WISH_GLIDE_BRIDGE, process.env.WISH_GLIDE_REVIEW, process.env.WISH_GLIDE_SOCKET]"
         failOnStartupError: true

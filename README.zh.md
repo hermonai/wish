@@ -49,7 +49,11 @@ pnpm wish:local
 pnpm wish:task --permission-mode read-only "Use mcp__glide__review to preview opening Google Chrome"
 ```
 
-可选的 Glide 预览器仅检查命令，不执行操作。可通过 `WISH_GLIDE_REVIEW` 指定可信可执行文件的绝对路径。 默认目录为 `~/.wish-local`，可通过 `WISH_LOCAL_HOME` 修改。
+Wish 通过 Glide 操作桌面。打开 Glide，在它自己的窗口中启用并选择模式，然后在 Wish 对话中提出请求，例如“请 Glide 打开文本编辑”。Glide 初始为 dry-run，只规划步骤，不在屏幕上执行任何操作。在任何模式下，遇到有风险的步骤都会暂停。Wish 可以请求任务、查看状态并停止任务，但不能选择模式、发送点击或按键，也不能读取屏幕。Glide 未打开时不会发送任何内容。安装 Glide 后，此配置不再加载内置的 Computer Use。
+
+`mcp__glide__review` 可在应用未打开时检查命令。可通过 `WISH_GLIDE_REVIEW` 指定可信可执行文件的绝对路径。
+
+模型在最后一次回复后会保持加载 30 分钟，页面打开时 Wish 会先让它读完固定说明。Wish 只在主目录的 `local-prompt.json` 中保存这些说明，不保存你的消息。默认目录为 `~/.wish-local`，可通过 `WISH_LOCAL_HOME` 修改。
 
 ## 兼容性与开发
 

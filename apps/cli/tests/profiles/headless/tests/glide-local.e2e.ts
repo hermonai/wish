@@ -19,8 +19,9 @@ it('records a read-only Glide preview from the local headless profile', async ()
       '--patch', join(root, 'scripts/wish-local/headless.yml'), '--patch', config,
       '--json', '--permission-mode', 'read-only', 'Rehearse Open Chrome'],
     env: {
-      WISH_GLIDE_BRIDGE: join(root, 'scripts/wish-local/glide-review.mjs'),
+      WISH_GLIDE_BRIDGE: join(root, 'scripts/wish-local/glide-bridge.mjs'),
       WISH_GLIDE_REVIEW: process.env.WISH_TEST_GLIDE_REVIEW || join(root, 'apps/cli/tests/profiles/headless/tests/fixtures/glide-review.sh'),
+      WISH_GLIDE_SOCKET: join(root, 'no-glide-here/control.sock'),
       WISH_OLLAMA_MODEL: 'fixture', WISH_TELEMETRY_DISABLED: '1',
     },
   })

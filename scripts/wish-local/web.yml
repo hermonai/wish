@@ -1,11 +1,17 @@
+# Glide is the way to the desktop here, with its own modes and pauses. The built-in control would add a second one, and
+# its instructions are a third of the text a local model reads before its first reply.
+- id: ui-cua
+  disabled: !!js Boolean(process.env.WISH_GLIDE)
+- id: cua-runtime
+  disabled: !!js Boolean(process.env.WISH_GLIDE)
 - id: mcp-manager
   config:
     servers:
       glide:
-        enabled: !!js Boolean(process.env.WISH_GLIDE_REVIEW)
+        enabled: !!js Boolean(process.env.WISH_GLIDE)
         transport: stdio
         command: !!js process.execPath
-        args: !!js "[process.env.WISH_GLIDE_BRIDGE, process.env.WISH_GLIDE_REVIEW]"
+        args: !!js "[process.env.WISH_GLIDE_BRIDGE, process.env.WISH_GLIDE_REVIEW, process.env.WISH_GLIDE_SOCKET]"
       maple:
         enabled: !!js Boolean(process.env.WISH_UAIP_MCP)
         transport: stdio

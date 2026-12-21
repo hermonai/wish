@@ -40,7 +40,7 @@ Discovery reads the listing formats common gateways publish, but not every endpo
 
 ## Select a model
 
-The optional Glide reviewer previews commands without executing them. Set `WISH_GLIDE_REVIEW` to the absolute path to a trusted reviewer to override discovery.
+With Glide open, a chat can ask it for one desktop task, read the status and stop it. Glide keeps the mode you chose in its own window, starting with dry-run. Its reviewer also previews commands without the app. Set `WISH_GLIDE_REVIEW` to the absolute path of a trusted reviewer to override discovery.
 
 Start Ollama with a local chat model before running `pnpm wish:voice`. Click the microphone to record, then stop to place the transcript in an editable draft. You can cancel the recording. The model receives the message only when you send it. Text input stays available if local speech is unavailable. Installation grants no system permissions and starts no desktop controller.
 
