@@ -129,7 +129,7 @@ describe('Computer Use MCP startup', () => {
     expect(unknown.stderr.join('')).toContain("unknown option '--print-client-config'")
     expect(unknown.stdout.join('')).toBe('')
     const help = await boot(['--help'])
-    expect(help.stdout.join('')).toContain('Usage: dsh --profile cua-mcp [options]')
+    expect(help.stdout.join('')).toContain('Usage: wish --profile cua-mcp [options]')
     expect(help.stdout.join('')).toContain('WISH_CUA_CONSENT=allow')
     expect(help.stdout.join('')).toContain('WISH_CUA_WORKSPACE=/work')
     expect(help.exit).toHaveBeenCalledWith(0)

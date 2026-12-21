@@ -134,7 +134,7 @@ describe('desktop package target', () => {
       WISH_DESKTOP_WINDOWS_KEY_CONTAINER: 'container',
       WISH_DESKTOP_WINDOWS_SIGNTOOL: 'C:\\tools\\signtool.exe',
       WISH_DESKTOP_AUTO_UPDATE_ENV: 'production', DOWNLOAD_PROD_ORIGIN: 'https://downloads.example.com',
-    })).toEqual({ WISH_DESKTOP_AUTO_UPDATE_ENV: 'production' })
+    })).toEqual({ WISH_DESKTOP_AUTO_UPDATE_ENV: 'production', DOWNLOAD_PROD_ORIGIN: 'https://downloads.example.com' })
   })
 
   it('keeps COS credentials out of every packaging subprocess', () => {

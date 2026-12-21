@@ -158,7 +158,7 @@ async function boot(): Promise<Booted> {
   vi.stubEnv('WISH_AGENTS_HOME', join(home, '.agents'))
   // The local daemon reads its home from the environment it inherits, so it never sees the real home of this user.
   const remoteHome = join(root, 'remote-home')
-  await write(join(remoteHome, '.dsh/AGENTS.md'), 'Home instructions on the build host.\n')
+  await write(join(remoteHome, '.wish/AGENTS.md'), 'Home instructions on the build host.\n')
   await write(join(remoteHome, '.agents/skills/home-skill/SKILL.md'), [
     '---', 'name: home-skill', 'description: Installed in the build host home', '---', '', 'Home skill body.',
   ].join('\n'))
@@ -273,7 +273,7 @@ describe('checkout instructions and skills through real Loader composition', () 
     expect(contextText(first!, 'agent-instructions')).toContain(`Instructions from: AGENTS.md\n\n${label} checkout instructions.`)
     // This machine's user-global instructions stay, and the home instructions of a selected host join them.
     expect(contextText(first!, 'agent-instructions')).toContain('User-global instructions from the DSH host.')
-    const homeInstructions = `Instructions from: ${join(remoteHome, '.dsh/AGENTS.md')}\n\nHome instructions on the build host.`
+    const homeInstructions = `Instructions from: ${join(remoteHome, '.wish/AGENTS.md')}\n\nHome instructions on the build host.`
     if (checkout === 'remote') expect(contextText(first!, 'agent-instructions')).toContain(homeInstructions)
     else expect(contextText(first!, 'agent-instructions')).not.toContain(homeInstructions)
     // The catalog lists the skills of the agent's only machine: the project and home skills of a selected host, and
@@ -306,7 +306,7 @@ describe('checkout instructions and skills through real Loader composition', () 
     // machine's; this machine's user-global instructions stay as the first request gave them.
     const instructions = contextTexts(switched!, 'agent-instructions')
     expect(instructions).toHaveLength(2)
-    expect(instructions[1]).toContain(`Additional instructions from: ${join(remoteHome, '.dsh/AGENTS.md')}\n`)
+    expect(instructions[1]).toContain(`Additional instructions from: ${join(remoteHome, '.wish/AGENTS.md')}\n`)
     expect(instructions[1]).toContain('Home instructions on the build host.')
     expect(instructions[1]).toContain('Updated instructions from: AGENTS.md\n')
     expect(instructions[1]).toContain('Remote checkout instructions.')

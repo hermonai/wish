@@ -97,7 +97,9 @@ async function fixture(reload: 'live' | 'startup' = 'live', overlay = false, pre
   const registry = vi.spyOn(operations, 'readProfileRegistry').mockResolvedValue('https://registry.npmjs.org/')
   const connection = vi.spyOn(githubConnection, 'checkGithubConnection').mockResolvedValue(undefined)
   const gitConnection = vi.spyOn(githubConnection, 'checkGitConnection').mockResolvedValue(undefined)
-  onTestFinished(() => { registry.mockRestore(); connection.mockRestore(); gitConnection.mockRestore() })
+  // The probe asks the real host over the network, whose lookup can outlast a test; probe tests mock their own answer.
+  const transport = vi.spyOn(gitTransport, 'chooseGitTransport').mockImplementation(async spec => spec.spec)
+  onTestFinished(() => { registry.mockRestore(); connection.mockRestore(); gitConnection.mockRestore(); transport.mockRestore() })
   let stopHmr = async () => {}
   if (reload === 'live') {
     await ctx.plugin(Timer)

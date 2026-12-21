@@ -71,7 +71,7 @@ export function apply(ctx: Context, config: Config): void {
   const exit = ctx.get('appExit')
   const profile = ctx.get('profileContext')
   if (ready === undefined || exit === undefined || profile === undefined) throw new Error('Computer Use MCP requires the dsh profile launcher')
-  const commandName = `dsh --profile ${profile.name}`
+  const commandName = `wish --profile ${profile.name}`
   const program = new Command(commandName)
     .description('Serve Wish Computer Use to an MCP client over stdio.')
     .addHelpText('after', `

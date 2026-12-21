@@ -222,12 +222,13 @@ it.each(companions)('runs %s independently when requested on a DSH tag', (jobId,
   expect(dispatch.needs).toBeUndefined()
   expect(dispatch.permissions).toEqual({ actions: 'write' })
   const ref = 'refs/tags/dsh-v0.2.3-alpha.4'
-  const defaults = { 'inputs.publish-python': false, 'inputs.deploy-docs': false }
+  const defaults = { 'github.repository': 'deepseek-ai/deepseek-harness', 'inputs.publish-python': false, 'inputs.deploy-docs': false }
   expect(evaluate(dispatch.if!, { ...defaults, 'github.ref': ref })).toBe(false)
   expect(evaluate(dispatch.if!, { ...defaults, 'github.ref': ref, [`inputs.${input}`]: true })).toBe(true)
-  const toggles = { 'inputs.publish-python': true, 'inputs.deploy-docs': true }
+  const toggles = { 'github.repository': 'deepseek-ai/deepseek-harness', 'inputs.publish-python': true, 'inputs.deploy-docs': true }
   expect(evaluate(dispatch.if!, { ...toggles, 'github.ref': ref })).toBe(true)
   expect(evaluate(dispatch.if!, { ...toggles, 'github.ref': ref, [`inputs.${input}`]: false })).toBe(false)
+  expect(evaluate(dispatch.if!, { ...toggles, 'github.ref': ref, 'github.repository': 'hermonai/wish' })).toBe(false)
   for (const otherRef of ['refs/heads/dsh-v0.2.3-alpha.4', 'refs/tags/python-v0.2.3-alpha.4']) {
     expect(evaluate(dispatch.if!, { ...toggles, 'github.ref': otherRef, 'inputs.skip-tag-check': true })).toBe(false)
   }

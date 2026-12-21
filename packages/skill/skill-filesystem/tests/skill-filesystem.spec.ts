@@ -193,12 +193,12 @@ describe('FileSystemSkillProvider', () => {
     await mkdir(join(project, '.git'), { recursive: true })
 
     await writeSkill(join(home, '.agents/skills'), 'same', 'user agents skill')
-    await writeSkill(join(home, '.dsh/skills'), 'same', 'user dsh skill')
+    await writeSkill(join(home, '.wish/skills'), 'same', 'user dsh skill')
     await writeSkill(custom, 'same', 'custom skill')
     await writeSkill(join(project, '.agents/skills'), 'same', 'project agents skill')
     await writeSkill(join(project, '.dsh/skills'), 'same', 'project dsh skill')
     await writeSkill(custom, 'custom-only', 'custom only')
-    await writeSkill(join(home, '.dsh/skills/.system'), 'hidden-system', 'hidden system')
+    await writeSkill(join(home, '.wish/skills/.system'), 'hidden-system', 'hidden system')
 
     const bundled = await tempDir('skill-bundled')
     await writeSkill(bundled, 'bundled-only', 'bundled skill')
@@ -244,7 +244,7 @@ describe('FileSystemSkillProvider', () => {
 
     await writeSkill(join(project, '.dsh/skills'), 'project-name', 'Project wins')
     await writeSkill(custom, 'runtime-name', 'Custom loses')
-    await writeSkill(join(home, '.dsh/skills'), 'runtime-name', 'User loses')
+    await writeSkill(join(home, '.wish/skills'), 'runtime-name', 'User loses')
 
     const ctx = await setupLocal(home, { customSkillDirs: [custom] })
     ctx.skills.register({
@@ -266,7 +266,7 @@ describe('FileSystemSkillProvider', () => {
 
   it('parses flat skills and filters invalid skills from the invocation-neutral listing', async () => {
     const home = await tempDir('skill-flat')
-    const root = join(home, '.dsh/skills')
+    const root = join(home, '.wish/skills')
     await writeFlatSkill(root, 'flat-skill', 'flat description', 'Flat instructions.')
     await writeFile(join(root, 'rich-skill.md'), [
       '---',
@@ -331,7 +331,7 @@ describe('FileSystemSkillProvider', () => {
 
   it('accepts the documented boolean spellings for invocation frontmatter', async () => {
     const home = await tempDir('skill-invocation-booleans')
-    const root = join(home, '.dsh/skills')
+    const root = join(home, '.wish/skills')
     await mkdir(root, { recursive: true })
     const truthy = ['true', 'TRUE', '"true"', 'yes', 'ON', '1', '"1"']
     const falsy = ['false', 'FALSE', '"false"', 'no', 'OFF', '0', '"0"']
@@ -376,7 +376,7 @@ describe('FileSystemSkillProvider', () => {
 
   it('rejects legacy and invalid invocation frontmatter without hiding valid siblings', async () => {
     const home = await tempDir('skill-invalid-invocation')
-    const root = join(home, '.dsh/skills')
+    const root = join(home, '.wish/skills')
     await writeSkill(root, 'good-skill', 'Good skill')
     const invalid = [
       ['legacy-model', 'disableModelInvocation: true'],
@@ -396,7 +396,7 @@ describe('FileSystemSkillProvider', () => {
 
   it('supports CRLF frontmatter and ignores delimiter-looking text inside YAML values', async () => {
     const home = await tempDir('skill-frontmatter-crlf')
-    const root = join(home, '.dsh/skills')
+    const root = join(home, '.wish/skills')
     await mkdir(root, { recursive: true })
     await writeFile(join(root, 'crlf-skill.md'), [
       '---',
@@ -428,7 +428,7 @@ describe('FileSystemSkillProvider', () => {
 
   it('skips invalid YAML skill files without hiding valid siblings', async () => {
     const home = await tempDir('skill-invalid-yaml')
-    const root = join(home, '.dsh/skills')
+    const root = join(home, '.wish/skills')
     await writeSkill(root, 'good-skill', 'Good skill')
     await writeFile(join(root, 'bad-yaml.md'), '---\nname: bad-yaml\ndescription: [unclosed\n---\n\nBad body.\n')
 
@@ -442,11 +442,11 @@ describe('FileSystemSkillProvider', () => {
     const external = await tempDir('skill-symlink-external')
     await writeSkill(external, 'linked-dir', 'Linked directory')
     await writeFlatSkill(external, 'linked-flat', 'Linked flat')
-    await mkdir(join(home, '.dsh/skills'), { recursive: true })
-    await symlink(join(external, 'linked-dir'), join(home, '.dsh/skills/linked-dir'))
-    await symlink(join(external, 'linked-flat.md'), join(home, '.dsh/skills/linked-flat.md'))
-    await symlink(join(external, 'missing'), join(home, '.dsh/skills/broken-link'))
-    await symlink('/dev/null', join(home, '.dsh/skills/device-link'))
+    await mkdir(join(home, '.wish/skills'), { recursive: true })
+    await symlink(join(external, 'linked-dir'), join(home, '.wish/skills/linked-dir'))
+    await symlink(join(external, 'linked-flat.md'), join(home, '.wish/skills/linked-flat.md'))
+    await symlink(join(external, 'missing'), join(home, '.wish/skills/broken-link'))
+    await symlink('/dev/null', join(home, '.wish/skills/device-link'))
 
     const ctx = new Context()
     await ctx.plugin(SkillRegistry)
@@ -468,12 +468,12 @@ describe('FileSystemSkillProvider', () => {
         expect(catalog.find(skill => skill.name === name)?.path).toBe(path)
         const loaded = await ctx.skills.get(name)
         expect(loaded?.path).toBe(path)
-        expect(loaded?.resourceBase).toEqual({ kind: 'directory', path: name === 'linked-dir' ? join(home, '.dsh/skills', name) : join(home, '.dsh/skills') })
+        expect(loaded?.resourceBase).toEqual({ kind: 'directory', path: name === 'linked-dir' ? join(home, '.wish/skills', name) : join(home, '.wish/skills') })
         expect((await lstat(path)).isFile()).toBe(true)
       }
       await writeFile(join(external, 'replacement.md'), '---\nname: linked-flat\ndescription: Replacement\n---\n\nReplacement body.\n')
-      await rm(join(home, '.dsh/skills/linked-flat.md'))
-      await symlink(join(external, 'replacement.md'), join(home, '.dsh/skills/linked-flat.md'))
+      await rm(join(home, '.wish/skills/linked-flat.md'))
+      await symlink(join(external, 'replacement.md'), join(home, '.wish/skills/linked-flat.md'))
       expect((await ctx.skills.get('linked-flat'))?.content).toBe('Replacement body.')
     } finally {
       await fiber.dispose()
@@ -484,7 +484,7 @@ describe('FileSystemSkillProvider', () => {
     const home = await tempDir('skill-read-fs')
     const project = await tempDir('skill-project-root-backend')
     const nestedCwd = join(project, 'packages/app')
-    const root = join(home, '.dsh/skills')
+    const root = join(home, '.wish/skills')
     await mkdir(nestedCwd, { recursive: true })
     await writeFlatSkill(root, 'text-skill', 'Text skill', 'Text body.')
     await writeFlatSkill(root, 'resolve-fail', 'Resolve fail', 'Resolve body.')
@@ -718,7 +718,7 @@ describe('FileSystemSkillProvider', () => {
     await mkdir(join(root, 'broken-skill'), { recursive: true })
     const brokenSkillFile = join(root, 'broken-skill/SKILL.md')
     await symlink(brokenSkillFile, brokenSkillFile)
-    await writeSkill(join(home, '.dsh/skills'), 'healthy-skill', 'Healthy native root')
+    await writeSkill(join(home, '.wish/skills'), 'healthy-skill', 'Healthy native root')
     const ctx = await setupLocal(home)
 
     expect(await ctx.skills.snapshot()).toMatchObject({ skills: [{ name: 'healthy-skill' }], complete: false })
@@ -726,7 +726,7 @@ describe('FileSystemSkillProvider', () => {
 
   it('forwards cancellation to filesystem reads while loading a skill', async () => {
     const home = await tempDir('skill-read-abort')
-    await writeSkill(join(home, '.dsh/skills'), 'abortable-skill', 'Abortable skill')
+    await writeSkill(join(home, '.wish/skills'), 'abortable-skill', 'Abortable skill')
 
     const ctx = new Context()
     await ctx.plugin(TestFileSystem)
@@ -849,7 +849,7 @@ describe('FileSystemSkillProvider', () => {
     emitObserved(join(home, 'outside.md'), { name: 'write' })
     emitObserved(root, { name: 'write' })
     emitObserved(join(root, 'observed-skill/references/notes.md'), { name: 'write' })
-    emitObserved(join(home, '.dsh/skills/.system/SKILL.md'), { name: 'write' })
+    emitObserved(join(home, '.wish/skills/.system/SKILL.md'), { name: 'write' })
     emitObserved(join(root, 'flat-skill.md'), { name: 'write' })
     emitObserved(path, { name: 'write', host: 'build-host' })
     ctx.emit(
@@ -941,7 +941,7 @@ describe('FileSystemSkillProvider', () => {
   it('refreshes frontmatter through a followed skill symlink', { timeout: 10000 }, async () => {
     const home = await tempDir('skill-watch-symlink-home')
     const external = await tempDir('skill-watch-symlink-external')
-    const root = join(home, '.dsh/skills')
+    const root = join(home, '.wish/skills')
     await writeSkill(external, 'linked-skill', 'First linked description')
     await mkdir(root, { recursive: true })
     await symlink(join(external, 'linked-skill'), join(root, 'linked-skill'))
@@ -987,7 +987,7 @@ describe('FileSystemSkillProvider', () => {
       process.env.WISH_AGENTS_HOME = join(envHome, '.agents')
       const bundled = join(envHome, 'bundled-skills')
       process.env.WISH_BUNDLED_SKILL_DIR = bundled
-      await writeSkill(join(envHome, '.dsh/skills'), 'env-skill', 'Env skill')
+      await writeSkill(join(envHome, '.wish/skills'), 'env-skill', 'Env skill')
       await writeSkill(bundled, 'env-bundled-skill', 'Env bundled skill')
       const ctx = new Context()
       await ctx.plugin(SkillRegistry)
@@ -1044,7 +1044,7 @@ describe('FileSystemSkillProvider', () => {
 
   it('handles filesystem-backed skill disappearance, non-file, non-text, and transient errors during get()', async () => {
     const home = await tempDir('skill-get-fs-edge')
-    const root = join(home, '.dsh/skills')
+    const root = join(home, '.wish/skills')
     await writeSkill(root, 'ephemeral-skill', 'Ephemeral skill')
     const ctx = new Context()
     const fsFiber = await ctx.plugin(TestFileSystem)
@@ -1053,7 +1053,7 @@ describe('FileSystemSkillProvider', () => {
     const provider = new SkillFileSystem.FileSystemSkillProvider(
       ctx,
       { invalidate: () => {}, signal: new AbortController().signal },
-      { dshHome: join(home, '.dsh'), agentsHome: join(home, '.agents'), watch: false },
+      { dshHome: join(home, '.wish'), agentsHome: join(home, '.agents'), watch: false },
     )
     onTestFinished(() => provider.dispose())
     const warn = vi.spyOn(ctx.logger, 'warn')
@@ -1097,7 +1097,7 @@ describe('FileSystemSkillProvider', () => {
 
   it('forwards cancellation during providerless local host discovery', async () => {
     const home = await tempDir('skill-local-abort')
-    await writeSkill(join(home, '.dsh/skills'), 'local-skill', 'Local skill')
+    await writeSkill(join(home, '.wish/skills'), 'local-skill', 'Local skill')
     const ctx = await setupLocal(home)
     const controller = new AbortController()
     expect((await ctx.skills.list({ signal: controller.signal })).map(skill => skill.name)).toEqual(['local-skill'])

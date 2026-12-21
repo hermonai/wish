@@ -52,9 +52,10 @@ describe('installer preparation preserves application dependencies', () => {
     const { createElectronBuilderConfig } = await import('../scripts/electron-builder-config.mjs')
     const config = createElectronBuilderConfig({ WISH_DESKTOP_APP_ID: 'com.deepseek.dsh',
       WISH_DESKTOP_AUTO_UPDATE_ENV: 'production', WISH_DESKTOP_UPDATE_CHANNEL: channel,
+      DOWNLOAD_PROD_ORIGIN: 'https://downloads.example.com',
       WISH_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN: 'https://policy.example.com' }, 'linux', 'x64')
     expect(config).toMatchObject({ toolsets: { appimage: '1.0.3' }, appId: 'com.deepseek.dsh', extraMetadata: { dshDesktopUpdateChannel: channel },
-      publish: [{ provider: 'generic', url: 'https://download.deepseek.com/dsh-desk/feeds/linux-x64/', channel }] })
+      publish: [{ provider: 'generic', url: 'https://downloads.example.com/dsh-desk/feeds/linux-x64/', channel }] })
   })
 
   it.each(['win32', 'darwin'] as const)('rejects a missing production policy before signing on %s', async (platform) => {

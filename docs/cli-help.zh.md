@@ -100,7 +100,7 @@ Example:
 
 ```
 
-<a id="dsh-cua-mcp"></a>
+<a id="wish-cua-mcp"></a>
 ## `wish cua-mcp`
 
 调用方式: `wish cua-mcp --help`, `wish --profile cua-mcp --help`
@@ -120,7 +120,7 @@ Examples:
 
 ```
 
-<a id="dsh-headless"></a>
+<a id="wish-headless"></a>
 ## `wish headless`
 
 调用方式: `wish headless --help`, `wish --profile headless --help`
@@ -193,7 +193,7 @@ Example:
 
 ```
 
-<a id="dsh-sdk-preset"></a>
+<a id="wish-sdk-preset"></a>
 ## `wish sdk-preset`
 
 调用方式: `wish sdk-preset --help`, `wish --profile sdk-preset --help`
@@ -211,7 +211,7 @@ Example:
 
 ```
 
-<a id="dsh-web"></a>
+<a id="wish-web"></a>
 ## `wish web`
 
 调用方式: `wish web --help`, `wish --profile web --help`

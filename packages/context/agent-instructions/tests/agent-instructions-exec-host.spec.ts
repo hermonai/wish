@@ -630,7 +630,7 @@ describe('workspace instructions of the selected checkout', () => {
 
   it('names hosts in the budget marker of a baseline', () => {
     const files = [
-      { absolutePath: '/home/u/.dsh/AGENTS.md', displayPath: '~/.wish/AGENTS.md', content: 'user rule' },
+      { absolutePath: '/home/u/.wish/AGENTS.md', displayPath: '~/.wish/AGENTS.md', content: 'user rule' },
       { absolutePath: '/repo/AGENTS.md', displayPath: 'AGENTS.md', content: 'r'.repeat(400) },
       { absolutePath: '/repo/sub/AGENTS.md', displayPath: 'sub/AGENTS.md', content: 's'.repeat(900) },
     ]
@@ -1591,8 +1591,8 @@ describe('snapshotFileSystem', () => {
 
 describe('execution-host home scopes', () => {
   it('lists the home files of an execution host in the path form of its platform', () => {
-    expect(executionHostHomeFiles('/home/u', 'linux')).toEqual(['/home/u/.dsh/AGENTS.md', '/home/u/.agents/AGENTS.md'])
-    expect(executionHostHomeFiles('C:\\Users\\u', 'win32')).toEqual(['C:\\Users\\u\\.dsh\\AGENTS.md', 'C:\\Users\\u\\.agents\\AGENTS.md'])
+    expect(executionHostHomeFiles('/home/u', 'linux')).toEqual(['/home/u/.wish/AGENTS.md', '/home/u/.agents/AGENTS.md'])
+    expect(executionHostHomeFiles('C:\\Users\\u', 'win32')).toEqual(['C:\\Users\\u\\.wish\\AGENTS.md', 'C:\\Users\\u\\.agents\\AGENTS.md'])
   })
 
   it.each([
@@ -1614,8 +1614,8 @@ describe('execution-host home scopes', () => {
 
   it('renders files that share an absolute path on two machines as separate sections when the chains are budgeted apart', () => {
     const files = [
-      { absolutePath: '/home/u/.dsh/AGENTS.md', displayPath: '~/.wish/AGENTS.md', content: 'this machine rule' },
-      { absolutePath: '/home/u/.dsh/AGENTS.md', displayPath: '/home/u/.dsh/AGENTS.md', content: 'host home rule' },
+      { absolutePath: '/home/u/.wish/AGENTS.md', displayPath: '~/.wish/AGENTS.md', content: 'this machine rule' },
+      { absolutePath: '/home/u/.wish/AGENTS.md', displayPath: '/home/u/.wish/AGENTS.md', content: 'host home rule' },
       { absolutePath: '/repo/AGENTS.md', displayPath: 'AGENTS.md', content: 'project rule' },
     ]
     // The user-global chain fits alone and the whole set does not, so each chain renders under its own budget.
@@ -1624,7 +1624,7 @@ describe('execution-host home scopes', () => {
     expect(Buffer.byteLength(renderAgentInstructionSet(files, { maxBytes: 65536 }).rendered.text)).toBeGreaterThan(maxBytes)
     expect(rendered.text).toContain([
       'Instructions from: ~/.wish/AGENTS.md', '', 'this machine rule', '',
-      'Instructions from: /home/u/.dsh/AGENTS.md', '', 'host home rule', '',
+      'Instructions from: /home/u/.wish/AGENTS.md', '', 'host home rule', '',
       'Instructions from: AGENTS.md', '', 'project rule',
     ].join('\n'))
     expect(included.map(file => file.displayPath)).toEqual(files.map(file => file.displayPath))
@@ -1633,14 +1633,14 @@ describe('execution-host home scopes', () => {
   it('budgets a home file of the execution host with the user-global chain', () => {
     const files = [
       { absolutePath: '/this/.dsh/AGENTS.md', displayPath: '~/.wish/AGENTS.md', content: 'l'.repeat(100) },
-      { absolutePath: '/home/u/.dsh/AGENTS.md', displayPath: '/home/u/.dsh/AGENTS.md', content: 'h'.repeat(500) },
+      { absolutePath: '/home/u/.wish/AGENTS.md', displayPath: '/home/u/.wish/AGENTS.md', content: 'h'.repeat(500) },
       { absolutePath: '/repo/AGENTS.md', displayPath: 'AGENTS.md', content: 'p'.repeat(300) },
     ]
     // One byte short of the two user-global files: their chain drops its broadest file, and the project chain fits.
     const maxBytes = Buffer.byteLength(renderAgentInstructionSet(files.slice(0, 2), { maxBytes: 65536 }).rendered.text) - 1
     const { rendered } = renderAgentInstructionSet(files, { maxBytes })
     expect(rendered.omitted.map(file => file.displayPath)).toEqual(['~/.wish/AGENTS.md'])
-    expect(rendered.text).toContain(`Instructions from: /home/u/.dsh/AGENTS.md\n\n${'h'.repeat(500)}`)
+    expect(rendered.text).toContain(`Instructions from: /home/u/.wish/AGENTS.md\n\n${'h'.repeat(500)}`)
     expect(rendered.text).toContain(`Instructions from: AGENTS.md\n\n${'p'.repeat(300)}`)
   })
 

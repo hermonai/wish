@@ -11,6 +11,8 @@ function evaluateRunsOn(selector: unknown, context: Record<string, unknown>): un
 }
 
 const root = resolve(import.meta.dirname, '..')
+/** Publication jobs run only in the upstream repositories; a fork's Actions never publish under upstream names. */
+const UPSTREAM_ONLY = "(github.repository == 'deepseek-ai/deepseek-harness' || github.repository == 'deepseek-harness/deepseek-harness')"
 const runnerPrivatePnpmDestination = /^\$\{\{ runner\.temp \}\}\/setup-pnpm-\$\{\{ github\.run_id \}\}-\$\{\{ github\.run_attempt \}\}$/
 const nativeWindowsPnpmDestination = '${{ runner.temp }}/setup-pnpm-js-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.job }}'
 
@@ -1300,9 +1302,12 @@ describe('CI workflow', () => {
     expect(checksums).toBeGreaterThan(verification)
     expect(verify.steps[verification]).not.toHaveProperty('continue-on-error', true)
     const publication = workflowJob(publish, 'publish')
-    expect(publication).toMatchObject({ if: 'inputs.publish', needs: ['validate', 'verify'], permissions: { contents: 'write' } })
-    for (const requested of [false, true]) {
-      expect(runInNewContext(String(publication.if), { inputs: { publish: requested } }, { timeout: 1000 })).toBe(requested)
+    expect(publication).toMatchObject({ if: `${UPSTREAM_ONLY} && (inputs.publish)`, needs: ['validate', 'verify'], permissions: { contents: 'write' } })
+    for (const repository of ['deepseek-ai/deepseek-harness', 'hermonai/wish']) {
+      for (const requested of [false, true]) {
+        expect(runInNewContext(String(publication.if), { github: { repository }, inputs: { publish: requested } }, { timeout: 1000 }))
+          .toBe(requested && repository !== 'hermonai/wish')
+      }
     }
   })
 
@@ -1571,13 +1576,13 @@ describe('Python release workflows', () => {
     expect(checkContents?.env).toEqual({ VERSION: '${{ steps.version.outputs.version }}' })
     expect(checkContents?.run).toContain('release["verify_release_contents"](Path("dist"), os.environ["VERSION"])')
     expect(publishRuntime).toMatchObject({
-      if: "github.event_name == 'workflow_dispatch' && inputs.publish",
+      if: `${UPSTREAM_ONLY} && (github.event_name == 'workflow_dispatch' && inputs.publish)`,
       needs: 'validate',
       environment: 'pypi-runtime',
       permissions: { contents: 'read', 'id-token': 'write' },
     })
     expect(publishSdk).toMatchObject({
-      if: "github.event_name == 'workflow_dispatch' && inputs.publish",
+      if: `${UPSTREAM_ONLY} && (github.event_name == 'workflow_dispatch' && inputs.publish)`,
       needs: ['validate', 'publish-runtime'],
       environment: 'pypi',
       permissions: { contents: 'read', 'id-token': 'write' },
@@ -2454,7 +2459,7 @@ describe('Plugin compatibility workflows', () => {
     // Runs that analyzed nothing (skipped, superseded, awaiting approval) leave the comments alone.
     const publish = workflowJob(publisher, 'publish')
     expect(publish).toMatchObject({
-      'if': ANALYZED_RUN,
+      'if': `${UPSTREAM_ONLY} && ${ANALYZED_RUN}`,
       'permissions': { 'contents': 'write', 'pull-requests': 'write', 'actions': 'read' },
       'concurrency': { 'group': 'plugin-compat-publish-${{ github.event.workflow_run.display_title }}', 'cancel-in-progress': false },
       'runs-on': 'ubuntu-24.04',
@@ -2502,7 +2507,7 @@ describe('Plugin compatibility workflows', () => {
 
     // The daily run only deletes expired preview refs, with the contents token alone.
     const prune = workflowJob(publisher, 'prune-previews')
-    expect(prune).toMatchObject({ if: "github.event_name == 'schedule'", permissions: { contents: 'write' } })
+    expect(prune).toMatchObject({ if: `${UPSTREAM_ONLY} && (github.event_name == 'schedule')`, permissions: { contents: 'write' } })
     expect(onlyStep(publisher, 'prune-previews')).toEqual({ uses: CHECK_ACTION, with: { 'command': 'prune', 'node-version': NODE_VERSION } })
   })
 })
