@@ -925,6 +925,27 @@ const SERVICE_ROLES: ServiceRole[] = [
     note: 'Shows the OAuth server account each MCP connector plugin registers through the connector account registry; the page\'s operations run through the manager.',
   },
   {
+    key: 'missions',
+    pkg: 'mission',
+    title: 'Missions',
+    mode: 'core',
+    note: 'Owns one repository goal, its competing solution branches, their checks and the owner\'s decisions.',
+  },
+  {
+    key: 'missionPanel',
+    pkg: 'client-ui-mission',
+    title: 'Missions page',
+    mode: 'service',
+    note: 'Remote controller of the Missions page. Every call acts as the owner.',
+  },
+  {
+    key: 'uaipPanel',
+    pkg: 'client-ui-uaip',
+    title: 'MapleAI Agents page',
+    mode: 'service',
+    note: 'Remote controller of the Agents page. Requests, follows and decides MapleAI missions through the local gateway.',
+  },
+  {
     key: 'schedule',
     pkg: 'schedule',
     title: 'Host scheduled messages',

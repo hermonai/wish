@@ -127,6 +127,8 @@ const PEER_REQUIRED_HOST_EXPORTS = {
   // arithmetic that rides the same peer.
   '@deepseek-ai/dsh-attachment': ['admitEncodedImages', 'longEdgeDimensions'],
   '@deepseek-ai/dsh-user-questions': ['UserQuestionError'],
+  // The Missions page checks `instanceof MissionError` and passes the service's own OWNER identity.
+  '@deepseek-ai/dsh-mission': ['MissionError'],
   // The tool registry and every subclass rely on `instanceof` against one HarnessError class.
   '@deepseek-ai/dsh-error': ['HarnessError'],
   // The Remote plugin uses the injected credential service; its key helper follows that peer.

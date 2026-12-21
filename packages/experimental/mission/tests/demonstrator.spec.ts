@@ -8,9 +8,10 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
-import { OWNER } from '../src/index.ts'
-import type { CandidateId, MissionDetail, SolutionCandidate } from '../src/types.ts'
+import type { CandidateId, MissionActor, MissionDetail, SolutionCandidate } from '../src/types.ts'
 import { git, inboxItem, startService, until, workspace } from './harness.ts'
+
+const OWNER: MissionActor = { kind: 'human', id: 'owner' }
 
 const signal = AbortSignal.timeout(110_000)
 

@@ -1,0 +1,13 @@
+# Bilingual-pair consistency record for missions.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/subsystems/missions.md
+/missions:
+  en: c4ed4e863fa6e52c
+  zh: b9d4a90c4d1a33fc
+/missions/engineering-missions:
+  en: 059c5526eb9c0682
+  zh: c69c5a5af41bc48d
+/missions/industry-missions:
+  en: 1ef01ba05b1faebd
+  zh: a8fcdf65e6005e43

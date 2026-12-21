@@ -9,6 +9,8 @@ import { diffRows } from './diff-rows.ts'
 import type { DiffRow } from './diff-rows.ts'
 import css from './MissionsPage.module.css'
 
+const ROW_MARKER: Readonly<Record<DiffRow['kind'], string>> = { context: ' ', added: '+', removed: '-' }
+
 function AnnotationNote({ annotation, actions, t }: {
   readonly annotation: ReviewAnnotation
   readonly actions: MissionActions
@@ -51,7 +53,7 @@ function DiffTable({ rows, selection, notes, onLine }: {
             <span role="cell" className={css.gutter}>
               {row.line !== null && <button type="button" data-line={row.line} className={css.lineButton} onClick={click}>{row.line}</button>}
             </span>
-            <span role="cell" className={css.marker}>{row.kind === 'added' ? '+' : row.kind === 'removed' ? '-' : ' '}</span>
+            <span role="cell" className={css.marker}>{ROW_MARKER[row.kind]}</span>
             <span role="cell" className={css.codeText}>{row.text}</span>
             {row.line !== null && (notes.get(row.line) ?? 0) > 0 && <span className={css.noteDot} aria-hidden="true">{notes.get(row.line)}</span>}
           </div>

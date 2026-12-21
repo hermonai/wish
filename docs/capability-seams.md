@@ -286,6 +286,12 @@ flowchart LR
   svc_mcpClientHost["ctx.mcpClientHost<br/>MCP client host for a server manager"]
   pkg_mcp_account["mcp-account"]
   svc_mcpAccounts["ctx.mcpAccounts<br/>MCP connector accounts on the Plugins page"]
+  pkg_mission["mission"]
+  svc_missions["ctx.missions<br/>Missions"]
+  pkg_client_ui_mission["client-ui-mission"]
+  svc_missionPanel["ctx.missionPanel<br/>Missions page"]
+  pkg_client_ui_uaip["client-ui-uaip"]
+  svc_uaipPanel["ctx.uaipPanel<br/>MapleAI Agents page"]
   pkg_schedule["schedule"]
   svc_schedule["ctx.schedule<br/>Host scheduled messages"]
   pkg_goal["goal"]
@@ -424,9 +430,11 @@ flowchart LR
   pkg_client_ui_connectors --> svc_connectors
   pkg_client_ui_exec_host --> svc_execHostOption
   pkg_client_ui_im_connector --> svc_imConnectorController
+  pkg_client_ui_mission --> svc_missionPanel
   pkg_client_ui_plugin_manager --> svc_pluginRegistryProbe
   pkg_client_ui_session_status --> svc_sessionStatus
   pkg_client_ui_sidechat --> svc_sidechat
+  pkg_client_ui_uaip --> svc_uaipPanel
   pkg_command_feedback --> svc_sessionFeedback
   pkg_commands --> svc_commands
   pkg_compaction --> svc_compaction
@@ -505,6 +513,7 @@ flowchart LR
   pkg_mcp_manager --> svc_mcpManager
   pkg_mcp_resources --> svc_mcpResources
   pkg_message_feedback --> svc_messageFeedback
+  pkg_mission --> svc_missions
   pkg_office_kit --> svc_officeKit
   pkg_otel --> svc_otel
   pkg_permission_presets --> svc_permissionPresets
@@ -905,6 +914,9 @@ flowchart LR
 | `ctx.mcpManager` | `core` | [`mcp-manager`](../packages/mcp/mcp-manager) | - | - | - | Reconciles mcp-client instances against its volatile servers configuration, aggregates their connection statuses, and serves restart and probe to management surfaces. |
 | `ctx.mcpClientHost` | `service` | [`mcp-client`](../packages/mcp/mcp-client) | - | [`mcp-manager`](../packages/mcp/mcp-manager) | - | The manager creates it to validate, mount, probe, and authorize servers, and reaches no other mcp-client value; its servers run below the manager. |
 | `ctx.mcpAccounts` | `service` | [`mcp-account`](../packages/mcp/mcp-account) | - | - | - | Shows the OAuth server account each MCP connector plugin registers through the connector account registry; the page's operations run through the manager. |
+| `ctx.missions` | `core` | [`mission`](../packages/experimental/mission) | - | - | - | Owns one repository goal, its competing solution branches, their checks and the owner's decisions. |
+| `ctx.missionPanel` | `service` | [`client-ui-mission`](../packages/experimental/client-ui-mission) | - | - | - | Remote controller of the Missions page. Every call acts as the owner. |
+| `ctx.uaipPanel` | `service` | [`client-ui-uaip`](../packages/experimental/client-ui-uaip) | - | - | - | Remote controller of the Agents page. Requests, follows and decides MapleAI missions through the local gateway. |
 | `ctx.schedule` | `core` | [`schedule`](../packages/schedule/schedule) | - | - | - | Stores tasks independently of Session activation and queues due messages in each task's target Session. |
 | `ctx.goals` | `core` | [`goal`](../packages/goal/goal) | - | - | - | Folds revisioned objective state from the session log and keeps live continuation activation process-local. |
 | `ctx.ssh` | `core` | [`ssh`](../packages/ssh/ssh) | - | [`fs-ssh`](../packages/ssh/fs-ssh), [`subprocess-ssh`](../packages/ssh/subprocess-ssh), [`sandbox-ssh`](../packages/ssh/sandbox-ssh) | - | Owns one authenticated OpenSSH connection, installed helper identity, independent program streams and disconnect cleanup for the paired remote providers. |

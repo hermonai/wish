@@ -288,6 +288,12 @@ flowchart LR
   svc_mcpClientHost["ctx.mcpClientHost<br/>MCP client host for a server manager"]
   pkg_mcp_account["mcp-account"]
   svc_mcpAccounts["ctx.mcpAccounts<br/>MCP connector accounts on the Plugins page"]
+  pkg_mission["mission"]
+  svc_missions["ctx.missions<br/>Missions"]
+  pkg_client_ui_mission["client-ui-mission"]
+  svc_missionPanel["ctx.missionPanel<br/>Missions page"]
+  pkg_client_ui_uaip["client-ui-uaip"]
+  svc_uaipPanel["ctx.uaipPanel<br/>MapleAI Agents page"]
   pkg_schedule["schedule"]
   svc_schedule["ctx.schedule<br/>Host scheduled messages"]
   pkg_goal["goal"]
@@ -426,9 +432,11 @@ flowchart LR
   pkg_client_ui_connectors --> svc_connectors
   pkg_client_ui_exec_host --> svc_execHostOption
   pkg_client_ui_im_connector --> svc_imConnectorController
+  pkg_client_ui_mission --> svc_missionPanel
   pkg_client_ui_plugin_manager --> svc_pluginRegistryProbe
   pkg_client_ui_session_status --> svc_sessionStatus
   pkg_client_ui_sidechat --> svc_sidechat
+  pkg_client_ui_uaip --> svc_uaipPanel
   pkg_command_feedback --> svc_sessionFeedback
   pkg_commands --> svc_commands
   pkg_compaction --> svc_compaction
@@ -507,6 +515,7 @@ flowchart LR
   pkg_mcp_manager --> svc_mcpManager
   pkg_mcp_resources --> svc_mcpResources
   pkg_message_feedback --> svc_messageFeedback
+  pkg_mission --> svc_missions
   pkg_office_kit --> svc_officeKit
   pkg_otel --> svc_otel
   pkg_permission_presets --> svc_permissionPresets
@@ -907,6 +916,9 @@ flowchart LR
 | `ctx.mcpManager` | `core` | [`mcp-manager`](../packages/mcp/mcp-manager) | - | - | - | 依据自身 volatile servers 配置对账 mcp-client 实例，聚合它们的连接状态，并向管理界面提供 restart 与 probe。 |
 | `ctx.mcpClientHost` | `service` | [`mcp-client`](../packages/mcp/mcp-client) | - | [`mcp-manager`](../packages/mcp/mcp-manager) | - | 管理器创建它来校验、挂载、探测和授权服务器，此外不使用 mcp-client 的任何值；其服务器运行在管理器之下。 |
 | `ctx.mcpAccounts` | `service` | [`mcp-account`](../packages/mcp/mcp-account) | - | - | - | 在插件页通过连接器账号注册表显示每个 MCP 连接器插件注册的 OAuth 服务器账号；页面的操作经由管理器执行。 |
+| `ctx.missions` | `core` | [`mission`](../packages/experimental/mission) | - | - | - | 拥有一个仓库目标、相互竞争的方案分支、各分支的检查以及所有者的决定。 |
+| `ctx.missionPanel` | `service` | [`client-ui-mission`](../packages/experimental/client-ui-mission) | - | - | - | 任务页面的 Remote 控制器。每次调用都以所有者身份执行。 |
+| `ctx.uaipPanel` | `service` | [`client-ui-uaip`](../packages/experimental/client-ui-uaip) | - | - | - | 智能体页面的 Remote 控制器。通过本机网关请求、跟踪并决定 MapleAI 任务。 |
 | `ctx.schedule` | `core` | [`schedule`](../packages/schedule/schedule) | - | - | - | 独立于 Session 的加载状态存储任务，并将到期消息排入每个任务的目标 Session。 |
 | `ctx.goals` | `core` | [`goal`](../packages/goal/goal) | - | - | - | 从会话日志折叠带修订版本的目标状态，并将实时延续激活保留在进程本地。 |
 | `ctx.ssh` | `core` | [`ssh`](../packages/ssh/ssh) | - | [`fs-ssh`](../packages/ssh/fs-ssh), [`subprocess-ssh`](../packages/ssh/subprocess-ssh), [`sandbox-ssh`](../packages/ssh/sandbox-ssh) | - | 负责一条经过认证的 OpenSSH 连接、已安装辅助程序身份、独立程序流，以及配套远端提供方的断连清理。 |

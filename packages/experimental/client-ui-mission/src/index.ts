@@ -5,10 +5,10 @@
  * @module @deepseek-ai/dsh-client-ui-mission
  */
 import type { Context } from '@deepseek-ai/cordis'
-import { MissionError, OWNER } from '@deepseek-ai/dsh-mission'
+import { MissionError } from '@deepseek-ai/dsh-mission'
 import type {
   AnnotateRequest, AnnotationId, AttentionId, CandidateFileDiff, CandidateId, CreateCandidateRequest, CreateMissionRequest,
-  MissionBoard, MissionDetail, MissionId,
+  MissionActor, MissionBoard, MissionDetail, MissionId,
 } from '@deepseek-ai/dsh-mission/types'
 import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
 import type { IntegrationPlan, MissionTransitionRequest } from './types.ts'
@@ -21,6 +21,9 @@ declare module '@deepseek-ai/cordis' {
     missionPanel: MissionPanelController
   }
 }
+
+/** Remote access admits only the owner, so every call on this page is the owner's. */
+const OWNER: MissionActor = { kind: 'human', id: 'owner' }
 
 async function guarded<T>(call: () => Promise<T>): Promise<T> {
   try {

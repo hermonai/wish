@@ -143,7 +143,12 @@ export function satisfies(actual: number, op: ConstraintOperator, bound: number)
   }
 }
 
-/** Latest completed run of one candidate, by start time. */
+/**
+ * Latest completed run of one candidate, by start time.
+ * @param runs - Runs of any candidate, in any order.
+ * @param candidateId - Candidate whose runs count.
+ * @returns The run that started last, or undefined when none completed.
+ */
 export function latestRun(runs: readonly VerificationRun[], candidateId: string): VerificationRun | undefined {
   let latest: VerificationRun | undefined
   for (const run of runs) {
@@ -385,9 +390,11 @@ export function revisionInstruction(
     `Address each of the ${annotations.length} review comments below in this checkout, keep the public API unless a comment says otherwise, and keep every acceptance check passing.`,
   ]
   annotations.forEach((annotation, index) => {
-    const where = annotation.range === null
-      ? annotation.path
-      : `${annotation.path}:${annotation.range.start}${annotation.range.end === annotation.range.start ? '' : `-${annotation.range.end}`}`
+    let where = annotation.path
+    if (annotation.range !== null) {
+      where += `:${annotation.range.start}`
+      if (annotation.range.end !== annotation.range.start) where += `-${annotation.range.end}`
+    }
     lines.push('', `${index + 1}. ${where}`)
     if (annotation.range !== null) {
       lines.push('```', annotation.excerpt, '```')

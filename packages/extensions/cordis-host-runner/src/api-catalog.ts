@@ -3559,6 +3559,247 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
     ],
   },
   {
+    key: 'missionPanel',
+    summary: 'Remote face of `ctx.missions` for the Missions page.',
+    description: 'Remote face of `ctx.missions` for the Missions page.',
+    methods: [
+      {
+        signature: '@Remote({ mode: \'stream\' }) async *follow(signal: AbortSignal): AsyncIterable<MissionBoard>',
+        description: 'Follow the mission list and the open Inbox.',
+        parameters: [{ name: 'signal', description: 'Client observation lifetime.' }],
+        returns: 'the current board, then a board after each change.',
+      },
+      {
+        signature: '@Remote({ mode: \'stream\' }) async *watch(missionId: MissionId, signal: AbortSignal): AsyncIterable<MissionDetail | null>',
+        description: 'Follow every record of one mission.',
+        parameters: [{ name: 'missionId', description: 'the mission.' }, { name: 'signal', description: 'Client observation lifetime.' }],
+        returns: 'the mission\'s detail after each change of the service\'s records; `null` once it no longer exists.',
+      },
+      {
+        signature: '@Remote async create(request: CreateMissionRequest, signal: AbortSignal): Promise<MissionId>',
+        description: 'Create a mission.',
+        parameters: [{ name: 'request', description: 'objective, repository, criteria, and constraints.' }, { name: 'signal', description: 'cancellation of Git reads.' }],
+        returns: 'the new mission\'s id.',
+      },
+      {
+        signature: '@Remote async transition(request: MissionTransitionRequest): Promise<void>',
+        description: 'Change a mission\'s status.',
+        parameters: [{ name: 'request', description: 'mission, target status, reason, read revision, and completion exception.' }],
+      },
+      {
+        signature: '@Remote async addCandidate(request: CreateCandidateRequest, signal: AbortSignal): Promise<CandidateId>',
+        description: 'Add a candidate in its own worktree.',
+        parameters: [{ name: 'request', description: 'label, approach, and executor.' }, { name: 'signal', description: 'cancellation of Git commands.' }],
+        returns: 'the candidate\'s id.',
+      },
+      {
+        signature: '@Remote async start(candidateId: CandidateId, signal: AbortSignal): Promise<void>',
+        description: 'Start a candidate\'s agent.',
+        parameters: [{ name: 'candidateId', description: 'the candidate.' }, { name: 'signal', description: 'cancellation of the start.' }],
+      },
+      {
+        signature: '@Remote async instruct(candidateId: CandidateId, text: string, signal: AbortSignal): Promise<void>',
+        description: 'Send an instruction to a Session candidate.',
+        parameters: [{ name: 'candidateId', description: 'the candidate.' }, { name: 'text', description: 'the instruction.' }, { name: 'signal', description: 'cancellation.' }],
+      },
+      {
+        signature: '@Remote async cancel(candidateId: CandidateId): Promise<void>',
+        description: 'Stop a candidate\'s agent; its checkout stays.',
+        parameters: [{ name: 'candidateId', description: 'the candidate.' }],
+      },
+      {
+        signature: '@Remote async verify(missionId: MissionId, candidateIds: CandidateId[] | null, signal: AbortSignal): Promise<number>',
+        description: 'Verify candidates, the baseline first.',
+        parameters: [{ name: 'missionId', description: 'the mission.' }, { name: 'candidateIds', description: 'candidates to verify; every one when `null`.' }, { name: 'signal', description: 'cancellation; the run is then recorded as interrupted.' }],
+        returns: 'how many runs completed.',
+      },
+      {
+        signature: '@Remote async fileDiff(candidateId: CandidateId, path: string, signal: AbortSignal): Promise<CandidateFileDiff>',
+        description: 'Base and candidate text of one changed file.',
+        parameters: [{ name: 'candidateId', description: 'the candidate.' }, { name: 'path', description: 'repository-relative path.' }, { name: 'signal', description: 'cancellation.' }],
+        returns: 'both texts at the recorded revision.',
+      },
+      {
+        signature: '@Remote async annotate(request: AnnotateRequest, signal: AbortSignal): Promise<AnnotationId>',
+        description: 'Draft a review comment on lines of a candidate file.',
+        parameters: [{ name: 'request', description: 'candidate, path, range, and comment.' }, { name: 'signal', description: 'cancellation.' }],
+        returns: 'the draft\'s id.',
+      },
+      {
+        signature: '@Remote async settleAnnotation(annotationId: AnnotationId, change: \'deleted\' | \'resolved\'): Promise<void>',
+        description: 'Delete a draft comment or mark a comment resolved.',
+        parameters: [{ name: 'annotationId', description: 'the comment.' }, { name: 'change', description: '`deleted` or `resolved`.' }],
+      },
+      {
+        signature: '@Remote async submitReview(candidateId: CandidateId, signal: AbortSignal): Promise<void>',
+        description: 'Send a candidate\'s draft comments to its agent as one revision request.',
+        parameters: [{ name: 'candidateId', description: 'the candidate.' }, { name: 'signal', description: 'cancellation of delivery.' }],
+      },
+      {
+        signature: '@Remote async select(missionId: MissionId, candidateId: CandidateId, exception: string | null): Promise<void>',
+        description: 'Select the candidate the mission delivers.',
+        parameters: [{ name: 'missionId', description: 'the mission.' }, { name: 'candidateId', description: 'the candidate.' }, { name: 'exception', description: 'written reason to select a candidate that is not eligible, or `null`.' }],
+      },
+      {
+        signature: '@Remote async reject(candidateId: CandidateId, reason: string): Promise<void>',
+        description: 'Reject a candidate.',
+        parameters: [{ name: 'candidateId', description: 'the candidate.' }, { name: 'reason', description: 'why.' }],
+      },
+      {
+        signature: '@Remote async answer(attentionId: AttentionId, optionId: string | null): Promise<void>',
+        description: 'Answer or dismiss an Inbox item.',
+        parameters: [{ name: 'attentionId', description: 'the item.' }, { name: 'optionId', description: 'the chosen option, or `null` to dismiss.' }],
+      },
+      {
+        signature: '@Remote async cleanup(candidateId: CandidateId, preserveUnrecorded: boolean, signal: AbortSignal): Promise<void>',
+        description: 'Remove a candidate\'s checkout and keep its branch.',
+        parameters: [{ name: 'candidateId', description: 'the candidate.' }, { name: 'preserveUnrecorded', description: 'commit changes the mission did not record instead of refusing.' }, { name: 'signal', description: 'cancellation.' }],
+      },
+      {
+        signature: '@Remote async prepareIntegration(missionId: MissionId, signal: AbortSignal): Promise<IntegrationPlan>',
+        description: 'Commit the selected candidate to its branch for a person to merge. Nothing is merged or pushed.',
+        parameters: [{ name: 'missionId', description: 'the mission.' }, { name: 'signal', description: 'cancellation.' }],
+        returns: 'the branch, its commit, and the merge command.',
+      },
+    ],
+  },
+  {
+    key: 'missions',
+    summary: 'Mission service: durable records, candidate worktrees, independent verification, review routing, and the attention Inbox.',
+    description: 'Mission service: durable records, candidate worktrees, independent verification, review routing, and the attention Inbox.',
+    methods: [
+      {
+        signature: 'board(): MissionBoard',
+        description: 'The mission list and every open attention item, newest first.',
+        parameters: [],
+        returns: 'the board.',
+      },
+      {
+        signature: 'detail(missionId: MissionId): MissionDetail',
+        description: 'Every record of one mission with its comparison.',
+        parameters: [{ name: 'missionId', description: 'the mission.' }],
+        returns: 'the detail.',
+        throws: ['{MissionError} `MISSION_NOT_FOUND`.'],
+      },
+      {
+        signature: 'async *follow(signal: AbortSignal): AsyncIterable<MissionBoard>',
+        description: 'Stream the board: the current board first, then a board after each change. Intermediate boards may be skipped when the reader is slower than changes.',
+        parameters: [{ name: 'signal', description: 'ends the stream.' }],
+        returns: 'boards in publication order.',
+      },
+      {
+        signature: 'async create(request: CreateMissionRequest, actor: MissionActor, signal: AbortSignal): Promise<EngineeringMission>',
+        description: 'Create a mission. The base revision resolves to a commit now, so every candidate starts from the same code even when the branch moves later.',
+        parameters: [{ name: 'request', description: 'objective, repository, criteria, and constraints.' }, { name: 'actor', description: 'creator.' }, { name: 'signal', description: 'cancellation of Git reads.' }],
+        returns: 'the stored mission, `ready` when it has acceptance criteria, otherwise `draft`.',
+        throws: ['{MissionError} `MISSION_INVALID_ARGUMENT` or `MISSION_COMMAND_FAILED`.'],
+      },
+      {
+        signature: 'async transition( missionId: MissionId, to: MissionStatus, reason: string, actor: MissionActor, options: { readonly expectedRevision?: number; readonly exception?: string } = {}, ): Promise<EngineeringMission>',
+        description: 'Change a mission\'s status under the lifecycle and authority rules.',
+        parameters: [{ name: 'missionId', description: 'the mission.' }, { name: 'to', description: 'requested status.' }, { name: 'reason', description: 'why, recorded in the history.' }, { name: 'actor', description: 'who.' }, { name: 'options', description: 'the revision the caller read, and a written exception for completion without an eligible selection.' }],
+        returns: 'the updated mission.',
+        throws: ['{MissionError} `MISSION_CONFLICT` for a stale revision, `MISSION_TRANSITION_REFUSED` for a refused change.'],
+      },
+      {
+        signature: 'async createCandidate(request: CreateCandidateRequest, actor: MissionActor, signal: AbortSignal): Promise<SolutionCandidate>',
+        description: 'Create a candidate in a new worktree on a new branch at the mission base.',
+        parameters: [{ name: 'request', description: 'label, approach, and executor.' }, { name: 'actor', description: 'creator.' }, { name: 'signal', description: 'cancellation of Git commands.' }],
+        returns: 'the candidate, `ready` once its checkout exists.',
+        throws: ['{MissionError} `MISSION_BUDGET_EXCEEDED`, `MISSION_TRANSITION_REFUSED` for a closed mission, `MISSION_CONFLICT` when the branch or path exists, or a Git failure.'],
+      },
+      {
+        signature: 'async start(candidateId: CandidateId, actor: MissionActor, signal: AbortSignal): Promise<SolutionCandidate>',
+        description: 'Start a candidate\'s agent: a Wish Session in the checkout receives the mission prompt, or the candidate\'s script runs.',
+        parameters: [{ name: 'candidateId', description: 'the candidate.' }, { name: 'actor', description: 'who starts it.' }, { name: 'signal', description: 'cancellation of the start itself.' }],
+        returns: 'the running candidate.',
+        throws: ['{MissionError} `MISSION_BUDGET_EXCEEDED`, `MISSION_TRANSITION_REFUSED`, or `MISSION_UNAVAILABLE`.'],
+      },
+      {
+        signature: 'async instruct(candidateId: CandidateId, text: string, signal: AbortSignal): Promise<void>',
+        description: 'Send a free-form instruction to a candidate\'s Session.',
+        parameters: [{ name: 'candidateId', description: 'the candidate.' }, { name: 'text', description: 'the instruction.' }, { name: 'signal', description: 'cancellation.' }],
+        throws: ['{MissionError} `MISSION_INVALID_ARGUMENT` for a candidate without a Session.'],
+      },
+      {
+        signature: 'async cancel(candidateId: CandidateId): Promise<SolutionCandidate>',
+        description: 'Stop a candidate\'s agent. A Session candidate\'s current turn is cancelled; a script stops before its next step. Its checkout is kept.',
+        parameters: [{ name: 'candidateId', description: 'the candidate.' }],
+        returns: 'the cancelled candidate.',
+      },
+      {
+        signature: 'async refresh(candidateId: CandidateId, signal: AbortSignal): Promise<SolutionCandidate>',
+        description: 'Record the candidate checkout\'s current state and its changed files.',
+        parameters: [{ name: 'candidateId', description: 'the candidate.' }, { name: 'signal', description: 'cancellation.' }],
+        returns: 'the candidate with its new revision.',
+      },
+      {
+        signature: 'async fileDiff(candidateId: CandidateId, path: string, signal: AbortSignal): Promise<CandidateFileDiff>',
+        description: 'Base and candidate text of one file for review.',
+        parameters: [{ name: 'candidateId', description: 'the candidate.' }, { name: 'path', description: 'repository-relative path.' }, { name: 'signal', description: 'cancellation.' }],
+        returns: 'both texts at the candidate\'s recorded revision.',
+      },
+      {
+        signature: 'async verify( missionId: MissionId, candidateIds: readonly CandidateId[] | null, actor: MissionActor, signal: AbortSignal, ): Promise<VerificationRun[]>',
+        description: 'Run every check criterion in each named candidate\'s checkout, baseline first, one candidate at a time so measurements do not compete.',
+        parameters: [{ name: 'missionId', description: 'the mission.' }, { name: 'candidateIds', description: 'candidates to verify; every verifiable candidate when `null`.' }, { name: 'actor', description: 'who asked.' }, { name: 'signal', description: 'cancellation; an aborted run is recorded as interrupted.' }],
+        returns: 'the completed runs.',
+      },
+      {
+        signature: 'async annotate(request: AnnotateRequest, actor: MissionActor, signal: AbortSignal): Promise<ReviewAnnotation>',
+        description: 'Draft a review annotation on the candidate\'s recorded revision.',
+        parameters: [{ name: 'request', description: 'candidate, path, range, and comment.' }, { name: 'actor', description: 'reviewer.' }, { name: 'signal', description: 'cancellation of the file read.' }],
+        returns: 'the draft annotation.',
+        throws: ['{MissionError} `MISSION_INVALID_ARGUMENT` for a range outside the file.'],
+      },
+      {
+        signature: 'async updateAnnotation( annotationId: AnnotationId, change: { readonly body?: string; readonly status?: \'resolved\' | \'deleted\' }, actor: MissionActor, ): Promise<ReviewAnnotation | null>',
+        description: 'Edit a draft\'s comment, resolve an annotation, or delete a draft.',
+        parameters: [{ name: 'annotationId', description: 'the annotation.' }, { name: 'change', description: 'new comment text, `resolved`, or `deleted`.' }, { name: 'actor', description: 'reviewer.' }],
+        returns: 'the annotation after the change, or `null` once deleted.',
+      },
+      {
+        signature: 'async submitReview(candidateId: CandidateId, actor: MissionActor, signal: AbortSignal): Promise<ReviewBatch>',
+        description: 'Send every draft annotation of a candidate to its agent as one revision request. A Session candidate receives it as a prompt; a scripted candidate runs its next revision steps.',
+        parameters: [{ name: 'candidateId', description: 'the candidate.' }, { name: 'actor', description: 'reviewer.' }, { name: 'signal', description: 'cancellation of delivery.' }],
+        returns: 'the batch.',
+        throws: ['{MissionError} `MISSION_INVALID_ARGUMENT` when there is no draft, or the candidate has no agent.'],
+      },
+      {
+        signature: 'async select(missionId: MissionId, candidateId: CandidateId, actor: MissionActor, exception: string | null): Promise<EngineeringMission>',
+        description: 'Select the candidate the mission delivers. Only a human may select, and only an eligible candidate unless a written exception is given.',
+        parameters: [{ name: 'missionId', description: 'the mission.' }, { name: 'candidateId', description: 'the candidate.' }, { name: 'actor', description: 'who selects.' }, { name: 'exception', description: 'written reason to select a candidate that is not eligible.' }],
+        returns: 'the updated mission.',
+      },
+      {
+        signature: 'async reject(candidateId: CandidateId, reason: string, actor: MissionActor): Promise<SolutionCandidate>',
+        description: 'Reject a candidate: its agent stops and it leaves the comparison\'s selection.',
+        parameters: [{ name: 'candidateId', description: 'the candidate.' }, { name: 'reason', description: 'why.' }, { name: 'actor', description: 'who.' }],
+        returns: 'the rejected candidate.',
+      },
+      {
+        signature: 'async answer( attentionId: AttentionId, answer: { readonly optionId: string | null; readonly text?: string }, actor: MissionActor, ): Promise<AttentionItem>',
+        description: 'Answer or dismiss an attention item. Items that route to a Session approval or question are decided there; here they can only be opened.',
+        parameters: [{ name: 'attentionId', description: 'the item.' }, { name: 'answer', description: 'chosen option and optional text.' }, { name: 'actor', description: 'who answers.' }],
+        returns: 'the resolved item.',
+        throws: ['{MissionError} `MISSION_TRANSITION_REFUSED` for an item another surface must decide.'],
+      },
+      {
+        signature: 'async cleanup( candidateId: CandidateId, options: { readonly preserveUnrecorded: boolean }, actor: MissionActor, signal: AbortSignal, ): Promise<SolutionCandidate>',
+        description: 'Remove a candidate\'s checkout. Changes the mission recorded are first committed to the candidate branch, which is kept; changes it did not record are refused unless `preserveUnrecorded` commits them as well.',
+        parameters: [{ name: 'candidateId', description: 'the candidate.' }, { name: 'options', description: 'whether to keep unrecorded changes by committing them.' }, { name: 'actor', description: 'who.' }, { name: 'signal', description: 'cancellation.' }],
+        returns: 'the cleaned candidate.',
+        throws: ['{MissionError} `MISSION_CONFLICT` for unrecorded changes.'],
+      },
+      {
+        signature: 'async prepareIntegration(missionId: MissionId, signal: AbortSignal): Promise<{ branch: string; commit: string; command: string }>',
+        description: 'Commit the selected candidate\'s recorded changes to its branch so a person can merge it. Nothing is merged, pushed, or published.',
+        parameters: [{ name: 'missionId', description: 'the mission.' }, { name: 'signal', description: 'cancellation.' }],
+        returns: 'the branch, its commit, and the command a person runs to integrate it.',
+      },
+    ],
+  },
+  {
     key: 'modelController',
     summary: 'Global model selection API over the LLM registry and the configured Agent default.',
     description: 'Global model selection API over the LLM registry and the configured Agent default.',
@@ -6088,6 +6329,41 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
     ],
   },
   {
+    key: 'uaipPanel',
+    summary: 'Remote face of the platform for the Agents page.',
+    description: 'Remote face of the platform for the Agents page.',
+    methods: [
+      {
+        signature: '@Remote({ mode: \'stream\' }) async *follow(signal: AbortSignal): AsyncIterable<Board>',
+        description: 'Follow every workspace and its missions.',
+        parameters: [{ name: 'signal', description: 'Client observation lifetime.' }],
+        returns: 'the current board, then a board whenever it changes.',
+      },
+      {
+        signature: '@Remote({ mode: \'stream\' }) async *watch(ecosystem: string, missionId: string, signal: AbortSignal): AsyncIterable<MissionView>',
+        description: 'Follow one mission, whichever surface started it. A dropped connection is reopened after the last event seen, so nothing is missed or repeated.',
+        parameters: [{ name: 'ecosystem', description: 'the workspace it belongs to.' }, { name: 'missionId', description: 'the mission.' }, { name: 'signal', description: 'Client observation lifetime.' }],
+        returns: 'the mission after each change; `offline` marks a last known state.',
+      },
+      {
+        signature: '@Remote async start(request: StartRequest, signal: AbortSignal): Promise<string>',
+        description: 'Ask an industry agent for a mission.',
+        parameters: [{ name: 'request', description: 'the workspace and the person\'s own words.' }, { name: 'signal', description: 'cancellation of the request, not of the mission.' }],
+        returns: 'the mission\'s id.',
+      },
+      {
+        signature: '@Remote async decide(request: DecideRequest, signal: AbortSignal): Promise<void>',
+        description: 'Record a person\'s decision about the exact scope the page showed.',
+        parameters: [{ name: 'request', description: 'the mission, the scope digest, and the decision.' }, { name: 'signal', description: 'cancellation of the request.' }],
+      },
+      {
+        signature: '@Remote async cancel(request: CancelRequest, signal: AbortSignal): Promise<void>',
+        description: 'Stop a mission.',
+        parameters: [{ name: 'request', description: 'the mission and its scope digest.' }, { name: 'signal', description: 'cancellation of the request.' }],
+      },
+    ],
+  },
+  {
     key: 'upstreamSkills',
     summary: 'Holds what CLI app plugins register: for each plugin, the entry skill and the download of the upstream files it indexes.',
     description: 'Holds what CLI app plugins register: for each plugin, the entry skill and the download of the upstream files it indexes.',
@@ -7485,6 +7761,14 @@ export const EVENT_API: readonly EventApiEntry[] = [
 /** Shapes of every exported type the Service and Event signatures reference (transitively), sorted by name. */
 export const TYPE_API: readonly TypeApiEntry[] = [
   {
+    name: 'AcceptanceCriterion',
+    declaration: 'export interface AcceptanceCriterion {\n    readonly id: string;\n    readonly title: string;\n    readonly required: boolean;\n    readonly kind: \'check\' | \'manual\';\n    readonly check?: VerificationCheck;\n}',
+  },
+  {
+    name: 'AcceptanceCriterionInput',
+    declaration: 'export interface AcceptanceCriterionInput {\n    readonly title: string;\n    readonly required?: boolean;\n    readonly kind?: \'check\' | \'manual\';\n    readonly argv?: readonly string[];\n    readonly timeoutMs?: number;\n    readonly metrics?: readonly MetricSpec[];\n}',
+  },
+  {
     name: 'AccountClientMetadata',
     declaration: 'export interface AccountClientMetadata {\n    readonly version: string;\n    readonly locale: string;\n    readonly timezoneOffsetSeconds: number;\n}',
   },
@@ -7593,10 +7877,6 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface AfterScheduleRecord {\n    readonly id: ScheduleId;\n    readonly kind: \'after\';\n    readonly title: string;\n    readonly prompt: string;\n    readonly afterSeconds: number;\n    readonly scheduledAt: string;\n}',
   },
   {
-    name: 'Agent',
-    declaration: 'export interface Agent {\n    readonly id: SessionId;\n}',
-  },
-  {
     name: 'AgentCancelCause',
     declaration: 'export type AgentCancelCause = {\n    readonly kind: \'user\';\n} | {\n    readonly kind: \'parent\';\n} | {\n    readonly kind: \'hook\';\n    readonly reason: string;\n} | {\n    readonly kind: \'disposed\';\n};',
   },
@@ -7681,6 +7961,18 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export type AnalyticsPreset = \'creator\' | \'chat\' | \'ptc\' | \'minimal\' | \'standard\';',
   },
   {
+    name: 'AnnotateRequest',
+    declaration: 'export interface AnnotateRequest {\n    readonly candidateId: CandidateId;\n    readonly path: string;\n    readonly range: LineRange | null;\n    readonly body: string;\n}',
+  },
+  {
+    name: 'AnnotationId',
+    declaration: 'export type AnnotationId = Branded<\'mission-annotation-id\'>;',
+  },
+  {
+    name: 'AnnotationStatus',
+    declaration: 'export type AnnotationStatus = \'draft\' | \'submitted\' | \'resolved\' | \'outdated\';',
+  },
+  {
     name: 'AnonymousTranslationProvider',
     declaration: 'export type AnonymousTranslationProvider = \'google\' | \'bing\';',
   },
@@ -7719,6 +8011,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'AppCastTarget',
     declaration: 'export interface AppCastTarget {\n    readonly sessionId: SessionId;\n    readonly windowId: string;\n    readonly documentId: string;\n}',
+  },
+  {
+    name: 'Approval',
+    declaration: 'export interface Approval {\n    readonly scope: string;\n    readonly agent: string;\n    readonly tool: string;\n    readonly policy: string;\n    readonly model: string;\n    readonly version: string;\n    readonly evidence: readonly {\n        readonly source: string;\n        readonly text: string;\n    }[];\n}',
   },
   {
     name: 'ApprovalOutcome',
@@ -7825,6 +8121,26 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export type AttachmentId = Branded<\'AttachmentId\'>;',
   },
   {
+    name: 'AttentionId',
+    declaration: 'export type AttentionId = Branded<\'mission-attention-id\'>;',
+  },
+  {
+    name: 'AttentionItem',
+    declaration: 'export interface AttentionItem {\n    readonly id: AttentionId;\n    readonly key: string;\n    readonly kind: AttentionKind;\n    readonly missionId: MissionId;\n    readonly candidateId: CandidateId | null;\n    readonly sessionId: SessionId | null;\n    readonly priority: \'high\' | \'normal\' | \'low\';\n    readonly status: \'open\' | \'resolved\' | \'dismissed\';\n    readonly title: string;\n    readonly detail: string;\n    readonly why: string;\n    readonly options: readonly AttentionOption[];\n    readonly occurrences: number;\n    readonly createdAt: string;\n    readonly updatedAt: string;\n    readonly resolution: AttentionResolution | null;\n}',
+  },
+  {
+    name: 'AttentionKind',
+    declaration: 'export type AttentionKind = \'approval-requested\' | \'clarification-required\' | \'budget-exceeded\' | \'verification-failed\' | \'conflict-detected\' | \'candidate-ready\' | \'review-requested\' | \'environment-unavailable\' | \'mission-blocked\';',
+  },
+  {
+    name: 'AttentionOption',
+    declaration: 'export interface AttentionOption {\n    readonly id: string;\n    readonly label: string;\n    readonly effect: string;\n    readonly reversible: boolean;\n    readonly mode: \'route\' | \'answer\';\n}',
+  },
+  {
+    name: 'AttentionResolution',
+    declaration: 'export interface AttentionResolution {\n    readonly at: string;\n    readonly by: MissionActor;\n    readonly optionId: string | null;\n    readonly evidence: string;\n}',
+  },
+  {
     name: 'AudioFrame',
     declaration: 'export interface AudioFrame {\n    readonly pcm: string;\n}',
   },
@@ -7917,6 +8233,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export type BindingOrigin = \'created\' | \'referenced\' | \'discovered\' | \'tracked\';',
   },
   {
+    name: 'Board',
+    declaration: 'export interface Board {\n    readonly connection: \'unset\' | \'offline\' | \'ready\';\n    readonly workspaces: readonly Workspace[];\n    readonly missions: readonly MissionRow[];\n}',
+  },
+  {
     name: 'BoxProps',
     declaration: 'export interface BoxProps {\n    readonly flexDirection?: \'row\' | \'column\' | undefined;\n    readonly paddingX?: number | undefined;\n    readonly paddingY?: number | undefined;\n    readonly padding?: number | undefined;\n    readonly gap?: number | undefined;\n    readonly border?: boolean | string | undefined;\n    readonly borderColor?: string | undefined;\n    readonly children?: UiNode | undefined;\n}',
   },
@@ -7967,6 +8287,38 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'CachedSnapshotOptions',
     declaration: 'export interface CachedSnapshotOptions {\n    readonly acceptLowerFormatVersion?: boolean;\n}',
+  },
+  {
+    name: 'CancelRequest',
+    declaration: 'export interface CancelRequest {\n    readonly ecosystem: string;\n    readonly missionId: string;\n    readonly scope: string;\n}',
+  },
+  {
+    name: 'CandidateActivity',
+    declaration: 'export interface CandidateActivity {\n    readonly lastActivityAt: string | null;\n    readonly lastEvent: string | null;\n    readonly currentTool: string | null;\n    readonly turns: number;\n}',
+  },
+  {
+    name: 'CandidateComparison',
+    declaration: 'export interface CandidateComparison {\n    readonly candidateId: CandidateId;\n    readonly label: string;\n    readonly executor: CandidateExecutor;\n    readonly eligibility: Eligibility;\n    readonly reasons: readonly EligibilityReason[];\n    readonly runId: VerificationRunId | null;\n    readonly checks: Readonly<Record<string, CheckStatus>>;\n    readonly metrics: Readonly<Record<string, number>>;\n    readonly changedFiles: number;\n    readonly additions: number;\n    readonly deletions: number;\n    readonly openAnnotations: number;\n}',
+  },
+  {
+    name: 'CandidateExecutor',
+    declaration: 'export type CandidateExecutor = {\n    readonly kind: \'session\';\n    readonly agentPreset: string | null;\n} | {\n    readonly kind: \'scripted\';\n    readonly script: string;\n} | {\n    readonly kind: \'baseline\';\n};',
+  },
+  {
+    name: 'CandidateFileDiff',
+    declaration: 'export interface CandidateFileDiff {\n    readonly path: string;\n    readonly baseText: string | null;\n    readonly candidateText: string | null;\n    readonly revision: string;\n    readonly truncated: boolean;\n}',
+  },
+  {
+    name: 'CandidateId',
+    declaration: 'export type CandidateId = Branded<\'mission-candidate-id\'>;',
+  },
+  {
+    name: 'CandidateStatus',
+    declaration: 'export type CandidateStatus = \'creating\' | \'ready\' | \'running\' | \'waiting\' | \'idle\' | \'failed\' | \'cancelled\' | \'selected\' | \'rejected\' | \'cleaned\';',
+  },
+  {
+    name: 'ChangedFile',
+    declaration: 'export interface ChangedFile {\n    readonly path: string;\n    readonly status: \'added\' | \'modified\' | \'deleted\' | \'renamed\';\n    readonly additions: number;\n    readonly deletions: number;\n}',
   },
   {
     name: 'ChangeRequestActivity',
@@ -8081,12 +8433,20 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export type CheckpointRows = SessionStoredStateRows;',
   },
   {
+    name: 'CheckResult',
+    declaration: 'export interface CheckResult {\n    readonly criterionId: string;\n    readonly status: CheckStatus;\n    readonly exitCode: number | null;\n    readonly signal: string | null;\n    readonly durationMs: number;\n    readonly outputDigest: string | null;\n    readonly outputTail: string;\n    readonly metrics: Readonly<Record<string, number>>;\n    readonly note: string | null;\n}',
+  },
+  {
     name: 'ChecksRollup',
     declaration: 'export type ChecksRollup = \'none\' | \'pending\' | \'success\' | \'failure\';',
   },
   {
     name: 'CheckState',
     declaration: 'export type CheckState = \'pending\' | \'success\' | \'failure\' | \'neutral\' | \'skipped\' | \'cancelled\';',
+  },
+  {
+    name: 'CheckStatus',
+    declaration: 'export type CheckStatus = \'passed\' | \'failed\' | \'skipped\' | \'blocked\' | \'not-run\' | \'inconclusive\';',
   },
   {
     name: 'ClaimOutcome',
@@ -8369,6 +8729,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface ConnectorOperationResult<Kind extends string, Failure = unknown> {\n    readonly id: ConnectorOperationId;\n    readonly kind: Kind;\n    readonly outcome: \'succeeded\' | \'cancelled\' | \'failed\';\n    readonly failure?: Failure;\n}',
   },
   {
+    name: 'ConstraintOperator',
+    declaration: 'export type ConstraintOperator = \'<=\' | \'>=\' | \'<\' | \'>\' | \'==\';',
+  },
+  {
     name: 'ContentBlock',
     declaration: 'export type ContentBlock = ContentBlockMap[ContentBlockType];',
   },
@@ -8469,6 +8833,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface CreateAgentOptions {\n    readonly sessionId: SessionId;\n    readonly meta?: {\n        readonly cwd?: string;\n        readonly parentSession?: SessionId;\n        readonly isSeeded?: boolean;\n        readonly origin?: SessionOrigin;\n        readonly delegationDepth?: number;\n        readonly agentPreset?: string;\n    };\n    readonly inheritedEventCount?: SessionLogOffset;\n    readonly seed?: readonly SessionEvent[];\n    readonly parentSource?: {\n        readonly sessionId: SessionId;\n        readonly endSeq: SessionLogOffset;\n    };\n    readonly agentOptions?: AgentOptions;\n    readonly signal?: AbortSignal;\n    readonly setup?: AgentSetup;\n}',
   },
   {
+    name: 'CreateCandidateRequest',
+    declaration: 'export interface CreateCandidateRequest {\n    readonly missionId: MissionId;\n    readonly label: string;\n    readonly approach: string;\n    readonly executor: CandidateExecutor;\n}',
+  },
+  {
     name: 'CreatedShare',
     declaration: 'export interface CreatedShare {\n    readonly link: string;\n    readonly shareId: string;\n    readonly sessionId: string;\n    readonly sessionIds: readonly string[];\n    readonly sessionMode: \'view\' | \'write\';\n    readonly access: ShareAccess;\n}',
   },
@@ -8483,6 +8851,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'CreateGoalResult',
     declaration: 'export interface CreateGoalResult {\n    readonly ref: GoalRef;\n}',
+  },
+  {
+    name: 'CreateMissionRequest',
+    declaration: 'export interface CreateMissionRequest {\n    readonly title: string;\n    readonly objective: string;\n    readonly repository: string;\n    readonly baseRef?: string;\n    readonly acceptanceCriteria?: readonly AcceptanceCriterionInput[];\n    readonly constraints?: readonly MissionConstraintInput[];\n    readonly knowledgeReferences?: readonly {\n        readonly title: string;\n        readonly uri: string;\n    }[];\n    readonly budget?: Partial<MissionBudget>;\n}',
   },
   {
     name: 'CreateShareRequest',
@@ -8599,6 +8971,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'DailyScheduleRecord',
     declaration: 'export interface DailyScheduleRecord {\n    readonly id: ScheduleId;\n    readonly kind: \'daily\';\n    readonly title: string;\n    readonly prompt: string;\n    readonly time: string;\n    readonly timeZone: string;\n    readonly scheduledAt: string;\n}',
+  },
+  {
+    name: 'DecideRequest',
+    declaration: 'export interface DecideRequest {\n    readonly ecosystem: string;\n    readonly missionId: string;\n    readonly scope: string;\n    readonly decision: \'approve\' | \'reject\';\n}',
   },
   {
     name: 'DeepSeekApiKeyHeader',
@@ -8905,6 +9281,14 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface EditGoalRequest {\n    readonly objective?: string;\n    readonly maxGoalRounds?: number;\n}',
   },
   {
+    name: 'Eligibility',
+    declaration: 'export type Eligibility = \'eligible\' | \'ineligible\' | \'incomplete\' | \'inconclusive\';',
+  },
+  {
+    name: 'EligibilityReason',
+    declaration: 'export interface EligibilityReason {\n    readonly code: \'no-evidence\' | \'stale-evidence\' | \'required-failed\' | \'required-inconclusive\' | \'manual-unattested\' | \'hard-constraint-violated\' | \'soft-constraint-violated\' | \'metric-missing\' | \'baseline-missing\' | \'satisfied\';\n    readonly message: string;\n    readonly criterionId?: string;\n    readonly constraintId?: string;\n}',
+  },
+  {
     name: 'EncodedFileAttachment',
     declaration: 'export interface EncodedFileAttachment {\n    data: string;\n    name?: string;\n}',
   },
@@ -8915,6 +9299,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'EncodedImageAttachment',
     declaration: 'export interface EncodedImageAttachment {\n    mediaType: ImageMediaType;\n    data: string;\n    name?: string;\n}',
+  },
+  {
+    name: 'EngineeringMission',
+    declaration: 'export interface EngineeringMission {\n    readonly id: MissionId;\n    readonly schemaVersion: 1;\n    readonly title: string;\n    readonly objective: string;\n    readonly repositoryRoot: string;\n    readonly baseCommit: string;\n    readonly baseRef: string;\n    readonly acceptanceCriteria: readonly AcceptanceCriterion[];\n    readonly constraints: readonly MissionConstraint[];\n    readonly knowledgeReferences: readonly KnowledgeReference[];\n    readonly verificationPolicy: VerificationPolicy;\n    readonly budget: MissionBudget;\n    readonly status: MissionStatus;\n    readonly selectedCandidateId: CandidateId | null;\n    readonly completionException: string | null;\n    readonly history: readonly MissionTransition[];\n    readonly revision: number;\n    readonly createdAt: string;\n    readonly updatedAt: string;\n    readonly createdBy: MissionActor;\n}',
   },
   {
     name: 'EnteredWorktree',
@@ -10213,6 +10601,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export type InstallSpecKind = \'registry\' | \'path\' | \'git\' | \'tarball\';',
   },
   {
+    name: 'IntegrationPlan',
+    declaration: 'export interface IntegrationPlan {\n    readonly branch: string;\n    readonly commit: string;\n    readonly command: string;\n}',
+  },
+  {
     name: 'InvocationDescriptor',
     declaration: 'export interface InvocationDescriptor {\n    readonly id: string;\n    readonly service: string;\n    readonly namespace: string;\n    readonly method: string;\n    readonly implementation?: string;\n    readonly mode?: \'stream\';\n    readonly invocation: {\n        readonly kind: \'direct\';\n    } | {\n        readonly kind: \'context\';\n        readonly context: string;\n        readonly wire: string;\n        readonly codec: TypertCodec;\n    };\n    readonly scope?: {\n        readonly context: string;\n        readonly wire: string;\n    };\n    readonly parameters: readonly InvocationParameterDescriptor[];\n    readonly uplink?: {\n        readonly codec: TypertCodec;\n    };\n    readonly cancellation?: {\n        readonly parameter: \'signal\';\n    };\n    readonly result: TypertCodec;\n    readonly description?: string;\n    readonly sourceLocation?: InvocationSourceLocation;\n}',
   },
@@ -10357,6 +10749,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export type JsonValue = null | boolean | number | string | JsonValue[] | {\n    [key: string]: JsonValue;\n};',
   },
   {
+    name: 'KnowledgeReference',
+    declaration: 'export interface KnowledgeReference {\n    readonly id: string;\n    readonly title: string;\n    readonly uri: string;\n    readonly revision: string | null;\n}',
+  },
+  {
     name: 'KnownSubagentCatalogFields',
     declaration: 'export type KnownSubagentCatalogFields = {\n    readonly mode: \'one-shot\';\n    readonly label?: string;\n} | {\n    readonly mode: \'external\';\n    readonly label?: string;\n    readonly name?: string;\n} | {\n    readonly mode: \'continuable\';\n    readonly label: string;\n    readonly name?: string;\n};',
   },
@@ -10375,6 +10771,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'KvUnitDescriptor',
     declaration: 'export interface KvUnitDescriptor {\n    readonly name: string;\n    readonly version: number;\n    readonly tables: readonly string[];\n    readonly hasGlobal: boolean;\n    readonly layout?: \'single\' | \'per-record\';\n    readonly compatibleVersions?: readonly number[];\n}',
+  },
+  {
+    name: 'LineRange',
+    declaration: 'export interface LineRange {\n    readonly start: number;\n    readonly end: number;\n}',
   },
   {
     name: 'ListBundlesOptions',
@@ -10809,6 +11209,74 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface MessageSourceMap {\n    user: {\n        kind: \'user\';\n    };\n    model: ModelMessageSource;\n    tool: ToolMessageSource;\n    \'system-prompt\': SystemPromptMessageSource;\n}',
   },
   {
+    name: 'MetricSpec',
+    declaration: 'export interface MetricSpec {\n    readonly name: string;\n    readonly unit?: string;\n    readonly higherIsBetter?: boolean;\n}',
+  },
+  {
+    name: 'MissionActor',
+    declaration: 'export interface MissionActor {\n    readonly kind: \'human\' | \'agent\' | \'system\';\n    readonly id: string;\n}',
+  },
+  {
+    name: 'MissionBoard',
+    declaration: 'export interface MissionBoard {\n    readonly missions: readonly MissionSummary[];\n    readonly inbox: readonly AttentionItem[];\n    readonly version: number;\n}',
+  },
+  {
+    name: 'MissionBudget',
+    declaration: 'export interface MissionBudget {\n    readonly maxCandidates: number;\n    readonly maxConcurrentAgents: number;\n}',
+  },
+  {
+    name: 'MissionComparison',
+    declaration: 'export interface MissionComparison {\n    readonly missionId: MissionId;\n    readonly baseline: CandidateComparison | null;\n    readonly candidates: readonly CandidateComparison[];\n    readonly generatedAt: string;\n}',
+  },
+  {
+    name: 'MissionConstraint',
+    declaration: 'export interface MissionConstraint {\n    readonly id: string;\n    readonly title: string;\n    readonly metric: string;\n    readonly op: ConstraintOperator;\n    readonly value: number;\n    readonly hard: boolean;\n    readonly relativeToBaseline: boolean;\n}',
+  },
+  {
+    name: 'MissionConstraintInput',
+    declaration: 'export interface MissionConstraintInput {\n    readonly title: string;\n    readonly metric: string;\n    readonly op: ConstraintOperator;\n    readonly value: number;\n    readonly hard?: boolean;\n    readonly relativeToBaseline?: boolean;\n}',
+  },
+  {
+    name: 'MissionDetail',
+    declaration: 'export interface MissionDetail {\n    readonly mission: EngineeringMission;\n    readonly candidates: readonly SolutionCandidate[];\n    readonly runs: readonly VerificationRun[];\n    readonly annotations: readonly ReviewAnnotation[];\n    readonly batches: readonly ReviewBatch[];\n    readonly attention: readonly AttentionItem[];\n    readonly comparison: MissionComparison;\n}',
+  },
+  {
+    name: 'MissionEvent',
+    declaration: 'export interface MissionEvent {\n    readonly id: number;\n    readonly type: string;\n    readonly at: number;\n    readonly surface: string | null;\n}',
+  },
+  {
+    name: 'MissionId',
+    declaration: 'export type MissionId = Branded<\'mission-id\'>;',
+  },
+  {
+    name: 'MissionRow',
+    declaration: 'export interface MissionRow {\n    readonly id: string;\n    readonly ecosystem: string;\n    readonly state: MissionState;\n    readonly created: number;\n}',
+  },
+  {
+    name: 'MissionState',
+    declaration: 'export type MissionState = \'awaiting_approval\' | \'approved\' | \'running\' | \'completed\' | \'suspended\' | \'rejected\' | \'cancelled\' | \'expired\' | \'stale\';',
+  },
+  {
+    name: 'MissionStatus',
+    declaration: 'export type MissionStatus = \'draft\' | \'planning\' | \'ready\' | \'running\' | \'waiting-for-input\' | \'waiting-for-approval\' | \'blocked\' | \'verifying\' | \'review-required\' | \'completed\' | \'failed\' | \'cancelled\' | \'archived\';',
+  },
+  {
+    name: 'MissionSummary',
+    declaration: 'export interface MissionSummary {\n    readonly id: MissionId;\n    readonly title: string;\n    readonly status: MissionStatus;\n    readonly repositoryRoot: string;\n    readonly candidates: number;\n    readonly runningAgents: number;\n    readonly openAttention: number;\n    readonly updatedAt: string;\n}',
+  },
+  {
+    name: 'MissionTransition',
+    declaration: 'export interface MissionTransition {\n    readonly from: MissionStatus | null;\n    readonly to: MissionStatus;\n    readonly at: string;\n    readonly actor: MissionActor;\n    readonly reason: string;\n    readonly revision: number;\n}',
+  },
+  {
+    name: 'MissionTransitionRequest',
+    declaration: 'export interface MissionTransitionRequest {\n    readonly missionId: MissionId;\n    readonly to: MissionStatus;\n    readonly reason: string;\n    readonly expectedRevision: number | null;\n    readonly exception: string | null;\n}',
+  },
+  {
+    name: 'MissionView',
+    declaration: 'export interface MissionView {\n    readonly id: string;\n    readonly ecosystem: string;\n    readonly state: MissionState;\n    readonly objective: string | null;\n    readonly created: number;\n    readonly deadline: number | null;\n    readonly reason: string | null;\n    readonly events: readonly MissionEvent[];\n    readonly notes: readonly Note[];\n    readonly approval: Approval | null;\n    readonly receipt: Receipt | \'untrusted\' | null;\n    readonly offline: boolean;\n}',
+  },
+  {
     name: 'ModDefinition',
     declaration: 'export interface ModDefinition {\n    readonly name: string;\n    readonly version?: string;\n    readonly root?: string;\n    readonly options?: PluginOptions;\n    readonly register: ModRegister;\n}',
   },
@@ -10891,6 +11359,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'NormalRetryPolicyConfig',
     declaration: 'export interface NormalRetryPolicyConfig {\n    mode: \'normal\';\n    maxRetries?: number;\n    retryableCodes?: string[];\n    backoff?: BackoffConfig;\n}',
+  },
+  {
+    name: 'Note',
+    declaration: 'export interface Note {\n    readonly kind: \'message\' | \'observation\';\n    readonly surface: string;\n    readonly text: string;\n    readonly at: number;\n}',
   },
   {
     name: 'NpmFileSource',
@@ -11529,6 +12001,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export type ReasoningEffortId = Branded<\'ReasoningEffortId\'>;',
   },
   {
+    name: 'Receipt',
+    declaration: 'export interface Receipt {\n    readonly finding: readonly {\n        readonly name: string;\n        readonly value: string;\n    }[];\n    readonly completed: number;\n    readonly attempts: number;\n    readonly tokens: number;\n    readonly digest: string;\n}',
+  },
+  {
     name: 'RecommendationDetails',
     declaration: 'export type RecommendationDetails = {\n    readonly status: \'available\';\n    readonly title: LocalizedText;\n    readonly description: LocalizedText;\n    readonly enabled: boolean;\n    readonly connector?: true;\n} | {\n    readonly status: \'installable\';\n    readonly title: LocalizedText;\n    readonly description: LocalizedText;\n} | {\n    readonly status: \'refused\';\n    readonly reason: \'unknown\' | \'unavailable\' | \'not-live-root\' | \'closing\';\n};',
   },
@@ -11765,6 +12241,18 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export type RetryPolicyConfig = NormalRetryPolicyConfig | AlwaysRetryPolicyConfig;',
   },
   {
+    name: 'ReviewAnnotation',
+    declaration: 'export interface ReviewAnnotation {\n    readonly id: AnnotationId;\n    readonly missionId: MissionId;\n    readonly candidateId: CandidateId;\n    readonly path: string;\n    readonly range: LineRange | null;\n    readonly revision: string;\n    readonly excerpt: string;\n    readonly fingerprint: string;\n    readonly body: string;\n    readonly status: AnnotationStatus;\n    readonly batchId: ReviewBatchId | null;\n    readonly author: MissionActor;\n    readonly createdAt: string;\n    readonly updatedAt: string;\n    readonly outdatedReason: string | null;\n}',
+  },
+  {
+    name: 'ReviewBatch',
+    declaration: 'export interface ReviewBatch {\n    readonly id: ReviewBatchId;\n    readonly missionId: MissionId;\n    readonly candidateId: CandidateId;\n    readonly annotationIds: readonly AnnotationId[];\n    readonly revisionBefore: string;\n    readonly revisionAfter: string | null;\n    readonly instruction: string;\n    readonly deliveredTo: \'session\' | \'script\';\n    readonly sentAt: string;\n    readonly author: MissionActor;\n}',
+  },
+  {
+    name: 'ReviewBatchId',
+    declaration: 'export type ReviewBatchId = Branded<\'mission-review-batch-id\'>;',
+  },
+  {
     name: 'ReviewDecision',
     declaration: 'export type ReviewDecision = \'approved\' | \'changes-requested\' | \'review-required\' | \'none\';',
   },
@@ -11779,6 +12267,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'RRuleScheduleRecord',
     declaration: 'export interface RRuleScheduleRecord {\n    readonly kind: \'rrule\';\n    readonly id: ScheduleId;\n    readonly title: string;\n    readonly prompt: string;\n    readonly rrule: string;\n    readonly scheduledAt: string;\n}',
+  },
+  {
+    name: 'RunEnvironment',
+    declaration: 'export interface RunEnvironment {\n    readonly platform: string;\n    readonly arch: string;\n    readonly node: string;\n    readonly git: string;\n    readonly hostDigest: string;\n}',
   },
   {
     name: 'RunnerFailureRule',
@@ -12981,6 +13473,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface SkillViewOptions extends SkillLookupOptions {\n    readonly scope?: ScopeKey | undefined;\n}',
   },
   {
+    name: 'SolutionCandidate',
+    declaration: 'export interface SolutionCandidate {\n    readonly id: CandidateId;\n    readonly missionId: MissionId;\n    readonly label: string;\n    readonly approach: string;\n    readonly executor: CandidateExecutor;\n    readonly baseline: boolean;\n    readonly baseCommit: string;\n    readonly branch: string;\n    readonly worktreePath: string;\n    readonly status: CandidateStatus;\n    readonly sessionId: SessionId | null;\n    readonly revision: string | null;\n    readonly changedFiles: readonly ChangedFile[];\n    readonly activity: CandidateActivity;\n    readonly revisionRequests: number;\n    readonly error: string | null;\n    readonly createdAt: string;\n    readonly updatedAt: string;\n    readonly createdBy: MissionActor;\n}',
+  },
+  {
     name: 'SpeechAutomaticChoice',
     declaration: 'export type SpeechAutomaticChoice = \'auto\';',
   },
@@ -13091,6 +13587,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'StallProfileSummary',
     declaration: 'export interface StallProfileSummary {\n    readonly id: InspectorId<\'StallProfileId\'>;\n    readonly capturedAt: number;\n    readonly durationMs: number;\n}',
+  },
+  {
+    name: 'StartRequest',
+    declaration: 'export interface StartRequest {\n    readonly ecosystem: string;\n    readonly message: string;\n}',
   },
   {
     name: 'StopShareRequest',
@@ -14029,6 +14529,22 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface UserMessage extends MessageBase {\n    readonly role: \'user\';\n}',
   },
   {
+    name: 'VerificationCheck',
+    declaration: 'export interface VerificationCheck {\n    readonly argv: readonly string[];\n    readonly timeoutMs: number;\n    readonly metrics: readonly MetricSpec[];\n}',
+  },
+  {
+    name: 'VerificationPolicy',
+    declaration: 'export interface VerificationPolicy {\n    readonly independent: true;\n    readonly requireCurrentRevision: true;\n}',
+  },
+  {
+    name: 'VerificationRun',
+    declaration: 'export interface VerificationRun {\n    readonly id: VerificationRunId;\n    readonly missionId: MissionId;\n    readonly candidateId: CandidateId;\n    readonly baseCommit: string;\n    readonly revision: string;\n    readonly status: \'running\' | \'completed\' | \'interrupted\';\n    readonly startedAt: string;\n    readonly finishedAt: string | null;\n    readonly environment: RunEnvironment;\n    readonly results: readonly CheckResult[];\n    readonly requestedBy: MissionActor;\n}',
+  },
+  {
+    name: 'VerificationRunId',
+    declaration: 'export type VerificationRunId = Branded<\'mission-run-id\'>;',
+  },
+  {
     name: 'VerifiedWebhookDelivery',
     declaration: 'export interface VerifiedWebhookDelivery<K extends string = string> {\n    readonly kind: K;\n    readonly source: WebhookSourceId;\n    readonly deliveryId: WebhookDeliveryId;\n    readonly event: WebhookEventOf<K>;\n    readonly receivedAt: number;\n}',
   },
@@ -14215,10 +14731,6 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'WorkingDirectoryHost',
     declaration: 'export interface WorkingDirectoryHost {\n    readonly id: string;\n    readonly cwd: string;\n}',
-  },
-  {
-    name: 'Workspace',
-    declaration: 'export interface Workspace {\n    readonly id: WorkspaceId;\n    readonly path: string;\n    readonly title: string;\n    readonly createdAt: string;\n    readonly updatedAt: string;\n    readonly sessionIds: readonly SessionId[];\n    getSessionHeaders(): readonly SessionHeader[];\n    setTitle(title: string): Promise<void>;\n    attachSession(sessionId: SessionId): Promise<void>;\n    insertSessionBefore(sessionId: SessionId, beforeSessionId?: SessionId): Promise<void>;\n    detachSession(sessionId: SessionId): Promise<void>;\n    status(): Promise<\'ok\' | \'missing-dir\'>;\n}',
   },
   {
     name: 'WorkspaceArchiveAllSessionsRequest',

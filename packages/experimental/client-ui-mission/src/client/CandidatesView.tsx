@@ -9,6 +9,8 @@ import css from './MissionsPage.module.css'
 
 type ExecutorKind = CandidateExecutor['kind']
 
+const EXECUTOR_TONE = { session: 'info', scripted: 'warning', baseline: 'neutral' } as const satisfies Record<ExecutorKind, string>
+
 function executorLabel(executor: CandidateExecutor, t: T): string {
   switch (executor.kind) {
     case 'session': return t('executor.session')
@@ -31,9 +33,9 @@ function AddCandidateForm({ detail, actions, t }: { readonly detail: MissionDeta
   const onName = useCallback((event: ChangeEvent<HTMLInputElement>) => { setName(event.target.value) }, [])
   const submit = useCallback((event: SyntheticEvent) => {
     event.preventDefault()
-    const executor: CandidateExecutor = kind === 'baseline'
-      ? { kind: 'baseline' }
-      : kind === 'scripted' ? { kind: 'scripted', script: name.trim() } : { kind: 'session', agentPreset: name.trim() || null }
+    let executor: CandidateExecutor = { kind: 'session', agentPreset: name.trim() || null }
+    if (kind === 'baseline') executor = { kind: 'baseline' }
+    else if (kind === 'scripted') executor = { kind: 'scripted', script: name.trim() }
     setBusy(true)
     void actions.addCandidate({ missionId: detail.mission.id, label: label.trim() || executorLabel(executor, t), approach, executor })
       .then((outcome: Outcome<CandidateId>) => {
@@ -116,7 +118,7 @@ function CandidateCard({ candidate, actions, t, closed, onReview }: {
       <div className={css.cardHead}>
         <StateDot state={candidateDot(candidate.status)} />
         <strong className={css.cardTitle}>{candidate.label}</strong>
-        <Tag tone={candidate.executor.kind === 'scripted' ? 'warning' : candidate.executor.kind === 'baseline' ? 'neutral' : 'info'}>
+        <Tag tone={EXECUTOR_TONE[candidate.executor.kind]}>
           {executorLabel(candidate.executor, t)}
         </Tag>
       </div>

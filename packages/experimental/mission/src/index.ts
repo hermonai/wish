@@ -80,12 +80,8 @@ import type {
 } from './types.ts'
 
 export type * from './types.ts'
-export { MISSION_ERROR_CODES, MissionError } from './error.ts'
+export { MissionError } from './error.ts'
 export type { MissionErrorCode } from './error.ts'
-export {
-  MISSION_TRANSITIONS, compareCandidates, evaluateEligibility, parseMetrics, reanchor, revisionInstruction, transitionRefusal,
-} from './domain.ts'
-export { missionDomain, scriptedAgentSchema } from './schema.ts'
 
 declare module '@deepseek-ai/cordis' {
   interface Context {
@@ -121,8 +117,6 @@ export interface Config {
   maxReviewFileBytes?: number
 }
 
-/** The owner acting through the Host's own interfaces. */
-export const OWNER: MissionActor = { kind: 'human', id: 'owner' }
 const SYSTEM: MissionActor = { kind: 'system', id: 'missions' }
 
 const TAIL_BYTES = 4096
@@ -181,14 +175,14 @@ export class MissionService extends Service {
     for (const key of ['gitTimeoutMs', 'graceMs', 'maxOutputBytes', 'checkOutputBytes', 'defaultCheckTimeoutMs',
       'defaultMaxCandidates', 'defaultMaxConcurrentAgents', 'maxReviewFileBytes'] as const) {
       if (!Number.isSafeInteger(this.config[key]) || this.config[key] <= 0) {
-        throw new Error(`missions: ${key} must be a positive integer`)
+        throw /* plain-error: invalid startup configuration */ new Error(`missions: ${key} must be a positive integer`)
       }
     }
     if (!Number.isSafeInteger(this.config.scriptStepDelayMs) || this.config.scriptStepDelayMs < 0) {
-      throw new Error('missions: scriptStepDelayMs must be a nonnegative integer')
+      throw /* plain-error: invalid startup configuration */ new Error('missions: scriptStepDelayMs must be a nonnegative integer')
     }
     if (isAbsolute(this.config.worktreeDirectory) || this.config.worktreeDirectory.split(/[\\/]/).includes('..')) {
-      throw new Error('missions: worktreeDirectory must be a relative path inside the repository')
+      throw /* plain-error: invalid startup configuration */ new Error('missions: worktreeDirectory must be a relative path inside the repository')
     }
     this.git = new Git(ctx, this.config)
   }
@@ -1657,8 +1651,10 @@ function now(): string {
   return new Date().toISOString()
 }
 
+const PRIORITY_RANK: Readonly<Record<AttentionItem['priority'], number>> = { high: 0, normal: 1, low: 2 }
+
 function priorityRank(item: AttentionItem): number {
-  return item.priority === 'high' ? 0 : item.priority === 'normal' ? 1 : 2
+  return PRIORITY_RANK[item.priority]
 }
 
 function positive(value: number | undefined, fallback: number): number {
@@ -1686,7 +1682,7 @@ async function delay(ms: number, signal: AbortSignal): Promise<void> {
     const timer = setTimeout(resolveDelay, ms)
     signal.addEventListener('abort', () => {
       clearTimeout(timer)
-      rejectDelay(signal.reason instanceof Error ? signal.reason : new Error('the wait was cancelled', { cause: signal.reason }))
+      rejectDelay(signal.reason instanceof Error ? signal.reason : /* plain-error: cancellation, observed only by the aborting caller */ new Error('the wait was cancelled', { cause: signal.reason }))
     }, { once: true })
   })
 }

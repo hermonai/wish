@@ -39,7 +39,7 @@ export async function recognize(executable, args, signal, audio) {
       signal.removeEventListener('abort', stop)
       if (signal.aborted) return reject(signal.reason)
       if (!failed && code === 0) {
-        try { return resolve(JSON.parse(output)) } catch { /* Never expose partial transcripts or stderr. */ }
+        try { return resolve(JSON.parse(output)) } catch (_malformed) { /* The rejection below covers it without exposing a partial transcript or stderr. */ }
       }
       reject(new Error('Local speech recognition unavailable. Check the executable and installed model.'))
     })
