@@ -5,6 +5,9 @@ import { posix, win32 } from 'node:path'
 import { runNativeCommand, type NativeCommandRunner } from '@deepseek-ai/dsh-native-command'
 import { DEFAULT_WORKSPACE_DIRECTORY } from './default-workspace.ts'
 
+/** Folder under Documents. The registry stores the full path, so a workspace created under an earlier name stays where it is. */
+const DEFAULT_WORKSPACE_PARENT = 'Wish'
+
 /** Platform observations replaceable in directory-resolution tests. */
 interface DocumentsDirectoryInternals {
   readonly platform?: NodeJS.Platform
@@ -74,5 +77,5 @@ export async function defaultWorkspaceDirectory(
   }
   directory = validateDocumentsDirectory(directory, platform)
   signal.throwIfAborted()
-  return paths.join(directory, 'deepseek-harness', DEFAULT_WORKSPACE_DIRECTORY)
+  return paths.join(directory, DEFAULT_WORKSPACE_PARENT, DEFAULT_WORKSPACE_DIRECTORY)
 }
