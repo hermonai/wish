@@ -10,7 +10,7 @@
   height: 100%;
   display: grid;
   place-items: center;
-  background: var(--dsw-alias-bg-base, var(--dsh-boot-bg, Canvas));
+  background: var(--dsh-boot-surface-light, var(--dsw-alias-bg-base, var(--dsh-boot-bg, Canvas)));
 }
 
 :global(body[data-ds-dark-theme]) .boot {
@@ -19,6 +19,8 @@
   --dsh-boot-label-tertiary: #adb2b8;
   --dsh-boot-border: rgb(255 255 255 / 12%);
   --dsh-boot-brand: #f9fafb;
+
+  background: var(--dsh-boot-surface-dark, var(--dsw-alias-bg-base, var(--dsh-boot-bg, Canvas)));
 }
 
 .card {
@@ -34,6 +36,13 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--dsw-alias-label-primary, var(--dsh-boot-label-primary));
+}
+
+.mark {
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 12px;
 }
 
 .hint {

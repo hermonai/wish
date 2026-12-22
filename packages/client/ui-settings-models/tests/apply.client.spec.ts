@@ -96,6 +96,19 @@ describe('ui-settings-models apply', () => {
     }
   })
 
+  it.each([['preview', 'Example Farm'], ['stable', undefined]])('shows the notice of a branded edition only in a %s', async (release, name) => {
+    vi.stubGlobal('__WISH_BRAND__', { release })
+    onTestFinished(() => { Reflect.deleteProperty(globalThis, '__WISH_BRAND__') })
+    const { ctx, slots } = await bench()
+    onTestFinished(() => ctx.fiber.dispose())
+    declare(slots)
+    ctx.locale.register('common', 'en', { 'brand.localBuild': 'Example Farm', 'brand.previewNotice': '{name} is a preview.' })
+    await ctx.plugin({ inject: [...inject], apply }, syncedConfig({})).await()
+    const notice = slots.entries('settings.onboarding').find(entry => entry.options.id === 'welcome-notice')
+    const injected = (notice?.inject as undefined | (() => import('../src/client/WelcomeNotice.tsx').WelcomeNoticeInjected))?.()
+    expect(injected?.body?.()).toBe(name === undefined ? undefined : `${name} is a preview.`)
+  })
+
   it('follows Host edits of the credential-onboarding switch and defaults it when absent', async () => {
     const { ctx, slots } = await bench()
     declare(slots)

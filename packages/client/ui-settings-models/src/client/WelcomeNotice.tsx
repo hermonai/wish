@@ -20,6 +20,8 @@ export interface WelcomeNoticeInjected {
   controller: WelcomeNoticeStore
   /** Onboarding copy. */
   t: (key: keyof typeof en) => string
+  /** Notice of a branded edition, instead of Wish's own. */
+  body?: () => string
 }
 
 /** Coordinator owner props plus this step's injected face. */
@@ -32,7 +34,7 @@ export type WelcomeNoticeProps =
  * @returns the welcome modal or null while the step decides not to show.
  */
 export function WelcomeNotice(props: WelcomeNoticeProps): ReactNode {
-  const { complete, controller, useWelcome, t } = props
+  const { complete, controller, useWelcome, t, body } = props
   const state = useWelcome(snapshot => snapshot)
   const finished = useRef(false)
   const finish = useCallback((): void => {
@@ -57,7 +59,7 @@ export function WelcomeNotice(props: WelcomeNoticeProps): ReactNode {
 
   if (state.status === 'idle' || state.status === 'loading' || state.acknowledged) return null
 
-  const paragraphs = t('welcomeBody').split('\n\n')
+  const paragraphs = (body?.() ?? t('welcomeBody')).split('\n\n')
 
   return (
     <OnboardingModal title={t('welcomeTitle')} focusTitle>

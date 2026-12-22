@@ -18,6 +18,8 @@ import { launchedThroughSsh, launchEnvironmentOf } from '@deepseek-ai/dsh-launch
 import { scrubbedParentEnv } from '@deepseek-ai/dsh-subprocess'
 import type {} from '@deepseek-ai/cordis-plugin-loader'
 import type {} from '@deepseek-ai/dsh-shell-env'
+import type { ProductBrand } from '@deepseek-ai/dsh-host-webserver/types'
+import { brandIndex, brandManifest, browserBrand, BrandError, pictureResponse, readBrand, type LoadedBrand } from './brand.ts'
 import { parsePublicUrl } from './public-url.ts'
 
 /** The Web GUI this process serves, provided by the `web-runtime` row. */
@@ -27,6 +29,8 @@ export interface WebApp {
    * @returns the configured `publicUrl`, otherwise the listener origin.
    */
   getAdvertisedUrl(): string
+  /** Name and look of the edition; absent in plain Wish. */
+  readonly brand?: ProductBrand
 }
 
 declare module '@deepseek-ai/cordis' {
@@ -63,6 +67,8 @@ export interface Config {
    * Absent or YAML `null` advertises the bind-address URL.
    */
   publicUrl?: string
+  /** Folder of the `brand/1` package to show instead of Wish's own name and icons. A refused package starts plain Wish. */
+  brand?: string
 }
 
 export const Config: z<Config> = z.object({
@@ -70,6 +76,7 @@ export const Config: z<Config> = z.object({
   printUrl: z.boolean().default(true),
   surfaceContext: z.boolean().default(true),
   publicUrl: z.transform(z.string(), value => parsePublicUrl(value).href),
+  brand: z.string(),
 })
 
 /** Environment variable naming the advertised URL of this Web GUI. */
@@ -174,6 +181,38 @@ async function openBrowser(url: string, signal?: AbortSignal): Promise<void> {
   })
 }
 
+/** Read the configured brand. A refused package is reported and leaves plain Wish, as brand/1 requires. */
+function loadBrand(folder: string | undefined): LoadedBrand | undefined {
+  if (folder === undefined) return undefined
+  try {
+    return readBrand(folder)
+  } catch (error) {
+    if (!(error instanceof BrandError)) throw error
+    console.error(`web-app: ${error.message} (${error.code}). Starting plain Wish.`)
+    return undefined
+  }
+}
+
+/** Show the brand in the page head, the app manifest and the browser's start data. */
+function mountBrand(ctx: Context, { brand, pictures }: LoadedBrand, shown: ProductBrand): void {
+  ctx.on('webserver/index-inject', (table) => { table.push({ kind: 'global', name: '__WISH_BRAND__', value: shown }) })
+  ctx.effect(() => ctx.webServer.tapIndex(html => brandIndex(html, brand)), 'web-app: brand page head')
+  // The sign-in page and the installer read these before anyone signs in, like Wish's own icons.
+  ctx.effect(() => ctx.webServer.register({
+    kind: 'exact',
+    path: '/manifest.webmanifest',
+    auth: 'anonymous',
+    resource: () => Promise.resolve(new Response(JSON.stringify(brandManifest(brand)), {
+      headers: { 'content-type': 'application/manifest+json', 'cache-control': 'no-cache' },
+    })),
+  }), 'web-app: brand manifest')
+  for (const [name, bytes] of pictures) {
+    ctx.effect(() => ctx.webServer.register({
+      kind: 'exact', path: `/brand/${name}`, auth: 'anonymous', resource: () => Promise.resolve(pictureResponse(name, bytes)),
+    }), 'web-app: brand picture')
+  }
+}
+
 /** Test hooks for the built dist and native browser handoff; production never mutates them. */
 export const internals: {
   resolveDistIndex: () => string
@@ -205,7 +244,10 @@ export function apply(ctx: Context, config: Config): void {
   const handoffBrowser = config.openBrowser && !launchedThroughSsh(launchEnvironmentOf(ctx))
   /** The advertised root: the canonical `publicUrl`, or the listener's own origin. */
   const appRootUrl = (): string => publicUrl ?? ctx.webServer.getOrigin()
-  ctx.provide('webApp', { getAdvertisedUrl: appRootUrl } satisfies WebApp)
+  const loaded = loadBrand(config.brand ?? undefined)
+  const brand = loaded === undefined ? undefined : browserBrand(loaded.brand)
+  ctx.provide('webApp', { getAdvertisedUrl: appRootUrl, ...brand === undefined ? {} : { brand } } satisfies WebApp)
+  if (loaded !== undefined && brand !== undefined) mountBrand(ctx, loaded, brand)
   ctx.plugin(FrontendStatic, { distIndex: internals.resolveDistIndex() })
   if (config.surfaceContext) {
     ctx.inject(['shellEnv'], (runtimeCtx) => {

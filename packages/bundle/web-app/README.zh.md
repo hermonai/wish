@@ -62,6 +62,9 @@ dsh --profile web --no-open --port 8080
 | `openBrowser` | `true` | 启动后打开首个允许自动打开的入口，SSH 下除外 |
 | `surfaceContext` | `true` | 把 `WISH_WEB_URL` 暴露给 agent 的 shell 命令 |
 | `publicUrl` | 未设置 | 对外公告的 HTTP(S) 应用根；否则公告绑定地址 URL |
+| `brand` | 未设置；随附组合读取 `WISH_BRAND` | 一个 [brand/1](https://github.com/hermonai/specs/tree/main/brand) 品牌包的文件夹，用它的名称和图标代替 Wish 自己的 |
+
+品牌包给 Wish 的一个版本命名，显示在加载界面、浏览器标签页、登录页、应用清单、主屏幕图标、预览说明和工作状态文字中。它只含数据：名称、颜色和带摘要的图片。它不能更改权限、审批、警告或许可声明，预览说明始终写明“基于 Hermon Wish 构建”。违反任何一条规则的品牌包会被整体拒绝；启动时会报告原因，并以普通 Wish 继续运行。该版本的行业页面应用其余字段，例如强调色和问候语。
 
 WebApp 拥有 `printUrl` 与 `openBrowser`。本组合启用 URL 打印，并把解析后的 `--no-open` 设置传给 runtime。就绪后，同步 `webserver/entry-url` 监听器贡献完整入口。启用打印时，WebApp 按 `label: url` 逐行打印；启用浏览器打开且不在 SSH 下时，仅打开首个 `open: true` 的入口。没有入口则不输出、不打开。
 

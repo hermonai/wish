@@ -83,7 +83,7 @@ it.each(['plain', 'signature'])('shows completed paragraph first lines with a ri
       await page.mouse.up()
       const selected = await page.evaluate(() => window.getSelection()?.toString() ?? '')
       expect(selected).toContain('Show a streamed reasoning preview.')
-      expect(selected).not.toContain('Deep diving')
+      expect(selected).not.toContain('Working')
       await page.evaluate(() => { window.getSelection()?.removeAllRanges() })
       expect(await whale.locator('animate').count()).toBe(0)
       const expectStaticWhale = async () => {

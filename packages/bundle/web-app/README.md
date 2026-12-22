@@ -62,6 +62,9 @@ The `minimal` agent preset uses a persistent shell, the `read_image` tool, and a
 | `openBrowser` | `true` | Open the first eligible entry after startup, except under SSH |
 | `surfaceContext` | `true` | Expose `WISH_WEB_URL` to the agent's shell commands |
 | `publicUrl` | Unset | Advertised HTTP(S) application root; otherwise announce the bind-address URL |
+| `brand` | Unset; the shipped composition reads `WISH_BRAND` | Folder of a [brand/1](https://github.com/hermonai/specs/tree/main/brand) package whose name and icons replace Wish's own |
+
+A brand names an edition of Wish in the loading screen, browser tab, sign-in page, app manifest, home-screen icon, preview notice, and working label. It is data: names, colours, and pictures with digests. It cannot change permissions, approvals, warnings, or licence notices, and the preview notice always says "built on Hermon Wish". A package that breaks any rule is refused whole; startup reports the reason and continues as plain Wish. The industry desk of an edition applies the other fields, such as the accent and the greeting.
 
 WebApp owns `printUrl` and `openBrowser`. This bundle enables URL printing and maps the parsed `--no-open` setting to the runtime. After readiness, synchronous `webserver/entry-url` listeners contribute complete entries. WebApp prints every entry as `label: url` when printing is enabled and opens only the first entry marked `open: true` when browser opening is enabled outside SSH. No entries means no output or opening.
 
