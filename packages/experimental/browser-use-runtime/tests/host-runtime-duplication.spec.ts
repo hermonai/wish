@@ -42,7 +42,7 @@ afterEach(async () => {
 
 /** Composition with the registries a browser provider contributes to. */
 async function load(): Promise<{ ctx: Context; root: string }> {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-browser-duplication-'))
+  const root = await mkdtemp(join(tmpdir(), 'dsh-dup-'))
   roots.push(root)
   const ctx = new Context()
   contexts.push(ctx)
