@@ -5,7 +5,7 @@ import clsx from 'clsx'
 import { Button, Tag } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
-import type { Board, MissionRow, Workspace } from '../types.ts'
+import type { Board, MissionRow, MissionWorkspace } from '../types.ts'
 import { AgentsMark } from './AgentsIcon.tsx'
 import { clock, stateTone } from './face.ts'
 import type { AgentActions, AgentsPageInjected, T } from './face.ts'
@@ -19,12 +19,12 @@ export type AgentsPageProps = PropsRuntime<'main'> & InjectFace<AgentsPageInject
 const MESSAGE_LIMIT = 500
 
 /** Ecosystem identifiers are names, written as their owners write them. */
-function titleOf(workspace: Workspace): string {
+function titleOf(workspace: MissionWorkspace): string {
   return workspace.agent?.name ?? workspace.ecosystem.toUpperCase()
 }
 
 function WorkspaceRow({ workspace, waiting, selected, onSelect, t }: {
-  readonly workspace: Workspace
+  readonly workspace: MissionWorkspace
   readonly waiting: number
   readonly selected: boolean
   readonly onSelect: (ecosystem: string) => void
@@ -61,7 +61,7 @@ function MissionButton({ mission, title, selected, onSelect, t }: {
 }
 
 function AgentCard({ workspace, actions, onStarted, t }: {
-  readonly workspace: Workspace
+  readonly workspace: MissionWorkspace
   readonly actions: AgentActions
   readonly onStarted: (missionId: string) => void
   readonly t: T
