@@ -61,6 +61,7 @@ function mount(
   version?: string,
   mutateImpl: () => Promise<unknown> = () =>
     Promise.resolve(remoteAnswer(welcomeView({ [WELCOME_NOTICE_ACK_FIELD]: WELCOME_NOTICE_VERSION }, 1))),
+  body?: () => string,
 ) {
   const appRoot = document.createElement('div')
   appRoot.id = 'root'
@@ -102,6 +103,7 @@ function mount(
     controller,
     useWelcome: bindSnapshotSelector(controller.store),
     t: key => zh[key],
+    ...body === undefined ? {} : { body },
   }
   return { ...render(<WelcomeNotice {...props} />), complete, controller, mirror, mutate, appRoot }
 }
@@ -115,6 +117,12 @@ describe('WelcomeNotice', () => {
     })
     expect(en.welcomeBody).toBe(WELCOME_NOTICE_COPY.en.body)
     expect(zh.welcomeBody).toBe(WELCOME_NOTICE_COPY.zh.body)
+  })
+
+  it('shows the notice of a branded edition instead of Wish\'s own', async () => {
+    mount(undefined, undefined, () => 'Example Farm is a preview, built on Hermon Wish.')
+    const dialog = await screen.findByRole('dialog', { name: WELCOME_NOTICE_COPY.zh.title })
+    expect([...dialog.querySelectorAll('p')].map(p => p.textContent)).toEqual(['Example Farm is a preview, built on Hermon Wish.'])
   })
 
   it('renders one blocking modal action and focuses the title', async () => {

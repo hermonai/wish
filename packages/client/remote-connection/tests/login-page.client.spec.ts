@@ -472,3 +472,17 @@ it.each([
   expect(document.getElementById('description')?.parentElement).toBe(methods.parentElement)
   expect(document.getElementById('qr-notice')?.parentElement).toBe(methods.parentElement)
 })
+
+it.each([['zh-CN', '示例农场'], ['en-US', 'Farm & Co']])('shows the name of a branded edition in %s', (language, name) => {
+  authenticationPage({ tokenLoginEnabled: true, brand: { lang: 'en', names: { en: 'Farm & Co', zh: '示例农场' } } }, language)
+  expect(document.title).toBe('Connect to this Host — Farm & Co')
+  enterAuthenticationPage(JSON.parse(/\)\((\{.*\}),\(/s.exec(document.querySelector('script')?.textContent ?? '')?.[1] ?? '') as Parameters<typeof enterAuthenticationPage>[0])
+  expect(document.title.endsWith(` — ${name}`)).toBe(true)
+  expect(document.getElementById('product')?.textContent).toBe(name)
+  expect(document.getElementById('pending-product')?.textContent).toBe(name)
+})
+
+it('shows no product line in plain Wish', () => {
+  authenticationPage()
+  expect(document.getElementById('product')).toBeNull()
+})

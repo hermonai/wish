@@ -286,3 +286,29 @@ describe('locale apply', () => {
     expect(quiet.slots.entries(SLOT)).toHaveLength(0)
   })
 })
+
+describe('a branded edition', () => {
+  it('names the product and the working label in every language', async () => {
+    vi.stubGlobal('__WISH_BRAND__', { lang: 'en', names: { en: 'Example Farm', zh: '示例农场' }, working: { en: 'Looking' } })
+    const { ctx } = await bench('zh')
+    await ctx.plugin({ inject, apply }).await()
+    const locale = ctx.get('locale') as LocaleRuntime
+    const t = locale.bind('common')
+    locale.setLocale('zh')
+    expect(t('brand.localBuild')).toBe('示例农场')
+    expect(t('brand.workingFor', { duration: '9秒' })).toBe('Looking 9秒 ···')
+    locale.setLocale('fr')
+    expect(t('brand.localBuild')).toBe('Example Farm')
+    expect(t('brand.working')).toBe('Looking')
+    expect(t('brand.previewNotice', { name: t('brand.localBuild') })).toContain('Hermon Wish')
+  })
+
+  it('keeps the neutral working label when the brand has none', async () => {
+    vi.stubGlobal('__WISH_BRAND__', { lang: 'en', names: { en: 'Example Farm' } })
+    const { ctx } = await bench('zh')
+    await ctx.plugin({ inject, apply }).await()
+    const locale = ctx.get('locale') as LocaleRuntime
+    locale.setLocale('zh')
+    expect(locale.bind('common')('brand.working')).toBe('处理中')
+  })
+})

@@ -26,3 +26,21 @@ export type IndexInjection =
   | { kind: 'style'; text: string }
   /** Raw markup fragment. */
   | { kind: 'html'; placement: IndexInjectionPlacement; html: string }
+
+/**
+ * Name and look of a branded edition, as the `__WISH_BRAND__` global of the page. Texts are keyed by language tag
+ * and by primary language; `lang` is always present.
+ */
+export interface ProductBrand {
+  id: string
+  lang: string
+  names: Record<string, string>
+  /** Label while the assistant works; Wish adds the time. */
+  working?: Record<string, string>
+  /** Background of the loading screen. */
+  surface?: { light: string; dark: string }
+  /** Page-relative address of the mark. */
+  mark: string
+  /** A preview shows the preview notice; its wording is Wish's. */
+  release: 'preview' | 'stable'
+}

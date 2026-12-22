@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { Context } from '@deepseek-ai/cordis'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { cleanup, render } from '@testing-library/react'
 import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
 import { apply, inject } from '../src/client/index.ts'
@@ -84,6 +84,17 @@ describe('official browser-brand plugin', () => {
     const subject = await bench()
     await subject.ctx.plugin({ inject: [...inject], apply }).await()
     expect(subject.slots.entries(HERO_HOLE)).toHaveLength(0)
+  })
+
+  it('shows the mark of a branded edition and leaves its name to the sidebar', async () => {
+    vi.stubEnv('WISH_CLIENT_BUILD_PROFILE', 'official')
+    vi.stubGlobal('__WISH_BRAND__', { mark: 'brand/mark.svg' })
+    onTestFinished(() => { vi.unstubAllGlobals() })
+    const subject = await bench()
+    onTestFinished(() => subject.ctx.fiber.dispose())
+    await subject.ctx.plugin({ inject: [...inject], apply }).await()
+    expect(subject.slots.entries('sidebar.brand.name')).toHaveLength(0)
+    expect(render(<OfficialBrandMark size={24} />).container.querySelector('img')?.getAttribute('src')).toBe('brand/mark.svg')
   })
 
   it('renders the official name independently from both requested mark sizes', () => {

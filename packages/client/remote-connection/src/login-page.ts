@@ -1,5 +1,8 @@
 /** Remote-owned anonymous login document, without Client boot data. */
+import type { ProductBrand } from '@deepseek-ai/dsh-host-webserver/types'
 import { loginLocales } from './login-locales.ts'
+
+type LoginLocales = typeof loginLocales
 
 /** Public capabilities shown by the anonymous login page. */
 export interface AuthenticationPageOptions {
@@ -7,6 +10,8 @@ export interface AuthenticationPageOptions {
   readonly tokenLoginEnabled: boolean
   /** Whether the Remote provider accepts device-pairing requests. */
   readonly pairingEnabled?: boolean
+  /** Name of a branded edition, shown above the sign-in methods. */
+  readonly brand?: Pick<ProductBrand, 'names' | 'lang'> | undefined
 }
 
 const pageStyle = `
@@ -49,13 +54,17 @@ button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offs
 @media(pointer:coarse){input{font-size:16px;line-height:24px}}
 `
 
-function scriptJson(value: typeof loginLocales): string {
+function scriptJson(value: LoginLocales): string {
   return JSON.stringify(value).replaceAll('<', '\\u003c')
 }
 
-function documentHtml(title: string, content: string, script: string, pairingEnabled = false): string {
+function escapeHtml(text: string): string {
+  return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+}
+
+function documentHtml(title: string, productName: string, content: string, script: string, pairingEnabled = false): string {
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>${title}</title><style>${pageStyle}</style></head><body><main class="page"><section id="auth-card" class="card" aria-labelledby="title">${content}</section><div id="qr-pending" class="pending" hidden><div class="wordmark">${loginLocales.en.productName}</div><div class="spinner" aria-hidden="true"></div><p id="pending-status" class="pending-status" role="status"></p></div></main><script>${script}</script>${pairingEnabled ? '<script defer src="./pairing/client.js"></script>' : ''}</body></html>`
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>${escapeHtml(title)}</title><style>${pageStyle}</style></head><body><main class="page"><section id="auth-card" class="card" aria-labelledby="title">${content}</section><div id="qr-pending" class="pending" hidden><div id="pending-product" class="wordmark">${escapeHtml(productName)}</div><div class="spinner" aria-hidden="true"></div><p id="pending-status" class="pending-status" role="status"></p></div></main><script>${script}</script>${pairingEnabled ? '<script defer src="./pairing/client.js"></script>' : ''}</body></html>`
 }
 
 /**
@@ -65,13 +74,20 @@ function documentHtml(title: string, content: string, script: string, pairingEna
  * @param exchangeQr - QR exchange initializer embedded with this function; defaults to the root-entry handler.
  */
 export function enterAuthenticationPage(
-  locales: typeof loginLocales,
-  exchangeQr: (locales: typeof loginLocales) => void = enterBrowser,
+  locales: LoginLocales,
+  exchangeQr: (locales: LoginLocales) => void = enterBrowser,
 ): void {
   const language = navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en'
   const t = locales[language]
   document.documentElement.lang = language
   document.title = t.authenticationTitle
+  // Present only in a branded edition.
+  const product = document.getElementById('product')
+  if (product !== null) {
+    product.textContent = t.productName
+    ;(document.getElementById('pending-product') as HTMLElement).textContent = t.productName
+    document.title = `${t.authenticationTitle} — ${t.productName}`
+  }
   const title = document.getElementById('title') as HTMLElement
   title.textContent = t.authenticationTitle
   const form = document.getElementById('token-form') as HTMLFormElement | null
@@ -154,21 +170,28 @@ export function enterAuthenticationPage(
  * @returns sign-in cards and a separate full-page QR exchange status, without authenticated Client modules.
  */
 export function renderAuthenticationPage(options: AuthenticationPageOptions): string {
-  const t = loginLocales.en
+  const { brand } = options
+  const nameIn = (language: string): string | undefined => brand?.names[language] ?? brand?.names[brand.lang]
+  const locales = brand === undefined ? loginLocales : {
+    en: { ...loginLocales.en, productName: nameIn('en') as string },
+    zh: { ...loginLocales.zh, productName: nameIn('zh') as string },
+  }
+  const t = locales.en
+  const product = brand === undefined ? '' : `<p id="product" class="wordmark">${escapeHtml(t.productName)}</p>`
   const placeholder = t.tokenPlaceholder.replace('{url}', t.tokenPlaceholderFallbackUrl)
   const tokenForm = options.tokenLoginEnabled ? `<form id="token-form" action="./" method="get" aria-labelledby="token-title"><h2 id="token-title"><label id="token-label" for="token">${t.tokenLabel}</label></h2><p id="token-hint" class="hint">${t.tokenHint}</p><input id="token" type="password" name="token" placeholder="${placeholder}" required autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="token-hint token-error"><p id="token-error" class="error" role="alert"></p><button id="token-submit" type="submit">${t.tokenSubmit}</button></form>` : ''
   const pairing = options.pairingEnabled
     ? `<dsh-device-pairing><noscript><p>${t.pairingScriptRequired}</p></noscript></dsh-device-pairing>` : ''
   const methods = tokenForm || pairing ? `<div class="methods">${tokenForm}${pairing}</div>` : ''
-  const content = `<h1 id="title">${t.authenticationTitle}</h1><p id="description" class="description">${options.tokenLoginEnabled || options.pairingEnabled ? t.authenticationDescription : t.authenticationUnavailable}</p><div id="qr-notice" class="notice" hidden><p id="status" role="status"></p><a id="open" href="./" hidden>${t.open}</a></div>${methods}`
-  return documentHtml(t.authenticationTitle, content, `(${enterAuthenticationPage.toString()})(${scriptJson(loginLocales)},(${enterBrowser.toString()}))`, options.pairingEnabled)
+  const content = `${product}<h1 id="title">${t.authenticationTitle}</h1><p id="description" class="description">${options.tokenLoginEnabled || options.pairingEnabled ? t.authenticationDescription : t.authenticationUnavailable}</p><div id="qr-notice" class="notice" hidden><p id="status" role="status"></p><a id="open" href="./" hidden>${t.open}</a></div>${methods}`
+  return documentHtml(brand === undefined ? t.authenticationTitle : `${t.authenticationTitle} — ${t.productName}`, t.productName, content, `(${enterAuthenticationPage.toString()})(${scriptJson(locales)},(${enterBrowser.toString()}))`, options.pairingEnabled)
 }
 
 /**
  * Exchange an invitation fragment behind a full-page status; failures restore the sign-in choices.
  * @param locales - copy embedded with the root-page initializer.
  */
-export function enterBrowser(locales: typeof loginLocales): void {
+export function enterBrowser(locales: LoginLocales): void {
   const current = new URL(location.href)
   const token = current.hash.slice(1)
   if (current.searchParams.get('login') !== 'qr' && token.length === 0) return

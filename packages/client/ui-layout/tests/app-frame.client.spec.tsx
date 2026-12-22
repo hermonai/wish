@@ -214,6 +214,13 @@ describe('AppFrame', () => {
     expect(document.title).toBe('Wish')
   })
 
+  it('names a branded edition instead of the build title', () => {
+    vi.stubEnv('WISH_CLIENT_TITLE', 'Product')
+    vi.stubGlobal('__WISH_BRAND__', {})
+    mountFrame()
+    expect(document.title).toBe('Wish')
+  })
+
   it('follows the selected durable Session title', () => {
     vi.stubEnv('WISH_CLIENT_TITLE', 'Product')
     selectedSessionTitle = 'First'

@@ -211,6 +211,7 @@ export default class RemoteConnection extends TypertRemoteService {
       const html = renderAuthenticationPage({
         tokenLoginEnabled: this.tokenLoginUrl(this.owner.webApp.getAdvertisedUrl()) !== undefined,
         pairingEnabled: true,
+        brand: this.owner.webApp.brand,
       })
       return new Response(request.method === 'HEAD' ? null : html, { status: qrLogin ? 200 : 401, headers })
     }

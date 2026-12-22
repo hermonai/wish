@@ -4,6 +4,7 @@
  * @module @deepseek-ai/dsh-client-web/src/boot-page
  */
 import type { LoaderEntryState } from './loader-status.ts'
+import type { ProductBrand } from '@deepseek-ai/dsh-host-webserver/types'
 import css from './boot-page.module.css'
 
 /** Create a div with one module class and optional text. */
@@ -35,6 +36,8 @@ export class BootPage {
     this.root.dataset.dshBoot = ''
     this.card = div(css.card)
     this.wordmark = div(css.wordmark, 'HARNESS')
+    const brand = (globalThis as { __WISH_BRAND__?: ProductBrand }).__WISH_BRAND__
+    if (brand !== undefined) this.dress(brand)
     this.spinner = div(css.spinner)
     this.spinner.dataset.dshBootSpinner = ''
     this.hint = div(css.hint, 'Loading plugins…')
@@ -42,6 +45,21 @@ export class BootPage {
     this.root.append(this.card)
     container.append(this.root)
     this.updateProgress()
+  }
+
+  /** Show the edition's mark, name and background from the first frame, in the browser's language. */
+  private dress(brand: ProductBrand): void {
+    const name = brand.names[navigator.language.split('-')[0] as string] ?? brand.names[brand.lang] ?? ''
+    const mark = document.createElement('img')
+    mark.src = brand.mark
+    mark.alt = ''
+    mark.className = css.mark ?? ''
+    this.wordmark.replaceChildren(mark, name)
+    this.wordmark.dataset.dshBootBrand = brand.id
+    document.title = name
+    if (brand.surface === undefined) return
+    this.root.style.setProperty('--dsh-boot-surface-light', brand.surface.light)
+    this.root.style.setProperty('--dsh-boot-surface-dark', brand.surface.dark)
   }
 
   /**

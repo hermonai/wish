@@ -114,7 +114,10 @@ export function apply(ctx: ClientContext, config: SyncedConfig<ModelsConfig>): v
     t,
   })
   const welcomeController = new WelcomeNoticeStore(ctx.configForms.get<Record<string, unknown>>(WELCOME_NOTICE_SETTINGS_NAMESPACE))
+  const brand = (globalThis as { __WISH_BRAND__?: { release: string } }).__WISH_BRAND__
+  const common = ctx.locale.bind('common')
   const welcomeInjected = (): WelcomeNoticeInjected => ({
+    ...brand === undefined ? {} : { body: () => common('brand.previewNotice', { name: common('brand.localBuild') }) },
     controller: welcomeController,
     hooks: { welcome: welcomeController.store },
     t,
@@ -151,7 +154,7 @@ export function apply(ctx: ClientContext, config: SyncedConfig<ModelsConfig>): v
       'settings.models.footer': { kind: 'list', scope: 'root' },
     },
   }, ModelsSection))
-  if (!nativeShell) ctx.slots.inject('settings.onboarding', () => ctx.slots.register({
+  if (!nativeShell && brand?.release !== 'stable') ctx.slots.inject('settings.onboarding', () => ctx.slots.register({
     name: 'settings.onboarding',
     id: 'welcome-notice',
     order: -100,

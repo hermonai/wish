@@ -1,0 +1,26 @@
+{
+  "schema": "brand/1",
+  "id": "example",
+  "version": "1.0.0",
+  "lang": "en",
+  "names": {
+    "en": "Example"
+  },
+  "mark": "mark.svg",
+  "accent": {
+    "light": "#1f6b45",
+    "dark": "#6fc896"
+  },
+  "assistant": {
+    "names": {
+      "en": "Example"
+    },
+    "greeting": {
+      "en": "Where shall we start?"
+    },
+    "tone": "plain"
+  },
+  "files": {
+    "mark.svg": "217ea63d130640d4e712a87a89a877dd62f33c469c21da8784699e2806636a40"
+  }
+}

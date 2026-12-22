@@ -149,6 +149,7 @@ function HeroFish({ hovering }: { hovering: boolean }) {
  */
 export function HeroShell({ t, renderSlot, headline, standalone = false, children }: HeroShellProps) {
   const [hovering, setHovering] = useState(false)
+  const stable = (globalThis as { __WISH_BRAND__?: { release: string } }).__WISH_BRAND__?.release === 'stable'
   let title: ReactNode
   if (headline !== undefined) {
     title = <span>{headline}</span>
@@ -178,7 +179,7 @@ export function HeroShell({ t, renderSlot, headline, standalone = false, childre
           </span>
           <span className={css.titleGroup}>
             {title}
-            {headline === undefined && <span className={css.previewBadge}>{t('hero.preview')}</span>}
+            {headline === undefined && !stable && <span className={css.previewBadge}>{t('hero.preview')}</span>}
           </span>
         </div>
         <div className={css.body}>

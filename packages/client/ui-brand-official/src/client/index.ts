@@ -17,7 +17,8 @@ export function apply(ctx: ClientContext): void {
     ctx.slots.register({ name: 'conversation.hero.brand.mark' }, OfficialBrandMark))
   ctx.slots.inject('sidebar.brand.mark', () =>
     ctx.slots.register({ name: 'sidebar.brand.mark' }, OfficialBrandMark))
-  if (process.env.WISH_CLIENT_BUILD_PROFILE === 'official') {
+  // A branded edition keeps the sidebar's own name, which the locale plugin takes from the brand.
+  if (process.env.WISH_CLIENT_BUILD_PROFILE === 'official' && !('__WISH_BRAND__' in globalThis)) {
     ctx.slots.inject('sidebar.brand.name', () =>
       ctx.slots.register({ name: 'sidebar.brand.name' }, OfficialBrandName))
   }

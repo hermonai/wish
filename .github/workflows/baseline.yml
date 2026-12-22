@@ -43,13 +43,13 @@ jobs:
         run: pnpm run lint
 
   tests:
-    name: tests ${{ matrix.shard }}/6
+    name: tests ${{ matrix.shard }}/10
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     steps:
       - name: Use runner-owned temporary storage
         run: echo "TMPDIR=${{ runner.temp }}" >> "$GITHUB_ENV"
@@ -71,6 +71,7 @@ jobs:
       - name: Build the native system addon
         run: pnpm run build:native-system
       # Standard runners have few cores: allow slow tests more time, never skip them.
+      # Many tests start real processes and wait a second for them, so only two files run at once.
       # The telemetry tests set the opt-out themselves, so it must not be preset here.
       - name: Test shard ${{ matrix.shard }}
-        run: env -u WISH_TELEMETRY_DISABLED pnpm exec vitest run --shard=${{ matrix.shard }}/6 --testTimeout=90000 --hookTimeout=90000
+        run: env -u WISH_TELEMETRY_DISABLED pnpm exec vitest run --shard=${{ matrix.shard }}/10 --maxWorkers=2 --testTimeout=90000 --hookTimeout=90000

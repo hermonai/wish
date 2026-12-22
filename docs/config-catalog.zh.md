@@ -6405,6 +6405,8 @@ export interface Config {
    * Absent or YAML `null` advertises the bind-address URL.
    */
   publicUrl?: string
+  /** Folder of the `brand/1` package to show instead of Wish's own name and icons. A refused package starts plain Wish. */
+  brand?: string
 }
 ```
 <!-- END GENERATED config-catalog:@deepseek-ai/dsh-web-app -->

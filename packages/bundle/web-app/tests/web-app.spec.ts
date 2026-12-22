@@ -5,7 +5,8 @@ import { basename, dirname, isAbsolute, join, resolve } from 'node:path'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import { createLaunchEnvironmentSnapshot, WISH_LAUNCH_ENVIRONMENT_KEY } from '@deepseek-ai/dsh-launch-environment'
-import { bindUrlHost, type WebServer } from '@deepseek-ai/dsh-host-webserver'
+import type { PeerScope } from '@deepseek-ai/dsh-client-connection'
+import { bindUrlHost, type IndexInjection, type WebResourceRoute, type WebServer } from '@deepseek-ai/dsh-host-webserver'
 import { apply, Config, internals } from '../src/index.ts'
 
 let dist: string | undefined
@@ -187,5 +188,47 @@ describe('web-app runtime glue', () => {
 
   it('anchors the dist index on the frontend package manifest without requiring a built dist', () => {
     expect(originalResolve()).toMatch(/dist[/\\]index\.html$/)
+  })
+})
+
+describe('a branded edition', () => {
+  const folder = join(import.meta.dirname, 'fixtures/brand/example')
+
+  function brandedServer(ctx: Context) {
+    const routes = new Map<string, WebResourceRoute>()
+    const taps: ((html: string) => string)[] = []
+    Object.assign(ctx.get('webServer') as WebServer, {
+      register: (route: WebResourceRoute) => { routes.set(route.path, route); return () => { routes.delete(route.path) } },
+      tapIndex: (tap: (html: string) => string) => { taps.push(tap); return () => { taps.splice(taps.indexOf(tap), 1) } },
+    })
+    return { routes, taps }
+  }
+
+  it('serves its name, manifest and pictures, and removes them with the plugin', async () => {
+    const ctx = context()
+    const { routes, taps } = brandedServer(ctx)
+    const fiber = ctx.plugin({ apply, inject: ['webServer'] }, new Config({ openBrowser: false, printUrl: false, surfaceContext: false, brand: folder }))
+    await fiber.await()
+    expect(ctx.get('webApp')?.brand).toMatchObject({ id: 'example', names: { en: 'Example' }, release: 'preview' })
+    const table: IndexInjection[] = []
+    ctx.emit('webserver/index-inject', table, {} as PeerScope)
+    expect(table).toEqual([{ kind: 'global', name: '__WISH_BRAND__', value: ctx.get('webApp')?.brand }])
+    expect(taps[0]?.('<title>Hermon Wish</title>')).toContain('<title>Example</title>')
+    expect([...routes.keys()]).toEqual(['/manifest.webmanifest', '/brand/mark.svg'])
+    const [manifest, mark] = await Promise.all([...routes.values()].map(route => route.resource(new Request('http://x/'), undefined)))
+    expect(await manifest?.json()).toMatchObject({ name: 'Example' })
+    expect(mark?.headers.get('content-type')).toBe('image/svg+xml')
+    await fiber.dispose()
+    expect([routes.size, taps.length]).toEqual([0, 0])
+  })
+
+  it('reports a refused package and starts plain Wish', async () => {
+    const report = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const ctx = context()
+    const { routes } = brandedServer(ctx)
+    await ctx.plugin({ apply, inject: ['webServer'] }, new Config({ openBrowser: false, printUrl: false, surfaceContext: false, brand: join(folder, 'missing') })).await()
+    expect(ctx.get('webApp')).not.toHaveProperty('brand')
+    expect(routes.size).toBe(0)
+    expect(report).toHaveBeenCalledWith(expect.stringContaining('Starting plain Wish.'))
   })
 })

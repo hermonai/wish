@@ -13,6 +13,7 @@ import {
 // Cross-plugin collaboration goes through the service, never a value import
 // (client bundle purity gate).
 import type { ConfigForm } from '@deepseek-ai/dsh-client-ui-settings/client'
+import { brandTexts, type BrandTexts } from './brand.ts'
 import { parseLocaleBootstrap, type LocaleBootstrap, type LocaleBridge } from './bootstrap.ts'
 // Type-only: pulls the SlotRegistry service merge (ctx.slots).
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
@@ -583,7 +584,12 @@ export async function apply(ctx: ClientContext): Promise<void> {
   for (const [id, label] of [['ja', '日本語'], ['es', 'Español'], ['fr', 'Français'], ['de', 'Deutsch'], ['ru', 'Русский'], ['pt', 'Português']] as const) {
     ctx.effect(() => locale.addLanguage({ id, label, fallback: 'en' }), `locale: ${id} language`)
   }
-  ctx.effect(() => locale.register(COMMON_NS, { zh, en, ja, es, fr, de, ru, pt }), 'locale: common dictionaries')
+  const brand = (globalThis as { __WISH_BRAND__?: BrandTexts }).__WISH_BRAND__
+  const common = { zh, en, ja, es, fr, de, ru, pt }
+  ctx.effect(() => locale.register(COMMON_NS, {
+    ...common,
+    ...Object.fromEntries(Object.entries(common).map(([language, texts]) => [language, brandTexts(brand, language, texts)])),
+  }), 'locale: common dictionaries')
   ctx.effect(() => locale.register(SETTINGS_NS, { zh: settingsZh, en: settingsEn, ja: settingsJa, es: settingsEs, fr: settingsFr, de: settingsDe, ru: settingsRu, pt: settingsPt }), 'locale: settings dictionaries')
   ctx.provide('locale', locale)
   if (bridge !== undefined) {

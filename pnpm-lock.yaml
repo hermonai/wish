@@ -4009,6 +4009,9 @@ importers:
       '@deepseek-ai/dsh-device-hub':
         specifier: workspace:*
         version: link:../../host/device-hub
+      '@deepseek-ai/dsh-error':
+        specifier: workspace:*
+        version: link:../../util/error
       '@deepseek-ai/dsh-file-reference':
         specifier: workspace:*
         version: link:../../context/file-reference

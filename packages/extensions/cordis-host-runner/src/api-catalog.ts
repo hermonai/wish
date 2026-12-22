@@ -6483,6 +6483,11 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
         parameters: [],
         returns: 'the configured `publicUrl`, otherwise the listener origin.',
       },
+      {
+        signature: 'readonly brand?: ProductBrand',
+        description: 'Name and look of the edition; absent in plain Wish.',
+        parameters: [],
+      },
     ],
   },
   {
@@ -11791,6 +11796,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'PrincipalMap',
     declaration: 'export interface PrincipalMap {\n    owner: {\n        readonly kind: \'owner\';\n    };\n}',
+  },
+  {
+    name: 'ProductBrand',
+    declaration: 'export interface ProductBrand {\n    id: string;\n    lang: string;\n    names: Record<string, string>;\n    working?: Record<string, string>;\n    surface?: {\n        light: string;\n        dark: string;\n    };\n    mark: string;\n    release: \'preview\' | \'stable\';\n}',
   },
   {
     name: 'ProductEvent',
