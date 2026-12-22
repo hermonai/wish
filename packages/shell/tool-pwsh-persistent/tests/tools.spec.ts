@@ -109,6 +109,8 @@ type StubMode =
   | 'empty-page-after-latest'
   | 'paged-scrollback'
   | 'with-echo'
+  | 'echo-first'
+  | 'echo-only'
   | 'exit-after-send'
   | 'prompt-collision'
 
@@ -183,6 +185,17 @@ class StubTerminalSession implements TerminalBackendSession {
       const output = `${sent}\n${start ?? ''}\nhello from stub\n${end ?? ''}0\n${this.motd}`
       this.scrollback += output
       return this.operation(Promise.resolve(this.result(output, 'stdin_read')))
+    }
+    if (this.mode === 'echo-only') {
+      this.scrollback += sent
+      return this.operation(Promise.resolve(this.result(sent, 'stdin_read')))
+    }
+    if (this.mode === 'echo-first') {
+      // PSReadLine can look as if it waits for input while it still echoes.
+      this.mode = 'normal'
+      this.pendingText = sent
+      this.scrollback += `${sent}\r\n`
+      return this.operation(Promise.resolve(this.result(sent, 'stdin_read')))
     }
     if (this.mode === 'exit-after-send') {
       // A fast `exit` settles the send with an echoed wrapper (marker end,
@@ -530,6 +543,31 @@ describe('tool-pwsh-persistent', () => {
 
     expect(rendered.startsWith(`${'x'.repeat(9)}<response clipped>`)).toBe(true)
     expect(rendered).not.toContain('\uD83D')
+  })
+
+  it('does not take the echoed command for its output', async () => {
+    const { ctx, owner, stub } = await setup({ backendType: 'stub', maxOutputChars: 1_000 })
+    await call(ctx, owner, 'warm up')
+    stub.sessions[0]!.mode = 'echo-first'
+
+    expect(text(await call(ctx, owner, 'Write-Output "hi"'))).toBe('hello from stub')
+  })
+
+  it('resets a shell that echoes a command and never starts it', async () => {
+    const { ctx, owner, stub } = await setup({ backendType: 'stub', maxOutputChars: 1_000 })
+    await call(ctx, owner, 'warm up')
+    stub.sessions[0]!.mode = 'echo-only'
+    let now = Date.now()
+    const clock = vi.spyOn(Date, 'now').mockImplementation(() => now += 6_000)
+    try {
+      const result = text(await call(ctx, owner, 'Write-Output "hi"'))
+      expect(result).toContain('did not report that it started')
+      expect(result).toContain('next pwsh call starts from the workspace')
+      expect(result).not.toContain('WISH_PERSISTENT_PWSH')
+      expect(stub.sessions[0]!.closed).toContain('persistent pwsh did not start the command')
+    } finally {
+      clock.mockRestore()
+    }
   })
 
   it('waits for status digits after a torn completion marker', async () => {

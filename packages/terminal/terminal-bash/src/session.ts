@@ -216,13 +216,15 @@ class LocalSendOperation implements TerminalSendOperation {
     this.initialForegroundLeftWait = foreground?.inputWaiting !== true
   }
 
-  acceptsStdinWait(pgid: number, waiting: boolean): boolean {
+  acceptsStdinWait(pgid: number, waiting: boolean, quiet: boolean): boolean {
     // The same group may still expose the wait that existed before terminal.write.
     // Observe every poll so a departure before the exact-settlement threshold
     // still makes a later return to that wait post-write evidence.
     if (pgid !== this.initialForegroundPgid) return waiting
     if (!waiting) this.initialForegroundLeftWait = true
-    return waiting && this.initialForegroundLeftWait
+    // A line editor leaves and re-enters its wait while it still echoes the
+    // submitted line, so the shell's own wait counts only once output is quiet.
+    return waiting && quiet && this.initialForegroundLeftWait
   }
 
   cancel(): boolean {
@@ -579,7 +581,9 @@ export class LocalPtySession implements TerminalBackendSession {
       const elapsed = Date.now() - operation.startedAt
       const startupHasOutput = !this.initializing || !this.scrollback.isEmpty
       const acceptsStdinWait = startupHasOutput && foreground !== undefined
-        && operation.acceptsStdinWait(foreground.processGroupId, foreground.inputWaiting)
+        && operation.acceptsStdinWait(
+          foreground.processGroupId, foreground.inputWaiting, idleFor >= this.config.exactProbeAfterMs,
+        )
       if (elapsed >= this.config.exactProbeAfterMs && acceptsStdinWait) {
         this.settleActive('stdin_read')
         return
