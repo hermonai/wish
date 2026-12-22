@@ -19,11 +19,15 @@ import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@deepsee
 const TRUNCATED_MESSAGE = '<response clipped><NOTE>To save on context only part of this file has been shown to you. You should retry this tool after you have searched inside the file with Select-String in order to find the line numbers of what you are looking for.</NOTE>'
 const LOST_PREFIX_MESSAGE = '<response clipped><NOTE>The beginning of this command output was dropped by the terminal scrollback limit. The following text is the earliest retained output.</NOTE>\n'
 const SHELL_RESET_MESSAGE = 'The persistent pwsh shell was reset; the next pwsh call starts from the workspace with a fresh current directory and environment.'
+const NOT_STARTED_MESSAGE = 'The shell showed this command but did not report that it started.'
 const TIMEOUT_CODE = 'PERSISTENT_PWSH_TIMEOUT'
 // One page is enough to find a just-emitted completion marker; the full
 // scrollback is assembled only when a command settles or needs partial output.
 const SCROLLBACK_PAGE_LINES = 1_000
 const POLL_INTERVAL_MS = 25
+// How long a shell that reads input may show only the echoed command before the
+// tool stops waiting for the command to begin.
+const ECHO_ONLY_GRACE_MS = 10_000
 
 const DEFAULT_DESCRIPTION = 'Run commands in a persistent PowerShell shell. State, including the current directory and exported environment variables, persists across calls for this agent.'
 
@@ -126,6 +130,13 @@ function commandOutput(
     incomplete: startMarker < 0,
     exitCode: Number(status),
   }
+}
+
+/** Whether the terminal shows the submitted wrapper but the shell has not begun to run it. */
+function onlyEchoed(text: string, marker: CommandMarkers): boolean {
+  // In the wrapper a quote follows the START marker; when printed, a line break does.
+  const start = text.lastIndexOf(marker.start)
+  return start >= 0 && text[start + marker.start.length] === "'"
 }
 
 function partialOutput(
@@ -329,6 +340,7 @@ async function executeCommand(
   let first = true
   let fallback = ''
   let fallbackTruncated = false
+  let echoOnlyUntil: number | undefined
 
   while (true) {
     // The shell may flip to exited between iterations (a fast `exit` can
@@ -392,12 +404,22 @@ async function executeCommand(
     // read) without having printed the end marker — an interrupt, a replaced
     // shell, or an interactive child. Return what was captured instead of
     // spinning until the command deadline.
-    if (result.waitReason === 'stdin_read') {
+    // While only the echoed wrapper is visible the command has not begun, so
+    // that text is never its output; keep waiting for a bounded time.
+    if (result.waitReason === 'stdin_read' || echoOnlyUntil !== undefined) {
       const snapshot = retainedScrollback(ctx, owner, id, latest)
-      return renderCaptured(
-        partialOutput(snapshot, marker, wrapped, fallback, fallbackTruncated),
-        config.maxOutputChars,
-      )
+      if (onlyEchoed(snapshot.text, marker)) {
+        echoOnlyUntil ??= Date.now() + ECHO_ONLY_GRACE_MS
+        if (Date.now() >= echoOnlyUntil) {
+          await shells.reset(owner, 'persistent pwsh did not start the command')
+          return [NOT_STARTED_MESSAGE, SHELL_RESET_MESSAGE].join('\n')
+        }
+      } else if (result.waitReason === 'stdin_read') {
+        return renderCaptured(
+          partialOutput(snapshot, marker, wrapped, fallback, fallbackTruncated),
+          config.maxOutputChars,
+        )
+      }
     }
     await pause()
   }

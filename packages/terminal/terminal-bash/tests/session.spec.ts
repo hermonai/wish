@@ -930,6 +930,31 @@ describe('LocalPtySession readiness and output', () => {
     expect((await operation.done).waitReason).toBe('session_exit')
   })
 
+  it('does not take a wait between echoed chunks for a finished command', async () => {
+    vi.useFakeTimers()
+    const terminal = new FakeTerminal()
+    const session = makeSession(terminal, new FakeInspector(), config())
+    await initialize(session, terminal)
+    // A line editor leaves its wait to echo a chunk and enters it again.
+    let waiting = false
+    terminal.inspectForeground = async () => ({ processGroupId: 456, inputWaiting: waiting })
+
+    const operation = session.startSend({ text: 'command', submit: true })
+    let settled = false
+    void operation.done.then(() => { settled = true })
+    await vi.advanceTimersByTimeAsync(15)
+    waiting = true
+    for (let chunk = 0; chunk < 4; chunk += 1) {
+      terminal.emitData('echo')
+      await vi.advanceTimersByTimeAsync(15)
+      expect(settled).toBe(false)
+    }
+
+    await vi.advanceTimersByTimeAsync(20)
+    expect((await operation.done).waitReason).toBe('stdin_read')
+    await session.close('test complete')
+  })
+
   it('does not let an in-flight readiness failure release a canceled send before signalling settles', async () => {
     vi.useFakeTimers()
     const terminal = new FakeTerminal()
