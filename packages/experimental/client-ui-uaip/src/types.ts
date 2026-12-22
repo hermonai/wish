@@ -13,7 +13,7 @@ export type Ability = 'start' | 'approve' | 'cancel' | 'note' | 'execute' | 'pub
 export type UaipErrorCode = 'denied' | 'invalid' | 'not_found' | 'unavailable' | 'uncertain' | 'untrusted'
 
 /** An industry agent as its ecosystem released it. */
-export interface Agent {
+export interface MissionAgent {
   readonly id: string
   readonly name: string
   readonly industry: string
@@ -26,10 +26,10 @@ export interface Agent {
 }
 
 /** One identity in one organization, and the agent it can reach. */
-export interface Workspace {
+export interface MissionWorkspace {
   readonly ecosystem: string
   readonly can: readonly Ability[]
-  readonly agent: Agent | null
+  readonly agent: MissionAgent | null
   /** Why this workspace cannot be used now. */
   readonly error: UaipErrorCode | null
 }
@@ -46,7 +46,7 @@ export interface MissionRow {
 export interface Board {
   /** `unset` when no profile is configured, `offline` when no workspace answered. */
   readonly connection: 'unset' | 'offline' | 'ready'
-  readonly workspaces: readonly Workspace[]
+  readonly workspaces: readonly MissionWorkspace[]
   readonly missions: readonly MissionRow[]
 }
 

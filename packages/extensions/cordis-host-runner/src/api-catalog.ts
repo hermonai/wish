@@ -7766,6 +7766,10 @@ export const EVENT_API: readonly EventApiEntry[] = [
 /** Shapes of every exported type the Service and Event signatures reference (transitively), sorted by name. */
 export const TYPE_API: readonly TypeApiEntry[] = [
   {
+    name: 'Ability',
+    declaration: 'export type Ability = \'start\' | \'approve\' | \'cancel\' | \'note\' | \'execute\' | \'publish\';',
+  },
+  {
     name: 'AcceptanceCriterion',
     declaration: 'export interface AcceptanceCriterion {\n    readonly id: string;\n    readonly title: string;\n    readonly required: boolean;\n    readonly kind: \'check\' | \'manual\';\n    readonly check?: VerificationCheck;\n}',
   },
@@ -7880,6 +7884,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'AfterScheduleRecord',
     declaration: 'export interface AfterScheduleRecord {\n    readonly id: ScheduleId;\n    readonly kind: \'after\';\n    readonly title: string;\n    readonly prompt: string;\n    readonly afterSeconds: number;\n    readonly scheduledAt: string;\n}',
+  },
+  {
+    name: 'Agent',
+    declaration: 'export interface Agent {\n    readonly id: SessionId;\n}',
   },
   {
     name: 'AgentCancelCause',
@@ -8239,7 +8247,7 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   },
   {
     name: 'Board',
-    declaration: 'export interface Board {\n    readonly connection: \'unset\' | \'offline\' | \'ready\';\n    readonly workspaces: readonly Workspace[];\n    readonly missions: readonly MissionRow[];\n}',
+    declaration: 'export interface Board {\n    readonly connection: \'unset\' | \'offline\' | \'ready\';\n    readonly workspaces: readonly MissionWorkspace[];\n    readonly missions: readonly MissionRow[];\n}',
   },
   {
     name: 'BoxProps',
@@ -11222,6 +11230,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface MissionActor {\n    readonly kind: \'human\' | \'agent\' | \'system\';\n    readonly id: string;\n}',
   },
   {
+    name: 'MissionAgent',
+    declaration: 'export interface MissionAgent {\n    readonly id: string;\n    readonly name: string;\n    readonly industry: string;\n    readonly version: string;\n    readonly instructions: string;\n    readonly skills: readonly string[];\n    readonly workflow: readonly string[];\n    readonly knowledge: readonly {\n        readonly id: string;\n        readonly version: string;\n    }[];\n    readonly qualification: string;\n}',
+  },
+  {
     name: 'MissionBoard',
     declaration: 'export interface MissionBoard {\n    readonly missions: readonly MissionSummary[];\n    readonly inbox: readonly AttentionItem[];\n    readonly version: number;\n}',
   },
@@ -11280,6 +11292,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'MissionView',
     declaration: 'export interface MissionView {\n    readonly id: string;\n    readonly ecosystem: string;\n    readonly state: MissionState;\n    readonly objective: string | null;\n    readonly created: number;\n    readonly deadline: number | null;\n    readonly reason: string | null;\n    readonly events: readonly MissionEvent[];\n    readonly notes: readonly Note[];\n    readonly approval: Approval | null;\n    readonly receipt: Receipt | \'untrusted\' | null;\n    readonly offline: boolean;\n}',
+  },
+  {
+    name: 'MissionWorkspace',
+    declaration: 'export interface MissionWorkspace {\n    readonly ecosystem: string;\n    readonly can: readonly Ability[];\n    readonly agent: MissionAgent | null;\n    readonly error: UaipErrorCode | null;\n}',
   },
   {
     name: 'ModDefinition',
@@ -14482,6 +14498,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface TypertTypeModel {\n    readonly name: string;\n    readonly declaration: string;\n}',
   },
   {
+    name: 'UaipErrorCode',
+    declaration: 'export type UaipErrorCode = \'denied\' | \'invalid\' | \'not_found\' | \'unavailable\' | \'uncertain\' | \'untrusted\';',
+  },
+  {
     name: 'UiElement',
     declaration: 'export interface UiElement {\n    readonly type: \'Box\' | \'Text\' | \'Button\';\n    readonly props: Readonly<Record<string, unknown>>;\n}',
   },
@@ -14740,6 +14760,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'WorkingDirectoryHost',
     declaration: 'export interface WorkingDirectoryHost {\n    readonly id: string;\n    readonly cwd: string;\n}',
+  },
+  {
+    name: 'Workspace',
+    declaration: 'export interface Workspace {\n    readonly id: WorkspaceId;\n    readonly path: string;\n    readonly title: string;\n    readonly createdAt: string;\n    readonly updatedAt: string;\n    readonly sessionIds: readonly SessionId[];\n    getSessionHeaders(): readonly SessionHeader[];\n    setTitle(title: string): Promise<void>;\n    attachSession(sessionId: SessionId): Promise<void>;\n    insertSessionBefore(sessionId: SessionId, beforeSessionId?: SessionId): Promise<void>;\n    detachSession(sessionId: SessionId): Promise<void>;\n    status(): Promise<\'ok\' | \'missing-dir\'>;\n}',
   },
   {
     name: 'WorkspaceArchiveAllSessionsRequest',

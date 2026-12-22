@@ -39,7 +39,7 @@
       name: '@deepseek-ai/dsh-experimental-computer-use-cua-driver-mcp'
       config:
         command: !!js process.execPath
-        args: [driver.mjs, .dsh/computer-use-fixture]
+        args: [driver.mjs, .wish/computer-use-fixture]
         reconnect:
           enabled: false
 

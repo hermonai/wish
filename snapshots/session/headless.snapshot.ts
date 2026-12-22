@@ -565,7 +565,7 @@ const workspaceSetups: Record<string, (cwd: string) => Promise<void>> = {
     }
   },
   async 'dsh-doc-resources'(cwd) {
-    await cp(join(repoRoot, 'packages/preset/agent-preset/skills/dsh-doc'), join(cwd, '.dsh/skills/dsh-doc'), { recursive: true })
+    await cp(join(repoRoot, 'packages/preset/agent-preset/skills/dsh-doc'), join(cwd, '.wish/skills/dsh-doc'), { recursive: true })
   },
   async 'windows-acl-skill'(cwd) {
     const target = join(cwd, '.wish', 'skills', 'diagnose-windows-sandbox-acl', 'SKILL.md')
@@ -591,7 +591,7 @@ const workspaceSetups: Record<string, (cwd: string) => Promise<void>> = {
     await writeFile(join(cwd, '.git', 'info', 'attributes'), WORKTREE_CHECKOUT_ATTRIBUTES)
     snapshotGit(cwd, ['config', 'filter.dsh-snapshot-checkout.smudge', WORKTREE_CHECKOUT_FILTER])
     await copyFile(join(cwd, '.git', 'config'), join(cwd, '.git', 'config.before-worktree'))
-    await writeFile(join(cwd, '.git', 'info', 'exclude'), '/.dsh/\n/.snapshot-patches/\n')
+    await writeFile(join(cwd, '.git', 'info', 'exclude'), '/.wish/\n/.snapshot-patches/\n')
     await writeFile(join(cwd, 'tracked.txt'), 'DIRTY SOURCE\n')
     await writeFile(join(cwd, 'local.txt'), 'UNTRACKED SOURCE\n')
   },
@@ -1548,13 +1548,13 @@ describe('headless recorded-session snapshots', () => {
               materializeProfilePatch(source, cwd, 'headless', join(cwd, patchRoot), index)
             })
             if (scenario.name === 'plugin-manager-mcp') {
-              const profileDir = join(cwd, '.dsh/profiles/headless')
+              const profileDir = join(cwd, '.wish/profiles/headless')
               await mkdir(profileDir, { recursive: true })
               await copyFile(join(scenario.dir, 'profile.patch.yml'), join(profileDir, 'cordis.patch.yml'))
             }
             if (scenario.name === 'mcp-oauth-error' && mcpDemo !== undefined) {
               await mkdir(join(cwd, '.wish'), { recursive: true })
-              await writeFile(join(cwd, '.dsh/.credentials.yaml'), JSON.stringify({ version: 1, records: {
+              await writeFile(join(cwd, '.wish/.credentials.yaml'), JSON.stringify({ version: 1, records: {
                 'mcp-client/snapshot': { kind: 'grant', payload: {
                   version: 1, type: 'mcp-oauth-grant', id: '00000000-0000-4000-8000-000000000001',
                   serverUrl: mcpDemo.url, issuer: new URL(mcpDemo.url).origin,
@@ -1586,7 +1586,7 @@ describe('headless recorded-session snapshots', () => {
               expect(log).toContain('mcp__demo__ping')
               expect(log).toContain('pong')
               expect(mcpDemo.calls).toEqual(['ping'])
-              const saved = await readFile(join(cwd, '.dsh/profiles/headless/cordis.patch.yml'), 'utf8')
+              const saved = await readFile(join(cwd, '.wish/profiles/headless/cordis.patch.yml'), 'utf8')
               expect(saved).toContain('id: demo')
               expect(saved).toContain('disabled: false')
             }

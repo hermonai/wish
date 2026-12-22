@@ -74,4 +74,7 @@ jobs:
       # Many tests start real processes and wait a second for them, so only two files run at once.
       # The telemetry tests set the opt-out themselves, so it must not be preset here.
       - name: Test shard ${{ matrix.shard }}
-        run: env -u WISH_TELEMETRY_DISABLED pnpm exec vitest run --shard=${{ matrix.shard }}/10 --maxWorkers=2 --testTimeout=90000 --hookTimeout=90000
+        env:
+          # Command-line timeouts do not reach the test projects. This also lets a poll wait longer than one second.
+          WISH_COVERAGE_TEST_TIMEOUT_MS: '90000'
+        run: env -u WISH_TELEMETRY_DISABLED pnpm exec vitest run --shard=${{ matrix.shard }}/10 --maxWorkers=2

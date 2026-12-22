@@ -13,7 +13,7 @@ import z from '@deepseek-ai/schemastery'
 import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
 import type {
   Approval, Board, CancelRequest, DecideRequest, MissionEvent, MissionState, MissionView, Note, Receipt, StartRequest,
-  UaipErrorCode, Workspace,
+  UaipErrorCode, MissionWorkspace,
 } from './types.ts'
 import { loadProfile, UaipError, verifyNote } from './uaip.ts'
 import type { AgentRecord, EventRecord, MissionRecord, Seat } from './uaip.ts'
@@ -82,7 +82,7 @@ function valueText(value: unknown): string {
   return value.length === 0 ? '—' : value.map(valueText).join(', ')
 }
 
-function agentView(agent: AgentRecord): Workspace['agent'] {
+function agentView(agent: AgentRecord): MissionWorkspace['agent'] {
   const { package: _package, ...shown } = agent
   return shown
 }
@@ -147,12 +147,12 @@ export default class UaipPanelController extends TypertRemoteService {
       try {
         const [who, agents, missions] = await Promise.all([seat.context(signal), seat.agents(signal), seat.missions(signal)])
         const agent = agents[0]
-        const workspace: Workspace = {
+        const workspace: MissionWorkspace = {
           ecosystem: seat.name, can: who.can, agent: agent === undefined ? null : agentView(agent), error: null,
         }
         return { workspace, missions: missions.map(({ id, state, created }) => ({ id, ecosystem: seat.name, state, created })) }
       } catch (error) {
-        const workspace: Workspace = { ecosystem: seat.name, can: [], agent: null, error: codeOf(error) }
+        const workspace: MissionWorkspace = { ecosystem: seat.name, can: [], agent: null, error: codeOf(error) }
         return { workspace, missions: [] }
       }
     }))
