@@ -6,6 +6,8 @@ name: Baseline
 on:
   push:
     branches: [master]
+  pull_request:
+    branches: [master]
   workflow_dispatch:
 
 concurrency:
@@ -69,5 +71,6 @@ jobs:
       - name: Build the native system addon
         run: pnpm run build:native-system
       # Standard runners have few cores: allow slow tests more time, never skip them.
+      # The telemetry tests set the opt-out themselves, so it must not be preset here.
       - name: Test shard ${{ matrix.shard }}
-        run: pnpm exec vitest run --shard=${{ matrix.shard }}/6 --testTimeout=90000 --hookTimeout=90000
+        run: env -u WISH_TELEMETRY_DISABLED pnpm exec vitest run --shard=${{ matrix.shard }}/6 --testTimeout=90000 --hookTimeout=90000
