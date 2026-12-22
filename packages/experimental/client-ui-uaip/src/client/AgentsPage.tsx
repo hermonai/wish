@@ -42,8 +42,9 @@ function WorkspaceRow({ workspace, waiting, selected, onSelect, t }: {
   )
 }
 
-function MissionButton({ mission, selected, onSelect, t }: {
+function MissionButton({ mission, title, selected, onSelect, t }: {
   readonly mission: MissionRow
+  readonly title: string
   readonly selected: boolean
   readonly onSelect: (mission: MissionRow) => void
   readonly t: T
@@ -52,7 +53,7 @@ function MissionButton({ mission, selected, onSelect, t }: {
   return (
     <li>
       <button type="button" className={clsx(css.row, selected && css.selected)} aria-current={selected ? 'true' : undefined} onClick={select}>
-        <span className={css.rowTitle}>{clock(mission.created)}</span>
+        <span className={css.rowTitle}>{title}</span>
         <Tag tone={stateTone(mission.state)}>{t(`state.${mission.state}`)}</Tag>
       </button>
     </li>
@@ -141,7 +142,10 @@ export function AgentsPage(props: AgentsPageProps) {
     setEcosystem(next)
     setMissionId(null)
   }, [])
-  const openMission = useCallback((mission: MissionRow) => { setMissionId(mission.id) }, [])
+  const openMission = useCallback((mission: MissionRow) => {
+    setEcosystem(mission.ecosystem)
+    setMissionId(mission.id)
+  }, [])
   const workspace = board?.workspaces.find(candidate => candidate.ecosystem === ecosystem) ?? board?.workspaces[0]
   const current = workspace?.ecosystem
   const missions = useMemo(() => board?.missions.filter(mission => mission.ecosystem === current) ?? [], [board, current])
@@ -153,11 +157,23 @@ export function AgentsPage(props: AgentsPageProps) {
   if (board.connection !== 'ready' || workspace === undefined) return <div className={css.page}><Unconnected board={board} t={t} /></div>
   const waiting = (name: string): number =>
     board.missions.filter(mission => mission.ecosystem === name && mission.state === 'awaiting_approval').length
+  const decisions = board.workspaces.filter(entry => entry.can.includes('approve')).flatMap(entry =>
+    board.missions.filter(mission => mission.ecosystem === entry.ecosystem && mission.state === 'awaiting_approval')
+      .map(mission => ({ mission, title: `${titleOf(entry)} · ${clock(mission.created)}` })))
   return (
     <div className={css.page}>
       <aside className={css.rail}>
         <h1>{t('page.title')}</h1>
         <p className={css.muted}>{t('page.subtitle')}</p>
+        {decisions.length > 0 && <h2>{t('list.decide')}</h2>}
+        {decisions.length > 0 && (
+          <ul className={css.list} aria-label={t('list.decide')}>
+            {decisions.map(({ mission, title }) => (
+              <MissionButton key={mission.id} mission={mission} title={title}
+                selected={mission.id === missionId} onSelect={openMission} t={t} />
+            ))}
+          </ul>
+        )}
         <ul className={css.list} aria-label={t('list.workspaces')}>
           {board.workspaces.map(entry => (
             <WorkspaceRow key={entry.ecosystem} workspace={entry} waiting={waiting(entry.ecosystem)}
@@ -168,7 +184,8 @@ export function AgentsPage(props: AgentsPageProps) {
         {missions.length === 0 && <p className={css.muted}>{t('list.empty')}</p>}
         <ul className={css.list} aria-label={t('list.missions', { name: titleOf(workspace) })}>
           {missions.map(mission => (
-            <MissionButton key={mission.id} mission={mission} selected={mission.id === missionId} onSelect={openMission} t={t} />
+            <MissionButton key={mission.id} mission={mission} title={clock(mission.created)}
+              selected={mission.id === missionId} onSelect={openMission} t={t} />
           ))}
         </ul>
       </aside>

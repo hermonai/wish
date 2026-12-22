@@ -1,12 +1,14 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { AgentActions, T } from '../src/client/face.ts'
+import { AgentsPage } from '../src/client/AgentsPage.tsx'
+import type { AgentsPageProps } from '../src/client/AgentsPage.tsx'
 import { eventName, KNOWN_EVENTS, stateTone } from '../src/client/face.ts'
 import { de, en, es, fr, ja, pt, ru, zh } from '../src/client/locales.ts'
 import { MissionPanel } from '../src/client/MissionPanel.tsx'
 import { live } from '../src/client/source.ts'
-import type { Ability, MissionState, MissionView } from '../src/types.ts'
+import type { Ability, Board, MissionState, MissionView } from '../src/types.ts'
 
 afterEach(cleanup)
 
@@ -63,6 +65,34 @@ describe('MissionPanel', () => {
     show({ ...MISSION, state: 'completed', receipt: 'untrusted' }, ['start'])
     expect(screen.getByRole('alert').textContent).toBe(en['receipt.untrusted'])
     expect(screen.queryByText(en['receipt.title'])).toBeNull()
+  })
+})
+
+describe('AgentsPage', () => {
+  const open = (can: readonly Ability[]): ReturnType<typeof vi.fn> => {
+    const workspace = (ecosystem: string): Board['workspaces'][number] => ({ ecosystem, can, agent: null, error: null })
+    const board: Board = {
+      connection: 'ready', workspaces: [workspace('demeter'), workspace('hermes')],
+      missions: [{ id: 'm1', ecosystem: 'hermes', state: 'awaiting_approval', created: 1 }],
+    }
+    const missionOf = vi.fn(() => ({ getSnapshot: () => state, subscribe: () => () => {} }))
+    const state = { value: MISSION, lost: false }
+    const props = { useBoard: (pick: (followed: unknown) => unknown) => pick({ value: board, lost: false }), missionOf, actions: {}, t }
+    render(<AgentsPage {...props as unknown as AgentsPageProps} />)
+    return missionOf
+  }
+
+  it('lists a reviewer’s waiting decisions from every agent and opens one directly', () => {
+    const missionOf = open(['approve', 'note'])
+    const list = screen.getByRole('list', { name: en['list.decide'] })
+    fireEvent.click(within(list).getByRole('button'))
+    expect(missionOf).toHaveBeenLastCalledWith('hermes', 'm1')
+    expect(screen.getByText(en['decide.approve'])).toBeTruthy()
+  })
+
+  it('shows a requester no decisions to make', () => {
+    open(['start', 'cancel', 'note'])
+    expect(screen.queryByText(en['list.decide'])).toBeNull()
   })
 })
 
