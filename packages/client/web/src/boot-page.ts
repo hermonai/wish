@@ -49,7 +49,7 @@ export class BootPage {
 
   /** Show the edition's mark, name and background from the first frame, in the browser's language. */
   private dress(brand: ProductBrand): void {
-    const name = brand.names[navigator.language.split('-')[0] as string] ?? brand.names[brand.lang]
+    const name = brand.names[navigator.language.split('-')[0] as string] ?? brand.names[brand.lang] ?? ''
     const mark = document.createElement('img')
     mark.src = brand.mark
     mark.alt = ''
