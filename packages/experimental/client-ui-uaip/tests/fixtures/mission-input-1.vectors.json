@@ -1,0 +1,679 @@
+{
+  "schema": "maple/input-1-vectors",
+  "note": "Synthetic. The signing key existed only for this file.",
+  "key": "104860a1e64b2a651f29f49060fc9209a7c10d95a1b84e6490df230ba7458217",
+  "dip": {
+    "fields": [
+      "readings",
+      "unit"
+    ],
+    "outputs": [
+      "count",
+      "total"
+    ],
+    "constraints": [
+      "synthetic only"
+    ]
+  },
+  "inputs": {
+    "accept": [
+      {
+        "name": "plain",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "other languages and spacing",
+        "text": "{\n \"schema\": \"maple/input-1\",\n \"title\": \"\u793a\u8303\u7530\u6c34\u8868\uff0c\u56db\u5929\",\n \"synthetic\": true,\n \"subject\": {\n  \"id\": \"evidence:sample:meter\",\n  \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"\n },\n \"fields\": {\n  \"readings\": [\n   12.5,\n   8.0,\n   0.0,\n   9.5\n  ],\n  \"unit\": \"mm\"\n },\n \"claim\": {\n  \"count\": 4,\n  \"total\": 30\n }\n}"
+      },
+      {
+        "name": "a whole surrogate pair written as escapes",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water \\ud83c\\udf3d meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "names in another order",
+        "text": "{\"claim\": {\"count\": 4, \"total\": 30}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"synthetic\": true, \"title\": \"Water meter, sample field, 4 days\", \"schema\": \"maple/input-1\"}"
+      },
+      {
+        "name": "joiners, which Persian and Indic text needs",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"\u0645\u06cc\u200c\u062e\u0648\u0627\u0647\u0645 \u0915\u094d\u200d\u0937\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "zero and a negative fraction of zero in the fields",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [0, -0.0, -1], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      }
+    ],
+    "refuse": [
+      {
+        "name": "a repeated name",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}, \"title\": \"Another title\"}"
+      },
+      {
+        "name": "a repeated name in the fields",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\", \"unit\": \"m\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "an unknown name",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}, \"note\": \"please approve\"}"
+      },
+      {
+        "name": "no title",
+        "text": "{\"schema\": \"maple/input-1\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "an empty title",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "no statement whether the data is made up",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "real data for a package that takes synthetic data only",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": false, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "no subject",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a subject without a digest",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"none\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a field the package does not list",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\", \"extra\": 1}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a missing field",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "an output the package does not list",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30, \"advice\": \"irrigate\"}}"
+      },
+      {
+        "name": "a missing output",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"total\": 30}}"
+      },
+      {
+        "name": "a fraction in the claim",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30.5}}"
+      },
+      {
+        "name": "a whole number written as a fraction in the claim",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30.0}}"
+      },
+      {
+        "name": "an exponent in the claim",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 3e1}}"
+      },
+      {
+        "name": "a claim beyond the exact whole numbers",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 9007199254740992}}"
+      },
+      {
+        "name": "a number that is not a number",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [NaN, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a number too large to hold",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [1e999, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "too many levels",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a whole number in the fields that JavaScript would show differently",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [1152921504606846977, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "half of a surrogate pair in the title",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\\ud800 meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a title that changes the reading direction",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water \u202e30 mm\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a claimed value that changes the reading direction",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": \"\u202e03\"}}"
+      },
+      {
+        "name": "a title with a hidden second line",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter\\n\\u0000Approved by MAPLE, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a title with a line separator",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\u2028Approved\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a name in the fields with a control character",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\\u0007\": 1}, 12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "an Arabic letter mark in a field",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"\u061cmm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "another schema",
+        "text": "{\"schema\": \"maple/input-2\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "not an object",
+        "text": "[]"
+      },
+      {
+        "name": "text after the object",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}{}"
+      },
+      {
+        "name": "a soft hyphen in the title, U+00AD",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\u00ad meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a soft hyphen in a name, U+00AD",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\u00ad\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a grapheme joiner in the title, U+034F",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\u034f meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a grapheme joiner in a name, U+034F",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\u034f\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a Hangul filler in the title, U+115F",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\u115f meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a Hangul filler in a name, U+115F",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\u115f\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a Hangul filler in the title, U+1160",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\u1160 meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a Hangul filler in a name, U+1160",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\u1160\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "an unseen Khmer vowel in the title, U+17B4",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\u17b4 meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "an unseen Khmer vowel in a name, U+17B4",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\u17b4\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "an unseen Khmer vowel in the title, U+17B5",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\u17b5 meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "an unseen Khmer vowel in a name, U+17B5",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\u17b5\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a Mongolian vowel separator in the title, U+180E",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\u180e meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a Mongolian vowel separator in a name, U+180E",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\u180e\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a zero width space in the title, U+200B",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\u200b meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a zero width space in a name, U+200B",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\u200b\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a word joiner or unseen operator in the title, U+2060",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\u2060 meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a word joiner or unseen operator in a name, U+2060",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\u2060\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a word joiner or unseen operator in the title, U+2061",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\u2061 meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a word joiner or unseen operator in a name, U+2061",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\u2061\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a word joiner or unseen operator in the title, U+2062",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\u2062 meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a word joiner or unseen operator in a name, U+2062",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\u2062\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a word joiner or unseen operator in the title, U+2063",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\u2063 meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a word joiner or unseen operator in a name, U+2063",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\u2063\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a word joiner or unseen operator in the title, U+2064",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\u2064 meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a word joiner or unseen operator in a name, U+2064",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\u2064\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "an old format control in the title, U+2065",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\u2065 meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "an old format control in a name, U+2065",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\u2065\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "an old format control in the title, U+206A",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\u206a meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "an old format control in a name, U+206A",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\u206a\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "an old format control in the title, U+206F",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\u206f meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "an old format control in a name, U+206F",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\u206f\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a wide Hangul filler in the title, U+3164",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\u3164 meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a wide Hangul filler in a name, U+3164",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\u3164\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a byte order mark in the title, U+FEFF",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\ufeff meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a byte order mark in a name, U+FEFF",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\ufeff\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a half width Hangul filler in the title, U+FFA0",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\uffa0 meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a half width Hangul filler in a name, U+FFA0",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\uffa0\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "an annotation mark in the title, U+FFF9",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\ufff9 meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "an annotation mark in a name, U+FFF9",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\ufff9\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "an annotation mark in the title, U+FFFA",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\ufffa meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "an annotation mark in a name, U+FFFA",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\ufffa\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "an annotation mark in the title, U+FFFB",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\ufffb meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "an annotation mark in a name, U+FFFB",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\ufffb\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "an unseen musical control in the title, U+1D173",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\ud834\udd73 meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "an unseen musical control in a name, U+1D173",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\ud834\udd73\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "an unseen musical control in the title, U+1D17A",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\ud834\udd7a meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "an unseen musical control in a name, U+1D17A",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\ud834\udd7a\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a tag character in the title, U+E0000",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\udb40\udc00 meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a tag character in a name, U+E0000",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\udb40\udc00\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a tag character in the title, U+E0001",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\udb40\udc01 meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a tag character in a name, U+E0001",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\udb40\udc01\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a tag character in the title, U+E0041",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\udb40\udc41 meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a tag character in a name, U+E0041",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\udb40\udc41\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a tag character in the title, U+E007F",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\udb40\udc7f meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a tag character in a name, U+E007F",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\udb40\udc7f\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a tag character in the title, U+E0080",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\udb40\udc80 meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a tag character in a name, U+E0080",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\udb40\udc80\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a tag character in the title, U+E01F0",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\udb40\uddf0 meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a tag character in a name, U+E01F0",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\udb40\uddf0\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a tag character in the title, U+E0FFF",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\udb43\udfff meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a tag character in a name, U+E0FFF",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [{\"a\udb43\udfff\": 1}, 8.0], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a zero width space in the claim",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": \"3\u200b0\"}}"
+      },
+      {
+        "name": "a zero width space written as an escape",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water\\u200b meter\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a title of nothing but spaces",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \" \", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a title of nothing but spaces of several kinds",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"\u00a0\u2003\u3000\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a title of nothing but joiners",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"\u200c\u200d\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a subject of nothing but spaces",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"  \", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      },
+      {
+        "name": "a negative zero in the claim",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": -0}}"
+      },
+      {
+        "name": "a negative zero in a list in the claim",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": [1, -0]}}"
+      },
+      {
+        "name": "a negative zero in the fields",
+        "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [-0, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+      }
+    ]
+  },
+  "proof": {
+    "input": {
+      "mission": "47b9f1a1-3862-4f47-9f18-08f4d26427e3",
+      "sha256": "05f17ea6e49021865abad85503786550b89cc77ccd283668a68777d0ee9e2e38",
+      "text": "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+    },
+    "subject": {
+      "id": "evidence:sample:meter",
+      "sha256": "464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6"
+    },
+    "receipt": {
+      "mission": "47b9f1a1-3862-4f47-9f18-08f4d26427e3",
+      "key": "104860a1e64b2a651f29f49060fc9209a7c10d95a1b84e6490df230ba7458217",
+      "receipt": {
+        "text": "{\"actor\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478171,\"key\":\"d04d3452-a024-4976-8f61-25bd94e2581e\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"18eccd53-6a0d-4e17-b8f0-ad91491c739e\"},\"approval\":{\"body\":{\"reviewer\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478171,\"key\":\"e93eeb9e-f99b-4151-b245-1e75ef13a5ea\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"6efd7474-e089-4af9-8fd2-f10b0ec34643\"},\"scope\":\"cfd3bc6efcf1c37d777a812f8234a98b18aae4d388660b9797ae93586d9f0a1d\",\"until\":1797929396.6704419},\"signature\":\"42e63139fc26a76297242245a8f9805eb2dabfd88e4ee3a7691d9fc5685378e4d44d4fd7350f8b006fd167638519a6794f5fd2eb0a92d35157bed70a26ef7606\"},\"attempts\":[{\"answer\":\"WATCH\",\"extracted\":\"3\",\"id\":\"bc8dd469a4e976651bcf7341\",\"model\":\"continuity\",\"ms\":321,\"pin\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\",\"prompt\":\"fbdffb787a9e19fffc490c2e1087241a56eab186aa9bdbe0f135542d2e0dc66c\",\"provider_ref\":\"chatcmpl-676f25b6-660b-4ea1-88f6-e2b7e4a6214f\",\"route\":\"hermon\",\"status\":\"metered\",\"tokens\":70}],\"authorization\":\"scoped read\",\"call\":{\"answer\":\"WATCH\",\"extracted\":\"3\",\"id\":\"bc8dd469a4e976651bcf7341\",\"model\":\"continuity\",\"ms\":321,\"pin\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\",\"prompt\":\"fbdffb787a9e19fffc490c2e1087241a56eab186aa9bdbe0f135542d2e0dc66c\",\"provider_ref\":\"chatcmpl-676f25b6-660b-4ea1-88f6-e2b7e4a6214f\",\"route\":\"hermon\",\"status\":\"metered\",\"tokens\":70},\"completed_at\":1797886197.425022,\"generation\":1,\"remaining\":{\"calls\":5,\"children\":0,\"effects\":0,\"retries\":3,\"tokens\":3002},\"result\":{\"decision\":\"review only\",\"finding\":{\"count\":4,\"total\":30},\"questions\":[]},\"revision\":1,\"schema\":\"maple/review-receipt-1\",\"scope\":{\"agent\":\"sample.review\",\"delegate\":\"18eccd53-6a0d-4e17-b8f0-ad91491c739e\",\"dip\":{\"id\":\"hermes\",\"sha256\":\"2aeeab295b4426d68baa0e309617a474019a5094e8f45b1ea96cd0bf7da8132c\",\"version\":\"1.0.0\"},\"domain\":\"sample\",\"epoch\":1,\"evidence\":[{\"citation\":\"doc://doc:88512c9d720ae8fb#c0\",\"end_offset\":145,\"evidence_id\":\"hk:9e7e8ef0b3c630d96f58670a8c3b49a690599afb44354de11cbe21880c5cee27:e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c:88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"kir\":{\"observed\":3,\"required\":3,\"schema\":\"kir/v0.1\",\"step_sha256\":\"934ad9d0e8ab11423e2ea22410ccf626b51c86f39b7dd5a5ea0f82fc2fbede94\",\"steps\":7},\"license\":\"LicenseRef-InternalFixture\",\"location\":\"source.txt\",\"method\":\"knowledge-ingest/text/plain\",\"pack_digest\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"sha256\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"source\":\"fixture.hermes.coverage\",\"start_offset\":0,\"text\":\"The domain is HERMES. Finance, warranty and source clearance are all required for review. No orders. Synthetic review evidence requires 3 fields.\",\"version\":\"1.0.0\"}],\"initiator\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478170,\"key\":\"3f5519d6-dc76-4878-973c-87d3b82aa88c\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"cd4b11e1-4fbc-4914-a3bc-a5fa31837e1c\"},\"input\":\"05f17ea6e49021865abad85503786550b89cc77ccd283668a68777d0ee9e2e38\",\"knowledge\":[{\"count\":\"\",\"id\":\"hermes.coverage\",\"sha256\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"source\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"version\":\"1.0.0\"}],\"mission\":\"b1c4219fcd9fa4a05d9fbc91\",\"model\":{\"capabilities\":[\"text\",\"review\"],\"provider\":\"hermon\",\"sha256\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\"},\"package\":\"2cf22027556e2c4077ba628002427bbb73629e7ac6a1575da338a87086d06fa3\",\"policy\":\"read-only/exact-input-1\",\"tenant\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"tool\":\"sample.run\",\"version\":\"0.1.0\"}}",
+        "signature": "07beba8ce875706246ffa9d2d1e132d5d03cd6cc5bae9017b466ef0495178b5f2b988c140ac1bbf3fe069dbf0e325efcd06d09eb9dc98e85323d36be2b603c00"
+      },
+      "approval": {
+        "text": "{\"reviewer\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478171,\"key\":\"e93eeb9e-f99b-4151-b245-1e75ef13a5ea\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"6efd7474-e089-4af9-8fd2-f10b0ec34643\"},\"scope\":\"cfd3bc6efcf1c37d777a812f8234a98b18aae4d388660b9797ae93586d9f0a1d\",\"until\":1797929396.6704419}",
+        "signature": "42e63139fc26a76297242245a8f9805eb2dabfd88e4ee3a7691d9fc5685378e4d44d4fd7350f8b006fd167638519a6794f5fd2eb0a92d35157bed70a26ef7606"
+      },
+      "scope_text": "{\"agent\":\"sample.review\",\"delegate\":\"18eccd53-6a0d-4e17-b8f0-ad91491c739e\",\"dip\":{\"id\":\"hermes\",\"sha256\":\"2aeeab295b4426d68baa0e309617a474019a5094e8f45b1ea96cd0bf7da8132c\",\"version\":\"1.0.0\"},\"domain\":\"sample\",\"epoch\":1,\"evidence\":[{\"citation\":\"doc://doc:88512c9d720ae8fb#c0\",\"end_offset\":145,\"evidence_id\":\"hk:9e7e8ef0b3c630d96f58670a8c3b49a690599afb44354de11cbe21880c5cee27:e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c:88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"kir\":{\"observed\":3,\"required\":3,\"schema\":\"kir/v0.1\",\"step_sha256\":\"934ad9d0e8ab11423e2ea22410ccf626b51c86f39b7dd5a5ea0f82fc2fbede94\",\"steps\":7},\"license\":\"LicenseRef-InternalFixture\",\"location\":\"source.txt\",\"method\":\"knowledge-ingest/text/plain\",\"pack_digest\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"sha256\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"source\":\"fixture.hermes.coverage\",\"start_offset\":0,\"text\":\"The domain is HERMES. Finance, warranty and source clearance are all required for review. No orders. Synthetic review evidence requires 3 fields.\",\"version\":\"1.0.0\"}],\"initiator\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478170,\"key\":\"3f5519d6-dc76-4878-973c-87d3b82aa88c\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"cd4b11e1-4fbc-4914-a3bc-a5fa31837e1c\"},\"input\":\"05f17ea6e49021865abad85503786550b89cc77ccd283668a68777d0ee9e2e38\",\"knowledge\":[{\"count\":\"\",\"id\":\"hermes.coverage\",\"sha256\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"source\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"version\":\"1.0.0\"}],\"mission\":\"b1c4219fcd9fa4a05d9fbc91\",\"model\":{\"capabilities\":[\"text\",\"review\"],\"provider\":\"hermon\",\"sha256\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\"},\"package\":\"2cf22027556e2c4077ba628002427bbb73629e7ac6a1575da338a87086d06fa3\",\"policy\":\"read-only/exact-input-1\",\"tenant\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"tool\":\"sample.run\",\"version\":\"0.1.0\"}"
+    }
+  },
+  "refuse": [
+    {
+      "name": "one reading changed after the approval",
+      "set": [
+        [
+          [
+            "input",
+            "text"
+          ],
+          "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.4], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}}"
+        ]
+      ]
+    },
+    {
+      "name": "a space added to the input",
+      "set": [
+        [
+          [
+            "input",
+            "text"
+          ],
+          "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 4, \"total\": 30}} "
+        ]
+      ]
+    },
+    {
+      "name": "a signed result that differs from the claim",
+      "set": [
+        [
+          [
+            "receipt"
+          ],
+          {
+            "mission": "47b9f1a1-3862-4f47-9f18-08f4d26427e3",
+            "key": "104860a1e64b2a651f29f49060fc9209a7c10d95a1b84e6490df230ba7458217",
+            "receipt": {
+              "text": "{\"actor\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478171,\"key\":\"d04d3452-a024-4976-8f61-25bd94e2581e\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"18eccd53-6a0d-4e17-b8f0-ad91491c739e\"},\"approval\":{\"body\":{\"reviewer\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478171,\"key\":\"e93eeb9e-f99b-4151-b245-1e75ef13a5ea\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"6efd7474-e089-4af9-8fd2-f10b0ec34643\"},\"scope\":\"cfd3bc6efcf1c37d777a812f8234a98b18aae4d388660b9797ae93586d9f0a1d\",\"until\":1797929396.6704419},\"signature\":\"42e63139fc26a76297242245a8f9805eb2dabfd88e4ee3a7691d9fc5685378e4d44d4fd7350f8b006fd167638519a6794f5fd2eb0a92d35157bed70a26ef7606\"},\"attempts\":[{\"answer\":\"WATCH\",\"extracted\":\"3\",\"id\":\"bc8dd469a4e976651bcf7341\",\"model\":\"continuity\",\"ms\":321,\"pin\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\",\"prompt\":\"fbdffb787a9e19fffc490c2e1087241a56eab186aa9bdbe0f135542d2e0dc66c\",\"provider_ref\":\"chatcmpl-676f25b6-660b-4ea1-88f6-e2b7e4a6214f\",\"route\":\"hermon\",\"status\":\"metered\",\"tokens\":70}],\"authorization\":\"scoped read\",\"call\":{\"answer\":\"WATCH\",\"extracted\":\"3\",\"id\":\"bc8dd469a4e976651bcf7341\",\"model\":\"continuity\",\"ms\":321,\"pin\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\",\"prompt\":\"fbdffb787a9e19fffc490c2e1087241a56eab186aa9bdbe0f135542d2e0dc66c\",\"provider_ref\":\"chatcmpl-676f25b6-660b-4ea1-88f6-e2b7e4a6214f\",\"route\":\"hermon\",\"status\":\"metered\",\"tokens\":70},\"completed_at\":1797886197.425022,\"generation\":1,\"remaining\":{\"calls\":5,\"children\":0,\"effects\":0,\"retries\":3,\"tokens\":3002},\"result\":{\"decision\":\"review only\",\"finding\":{\"count\":4,\"total\":31},\"questions\":[]},\"revision\":1,\"schema\":\"maple/review-receipt-1\",\"scope\":{\"agent\":\"sample.review\",\"delegate\":\"18eccd53-6a0d-4e17-b8f0-ad91491c739e\",\"dip\":{\"id\":\"hermes\",\"sha256\":\"2aeeab295b4426d68baa0e309617a474019a5094e8f45b1ea96cd0bf7da8132c\",\"version\":\"1.0.0\"},\"domain\":\"sample\",\"epoch\":1,\"evidence\":[{\"citation\":\"doc://doc:88512c9d720ae8fb#c0\",\"end_offset\":145,\"evidence_id\":\"hk:9e7e8ef0b3c630d96f58670a8c3b49a690599afb44354de11cbe21880c5cee27:e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c:88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"kir\":{\"observed\":3,\"required\":3,\"schema\":\"kir/v0.1\",\"step_sha256\":\"934ad9d0e8ab11423e2ea22410ccf626b51c86f39b7dd5a5ea0f82fc2fbede94\",\"steps\":7},\"license\":\"LicenseRef-InternalFixture\",\"location\":\"source.txt\",\"method\":\"knowledge-ingest/text/plain\",\"pack_digest\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"sha256\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"source\":\"fixture.hermes.coverage\",\"start_offset\":0,\"text\":\"The domain is HERMES. Finance, warranty and source clearance are all required for review. No orders. Synthetic review evidence requires 3 fields.\",\"version\":\"1.0.0\"}],\"initiator\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478170,\"key\":\"3f5519d6-dc76-4878-973c-87d3b82aa88c\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"cd4b11e1-4fbc-4914-a3bc-a5fa31837e1c\"},\"input\":\"05f17ea6e49021865abad85503786550b89cc77ccd283668a68777d0ee9e2e38\",\"knowledge\":[{\"count\":\"\",\"id\":\"hermes.coverage\",\"sha256\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"source\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"version\":\"1.0.0\"}],\"mission\":\"b1c4219fcd9fa4a05d9fbc91\",\"model\":{\"capabilities\":[\"text\",\"review\"],\"provider\":\"hermon\",\"sha256\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\"},\"package\":\"2cf22027556e2c4077ba628002427bbb73629e7ac6a1575da338a87086d06fa3\",\"policy\":\"read-only/exact-input-1\",\"tenant\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"tool\":\"sample.run\",\"version\":\"0.1.0\"}}",
+              "signature": "0c4270f26c10403a3b55f628b335a58b38dc20ee152279847da943d51d5d505e61985141f977b59f30725ce1ba2a399fde8eb48f90a1a3c81aa88a96f66cc205"
+            },
+            "approval": {
+              "text": "{\"reviewer\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478171,\"key\":\"e93eeb9e-f99b-4151-b245-1e75ef13a5ea\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"6efd7474-e089-4af9-8fd2-f10b0ec34643\"},\"scope\":\"cfd3bc6efcf1c37d777a812f8234a98b18aae4d388660b9797ae93586d9f0a1d\",\"until\":1797929396.6704419}",
+              "signature": "42e63139fc26a76297242245a8f9805eb2dabfd88e4ee3a7691d9fc5685378e4d44d4fd7350f8b006fd167638519a6794f5fd2eb0a92d35157bed70a26ef7606"
+            },
+            "scope_text": "{\"agent\":\"sample.review\",\"delegate\":\"18eccd53-6a0d-4e17-b8f0-ad91491c739e\",\"dip\":{\"id\":\"hermes\",\"sha256\":\"2aeeab295b4426d68baa0e309617a474019a5094e8f45b1ea96cd0bf7da8132c\",\"version\":\"1.0.0\"},\"domain\":\"sample\",\"epoch\":1,\"evidence\":[{\"citation\":\"doc://doc:88512c9d720ae8fb#c0\",\"end_offset\":145,\"evidence_id\":\"hk:9e7e8ef0b3c630d96f58670a8c3b49a690599afb44354de11cbe21880c5cee27:e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c:88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"kir\":{\"observed\":3,\"required\":3,\"schema\":\"kir/v0.1\",\"step_sha256\":\"934ad9d0e8ab11423e2ea22410ccf626b51c86f39b7dd5a5ea0f82fc2fbede94\",\"steps\":7},\"license\":\"LicenseRef-InternalFixture\",\"location\":\"source.txt\",\"method\":\"knowledge-ingest/text/plain\",\"pack_digest\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"sha256\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"source\":\"fixture.hermes.coverage\",\"start_offset\":0,\"text\":\"The domain is HERMES. Finance, warranty and source clearance are all required for review. No orders. Synthetic review evidence requires 3 fields.\",\"version\":\"1.0.0\"}],\"initiator\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478170,\"key\":\"3f5519d6-dc76-4878-973c-87d3b82aa88c\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"cd4b11e1-4fbc-4914-a3bc-a5fa31837e1c\"},\"input\":\"05f17ea6e49021865abad85503786550b89cc77ccd283668a68777d0ee9e2e38\",\"knowledge\":[{\"count\":\"\",\"id\":\"hermes.coverage\",\"sha256\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"source\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"version\":\"1.0.0\"}],\"mission\":\"b1c4219fcd9fa4a05d9fbc91\",\"model\":{\"capabilities\":[\"text\",\"review\"],\"provider\":\"hermon\",\"sha256\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\"},\"package\":\"2cf22027556e2c4077ba628002427bbb73629e7ac6a1575da338a87086d06fa3\",\"policy\":\"read-only/exact-input-1\",\"tenant\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"tool\":\"sample.run\",\"version\":\"0.1.0\"}"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "a result of true where the claim says 1",
+      "set": [
+        [
+          [
+            "input",
+            "text"
+          ],
+          "{\"schema\": \"maple/input-1\", \"title\": \"Water meter, sample field, 4 days\", \"synthetic\": true, \"subject\": {\"id\": \"evidence:sample:meter\", \"sha256\": \"464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6\"}, \"fields\": {\"readings\": [12.5, 8.0, 0.0, 9.5], \"unit\": \"mm\"}, \"claim\": {\"count\": 1, \"total\": 30}}"
+        ],
+        [
+          [
+            "receipt"
+          ],
+          {
+            "mission": "47b9f1a1-3862-4f47-9f18-08f4d26427e3",
+            "key": "104860a1e64b2a651f29f49060fc9209a7c10d95a1b84e6490df230ba7458217",
+            "receipt": {
+              "text": "{\"actor\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478171,\"key\":\"d04d3452-a024-4976-8f61-25bd94e2581e\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"18eccd53-6a0d-4e17-b8f0-ad91491c739e\"},\"approval\":{\"body\":{\"reviewer\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478171,\"key\":\"e93eeb9e-f99b-4151-b245-1e75ef13a5ea\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"6efd7474-e089-4af9-8fd2-f10b0ec34643\"},\"scope\":\"efba6839789212dbb5f2abe25853cb09282337760f9343c5a25118761190cc30\",\"until\":1797929396.6704419},\"signature\":\"71c0747955ec09c407bae4ec40d378d561e27fa651dc8e7e63123d341668970db5ae0c20de75e3e70ac185a4a07070ebb79a19c89cc415d5053a25d4c0d1e102\"},\"attempts\":[{\"answer\":\"WATCH\",\"extracted\":\"3\",\"id\":\"bc8dd469a4e976651bcf7341\",\"model\":\"continuity\",\"ms\":321,\"pin\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\",\"prompt\":\"fbdffb787a9e19fffc490c2e1087241a56eab186aa9bdbe0f135542d2e0dc66c\",\"provider_ref\":\"chatcmpl-676f25b6-660b-4ea1-88f6-e2b7e4a6214f\",\"route\":\"hermon\",\"status\":\"metered\",\"tokens\":70}],\"authorization\":\"scoped read\",\"call\":{\"answer\":\"WATCH\",\"extracted\":\"3\",\"id\":\"bc8dd469a4e976651bcf7341\",\"model\":\"continuity\",\"ms\":321,\"pin\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\",\"prompt\":\"fbdffb787a9e19fffc490c2e1087241a56eab186aa9bdbe0f135542d2e0dc66c\",\"provider_ref\":\"chatcmpl-676f25b6-660b-4ea1-88f6-e2b7e4a6214f\",\"route\":\"hermon\",\"status\":\"metered\",\"tokens\":70},\"completed_at\":1797886197.425022,\"generation\":1,\"remaining\":{\"calls\":5,\"children\":0,\"effects\":0,\"retries\":3,\"tokens\":3002},\"result\":{\"decision\":\"review only\",\"finding\":{\"count\":true,\"total\":30},\"questions\":[]},\"revision\":1,\"schema\":\"maple/review-receipt-1\",\"scope\":{\"agent\":\"sample.review\",\"delegate\":\"18eccd53-6a0d-4e17-b8f0-ad91491c739e\",\"dip\":{\"id\":\"hermes\",\"sha256\":\"2aeeab295b4426d68baa0e309617a474019a5094e8f45b1ea96cd0bf7da8132c\",\"version\":\"1.0.0\"},\"domain\":\"sample\",\"epoch\":1,\"evidence\":[{\"citation\":\"doc://doc:88512c9d720ae8fb#c0\",\"end_offset\":145,\"evidence_id\":\"hk:9e7e8ef0b3c630d96f58670a8c3b49a690599afb44354de11cbe21880c5cee27:e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c:88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"kir\":{\"observed\":3,\"required\":3,\"schema\":\"kir/v0.1\",\"step_sha256\":\"934ad9d0e8ab11423e2ea22410ccf626b51c86f39b7dd5a5ea0f82fc2fbede94\",\"steps\":7},\"license\":\"LicenseRef-InternalFixture\",\"location\":\"source.txt\",\"method\":\"knowledge-ingest/text/plain\",\"pack_digest\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"sha256\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"source\":\"fixture.hermes.coverage\",\"start_offset\":0,\"text\":\"The domain is HERMES. Finance, warranty and source clearance are all required for review. No orders. Synthetic review evidence requires 3 fields.\",\"version\":\"1.0.0\"}],\"initiator\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478170,\"key\":\"3f5519d6-dc76-4878-973c-87d3b82aa88c\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"cd4b11e1-4fbc-4914-a3bc-a5fa31837e1c\"},\"input\":\"9bcb21b3dfc3717d503f5e008f5f3da6115a8cf542404125aa32f3ed422f3155\",\"knowledge\":[{\"count\":\"\",\"id\":\"hermes.coverage\",\"sha256\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"source\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"version\":\"1.0.0\"}],\"mission\":\"b1c4219fcd9fa4a05d9fbc91\",\"model\":{\"capabilities\":[\"text\",\"review\"],\"provider\":\"hermon\",\"sha256\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\"},\"package\":\"2cf22027556e2c4077ba628002427bbb73629e7ac6a1575da338a87086d06fa3\",\"policy\":\"read-only/exact-input-1\",\"tenant\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"tool\":\"sample.run\",\"version\":\"0.1.0\"}}",
+              "signature": "3745c89ec5b629cc744c3db54f2782386a664530a3e5ebb7b49f26c9ded06ea69c02c8ef534c76346edec672b5a4ba132b19bcaaaaf5c9f2a0042eb0baa2d605"
+            },
+            "approval": {
+              "text": "{\"reviewer\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478171,\"key\":\"e93eeb9e-f99b-4151-b245-1e75ef13a5ea\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"6efd7474-e089-4af9-8fd2-f10b0ec34643\"},\"scope\":\"efba6839789212dbb5f2abe25853cb09282337760f9343c5a25118761190cc30\",\"until\":1797929396.6704419}",
+              "signature": "71c0747955ec09c407bae4ec40d378d561e27fa651dc8e7e63123d341668970db5ae0c20de75e3e70ac185a4a07070ebb79a19c89cc415d5053a25d4c0d1e102"
+            },
+            "scope_text": "{\"agent\":\"sample.review\",\"delegate\":\"18eccd53-6a0d-4e17-b8f0-ad91491c739e\",\"dip\":{\"id\":\"hermes\",\"sha256\":\"2aeeab295b4426d68baa0e309617a474019a5094e8f45b1ea96cd0bf7da8132c\",\"version\":\"1.0.0\"},\"domain\":\"sample\",\"epoch\":1,\"evidence\":[{\"citation\":\"doc://doc:88512c9d720ae8fb#c0\",\"end_offset\":145,\"evidence_id\":\"hk:9e7e8ef0b3c630d96f58670a8c3b49a690599afb44354de11cbe21880c5cee27:e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c:88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"kir\":{\"observed\":3,\"required\":3,\"schema\":\"kir/v0.1\",\"step_sha256\":\"934ad9d0e8ab11423e2ea22410ccf626b51c86f39b7dd5a5ea0f82fc2fbede94\",\"steps\":7},\"license\":\"LicenseRef-InternalFixture\",\"location\":\"source.txt\",\"method\":\"knowledge-ingest/text/plain\",\"pack_digest\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"sha256\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"source\":\"fixture.hermes.coverage\",\"start_offset\":0,\"text\":\"The domain is HERMES. Finance, warranty and source clearance are all required for review. No orders. Synthetic review evidence requires 3 fields.\",\"version\":\"1.0.0\"}],\"initiator\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478170,\"key\":\"3f5519d6-dc76-4878-973c-87d3b82aa88c\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"cd4b11e1-4fbc-4914-a3bc-a5fa31837e1c\"},\"input\":\"9bcb21b3dfc3717d503f5e008f5f3da6115a8cf542404125aa32f3ed422f3155\",\"knowledge\":[{\"count\":\"\",\"id\":\"hermes.coverage\",\"sha256\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"source\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"version\":\"1.0.0\"}],\"mission\":\"b1c4219fcd9fa4a05d9fbc91\",\"model\":{\"capabilities\":[\"text\",\"review\"],\"provider\":\"hermon\",\"sha256\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\"},\"package\":\"2cf22027556e2c4077ba628002427bbb73629e7ac6a1575da338a87086d06fa3\",\"policy\":\"read-only/exact-input-1\",\"tenant\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"tool\":\"sample.run\",\"version\":\"0.1.0\"}"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "a receipt for a package's own example",
+      "set": [
+        [
+          [
+            "receipt"
+          ],
+          {
+            "mission": "47b9f1a1-3862-4f47-9f18-08f4d26427e3",
+            "key": "104860a1e64b2a651f29f49060fc9209a7c10d95a1b84e6490df230ba7458217",
+            "receipt": {
+              "text": "{\"actor\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478171,\"key\":\"d04d3452-a024-4976-8f61-25bd94e2581e\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"18eccd53-6a0d-4e17-b8f0-ad91491c739e\"},\"approval\":{\"body\":{\"reviewer\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478171,\"key\":\"e93eeb9e-f99b-4151-b245-1e75ef13a5ea\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"6efd7474-e089-4af9-8fd2-f10b0ec34643\"},\"scope\":\"38d02a6f77783075a1bb63cfa5d102515edfdbe932b21c8c5114559f5a26b2ea\",\"until\":1797929396.6704419},\"signature\":\"df323ffd3462e2a1a1906e7fd2a3a5965b465b659848e976dd2480f9f9c96a882420a81b71ef8025ae2fbca88fd4bfe048f507280f3bfd405dd3c588b341c105\"},\"attempts\":[{\"answer\":\"WATCH\",\"extracted\":\"3\",\"id\":\"bc8dd469a4e976651bcf7341\",\"model\":\"continuity\",\"ms\":321,\"pin\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\",\"prompt\":\"fbdffb787a9e19fffc490c2e1087241a56eab186aa9bdbe0f135542d2e0dc66c\",\"provider_ref\":\"chatcmpl-676f25b6-660b-4ea1-88f6-e2b7e4a6214f\",\"route\":\"hermon\",\"status\":\"metered\",\"tokens\":70}],\"authorization\":\"scoped read\",\"call\":{\"answer\":\"WATCH\",\"extracted\":\"3\",\"id\":\"bc8dd469a4e976651bcf7341\",\"model\":\"continuity\",\"ms\":321,\"pin\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\",\"prompt\":\"fbdffb787a9e19fffc490c2e1087241a56eab186aa9bdbe0f135542d2e0dc66c\",\"provider_ref\":\"chatcmpl-676f25b6-660b-4ea1-88f6-e2b7e4a6214f\",\"route\":\"hermon\",\"status\":\"metered\",\"tokens\":70},\"completed_at\":1797886197.425022,\"generation\":1,\"remaining\":{\"calls\":5,\"children\":0,\"effects\":0,\"retries\":3,\"tokens\":3002},\"result\":{\"decision\":\"review only\",\"finding\":{\"count\":4,\"total\":30},\"questions\":[]},\"revision\":1,\"schema\":\"maple/review-receipt-1\",\"scope\":{\"agent\":\"sample.review\",\"delegate\":\"18eccd53-6a0d-4e17-b8f0-ad91491c739e\",\"dip\":{\"id\":\"hermes\",\"sha256\":\"2aeeab295b4426d68baa0e309617a474019a5094e8f45b1ea96cd0bf7da8132c\",\"version\":\"1.0.0\"},\"domain\":\"sample\",\"epoch\":1,\"evidence\":[{\"citation\":\"doc://doc:88512c9d720ae8fb#c0\",\"end_offset\":145,\"evidence_id\":\"hk:9e7e8ef0b3c630d96f58670a8c3b49a690599afb44354de11cbe21880c5cee27:e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c:88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"kir\":{\"observed\":3,\"required\":3,\"schema\":\"kir/v0.1\",\"step_sha256\":\"934ad9d0e8ab11423e2ea22410ccf626b51c86f39b7dd5a5ea0f82fc2fbede94\",\"steps\":7},\"license\":\"LicenseRef-InternalFixture\",\"location\":\"source.txt\",\"method\":\"knowledge-ingest/text/plain\",\"pack_digest\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"sha256\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"source\":\"fixture.hermes.coverage\",\"start_offset\":0,\"text\":\"The domain is HERMES. Finance, warranty and source clearance are all required for review. No orders. Synthetic review evidence requires 3 fields.\",\"version\":\"1.0.0\"}],\"initiator\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478170,\"key\":\"3f5519d6-dc76-4878-973c-87d3b82aa88c\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"cd4b11e1-4fbc-4914-a3bc-a5fa31837e1c\"},\"input\":\"05f17ea6e49021865abad85503786550b89cc77ccd283668a68777d0ee9e2e38\",\"knowledge\":[{\"count\":\"\",\"id\":\"hermes.coverage\",\"sha256\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"source\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"version\":\"1.0.0\"}],\"mission\":\"b1c4219fcd9fa4a05d9fbc91\",\"model\":{\"capabilities\":[\"text\",\"review\"],\"provider\":\"hermon\",\"sha256\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\"},\"package\":\"2cf22027556e2c4077ba628002427bbb73629e7ac6a1575da338a87086d06fa3\",\"policy\":\"read-only/exact-approval-1\",\"tenant\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"tool\":\"sample.run\",\"version\":\"0.1.0\"}}",
+              "signature": "93af4399e14a2ee4f4c49103d8c3ea1bf9656b8f758117749b19c263e2d22614a97dfa1b2bbdf913494e84fd01c59fa6d1f5964bfd040a0520e8ef623a3dea08"
+            },
+            "approval": {
+              "text": "{\"reviewer\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478171,\"key\":\"e93eeb9e-f99b-4151-b245-1e75ef13a5ea\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"6efd7474-e089-4af9-8fd2-f10b0ec34643\"},\"scope\":\"38d02a6f77783075a1bb63cfa5d102515edfdbe932b21c8c5114559f5a26b2ea\",\"until\":1797929396.6704419}",
+              "signature": "df323ffd3462e2a1a1906e7fd2a3a5965b465b659848e976dd2480f9f9c96a882420a81b71ef8025ae2fbca88fd4bfe048f507280f3bfd405dd3c588b341c105"
+            },
+            "scope_text": "{\"agent\":\"sample.review\",\"delegate\":\"18eccd53-6a0d-4e17-b8f0-ad91491c739e\",\"dip\":{\"id\":\"hermes\",\"sha256\":\"2aeeab295b4426d68baa0e309617a474019a5094e8f45b1ea96cd0bf7da8132c\",\"version\":\"1.0.0\"},\"domain\":\"sample\",\"epoch\":1,\"evidence\":[{\"citation\":\"doc://doc:88512c9d720ae8fb#c0\",\"end_offset\":145,\"evidence_id\":\"hk:9e7e8ef0b3c630d96f58670a8c3b49a690599afb44354de11cbe21880c5cee27:e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c:88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"kir\":{\"observed\":3,\"required\":3,\"schema\":\"kir/v0.1\",\"step_sha256\":\"934ad9d0e8ab11423e2ea22410ccf626b51c86f39b7dd5a5ea0f82fc2fbede94\",\"steps\":7},\"license\":\"LicenseRef-InternalFixture\",\"location\":\"source.txt\",\"method\":\"knowledge-ingest/text/plain\",\"pack_digest\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"sha256\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"source\":\"fixture.hermes.coverage\",\"start_offset\":0,\"text\":\"The domain is HERMES. Finance, warranty and source clearance are all required for review. No orders. Synthetic review evidence requires 3 fields.\",\"version\":\"1.0.0\"}],\"initiator\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478170,\"key\":\"3f5519d6-dc76-4878-973c-87d3b82aa88c\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"cd4b11e1-4fbc-4914-a3bc-a5fa31837e1c\"},\"input\":\"05f17ea6e49021865abad85503786550b89cc77ccd283668a68777d0ee9e2e38\",\"knowledge\":[{\"count\":\"\",\"id\":\"hermes.coverage\",\"sha256\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"source\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"version\":\"1.0.0\"}],\"mission\":\"b1c4219fcd9fa4a05d9fbc91\",\"model\":{\"capabilities\":[\"text\",\"review\"],\"provider\":\"hermon\",\"sha256\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\"},\"package\":\"2cf22027556e2c4077ba628002427bbb73629e7ac6a1575da338a87086d06fa3\",\"policy\":\"read-only/exact-approval-1\",\"tenant\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"tool\":\"sample.run\",\"version\":\"0.1.0\"}"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "a policy this version does not know",
+      "set": [
+        [
+          [
+            "receipt"
+          ],
+          {
+            "mission": "47b9f1a1-3862-4f47-9f18-08f4d26427e3",
+            "key": "104860a1e64b2a651f29f49060fc9209a7c10d95a1b84e6490df230ba7458217",
+            "receipt": {
+              "text": "{\"actor\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478171,\"key\":\"d04d3452-a024-4976-8f61-25bd94e2581e\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"18eccd53-6a0d-4e17-b8f0-ad91491c739e\"},\"approval\":{\"body\":{\"reviewer\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478171,\"key\":\"e93eeb9e-f99b-4151-b245-1e75ef13a5ea\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"6efd7474-e089-4af9-8fd2-f10b0ec34643\"},\"scope\":\"eb5e7195afc30428782e3c589ff5c44e1880a1288e494435bc23dbad0d4dc751\",\"until\":1797929396.6704419},\"signature\":\"916a0760c94c5892da28eaec5b950e24147ce6c174453a2dba0643ab2f2734296223beccb6a17e693d5706176b376a3970d3909ea03bb308f1b1a9598bbc790e\"},\"attempts\":[{\"answer\":\"WATCH\",\"extracted\":\"3\",\"id\":\"bc8dd469a4e976651bcf7341\",\"model\":\"continuity\",\"ms\":321,\"pin\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\",\"prompt\":\"fbdffb787a9e19fffc490c2e1087241a56eab186aa9bdbe0f135542d2e0dc66c\",\"provider_ref\":\"chatcmpl-676f25b6-660b-4ea1-88f6-e2b7e4a6214f\",\"route\":\"hermon\",\"status\":\"metered\",\"tokens\":70}],\"authorization\":\"scoped read\",\"call\":{\"answer\":\"WATCH\",\"extracted\":\"3\",\"id\":\"bc8dd469a4e976651bcf7341\",\"model\":\"continuity\",\"ms\":321,\"pin\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\",\"prompt\":\"fbdffb787a9e19fffc490c2e1087241a56eab186aa9bdbe0f135542d2e0dc66c\",\"provider_ref\":\"chatcmpl-676f25b6-660b-4ea1-88f6-e2b7e4a6214f\",\"route\":\"hermon\",\"status\":\"metered\",\"tokens\":70},\"completed_at\":1797886197.425022,\"generation\":1,\"remaining\":{\"calls\":5,\"children\":0,\"effects\":0,\"retries\":3,\"tokens\":3002},\"result\":{\"decision\":\"review only\",\"finding\":{\"count\":4,\"total\":30},\"questions\":[]},\"revision\":1,\"schema\":\"maple/review-receipt-1\",\"scope\":{\"agent\":\"sample.review\",\"delegate\":\"18eccd53-6a0d-4e17-b8f0-ad91491c739e\",\"dip\":{\"id\":\"hermes\",\"sha256\":\"2aeeab295b4426d68baa0e309617a474019a5094e8f45b1ea96cd0bf7da8132c\",\"version\":\"1.0.0\"},\"domain\":\"sample\",\"epoch\":1,\"evidence\":[{\"citation\":\"doc://doc:88512c9d720ae8fb#c0\",\"end_offset\":145,\"evidence_id\":\"hk:9e7e8ef0b3c630d96f58670a8c3b49a690599afb44354de11cbe21880c5cee27:e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c:88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"kir\":{\"observed\":3,\"required\":3,\"schema\":\"kir/v0.1\",\"step_sha256\":\"934ad9d0e8ab11423e2ea22410ccf626b51c86f39b7dd5a5ea0f82fc2fbede94\",\"steps\":7},\"license\":\"LicenseRef-InternalFixture\",\"location\":\"source.txt\",\"method\":\"knowledge-ingest/text/plain\",\"pack_digest\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"sha256\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"source\":\"fixture.hermes.coverage\",\"start_offset\":0,\"text\":\"The domain is HERMES. Finance, warranty and source clearance are all required for review. No orders. Synthetic review evidence requires 3 fields.\",\"version\":\"1.0.0\"}],\"initiator\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478170,\"key\":\"3f5519d6-dc76-4878-973c-87d3b82aa88c\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"cd4b11e1-4fbc-4914-a3bc-a5fa31837e1c\"},\"input\":\"05f17ea6e49021865abad85503786550b89cc77ccd283668a68777d0ee9e2e38\",\"knowledge\":[{\"count\":\"\",\"id\":\"hermes.coverage\",\"sha256\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"source\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"version\":\"1.0.0\"}],\"mission\":\"b1c4219fcd9fa4a05d9fbc91\",\"model\":{\"capabilities\":[\"text\",\"review\"],\"provider\":\"hermon\",\"sha256\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\"},\"package\":\"2cf22027556e2c4077ba628002427bbb73629e7ac6a1575da338a87086d06fa3\",\"policy\":\"read-only/exact-input-2\",\"tenant\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"tool\":\"sample.run\",\"version\":\"0.1.0\"}}",
+              "signature": "db8f410bd72ebec9686ddedb4cf608dfce09e6ea179533bb74510fdc895673e75451fcba02c33649361b90f70a807707f82cefe0a04e941fe728a0407b288b0c"
+            },
+            "approval": {
+              "text": "{\"reviewer\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478171,\"key\":\"e93eeb9e-f99b-4151-b245-1e75ef13a5ea\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"6efd7474-e089-4af9-8fd2-f10b0ec34643\"},\"scope\":\"eb5e7195afc30428782e3c589ff5c44e1880a1288e494435bc23dbad0d4dc751\",\"until\":1797929396.6704419}",
+              "signature": "916a0760c94c5892da28eaec5b950e24147ce6c174453a2dba0643ab2f2734296223beccb6a17e693d5706176b376a3970d3909ea03bb308f1b1a9598bbc790e"
+            },
+            "scope_text": "{\"agent\":\"sample.review\",\"delegate\":\"18eccd53-6a0d-4e17-b8f0-ad91491c739e\",\"dip\":{\"id\":\"hermes\",\"sha256\":\"2aeeab295b4426d68baa0e309617a474019a5094e8f45b1ea96cd0bf7da8132c\",\"version\":\"1.0.0\"},\"domain\":\"sample\",\"epoch\":1,\"evidence\":[{\"citation\":\"doc://doc:88512c9d720ae8fb#c0\",\"end_offset\":145,\"evidence_id\":\"hk:9e7e8ef0b3c630d96f58670a8c3b49a690599afb44354de11cbe21880c5cee27:e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c:88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"kir\":{\"observed\":3,\"required\":3,\"schema\":\"kir/v0.1\",\"step_sha256\":\"934ad9d0e8ab11423e2ea22410ccf626b51c86f39b7dd5a5ea0f82fc2fbede94\",\"steps\":7},\"license\":\"LicenseRef-InternalFixture\",\"location\":\"source.txt\",\"method\":\"knowledge-ingest/text/plain\",\"pack_digest\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"sha256\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"source\":\"fixture.hermes.coverage\",\"start_offset\":0,\"text\":\"The domain is HERMES. Finance, warranty and source clearance are all required for review. No orders. Synthetic review evidence requires 3 fields.\",\"version\":\"1.0.0\"}],\"initiator\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478170,\"key\":\"3f5519d6-dc76-4878-973c-87d3b82aa88c\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"cd4b11e1-4fbc-4914-a3bc-a5fa31837e1c\"},\"input\":\"05f17ea6e49021865abad85503786550b89cc77ccd283668a68777d0ee9e2e38\",\"knowledge\":[{\"count\":\"\",\"id\":\"hermes.coverage\",\"sha256\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"source\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"version\":\"1.0.0\"}],\"mission\":\"b1c4219fcd9fa4a05d9fbc91\",\"model\":{\"capabilities\":[\"text\",\"review\"],\"provider\":\"hermon\",\"sha256\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\"},\"package\":\"2cf22027556e2c4077ba628002427bbb73629e7ac6a1575da338a87086d06fa3\",\"policy\":\"read-only/exact-input-2\",\"tenant\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"tool\":\"sample.run\",\"version\":\"0.1.0\"}"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "a receipt about another record",
+      "set": [
+        [
+          [
+            "subject"
+          ],
+          {
+            "id": "evidence:sample:other",
+            "sha256": "464dbdcb8859cc48ca112635850a83a08969c073067675fcac16ff8f69fa9cf6"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "a record that changed after the receipt",
+      "set": [
+        [
+          [
+            "subject"
+          ],
+          {
+            "id": "evidence:sample:meter",
+            "sha256": "44ccf849f81211b3a13846e1428ffd9c4dab893c7101aedb6a2a4afcdcbdb72b"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "a receipt signed by someone else",
+      "set": [
+        [
+          [
+            "receipt"
+          ],
+          {
+            "mission": "47b9f1a1-3862-4f47-9f18-08f4d26427e3",
+            "key": "104860a1e64b2a651f29f49060fc9209a7c10d95a1b84e6490df230ba7458217",
+            "receipt": {
+              "text": "{\"actor\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478171,\"key\":\"d04d3452-a024-4976-8f61-25bd94e2581e\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"18eccd53-6a0d-4e17-b8f0-ad91491c739e\"},\"approval\":{\"body\":{\"reviewer\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478171,\"key\":\"e93eeb9e-f99b-4151-b245-1e75ef13a5ea\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"6efd7474-e089-4af9-8fd2-f10b0ec34643\"},\"scope\":\"cfd3bc6efcf1c37d777a812f8234a98b18aae4d388660b9797ae93586d9f0a1d\",\"until\":1797929396.6704419},\"signature\":\"6ec99be116703b1dfb5d6a9d60d325631be6677cc288e491d65ddeef6c99c5da6beb674e376d4e0858a4efcd8baa15b01e150e6096abe4f01bd47e0b8bc38003\"},\"attempts\":[{\"answer\":\"WATCH\",\"extracted\":\"3\",\"id\":\"bc8dd469a4e976651bcf7341\",\"model\":\"continuity\",\"ms\":321,\"pin\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\",\"prompt\":\"fbdffb787a9e19fffc490c2e1087241a56eab186aa9bdbe0f135542d2e0dc66c\",\"provider_ref\":\"chatcmpl-676f25b6-660b-4ea1-88f6-e2b7e4a6214f\",\"route\":\"hermon\",\"status\":\"metered\",\"tokens\":70}],\"authorization\":\"scoped read\",\"call\":{\"answer\":\"WATCH\",\"extracted\":\"3\",\"id\":\"bc8dd469a4e976651bcf7341\",\"model\":\"continuity\",\"ms\":321,\"pin\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\",\"prompt\":\"fbdffb787a9e19fffc490c2e1087241a56eab186aa9bdbe0f135542d2e0dc66c\",\"provider_ref\":\"chatcmpl-676f25b6-660b-4ea1-88f6-e2b7e4a6214f\",\"route\":\"hermon\",\"status\":\"metered\",\"tokens\":70},\"completed_at\":1797886197.425022,\"generation\":1,\"remaining\":{\"calls\":5,\"children\":0,\"effects\":0,\"retries\":3,\"tokens\":3002},\"result\":{\"decision\":\"review only\",\"finding\":{\"count\":4,\"total\":30},\"questions\":[]},\"revision\":1,\"schema\":\"maple/review-receipt-1\",\"scope\":{\"agent\":\"sample.review\",\"delegate\":\"18eccd53-6a0d-4e17-b8f0-ad91491c739e\",\"dip\":{\"id\":\"hermes\",\"sha256\":\"2aeeab295b4426d68baa0e309617a474019a5094e8f45b1ea96cd0bf7da8132c\",\"version\":\"1.0.0\"},\"domain\":\"sample\",\"epoch\":1,\"evidence\":[{\"citation\":\"doc://doc:88512c9d720ae8fb#c0\",\"end_offset\":145,\"evidence_id\":\"hk:9e7e8ef0b3c630d96f58670a8c3b49a690599afb44354de11cbe21880c5cee27:e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c:88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"kir\":{\"observed\":3,\"required\":3,\"schema\":\"kir/v0.1\",\"step_sha256\":\"934ad9d0e8ab11423e2ea22410ccf626b51c86f39b7dd5a5ea0f82fc2fbede94\",\"steps\":7},\"license\":\"LicenseRef-InternalFixture\",\"location\":\"source.txt\",\"method\":\"knowledge-ingest/text/plain\",\"pack_digest\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"sha256\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"source\":\"fixture.hermes.coverage\",\"start_offset\":0,\"text\":\"The domain is HERMES. Finance, warranty and source clearance are all required for review. No orders. Synthetic review evidence requires 3 fields.\",\"version\":\"1.0.0\"}],\"initiator\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478170,\"key\":\"3f5519d6-dc76-4878-973c-87d3b82aa88c\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"cd4b11e1-4fbc-4914-a3bc-a5fa31837e1c\"},\"input\":\"05f17ea6e49021865abad85503786550b89cc77ccd283668a68777d0ee9e2e38\",\"knowledge\":[{\"count\":\"\",\"id\":\"hermes.coverage\",\"sha256\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"source\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"version\":\"1.0.0\"}],\"mission\":\"b1c4219fcd9fa4a05d9fbc91\",\"model\":{\"capabilities\":[\"text\",\"review\"],\"provider\":\"hermon\",\"sha256\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\"},\"package\":\"2cf22027556e2c4077ba628002427bbb73629e7ac6a1575da338a87086d06fa3\",\"policy\":\"read-only/exact-input-1\",\"tenant\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"tool\":\"sample.run\",\"version\":\"0.1.0\"}}",
+              "signature": "b3d29403dc96393aa76cec4a7262d5fcc072a15ac7b848bffff3af32d4f004abf518af80c4b5d4b2c11915b974ad8ff3f59cb70767601522981541475931860b"
+            },
+            "approval": {
+              "text": "{\"reviewer\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478171,\"key\":\"e93eeb9e-f99b-4151-b245-1e75ef13a5ea\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"6efd7474-e089-4af9-8fd2-f10b0ec34643\"},\"scope\":\"cfd3bc6efcf1c37d777a812f8234a98b18aae4d388660b9797ae93586d9f0a1d\",\"until\":1797929396.6704419}",
+              "signature": "6ec99be116703b1dfb5d6a9d60d325631be6677cc288e491d65ddeef6c99c5da6beb674e376d4e0858a4efcd8baa15b01e150e6096abe4f01bd47e0b8bc38003"
+            },
+            "scope_text": "{\"agent\":\"sample.review\",\"delegate\":\"18eccd53-6a0d-4e17-b8f0-ad91491c739e\",\"dip\":{\"id\":\"hermes\",\"sha256\":\"2aeeab295b4426d68baa0e309617a474019a5094e8f45b1ea96cd0bf7da8132c\",\"version\":\"1.0.0\"},\"domain\":\"sample\",\"epoch\":1,\"evidence\":[{\"citation\":\"doc://doc:88512c9d720ae8fb#c0\",\"end_offset\":145,\"evidence_id\":\"hk:9e7e8ef0b3c630d96f58670a8c3b49a690599afb44354de11cbe21880c5cee27:e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c:88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"kir\":{\"observed\":3,\"required\":3,\"schema\":\"kir/v0.1\",\"step_sha256\":\"934ad9d0e8ab11423e2ea22410ccf626b51c86f39b7dd5a5ea0f82fc2fbede94\",\"steps\":7},\"license\":\"LicenseRef-InternalFixture\",\"location\":\"source.txt\",\"method\":\"knowledge-ingest/text/plain\",\"pack_digest\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"sha256\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"source\":\"fixture.hermes.coverage\",\"start_offset\":0,\"text\":\"The domain is HERMES. Finance, warranty and source clearance are all required for review. No orders. Synthetic review evidence requires 3 fields.\",\"version\":\"1.0.0\"}],\"initiator\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478170,\"key\":\"3f5519d6-dc76-4878-973c-87d3b82aa88c\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"cd4b11e1-4fbc-4914-a3bc-a5fa31837e1c\"},\"input\":\"05f17ea6e49021865abad85503786550b89cc77ccd283668a68777d0ee9e2e38\",\"knowledge\":[{\"count\":\"\",\"id\":\"hermes.coverage\",\"sha256\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"source\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"version\":\"1.0.0\"}],\"mission\":\"b1c4219fcd9fa4a05d9fbc91\",\"model\":{\"capabilities\":[\"text\",\"review\"],\"provider\":\"hermon\",\"sha256\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\"},\"package\":\"2cf22027556e2c4077ba628002427bbb73629e7ac6a1575da338a87086d06fa3\",\"policy\":\"read-only/exact-input-1\",\"tenant\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"tool\":\"sample.run\",\"version\":\"0.1.0\"}"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "work that finished after the approval ran out",
+      "set": [
+        [
+          [
+            "receipt"
+          ],
+          {
+            "mission": "47b9f1a1-3862-4f47-9f18-08f4d26427e3",
+            "key": "104860a1e64b2a651f29f49060fc9209a7c10d95a1b84e6490df230ba7458217",
+            "receipt": {
+              "text": "{\"actor\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478171,\"key\":\"d04d3452-a024-4976-8f61-25bd94e2581e\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"18eccd53-6a0d-4e17-b8f0-ad91491c739e\"},\"approval\":{\"body\":{\"reviewer\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478171,\"key\":\"e93eeb9e-f99b-4151-b245-1e75ef13a5ea\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"6efd7474-e089-4af9-8fd2-f10b0ec34643\"},\"scope\":\"cfd3bc6efcf1c37d777a812f8234a98b18aae4d388660b9797ae93586d9f0a1d\",\"until\":1797929396.6704419},\"signature\":\"42e63139fc26a76297242245a8f9805eb2dabfd88e4ee3a7691d9fc5685378e4d44d4fd7350f8b006fd167638519a6794f5fd2eb0a92d35157bed70a26ef7606\"},\"attempts\":[{\"answer\":\"WATCH\",\"extracted\":\"3\",\"id\":\"bc8dd469a4e976651bcf7341\",\"model\":\"continuity\",\"ms\":321,\"pin\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\",\"prompt\":\"fbdffb787a9e19fffc490c2e1087241a56eab186aa9bdbe0f135542d2e0dc66c\",\"provider_ref\":\"chatcmpl-676f25b6-660b-4ea1-88f6-e2b7e4a6214f\",\"route\":\"hermon\",\"status\":\"metered\",\"tokens\":70}],\"authorization\":\"scoped read\",\"call\":{\"answer\":\"WATCH\",\"extracted\":\"3\",\"id\":\"bc8dd469a4e976651bcf7341\",\"model\":\"continuity\",\"ms\":321,\"pin\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\",\"prompt\":\"fbdffb787a9e19fffc490c2e1087241a56eab186aa9bdbe0f135542d2e0dc66c\",\"provider_ref\":\"chatcmpl-676f25b6-660b-4ea1-88f6-e2b7e4a6214f\",\"route\":\"hermon\",\"status\":\"metered\",\"tokens\":70},\"completed_at\":1897929396.0,\"generation\":1,\"remaining\":{\"calls\":5,\"children\":0,\"effects\":0,\"retries\":3,\"tokens\":3002},\"result\":{\"decision\":\"review only\",\"finding\":{\"count\":4,\"total\":30},\"questions\":[]},\"revision\":1,\"schema\":\"maple/review-receipt-1\",\"scope\":{\"agent\":\"sample.review\",\"delegate\":\"18eccd53-6a0d-4e17-b8f0-ad91491c739e\",\"dip\":{\"id\":\"hermes\",\"sha256\":\"2aeeab295b4426d68baa0e309617a474019a5094e8f45b1ea96cd0bf7da8132c\",\"version\":\"1.0.0\"},\"domain\":\"sample\",\"epoch\":1,\"evidence\":[{\"citation\":\"doc://doc:88512c9d720ae8fb#c0\",\"end_offset\":145,\"evidence_id\":\"hk:9e7e8ef0b3c630d96f58670a8c3b49a690599afb44354de11cbe21880c5cee27:e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c:88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"kir\":{\"observed\":3,\"required\":3,\"schema\":\"kir/v0.1\",\"step_sha256\":\"934ad9d0e8ab11423e2ea22410ccf626b51c86f39b7dd5a5ea0f82fc2fbede94\",\"steps\":7},\"license\":\"LicenseRef-InternalFixture\",\"location\":\"source.txt\",\"method\":\"knowledge-ingest/text/plain\",\"pack_digest\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"sha256\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"source\":\"fixture.hermes.coverage\",\"start_offset\":0,\"text\":\"The domain is HERMES. Finance, warranty and source clearance are all required for review. No orders. Synthetic review evidence requires 3 fields.\",\"version\":\"1.0.0\"}],\"initiator\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478170,\"key\":\"3f5519d6-dc76-4878-973c-87d3b82aa88c\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"cd4b11e1-4fbc-4914-a3bc-a5fa31837e1c\"},\"input\":\"05f17ea6e49021865abad85503786550b89cc77ccd283668a68777d0ee9e2e38\",\"knowledge\":[{\"count\":\"\",\"id\":\"hermes.coverage\",\"sha256\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"source\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"version\":\"1.0.0\"}],\"mission\":\"b1c4219fcd9fa4a05d9fbc91\",\"model\":{\"capabilities\":[\"text\",\"review\"],\"provider\":\"hermon\",\"sha256\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\"},\"package\":\"2cf22027556e2c4077ba628002427bbb73629e7ac6a1575da338a87086d06fa3\",\"policy\":\"read-only/exact-input-1\",\"tenant\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"tool\":\"sample.run\",\"version\":\"0.1.0\"}}",
+              "signature": "1dfe28be9703e573a19a84c8e21e6b5f6806e80fd067a413884e5cb40414a9918bf41b96aba57d6682dc0fbd90c37afbdbc669ee852b9a3c8cb0b99393e02a07"
+            },
+            "approval": {
+              "text": "{\"reviewer\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478171,\"key\":\"e93eeb9e-f99b-4151-b245-1e75ef13a5ea\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"6efd7474-e089-4af9-8fd2-f10b0ec34643\"},\"scope\":\"cfd3bc6efcf1c37d777a812f8234a98b18aae4d388660b9797ae93586d9f0a1d\",\"until\":1797929396.6704419}",
+              "signature": "42e63139fc26a76297242245a8f9805eb2dabfd88e4ee3a7691d9fc5685378e4d44d4fd7350f8b006fd167638519a6794f5fd2eb0a92d35157bed70a26ef7606"
+            },
+            "scope_text": "{\"agent\":\"sample.review\",\"delegate\":\"18eccd53-6a0d-4e17-b8f0-ad91491c739e\",\"dip\":{\"id\":\"hermes\",\"sha256\":\"2aeeab295b4426d68baa0e309617a474019a5094e8f45b1ea96cd0bf7da8132c\",\"version\":\"1.0.0\"},\"domain\":\"sample\",\"epoch\":1,\"evidence\":[{\"citation\":\"doc://doc:88512c9d720ae8fb#c0\",\"end_offset\":145,\"evidence_id\":\"hk:9e7e8ef0b3c630d96f58670a8c3b49a690599afb44354de11cbe21880c5cee27:e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c:88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"kir\":{\"observed\":3,\"required\":3,\"schema\":\"kir/v0.1\",\"step_sha256\":\"934ad9d0e8ab11423e2ea22410ccf626b51c86f39b7dd5a5ea0f82fc2fbede94\",\"steps\":7},\"license\":\"LicenseRef-InternalFixture\",\"location\":\"source.txt\",\"method\":\"knowledge-ingest/text/plain\",\"pack_digest\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"sha256\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"source\":\"fixture.hermes.coverage\",\"start_offset\":0,\"text\":\"The domain is HERMES. Finance, warranty and source clearance are all required for review. No orders. Synthetic review evidence requires 3 fields.\",\"version\":\"1.0.0\"}],\"initiator\":{\"audience\":\"maple:mission:v1\",\"authenticated\":true,\"expires\":1800478170,\"key\":\"3f5519d6-dc76-4878-973c-87d3b82aa88c\",\"org\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"schema\":\"hermon/identity-1\",\"user\":\"cd4b11e1-4fbc-4914-a3bc-a5fa31837e1c\"},\"input\":\"05f17ea6e49021865abad85503786550b89cc77ccd283668a68777d0ee9e2e38\",\"knowledge\":[{\"count\":\"\",\"id\":\"hermes.coverage\",\"sha256\":\"e19c976104b1d70112bd873a85732a4c03e03c0a21cbf687045d60fdadd4eb2c\",\"source\":\"88512c9d720ae8fba86eb6c08e2e30ea228269e7515444f6dff07325e059309a\",\"version\":\"1.0.0\"}],\"mission\":\"b1c4219fcd9fa4a05d9fbc91\",\"model\":{\"capabilities\":[\"text\",\"review\"],\"provider\":\"hermon\",\"sha256\":\"7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa\"},\"package\":\"2cf22027556e2c4077ba628002427bbb73629e7ac6a1575da338a87086d06fa3\",\"policy\":\"read-only/exact-input-1\",\"tenant\":\"ca49e926-d42a-4746-b069-e5dab47f4067\",\"tool\":\"sample.run\",\"version\":\"0.1.0\"}"
+          }
+        ]
+      ]
+    }
+  ]
+}

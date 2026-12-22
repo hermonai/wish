@@ -232,6 +232,26 @@
   cursor: pointer;
 }
 
+.sent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sent h4 { margin: 0; }
+
+.exact {
+  max-height: 320px;
+  margin: 0;
+  padding: 10px 12px;
+  overflow: auto;
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .empty {
   display: flex;
   flex-direction: column;

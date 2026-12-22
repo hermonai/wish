@@ -23,6 +23,8 @@ export interface MissionAgent {
   readonly workflow: readonly string[]
   readonly knowledge: readonly { readonly id: string; readonly version: string }[]
   readonly qualification: string
+  /** It checks data that a product sends, so a person cannot start it with words alone. */
+  readonly carried: boolean
 }
 
 /** One identity in one organization, and the agent it can reach. */
@@ -69,6 +71,15 @@ export interface Approval {
   readonly evidence: readonly { readonly source: string; readonly text: string }[]
 }
 
+/** The data a mission carries, read from the exact text the scope covers. Its title and `synthetic` are the requester's words. */
+export interface MissionInput {
+  readonly title: string
+  readonly synthetic: boolean
+  readonly subject: { readonly id: string; readonly sha256: string }
+  readonly claim: readonly { readonly name: string; readonly value: string }[]
+  readonly text: string
+}
+
 /** Something a person or surface attached. The signature shows who said it, not that it is true. */
 export interface Note {
   readonly kind: 'message' | 'observation'
@@ -99,6 +110,8 @@ export interface MissionView {
   readonly notes: readonly Note[]
   /** Present while the scope can be read; `null` for a stale mission. */
   readonly approval: Approval | null
+  /** Present when the mission carries a product's own data. `untrusted` when it is not the data the scope covers. */
+  readonly input: MissionInput | 'untrusted' | null
   /** Present once completed. `untrusted` when any check failed: its content is then withheld. */
   readonly receipt: Receipt | 'untrusted' | null
   /** The live connection dropped; this is the last known state. */

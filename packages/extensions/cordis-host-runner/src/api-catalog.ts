@@ -11231,7 +11231,7 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   },
   {
     name: 'MissionAgent',
-    declaration: 'export interface MissionAgent {\n    readonly id: string;\n    readonly name: string;\n    readonly industry: string;\n    readonly version: string;\n    readonly instructions: string;\n    readonly skills: readonly string[];\n    readonly workflow: readonly string[];\n    readonly knowledge: readonly {\n        readonly id: string;\n        readonly version: string;\n    }[];\n    readonly qualification: string;\n}',
+    declaration: 'export interface MissionAgent {\n    readonly id: string;\n    readonly name: string;\n    readonly industry: string;\n    readonly version: string;\n    readonly instructions: string;\n    readonly skills: readonly string[];\n    readonly workflow: readonly string[];\n    readonly knowledge: readonly {\n        readonly id: string;\n        readonly version: string;\n    }[];\n    readonly qualification: string;\n    readonly carried: boolean;\n}',
   },
   {
     name: 'MissionBoard',
@@ -11266,6 +11266,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export type MissionId = Branded<\'mission-id\'>;',
   },
   {
+    name: 'MissionInput',
+    declaration: 'export interface MissionInput {\n    readonly title: string;\n    readonly synthetic: boolean;\n    readonly subject: {\n        readonly id: string;\n        readonly sha256: string;\n    };\n    readonly claim: readonly {\n        readonly name: string;\n        readonly value: string;\n    }[];\n    readonly text: string;\n}',
+  },
+  {
     name: 'MissionRow',
     declaration: 'export interface MissionRow {\n    readonly id: string;\n    readonly ecosystem: string;\n    readonly state: MissionState;\n    readonly created: number;\n}',
   },
@@ -11291,7 +11295,7 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   },
   {
     name: 'MissionView',
-    declaration: 'export interface MissionView {\n    readonly id: string;\n    readonly ecosystem: string;\n    readonly state: MissionState;\n    readonly objective: string | null;\n    readonly created: number;\n    readonly deadline: number | null;\n    readonly reason: string | null;\n    readonly events: readonly MissionEvent[];\n    readonly notes: readonly Note[];\n    readonly approval: Approval | null;\n    readonly receipt: Receipt | \'untrusted\' | null;\n    readonly offline: boolean;\n}',
+    declaration: 'export interface MissionView {\n    readonly id: string;\n    readonly ecosystem: string;\n    readonly state: MissionState;\n    readonly objective: string | null;\n    readonly created: number;\n    readonly deadline: number | null;\n    readonly reason: string | null;\n    readonly events: readonly MissionEvent[];\n    readonly notes: readonly Note[];\n    readonly approval: Approval | null;\n    readonly input: MissionInput | \'untrusted\' | null;\n    readonly receipt: Receipt | \'untrusted\' | null;\n    readonly offline: boolean;\n}',
   },
   {
     name: 'MissionWorkspace',

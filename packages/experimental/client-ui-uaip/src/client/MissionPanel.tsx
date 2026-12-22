@@ -2,8 +2,8 @@
 import { useCallback, useState, useSyncExternalStore } from 'react'
 import { Button, Tag } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { Ability, Approval, MissionView, Receipt } from '../types.ts'
-import { clock, eventName, stateTone } from './face.ts'
+import type { Ability, Approval, MissionInput, MissionView, Receipt } from '../types.ts'
+import { clock, eventName, reasonText, stateTone } from './face.ts'
 import type { AgentActions, Outcome, T } from './face.ts'
 import type { Live } from './source.ts'
 import css from './AgentsPage.module.css'
@@ -23,6 +23,29 @@ function Scope({ approval, t }: { readonly approval: Approval; readonly t: T }) 
       </dl>
       <p className={css.digest}>{t('scope.digest')} <code>{approval.scope}</code></p>
     </>
+  )
+}
+
+function Sent({ input, t }: { readonly input: MissionInput | 'untrusted'; readonly t: T }) {
+  if (input === 'untrusted') return <p className={css.error} role="alert">{t('input.untrusted')}</p>
+  return (
+    <section className={css.sent}>
+      <h4>{t('input.title')}</h4>
+      <dl className={css.facts}>
+        <dt>{t('input.says')}</dt>
+        <dd>{input.title}</dd>
+        <dt>{t('input.data')}</dt>
+        <dd>{t(input.synthetic ? 'input.made_up' : 'input.real')}</dd>
+        <dt>{t('input.claim')}</dt>
+        <dd>{input.claim.map(({ name, value }) => <span key={name}><code>{name}</code> {value}</span>)}</dd>
+        <dt>{t('input.subject')}</dt>
+        <dd><code>{input.subject.id}</code><cite>{input.subject.sha256}</cite></dd>
+      </dl>
+      <details className={css.approved}>
+        <summary>{t('input.show')}</summary>
+        <pre className={css.exact} tabIndex={0}>{input.text}</pre>
+      </details>
+    </section>
   )
 }
 
@@ -75,7 +98,7 @@ export function MissionPanel({ source, can, actions, t }: {
   const reject = useCallback(() => { if (id !== undefined) act(() => actions.decide({ ...id, decision: 'reject' })) }, [act, actions, id])
   const stop = useCallback(() => { if (id !== undefined) act(() => actions.cancel(id)) }, [act, actions, id])
   if (mission === undefined) return <p className={css.muted}>{t(lost ? 'mission.missing' : 'page.loading')}</p>
-  const { state, approval } = mission
+  const { state, approval, input } = mission
   const open = state === 'awaiting_approval' || state === 'approved' || state === 'running'
   return (
     <section className={css.stack}>
@@ -86,7 +109,7 @@ export function MissionPanel({ source, can, actions, t }: {
       </header>
       {(mission.offline || lost) && <p className={css.banner} role="status">{t('mission.offline')}</p>}
       {failed !== null && <p className={css.error} role="alert">{failed}</p>}
-      {mission.reason !== null && <p className={css.banner}>{t('mission.reason', { reason: mission.reason })}</p>}
+      {mission.reason !== null && <p className={css.banner}>{reasonText(mission.reason, t)}</p>}
       {state === 'stale' && <p className={css.banner}>{t('mission.stale')}</p>}
       {mission.notes.map(note => (
         <p key={`${note.at}-${note.surface}`} className={css.note}>
@@ -98,9 +121,11 @@ export function MissionPanel({ source, can, actions, t }: {
         <section className={css.decision}>
           <h3>{t(can.includes('approve') ? 'decide.title' : 'decide.waiting')}</h3>
           <p>{t(can.includes('approve') ? 'decide.body' : 'decide.elsewhere')}</p>
+          {input !== null && <Sent input={input} t={t} />}
+          {input !== null && input !== 'untrusted' && <p>{t('input.effect')}</p>}
           <Scope approval={approval} t={t} />
           {mission.deadline !== null && <p className={css.muted}>{t('decide.deadline', { time: clock(mission.deadline) })}</p>}
-          {can.includes('approve') && (
+          {can.includes('approve') && input !== 'untrusted' && (
             <div className={css.actions}>
               <Button variant="primary" disabled={busy || mission.offline} onClick={approve}>{t('decide.approve')}</Button>
               <Button variant="outline" disabled={busy || mission.offline} onClick={reject}>{t('decide.reject')}</Button>
@@ -124,6 +149,7 @@ export function MissionPanel({ source, can, actions, t }: {
       {state !== 'awaiting_approval' && approval !== null && (
         <details className={css.approved}>
           <summary>{t('scope.show')}</summary>
+          {input !== null && <Sent input={input} t={t} />}
           <Scope approval={approval} t={t} />
         </details>
       )}

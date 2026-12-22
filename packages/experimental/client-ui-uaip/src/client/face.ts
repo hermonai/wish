@@ -76,6 +76,20 @@ export function eventName(type: string, t: T): string {
 }
 
 /**
+ * Say why a mission stopped.
+ * @param reason - MAPLE's own words.
+ * @param t - translate function.
+ * @returns localized words for the two outcomes of a recalculation, which mean different things; otherwise the reason itself.
+ */
+export function reasonText(reason: string, t: T): string {
+  switch (reason) {
+    case 'result differs from claim': return t('reason.differs')
+    case 'could not recalculate': return t('reason.failed')
+    default: return t('mission.reason', { reason })
+  }
+}
+
+/**
  * A time in the reader's locale.
  * @param seconds - Unix time in seconds.
  * @returns the time, with the date when it is not today.

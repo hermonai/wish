@@ -48,7 +48,7 @@ const agents = z.object({
   agents: z.array(z.object({
     id: z.string(), name: z.string(), industry: z.string(), version: z.string(), package: hex64, instructions: z.string(),
     skills: z.array(z.string()), workflow: z.array(z.string()), qualification: z.string(),
-    knowledge: z.array(z.object({ id: z.string(), version: z.string() })),
+    knowledge: z.array(z.object({ id: z.string(), version: z.string() })), policy: z.string().optional(),
   })),
 })
 const missions = z.object({
@@ -63,10 +63,22 @@ const snapshot = z.object({ state: missionState, seq: z.number().int() })
 const approval = z.object({ scope: hex64, scope_text: z.string() })
 const receipt = z.object({ key: hex64, receipt: signedText, approval: signedText, scope_text: z.string() })
 
+const missionInput = z.object({ mission: z.string(), sha256: hex64, text: z.string().max(48_000) })
+const inputBody = z.object({
+  schema: z.literal('maple/input-1'), title: z.string().min(1).max(200), synthetic: z.boolean(),
+  subject: z.object({ id: z.string(), sha256: hex64 }).strict(),
+  fields: z.record(z.string(), z.json()), claim: z.record(z.string(), z.json()),
+}).strict()
+
+/** The policy of a mission that carries a product's own data and the result it claims. */
+export const CARRIED = 'read-only/exact-input-1'
+
 const person = z.object({ user: z.string() })
 const scopeBody = z.object({
   // A later policy may allow effects this page cannot describe, so an unknown one is refused.
-  policy: z.literal('read-only/exact-approval-1'),
+  policy: z.enum(['read-only/exact-approval-1', CARRIED]),
+  /** Digest of what the check runs on: the mission's own data, or the package's example. */
+  input: hex64,
   agent: z.string(), tool: z.string(), version: z.string(), delegate: z.string(), initiator: person,
   model: z.object({ provider: z.string(), sha256: hex64 }),
   evidence: z.array(z.object({ source: z.string(), text: z.string() })),
@@ -139,12 +151,27 @@ export function verifyApproval(value: unknown): { readonly scope: string; readon
 }
 
 /**
+ * Check that the data a person will read is the data the scope covers.
+ * @param value - a `MissionInput`.
+ * @param scope - the scope, already checked against its digest.
+ * @returns the exact text and what it holds.
+ */
+export function verifyInput(value: unknown, scope: ScopeRecord): { readonly text: string; readonly body: z.infer<typeof inputBody> } {
+  return trusted(() => {
+    const { text, sha256: digest } = missionInput.parse(value)
+    if (scope.policy !== CARRIED || sha256(text) !== digest || digest !== scope.input) throw new UaipError('untrusted')
+    return { text, body: inputBody.parse(JSON.parse(text)) }
+  })
+}
+
+/**
  * Check an `ExecutionReceipt` as the contract requires.
  * @param value - the receipt.
  * @param key - MAPLE's key from the operator's profile.
+ * @param input - the exact data of a mission that carries its own; without it such a receipt proves nothing.
  * @returns the signed receipt body.
  */
-export function verifyReceipt(value: unknown, key: string): z.infer<typeof receiptBody> {
+export function verifyReceipt(value: unknown, key: string, input?: string): z.infer<typeof receiptBody> {
   return trusted(() => {
     const found = receipt.parse(value)
     const body = open(found.receipt, key, receiptBody)
@@ -158,6 +185,9 @@ export function verifyReceipt(value: unknown, key: string): z.infer<typeof recei
       && body.actor.user === scope.delegate
       && people.size === 3
       && body.completed_at < grant.until
+      && (scope.policy === CARRIED) === (input !== undefined)
+      && (input === undefined
+        || (scope.input === sha256(input) && isDeepStrictEqual(body.result.finding, inputBody.parse(JSON.parse(input)).claim)))
     if (!holds) throw new UaipError('untrusted')
     return body
   })
@@ -295,6 +325,17 @@ export class Seat {
   }
 
   /**
+   * Read the data a mission carries and check it against the approved scope.
+   * @param id - the mission.
+   * @param scope - its checked scope.
+   * @param signal - cancellation of the request.
+   * @returns the exact text and what it holds.
+   */
+  async input(id: string, scope: ScopeRecord, signal: AbortSignal): Promise<ReturnType<typeof verifyInput>> {
+    return verifyInput(await this.#read(missionInput, `missions/${id}/input`, signal), scope)
+  }
+
+  /**
    * Record a person's decision about an exact scope.
    * @param id - the mission.
    * @param scope - digest of the scope the person saw.
@@ -319,11 +360,12 @@ export class Seat {
    * Read a completed mission's receipt and check it.
    * @param id - the mission.
    * @param signal - cancellation of the request.
+   * @param input - the exact data of a mission that carries its own.
    * @returns the signed content and the digest of its exact text.
    */
-  async receipt(id: string, signal: AbortSignal): Promise<ReturnType<typeof verifyReceipt> & { readonly digest: string }> {
+  async receipt(id: string, signal: AbortSignal, input?: string): Promise<ReturnType<typeof verifyReceipt> & { readonly digest: string }> {
     const found = await this.#read(receipt, `missions/${id}/receipt`, signal)
-    return { ...verifyReceipt(found, this.key), digest: sha256(found.receipt.text) }
+    return { ...verifyReceipt(found, this.key, input), digest: sha256(found.receipt.text) }
   }
 
   /**
