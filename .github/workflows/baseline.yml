@@ -1,0 +1,73 @@
+name: Baseline
+
+# The checks a merge into the default branch must pass, on GitHub's standard
+# runners. The other CI workflows expect larger or self-hosted runners that this
+# repository does not have. No secrets, nothing is published.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PRIMARY_NODE_VERSION: '^24.22.3'
+  WISH_TELEMETRY_DISABLED: '1'
+  WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
+
+jobs:
+  static:
+    name: typecheck and lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v5.0.0
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: ${{ env.PRIMARY_NODE_VERSION }}
+      - name: Install (immutable)
+        run: pnpm install --frozen-lockfile
+      - name: Typecheck
+        run: pnpm run typecheck
+      - name: Lint
+        run: pnpm run lint
+
+  tests:
+    name: tests ${{ matrix.shard }}/6
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - name: Use runner-owned temporary storage
+        run: echo "TMPDIR=${{ runner.temp }}" >> "$GITHUB_ENV"
+      # Some tests read the history, so this lane needs all of it.
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v5.0.0
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: ${{ env.PRIMARY_NODE_VERSION }}
+      - name: Install (immutable)
+        run: pnpm install --frozen-lockfile
+      - name: Prepare bubblewrap (unrestrict userns)
+        run: bash scripts/prepare-ci-bubblewrap.sh
+      - name: Build the artifacts the tests read
+        run: pnpm run build:artifacts
+      - name: Build the native system addon
+        run: pnpm run build:native-system
+      # Standard runners have few cores: allow slow tests more time, never skip them.
+      - name: Test shard ${{ matrix.shard }}
+        run: pnpm exec vitest run --shard=${{ matrix.shard }}/6 --testTimeout=90000 --hookTimeout=90000
