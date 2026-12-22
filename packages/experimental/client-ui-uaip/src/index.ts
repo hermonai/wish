@@ -12,10 +12,10 @@ import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
 import type {
-  Approval, Board, CancelRequest, DecideRequest, MissionEvent, MissionState, MissionView, Note, Receipt, StartRequest,
+  Approval, Board, CancelRequest, DecideRequest, MissionEvent, MissionInput, MissionState, MissionView, Note, Receipt, StartRequest,
   UaipErrorCode, Workspace,
 } from './types.ts'
-import { loadProfile, UaipError, verifyNote } from './uaip.ts'
+import { CARRIED, loadProfile, UaipError, verifyNote } from './uaip.ts'
 import type { AgentRecord, EventRecord, MissionRecord, Seat } from './uaip.ts'
 
 export type * from './types.ts'
@@ -82,9 +82,13 @@ function valueText(value: unknown): string {
   return value.length === 0 ? '—' : value.map(valueText).join(', ')
 }
 
+function valuesView(values: Readonly<Record<string, unknown>>): { readonly name: string; readonly value: string }[] {
+  return Object.entries(values).map(([name, value]) => ({ name, value: valueText(value) }))
+}
+
 function agentView(agent: AgentRecord): Workspace['agent'] {
-  const { package: _package, ...shown } = agent
-  return shown
+  const { package: _package, policy, ...shown } = agent
+  return { ...shown, carried: policy === CARRIED }
 }
 
 /** Remote face of the platform for the Agents page. */
@@ -202,6 +206,7 @@ export default class UaipPanelController extends TypertRemoteService {
 
   private async view(seat: Seat, record: MissionRecord, events: readonly MissionEvent[], signal: AbortSignal): Promise<MissionView> {
     let approval: Approval | null = null
+    let input: MissionInput | 'untrusted' | null = null
     let receipt: Receipt | 'untrusted' | null = null
     if (record.state !== 'stale') {
       const { scope, body } = await seat.approval(record.id, signal)
@@ -209,12 +214,21 @@ export default class UaipPanelController extends TypertRemoteService {
         scope, agent: body.agent, tool: body.tool, policy: body.policy, model: body.model.provider, version: body.version,
         evidence: body.evidence.map(({ source, text }) => ({ source, text })),
       }
+      if (body.policy === CARRIED) {
+        try {
+          const { text, body: { title, synthetic, subject, claim } } = await seat.input(record.id, body, signal)
+          input = { title, synthetic, subject, claim: valuesView(claim), text }
+        } catch (error) {
+          if (codeOf(error) !== 'untrusted') throw error
+          input = 'untrusted'
+        }
+      }
     }
     if (record.state === 'completed') {
       try {
-        const body = await seat.receipt(record.id, signal)
+        const body = await seat.receipt(record.id, signal, input === null || input === 'untrusted' ? undefined : input.text)
         receipt = {
-          finding: Object.entries(body.result.finding).map(([name, value]) => ({ name, value: valueText(value) })),
+          finding: valuesView(body.result.finding),
           completed: body.completed_at, attempts: body.attempts.length, tokens: body.call.tokens, digest: body.digest,
         }
       } catch (error) {
@@ -232,7 +246,9 @@ export default class UaipPanelController extends TypertRemoteService {
       }
     })
     const { id, state, objective, created, deadline, reason } = record
-    return { id, ecosystem: seat.name, state, objective, created, deadline, reason, events, notes, approval, receipt, offline: false }
+    return {
+      id, ecosystem: seat.name, state, objective, created, deadline, reason, events, notes, approval, input, receipt, offline: false,
+    }
   }
 
   /**

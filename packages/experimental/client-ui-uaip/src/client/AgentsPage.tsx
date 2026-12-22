@@ -96,7 +96,8 @@ function AgentCard({ workspace, actions, onStarted, t }: {
       {!workspace.can.includes('start') && (
         <p className={css.card}>{workspace.can.includes('approve') ? t('role.reviewer') : t('role.reader')}</p>
       )}
-      {workspace.can.includes('start') && (
+      {workspace.can.includes('start') && agent.carried && <p className={css.card}>{t('ask.product')}</p>}
+      {workspace.can.includes('start') && !agent.carried && (
         <form className={css.ask} onSubmit={submit}>
           <label htmlFor={field}>{t('ask.label')}</label>
           <textarea id={field} rows={3} maxLength={MESSAGE_LIMIT} value={message} placeholder={t('ask.placeholder')} onChange={type} />

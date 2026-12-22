@@ -8,7 +8,7 @@ import { eventName, KNOWN_EVENTS, stateTone } from '../src/client/face.ts'
 import { de, en, es, fr, ja, pt, ru, zh } from '../src/client/locales.ts'
 import { MissionPanel } from '../src/client/MissionPanel.tsx'
 import { live } from '../src/client/source.ts'
-import type { Ability, Board, MissionState, MissionView } from '../src/types.ts'
+import type { Ability, Board, MissionState, MissionView, Workspace } from '../src/types.ts'
 
 afterEach(cleanup)
 
@@ -24,7 +24,14 @@ const MISSION: MissionView = {
     scope: SCOPE, agent: 'hermes.review', tool: 'hermes.run', policy: 'read-only', model: 'hermon', version: '0.1.0',
     evidence: [{ source: 'fixture', text: 'All three are required.' }],
   },
-  receipt: null, offline: false,
+  input: null, receipt: null, offline: false,
+}
+const CARRIED: MissionView = {
+  ...MISSION,
+  input: {
+    title: 'Water meter', synthetic: true, subject: { id: 'evidence:1', sha256: 'e'.repeat(64) },
+    claim: [{ name: 'total', value: '30' }], text: '{"schema":"maple/input-1"}',
+  },
 }
 
 function show(mission: MissionView, can: readonly Ability[]): { [K in keyof AgentActions]: ReturnType<typeof vi.fn> } {
@@ -61,6 +68,39 @@ describe('MissionPanel', () => {
     expect(actions.decide).not.toHaveBeenCalled()
   })
 
+  it('shows a reviewer the data and the claimed result before the decision', () => {
+    const actions = show(CARRIED, ['approve'])
+    for (const text of ['Water meter', 'total', 'evidence:1', '{"schema":"maple/input-1"}', en['input.made_up'], en['input.effect']]) {
+      expect(screen.getByText(text)).toBeTruthy()
+    }
+    fireEvent.click(screen.getByText(en['decide.approve']))
+    expect(actions.decide).toHaveBeenCalledOnce()
+  })
+
+  it('shows a requester the same data without a decision', () => {
+    show(CARRIED, ['start'])
+    expect(screen.getByText('Water meter')).toBeTruthy()
+    expect(screen.queryByText(en['decide.approve'])).toBeNull()
+  })
+
+  it('offers no decision on data that is not what the scope covers', () => {
+    show({ ...CARRIED, input: 'untrusted' }, ['approve'])
+    expect(screen.getByRole('alert').textContent).toBe(en['input.untrusted'])
+    expect(screen.queryByText(en['decide.approve'])).toBeNull()
+    expect(screen.queryByText(en['decide.reject'])).toBeNull()
+  })
+
+  it('tells a different result apart from no result', () => {
+    show({ ...CARRIED, state: 'suspended', reason: 'result differs from claim' }, ['start'])
+    expect(screen.getByText(en['reason.differs'])).toBeTruthy()
+    cleanup()
+    show({ ...CARRIED, state: 'suspended', reason: 'could not recalculate' }, ['start'])
+    expect(screen.getByText(en['reason.failed'])).toBeTruthy()
+    cleanup()
+    show({ ...MISSION, state: 'suspended', reason: 'other' }, ['start'])
+    expect(screen.getByText('Reason: other')).toBeTruthy()
+  })
+
   it('shows no result for a receipt that failed its checks', () => {
     show({ ...MISSION, state: 'completed', receipt: 'untrusted' }, ['start'])
     expect(screen.getByRole('alert').textContent).toBe(en['receipt.untrusted'])
@@ -69,8 +109,8 @@ describe('MissionPanel', () => {
 })
 
 describe('AgentsPage', () => {
-  const open = (can: readonly Ability[]): ReturnType<typeof vi.fn> => {
-    const workspace = (ecosystem: string): Board['workspaces'][number] => ({ ecosystem, can, agent: null, error: null })
+  const open = (can: readonly Ability[], agent: Workspace['agent'] = null): ReturnType<typeof vi.fn> => {
+    const workspace = (ecosystem: string): Board['workspaces'][number] => ({ ecosystem, can, agent, error: null })
     const board: Board = {
       connection: 'ready', workspaces: [workspace('demeter'), workspace('hermes')],
       missions: [{ id: 'm1', ecosystem: 'hermes', state: 'awaiting_approval', created: 1 }],
@@ -88,6 +128,16 @@ describe('AgentsPage', () => {
     fireEvent.click(within(list).getByRole('button'))
     expect(missionOf).toHaveBeenLastCalledWith('hermes', 'm1')
     expect(screen.getByText(en['decide.approve'])).toBeTruthy()
+  })
+
+  it('sends a person to the product when the agent needs its data', () => {
+    const agent = { id: 'a', name: 'A', industry: 'i', version: '1', instructions: '', skills: [], workflow: [], knowledge: [], qualification: '' }
+    open(['start'], { ...agent, carried: true })
+    expect(screen.getByText(en['ask.product'])).toBeTruthy()
+    expect(screen.queryByText(en['ask.start'])).toBeNull()
+    cleanup()
+    open(['start'], { ...agent, carried: false })
+    expect(screen.getByText(en['ask.start'])).toBeTruthy()
   })
 
   it('shows a requester no decisions to make', () => {

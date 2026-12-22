@@ -9,7 +9,7 @@ import { Context } from '@deepseek-ai/cordis'
 import { expect, it, onTestFinished } from 'vitest'
 import UaipPanelController from '../src/index.ts'
 import type { MissionView } from '../src/types.ts'
-import { loadProfile, sha256, UaipError, verifyApproval, verifyReceipt } from '../src/uaip.ts'
+import { loadProfile, sha256, UaipError, verifyApproval, verifyInput, verifyReceipt } from '../src/uaip.ts'
 
 interface Vectors {
   readonly key: string
@@ -19,6 +19,15 @@ interface Vectors {
 }
 
 const vectors = JSON.parse(await readFile(new URL('./fixtures/uaip-1.vectors.json', import.meta.url), 'utf8')) as Vectors
+interface Proof {
+  receipt: { readonly receipt: { readonly text: string }; readonly scope_text: string }
+  readonly input: { readonly mission: string; readonly sha256: string; text: string }
+}
+const carried = JSON.parse(await readFile(new URL('./fixtures/mission-input-1.vectors.json', import.meta.url), 'utf8')) as {
+  readonly key: string
+  readonly proof: Proof
+  readonly refuse: readonly { readonly name: string; readonly set: readonly (readonly [readonly string[], unknown])[] }[]
+}
 const TOKEN = `hk_${'a'.repeat(64)}`
 const { privateKey } = generateKeyPairSync('ed25519')
 
@@ -50,12 +59,12 @@ function json(value: unknown, status = 200): Handler {
   }
 }
 
-async function profile(gatewayUrl: string, mode = 0o600): Promise<string> {
+async function profile(gatewayUrl: string, mode = 0o600, key = vectors.key): Promise<string> {
   const root = await mkdtemp(join(tmpdir(), 'wish-uaip-'))
   onTestFinished(async () => { await rm(root, { recursive: true, force: true }) })
   const path = join(root, 'wish.json')
   await writeFile(path, JSON.stringify({
-    schema: 'uaip/profile-1', gateway: gatewayUrl, public_key: vectors.key, seats: [{ name: 'hermes', token: TOKEN }],
+    schema: 'uaip/profile-1', gateway: gatewayUrl, public_key: key, seats: [{ name: 'hermes', token: TOKEN }],
   }))
   await chmod(path, mode)
   return path
@@ -145,6 +154,51 @@ it('shows a completed mission with its checked receipt and drops a note it canno
   expect(view.receipt.finding).toEqual([
     { name: 'board', value: 'eligible for review' }, { name: 'dissent', value: '—' }, { name: 'order', value: 'false' },
   ])
+})
+
+it('accepts the published data and receipt and refuses every altered one', () => {
+  const { proof, key } = carried
+  const { body } = verifyApproval({ scope: sha256(proof.receipt.scope_text), scope_text: proof.receipt.scope_text })
+  expect(verifyInput(proof.input, body).body.claim).toEqual({ count: 4, total: 30 })
+  expect(() => verifyInput({ ...proof.input, text: `${proof.input.text} ` }, body)).toThrow('untrusted')
+  expect(() => verifyInput(proof.input, { ...body, input: '0'.repeat(64) })).toThrow('untrusted')
+  expect(verifyReceipt(proof.receipt, key, proof.input.text).result.finding).toEqual({ count: 4, total: 30 })
+  // Without the data, and for a mission that carries none, the receipt proves nothing.
+  expect(() => verifyReceipt(proof.receipt, key)).toThrow('untrusted')
+  expect(() => verifyReceipt(vectors.receipt, vectors.key, proof.input.text)).toThrow('untrusted')
+  // The rules about the subject belong to the product, not to this page.
+  const refuse = carried.refuse.filter(({ set }) => set.every(([path]) => path[0] !== 'subject'))
+  expect(refuse).toHaveLength(8)
+  for (const { name, set } of refuse) {
+    const changed = structuredClone(proof)
+    for (const [path, value] of set) {
+      if (path[0] === 'receipt') changed.receipt = value as Proof['receipt']
+      else changed.input.text = value as string
+    }
+    expect(() => verifyReceipt(changed.receipt, key, changed.input.text), name).toThrow(UaipError)
+  }
+  const { input: _input, ...bare } = JSON.parse(proof.receipt.scope_text) as Record<string, unknown>
+  const unnamed = JSON.stringify(bare)
+  expect(() => verifyApproval({ scope: sha256(unnamed), scope_text: unnamed })).toThrow('untrusted')
+})
+
+it('shows the data a mission carries, and only when it is what the scope covers', async () => {
+  const { proof, key } = carried
+  const scope = { scope: sha256(proof.receipt.scope_text), scope_text: proof.receipt.scope_text }
+  const watch = async (input: unknown): Promise<MissionView> => {
+    const url = await gateway({
+      'GET /uaip/1/missions/m1/events': frames('completed'),
+      'GET /uaip/1/missions/m1': json(record('completed')),
+      'GET /uaip/1/missions/m1/approval': json(scope),
+      'GET /uaip/1/missions/m1/input': json(input),
+      'GET /uaip/1/missions/m1/receipt': json(proof.receipt),
+    })
+    return await first((await panelOf(await profile(url, 0o600, key))).watch('hermes', 'm1', AbortSignal.timeout(10_000)))
+  }
+  const view = await watch(proof.input)
+  expect(view.input).toMatchObject({ synthetic: true, claim: [{ name: 'count', value: '4' }, { name: 'total', value: '30' }], text: proof.input.text })
+  expect(view.receipt).toMatchObject({ finding: [{ name: 'count', value: '4' }, { name: 'total', value: '30' }] })
+  expect(await watch({ ...proof.input, text: proof.input.text.replace('30', '31') })).toMatchObject({ input: 'untrusted', receipt: 'untrusted' })
 })
 
 it('withholds the result of a receipt that fails its checks', async () => {
