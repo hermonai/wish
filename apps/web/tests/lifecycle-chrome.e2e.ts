@@ -101,9 +101,8 @@ describe('web e2e: lifecycle & chrome (workspace flow / reload / dark mode)', ()
     expect(launchedBox).not.toBeNull()
     expect(typedBox).not.toBeNull()
     expect(Math.abs(launchedBox!.x - typedBox!.x)).toBeLessThan(1)
-    expect(Math.abs(
-      launchedBox!.y + launchedBox!.height - typedBox!.y - typedBox!.height,
-    )).toBeLessThan(1)
+    // The start page's menus open below the composer, so both share their top edge.
+    expect(Math.abs(launchedBox!.y - typedBox!.y)).toBeLessThan(1)
     await writeComposerDraft(page, input, '/cmpt')
     await expect.poll(() => menu.getByRole('option').allTextContents()).toEqual([
       'CompactCompact older conversation history',
@@ -315,11 +314,11 @@ describe('web e2e: lifecycle & chrome (workspace flow / reload / dark mode)', ()
     }
     // The blank frame renders the hero, not the resident composer: the
     // headline plus the guidance placeholder are the empty state's anchors.
-    await expect.poll(() => page.getByText('How can I help?', { exact: false }).count(), { timeout: 15_000 }).toBe(1)
+    await expect.poll(() => page.getByText('Make a wish.', { exact: false }).count(), { timeout: 15_000 }).toBe(1)
     const input = page.locator('[data-composer-input]').first()
     await input.waitFor({ timeout: 10_000 })
     if (MODE !== 'record') {
-      await page.getByText('How can I help?', { exact: false }).hover()
+      await page.getByText('Make a wish.', { exact: false }).hover()
       await expect.poll(() => page.getByRole('tooltip').count()).toBe(0)
       // Golden of the hero's stable waiting state (captured before any send;
       // the conversation-region goldens belong to the other scenarios).
@@ -551,7 +550,8 @@ describe('web e2e: lifecycle & chrome (workspace flow / reload / dark mode)', ()
         const probe = document.createElement('span')
         probe.style.color = 'var(--dsw-alias-state-warn-label)'
         probe.style.backgroundColor = 'var(--dsw-alias-state-warn-tertiary)'
-        document.body.append(probe)
+        // The rail reads the dark steps of the palette in both themes.
+        document.querySelector('[data-dsh-rail]')!.append(probe)
         const reference = getComputedStyle(probe)
         const result = {
           background: reference.backgroundColor,

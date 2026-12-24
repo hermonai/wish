@@ -126,6 +126,8 @@ Work-details modes control process-group display and reasoning previews. Compact
 
 The Settings rows below Work details offer an [independent collapse-timing preference](src/client/conversation-nodes/README.md#collapse-timing) and a [Replies After Collapse preference](src/client/conversation-nodes/README.md#folded-replies) (`ui-chat.foldedReplies`, hidden in Verbose), both saved through the same Host profile configuration.
 
+A Turn that called a tool shows a trail in the left side padding: the left wing marks the request, a diamond each step, both wings the closing reply, and an orange disc a Turn that waits for the user, whose status then reads **Waiting for you**. Process groups on the trail show the time their step started. A Turn without a tool call is a plain question and shows no trail. The marks take no layout space, so a Turn that starts to work never shifts.
+
 -----
 
 <a id="grouped-rendering"></a>

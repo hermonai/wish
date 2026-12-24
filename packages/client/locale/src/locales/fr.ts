@@ -35,6 +35,7 @@ export const fr = {
   'expand': 'Développer',
   'back': 'Retour',
   'brand.localBuild': 'Hermon Wish',
+  'brand.waiting': 'En attente de votre réponse',
   'brand.working': 'En cours',
   'brand.workingFor': 'En cours depuis {duration} ···',
   'brand.previewNotice': '{name} est une version préliminaire, construite sur Hermon Wish.',

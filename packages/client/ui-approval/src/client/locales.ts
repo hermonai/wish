@@ -2,6 +2,17 @@
 
 /** Simplified Chinese dictionary and key-set source of truth. */
 export const zh = {
+  'access.full.title': '允许这一步在工作区之外写入吗？',
+  'access.full.effect': '只有这一步可以写入你的账户能写入的任何位置。之后的步骤不行。',
+  'access.write.title': '允许这一步更改工作区里的文件吗？',
+  'access.write.effect': '只有这一步可以更改工作区里的文件。之后的步骤不行。',
+  'fact.askedBy': '请求者',
+  'fact.tool': '{toolName} 工具',
+  'fact.folder': '任务文件夹',
+  'fact.runsOn': '运行于',
+  'fact.runsIn': '运行目录',
+  'fact.why': '给出的理由',
+  'fact.effect': '如果允许',
   waiting: '等待审批',
   'detail.aria': '审批详情',
   escalation: '工具 {toolName} 请求越权执行',
@@ -18,6 +29,17 @@ export type ApprovalKey = keyof typeof zh
 
 /** English dictionary, checked against the Chinese key set. */
 export const en = {
+  'access.full.title': 'Let this step write outside the workspace?',
+  'access.full.effect': 'This one step can write anywhere your account can. Nothing after it can.',
+  'access.write.title': 'Let this step change files in the workspace?',
+  'access.write.effect': 'This one step can change files in the workspace. Nothing after it can.',
+  'fact.askedBy': 'Asked by',
+  'fact.tool': 'The {toolName} tool',
+  'fact.folder': 'Task folder',
+  'fact.runsOn': 'Runs on',
+  'fact.runsIn': 'Runs in',
+  'fact.why': 'Reason given',
+  'fact.effect': 'If you allow',
   waiting: 'Waiting for approval',
   'detail.aria': 'Approval details',
   escalation: 'Tool {toolName} requests privileged execution',
@@ -31,6 +53,17 @@ export const en = {
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
+  'access.full.title': 'この操作にワークスペースの外への書き込みを許可しますか？',
+  'access.full.effect': 'この 1 回だけ、あなたのアカウントが書き込めるすべての場所に書き込めます。以降の操作はできません。',
+  'access.write.title': 'この操作にワークスペース内のファイル変更を許可しますか？',
+  'access.write.effect': 'この 1 回だけ、ワークスペース内のファイルを変更できます。以降の操作はできません。',
+  'fact.askedBy': '要求元',
+  'fact.tool': '{toolName} ツール',
+  'fact.folder': 'タスクのフォルダー',
+  'fact.runsOn': '実行するマシン',
+  'fact.runsIn': '実行する場所',
+  'fact.why': '示された理由',
+  'fact.effect': '許可すると',
   'waiting': '承認待ち',
   'detail.aria': '承認の詳細',
   'escalation': 'ツール {toolName} が特権実行を要求しています',
@@ -44,19 +77,41 @@ export const ja = {
 
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
+  'access.full.title': '¿Permitir que este paso escriba fuera del espacio de trabajo?',
+  'access.full.effect': 'Solo este paso podrá escribir en cualquier lugar donde pueda tu cuenta. Ninguno posterior podrá.',
+  'access.write.title': '¿Permitir que este paso cambie archivos del espacio de trabajo?',
+  'access.write.effect': 'Solo este paso podrá cambiar archivos del espacio de trabajo. Ninguno posterior podrá.',
+  'fact.askedBy': 'Lo pide',
+  'fact.tool': 'La herramienta {toolName}',
+  'fact.folder': 'Carpeta de la tarea',
+  'fact.runsOn': 'Se ejecuta en el equipo',
+  'fact.runsIn': 'Se ejecuta en',
+  'fact.why': 'Motivo indicado',
+  'fact.effect': 'Si lo permites',
   waiting: 'Esperando aprobación',
   'detail.aria': 'Detalles de aprobación',
   escalation: 'La herramienta {toolName} solicita ejecución privilegiada',
   reject: 'Rechazar',
   rejectCountdown: 'Rechazar ({seconds}s)',
   allow: 'Permitir',
-  allowOnce: 'permitir una vez',
+  allowOnce: 'Permitir una vez',
   rememberChoice: 'Recordar mi elección',
   rememberChoiceForApp: 'Recordar mi elección para esta aplicación',
 } satisfies Record<keyof typeof en, string>
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
+  'access.full.title': 'Autoriser cette étape à écrire hors de l’espace de travail ?',
+  'access.full.effect': 'Seule cette étape pourra écrire partout où votre compte le peut. Aucune suivante ne le pourra.',
+  'access.write.title': 'Autoriser cette étape à modifier des fichiers de l’espace de travail ?',
+  'access.write.effect': 'Seule cette étape pourra modifier des fichiers de l’espace de travail. Aucune suivante ne le pourra.',
+  'fact.askedBy': 'Demandé par',
+  'fact.tool': 'L’outil {toolName}',
+  'fact.folder': 'Dossier de la tâche',
+  'fact.runsOn': 'S’exécute sur',
+  'fact.runsIn': 'S’exécute dans',
+  'fact.why': 'Raison donnée',
+  'fact.effect': 'Si vous autorisez',
   waiting: "En attente d'approbation",
   'detail.aria': "Détails de l'approbation",
   escalation: "L'outil {toolName} demande une exécution privilégiée",
@@ -70,6 +125,17 @@ export const fr = {
 
 /** German dictionary, checked against the English keys. */
 export const de = {
+  'access.full.title': 'Diesem Schritt erlauben, außerhalb des Arbeitsbereichs zu schreiben?',
+  'access.full.effect': 'Nur dieser eine Schritt kann überall schreiben, wo Ihr Konto es darf. Kein späterer kann das.',
+  'access.write.title': 'Diesem Schritt erlauben, Dateien im Arbeitsbereich zu ändern?',
+  'access.write.effect': 'Nur dieser eine Schritt kann Dateien im Arbeitsbereich ändern. Kein späterer kann das.',
+  'fact.askedBy': 'Angefragt von',
+  'fact.tool': 'Das Tool {toolName}',
+  'fact.folder': 'Aufgabenordner',
+  'fact.runsOn': 'Läuft auf',
+  'fact.runsIn': 'Läuft in',
+  'fact.why': 'Genannter Grund',
+  'fact.effect': 'Wenn Sie zustimmen',
   waiting: 'Warten auf Genehmigung',
   'detail.aria': 'Einzelheiten zur Genehmigung',
   escalation: 'Tool {toolName} fordert privilegierte Ausführung an',
@@ -83,6 +149,17 @@ export const de = {
 
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
+  'access.full.title': 'Разрешить этому шагу запись вне рабочего пространства?',
+  'access.full.effect': 'Только этот шаг сможет писать везде, где может ваша учётная запись. Последующие не смогут.',
+  'access.write.title': 'Разрешить этому шагу менять файлы рабочего пространства?',
+  'access.write.effect': 'Только этот шаг сможет менять файлы рабочего пространства. Последующие не смогут.',
+  'fact.askedBy': 'Кто просит',
+  'fact.tool': 'Инструмент {toolName}',
+  'fact.folder': 'Папка задачи',
+  'fact.runsOn': 'Выполняется на',
+  'fact.runsIn': 'Выполняется в',
+  'fact.why': 'Указанная причина',
+  'fact.effect': 'Если разрешить',
   waiting: 'Ожидание одобрения',
   'detail.aria': 'Детали утверждения',
   escalation: 'Инструмент {toolName} запрашивает привилегированное выполнение',
@@ -96,6 +173,17 @@ export const ru = {
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {
+  'access.full.title': 'Permitir que esta etapa grave fora do espaço de trabalho?',
+  'access.full.effect': 'Só esta etapa poderá gravar em qualquer lugar onde sua conta pode. Nenhuma posterior poderá.',
+  'access.write.title': 'Permitir que esta etapa altere arquivos do espaço de trabalho?',
+  'access.write.effect': 'Só esta etapa poderá alterar arquivos do espaço de trabalho. Nenhuma posterior poderá.',
+  'fact.askedBy': 'Pedido por',
+  'fact.tool': 'A ferramenta {toolName}',
+  'fact.folder': 'Pasta da tarefa',
+  'fact.runsOn': 'Executa em',
+  'fact.runsIn': 'Executa na pasta',
+  'fact.why': 'Motivo informado',
+  'fact.effect': 'Se você permitir',
   waiting: 'Aguardando aprovação',
   'detail.aria': 'Detalhes de aprovação',
   escalation: 'A ferramenta {toolName} solicita execução privilegiada',

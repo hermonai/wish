@@ -118,7 +118,7 @@ describe('AgentsPage', () => {
     const missionOf = vi.fn(() => ({ getSnapshot: () => state, subscribe: () => () => {} }))
     const state = { value: MISSION, lost: false }
     const props = { useBoard: (pick: (followed: unknown) => unknown) => pick({ value: board, lost: false }), missionOf, actions: {}, t }
-    render(<AgentsPage {...props as unknown as AgentsPageProps} />)
+    render(<AgentsPage {...props as never as AgentsPageProps} />)
     return missionOf
   }
 

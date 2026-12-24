@@ -49,3 +49,22 @@ it('tracks actual cell backgrounds and restores the cursor marker after measurin
     expect(dispose).toHaveBeenCalledOnce()
   } finally { node.remove() }
 })
+
+it('measures mixed palette colors, whose channels run from 0 to 1', () => {
+  let update: () => void = () => {}
+  const terminal = { onRender: (listener: () => void) => { update = listener; return { dispose: () => {} } } } as never as Terminal
+  const node = document.createElement('div')
+  node.innerHTML = '<div class="xterm-scrollable-element"><span class="xterm-cursor"></span></div>'
+  document.body.append(node)
+  const surface = 'color(srgb 0.97 0.96 0.99)'
+  const ink = 'color(srgb 0.1 0.06 0.18)'
+  const styles = vi.spyOn(window, 'getComputedStyle')
+    .mockReturnValue({ color: ink, backgroundColor: surface } as CSSStyleDeclaration)
+  try {
+    const listener = observeTerminalCursor(terminal, node, () => ink)
+    update()
+    expect(node.style.getPropertyValue('--terminal-cursor')).toBe(ink)
+    expect(node.style.getPropertyValue('--terminal-cursor-accent')).toBe('#ffffff')
+    listener.dispose()
+  } finally { styles.mockRestore(); node.remove() }
+})

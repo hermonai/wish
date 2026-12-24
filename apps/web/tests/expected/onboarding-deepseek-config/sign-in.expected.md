@@ -1,6 +1,6 @@
-- dialog "开始使用":
-  - heading "开始使用" [level=2]
+- dialog "欢迎使用 Wish":
+  - heading "欢迎使用 Wish" [level=2]
   - button "关闭"
-  - paragraph: 登录 DeepSeek 账号，或添加 API Key，即可开始使用。你的项目和文件保存在本地。
+  - paragraph: 选择 Wish 连接模型的方式：使用 DeepSeek 账号登录，或添加 API Key。你的项目和文件保存在这台电脑上。
   - button "添加 API Key"
   - button "登录"

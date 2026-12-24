@@ -751,16 +751,16 @@
   z-index: 1;
 }
 
-.heroWorkspaceRow {
+.heroOptionsRow {
   display: flex;
   align-items: center;
   gap: 2px;
   min-width: 0;
-  margin-top: 4px;
-  /* figma drew px 8; left nudged +12 so the chip's folder glyph lines up
-     closer to the card's inner controls below; right keeps the trailing
-     preset seat off the card edge. */
-  padding: 0 16px 0 20px;
+  padding: 0 var(--dsh-composer-side-clearance);
+}
+
+.heroOptionsRow:not(:has(button, input, select, a)) {
+  display: none;
 }
 
 /* Plugin options share the row, pushed to its right edge. */
@@ -783,6 +783,15 @@
 .embeddedBody[data-content-phase='hero'] :where(:scope, *) .scrollBody {
   justify-content: center;
   overflow-y: auto;
+}
+
+/* The standalone home starts near the top, because the work of the day follows the composer and its length varies. */
+.root[data-phase='hero'] :where(:scope, *) .scrollBody {
+  justify-content: flex-start;
+}
+
+.root[data-phase='hero'] :where(:scope, *) .composerSeat {
+  padding-top: clamp(16px, 8vh, 88px);
 }
 
 /* Settling (session replaying, hero/docked unknown): keep the composer seat

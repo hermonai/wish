@@ -151,7 +151,7 @@ describe.skipIf(MODE === 'record')('web e2e: archiving a running Session stops i
       return selected.sessionId
     }) as SessionId
     await writeComposerDraft(page, input, PROMPT)
-    await page.getByRole('button', { name: 'Send message', exact: true }).click()
+    await page.getByRole('button', { name: /Send message$/ }).click()
     await expect.poll(() => exists(join(cwd, 'started.txt')), { timeout: 20_000 }).toBe(true)
     expect(await childAlive(cwd)).toBe(true)
     expect(scaffold.ctx.agents.get(sessionId)?.status).toBe('running')
@@ -229,7 +229,7 @@ describe.skipIf(MODE === 'record')('web e2e: archiving a running Session stops i
     const composer = page.locator('[data-composer-input]').last()
     await writeComposerDraft(page, composer, CONTINUE_PROMPT)
     const settled = scaffold.whenTurnSettled(30_000)
-    await page.getByRole('button', { name: 'Send message', exact: true }).click()
+    await page.getByRole('button', { name: /Send message$/ }).click()
     await page.getByText(CONTINUED, { exact: false }).last().waitFor({ timeout: 15_000 })
     expect(await settled).toBe(sessionId)
 

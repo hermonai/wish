@@ -20,7 +20,8 @@ const MODE = webSnapshotMode()
 const EXPECTED = fileURLToPath(new URL('./expected/desktop-onboarding', import.meta.url))
 const NS = 'ui-settings-account'
 const INITIAL = { version: 1, step: 'welcome', purpose: null, process: null, completion: null, usage: 'compact', developerTools: false }
-const ACCOUNT_ASSET = /\/plugins\/@deepseek-ai\/dsh-client-ui-settings-account\/assets\/onboarding-[a-z-]+-[0-9a-f]{12}\.(?:svg|webp)$/
+const ACCOUNT_ASSET =
+  /\/plugins\/@deepseek-ai\/dsh-client-ui-settings-account\/assets\/(?:onboarding-[a-z-]+|wish-tile)-[0-9a-f]{12}\.(?:svg|webp)$/
 
 describe.skipIf(MODE === 'record')('web e2e: App-only desktop onboarding', () => {
   let root: string
@@ -128,7 +129,7 @@ describe.skipIf(MODE === 'record')('web e2e: App-only desktop onboarding', () =>
 
   async function snapshot(name: string): Promise<void> {
     await expect.poll(() => page.locator('[data-desktop-onboarding]').getAttribute('aria-busy')).toBe('false')
-    const hasIllustration = name.startsWith('welcome') || name.startsWith('credit')
+    const hasIllustration = name.startsWith('credit')
     // Illustrations and card icons are package assets fetched after the step renders.
     const images = await page.locator('[data-desktop-onboarding] img').evaluateAll(async elements =>
       Promise.all(elements.map(async (element) => {
@@ -279,7 +280,7 @@ describe.skipIf(MODE === 'record')('web e2e: App-only desktop onboarding', () =>
       fill: getComputedStyle(element).backgroundColor, overlay: getComputedStyle(element).backgroundImage,
     }))
     expect(laterHover.fill).toBe('rgb(255, 255, 255)')
-    expect(laterHover.overlay).toContain('rgba(38, 49, 72, 0.06)')
+    expect(laterHover.overlay).toContain('color(srgb 0.0988235 0.0590196 0.182941 / 0.08)')
     if (screenshots !== undefined) await page.screenshot({ path: join(screenshots, 'credit-later-hover.png') })
     const warningsBefore = tripwire.warnings.length
     const [balanceResponse] = await Promise.all([
@@ -295,11 +296,11 @@ describe.skipIf(MODE === 'record')('web e2e: App-only desktop onboarding', () =>
     expect(await page.locator('[data-desktop-onboarding]').evaluate(element => getComputedStyle(element).filter)).toBe('none')
     expect(await page.getByRole('dialog').evaluate(element => getComputedStyle(element.previousElementSibling!).backdropFilter)).toBe('none')
     await page.getByRole('button', { name: '前往充值', exact: true }).click()
-    await page.getByRole('button', { name: '返回 DeepSeek Harness', exact: true }).waitFor()
+    await page.getByRole('button', { name: '返回 Wish', exact: true }).waitFor()
     expect((scaffold.ctx.settings.describe().find(row => row.ns === NS)?.value as { step: string }).step).toBe('credit')
     balanceFailure = true
     const readsBefore = balanceReads
-    await page.getByRole('button', { name: '返回 DeepSeek Harness', exact: true }).click()
+    await page.getByRole('button', { name: '返回 Wish', exact: true }).click()
     await page.getByRole('heading', { name: '准备可用额度', exact: true }).waitFor()
     await expect.poll(() => balanceReads).toBeGreaterThan(readsBefore)
     await expect.poll(() => page.getByRole('button', { name: '下一步', exact: true }).isEnabled()).toBe(true)

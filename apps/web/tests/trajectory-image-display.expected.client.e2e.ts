@@ -84,7 +84,7 @@ it('renders durable record images in the Trajectory details panel from the share
   })
   mountAssembledApp({ remote: { developerTools: true } })
   await openFixtureSession()
-  const chatSrc = document.querySelector('[data-align="end"] img')?.getAttribute('src')
+  const chatSrc = document.querySelector('[data-message-attachments] [data-align] img')?.getAttribute('src')
   if (chatSrc === null || chatSrc === undefined) throw new Error('chat gallery image missing')
 
   fireEvent.click(screen.getByRole('tab', { name: 'Trajectory' }))

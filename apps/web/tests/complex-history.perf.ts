@@ -638,7 +638,7 @@ async function startUserRenderProbe(
   page: Page,
   marker: string,
 ): Promise<void> {
-  const send = page.getByRole('button', { name: 'Send message', exact: true })
+  const send = page.getByRole('button', { name: /Send message$/ })
   await send.waitFor({ timeout: 15_000 })
   await expect.poll(() => send.isEnabled(), { timeout: 15_000 }).toBe(true)
   await page.evaluate((expectedMarker) => {
@@ -716,7 +716,7 @@ async function startUserRenderProbe(
 }
 
 async function triggerUserRenderProbe(page: Page): Promise<void> {
-  const send = page.getByRole('button', { name: 'Send message', exact: true })
+  const send = page.getByRole('button', { name: /Send message$/ })
   await send.click()
 }
 
@@ -975,7 +975,7 @@ async function continueConversation(
     const streamBefore = await chromiumMetrics(cdp)
     const streamStarted = performance.now()
     const settled = world.scaffold.whenTurnSettled(60_000)
-    await world.page.getByRole('button', { name: 'Send message', exact: true }).click()
+    await world.page.getByRole('button', { name: /Send message$/ }).click()
     await world.page.getByText(spec.userMarker, { exact: false }).last().waitFor({ timeout: 15_000 })
     const clickToUserEchoMs = performance.now() - streamStarted
     await world.page.getByText(spec.firstMarker, { exact: false }).last().waitFor({ timeout: 15_000 })

@@ -2763,7 +2763,7 @@ it.skipIf(MODE === 'record')('keeps long branch details accessible by touch and 
       await page.setViewportSize({ width, height: 844 })
       await chip.scrollIntoViewIfNeeded()
       await expect.poll(() => option.evaluate((element) => {
-        const row = element.closest('[class*="heroWorkspaceRow"]')!
+        const row = element.closest('[class*="heroOptionsRow"]')!
         const ancestors: Element[] = []
         for (let node: Element | null = row; node !== null; node = node.parentElement) ancestors.push(node)
         return {
@@ -2785,7 +2785,7 @@ it.skipIf(MODE === 'record')('keeps long branch details accessible by touch and 
   await tooltip.waitFor({ state: 'hidden' })
   await chip.tap()
   await tooltip.waitFor()
-  await page.locator('[class*="heroWorkspaceRow"]').tap({ position: { x: 1, y: 1 } })
+  await page.locator('[class*="heroOptionsRow"]').tap({ position: { x: 1, y: 1 } })
   await tooltip.waitFor({ state: 'hidden' })
   await chip.focus()
   await page.keyboard.press('Tab')

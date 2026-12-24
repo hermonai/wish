@@ -14,12 +14,15 @@ import { turnProcessOpen } from '../stores.ts'
 import { ChatNodeSeat } from './ChatNodeSeat.tsx'
 import { hiddenOrCollapsing } from './flow-motion.ts'
 import { chatRenderKey } from './render-entry.ts'
+import { formatMessageClock } from './message-chrome.ts'
 import { processTitle, stepRunsGrouped, thinkingTitle } from './step-process.ts'
+import { useCalendarDay } from './use-calendar-day.ts'
 import { useDisclosure } from './use-disclosure.ts'
 import { useProcessScroll } from './use-process-scroll.ts'
 import css from './ChatGroupSeat.module.css'
+import trailCss from './Trail.module.css'
 
-type SeatProps = Omit<ComponentProps<typeof ChatNodeSeat>, 'nodeKey' | 'groupPart'>
+type SeatProps = Omit<ComponentProps<typeof ChatNodeSeat>, 'nodeKey' | 'groupPart' | 'inGroup'>
 type ChatGroupSeatProps = SeatProps & {
   readonly groupKey: GroupKey
   readonly useChatGroup: ChatFlowSlotProps['useChatGroup']
@@ -89,7 +92,7 @@ function useStableLiveProcessTitle(desired: LiveProcessTitle, active: boolean): 
 const GroupMembers = memo(function GroupMembers({ members, ...props }: SeatProps & {
   readonly members: readonly NodeReference[]
 }) {
-  return members.map(member => <ChatNodeSeat {...props} key={chatRenderKey(member)} nodeKey={member.key}
+  return members.map(member => <ChatNodeSeat {...props} inGroup key={chatRenderKey(member)} nodeKey={member.key}
     {...member.groupPart === undefined ? {} : { groupPart: member.groupPart }} />)
 })
 
@@ -148,6 +151,9 @@ export const ChatGroupSeat = memo(function ChatGroupSeat({ groupKey, useChatGrou
     const location = node?.location
     return location?.kind === 'turn' || location?.kind === 'step' ? location.turn : undefined
   })
+  const time = props.useChatNode(firstKey, node =>
+    node?.location.kind === 'step' ? node.location.step.start?.time : undefined)
+  const day = useCalendarDay()
   // Detailed keeps the latest completed Turn flat, like a running one, until the next input.
   const grouped = props.usePresentation(policy =>
     stepRunsGrouped(policy.stepGrouping, turnLocation?.status === 'open', deferCollapse))
@@ -155,6 +161,7 @@ export const ChatGroupSeat = memo(function ChatGroupSeat({ groupKey, useChatGrou
   const alwaysOpen = presentation?.turnClosed === false || presentation?.hasInterleavedInput === true
     || reason === 'aborted' || reason === 'interrupted' || reason === 'error'
   const spec = presentation?.spec
+  const onTrail = presentation?.hasTool === true
   const selectOpen = useCallback((state: Readonly<ChatStoreState>) => spec !== undefined
     && turnProcessOpen(state, spec, deferCollapse), [spec, deferCollapse])
   const storedOpen = props.useStore(selectOpen)
@@ -192,10 +199,11 @@ export const ChatGroupSeat = memo(function ChatGroupSeat({ groupKey, useChatGrou
   const classes = [css.body, !capped ? css.expandedBody : '',
     capped && edges.canScrollUp ? css.fadeTop : '', capped && edges.canScrollDown ? css.fadeBottom : '']
   return (
-    <div ref={rootRef} className={css.root} data-chat-group-key={groupKey}
+    <div ref={rootRef} className={onTrail ? `${css.root} ${trailCss.trail}` : css.root} data-chat-trail={onTrail ? 'step' : undefined} data-chat-group-key={groupKey}
       data-chat-flow-key={groupKey} data-chat-anchor-key={`group:${groupKey}`} data-chat-turn={turn}
       data-chat-paging-anchor={grouped && !open || undefined}
       data-step-process data-group-expanded-mode={!grouped || undefined}>
+      {onTrail && grouped && time !== undefined && <time className={trailCss.time}>{formatMessageClock(time, props.t, day)}</time>}
       <div ref={headerRef}>
         <ProcessGroupHeader groupKey={groupKey} useChatGroup={useChatGroup}
           usePresentation={props.usePresentation} t={props.t} open={open} bodyId={bodyId} toggle={toggle} />

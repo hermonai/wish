@@ -13,6 +13,7 @@
 - button "Copy"
 - status: Completed
 - button "Completed in {{duration}}" [expanded]
+- time: {{clock}}
 - button "Called tools" [expanded]
 - text: Failed
 - 'button "Tool call Error: the user rejected tool \"mystery\""'
@@ -41,6 +42,7 @@
 - button "Copy"
 - status: Completed
 - button "Completed in {{duration}}" [expanded]
+- time: {{clock}}
 - button "Called tools" [expanded]
 - text: Failed
 - 'button "Tool call Error: the user rejected tool \"mystery\"" [expanded]'

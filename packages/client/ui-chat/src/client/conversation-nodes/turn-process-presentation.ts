@@ -20,6 +20,7 @@ function samePresentation(
     && left.turnStarted === right.turnStarted
     && left.turnClosed === right.turnClosed
     && left.hasExternalProcess === right.hasExternalProcess
+    && left.hasTool === right.hasTool
     && left.hasNonReplyProcess === right.hasNonReplyProcess
     && left.hasInterleavedInput === right.hasInterleavedInput)
 }
@@ -48,11 +49,13 @@ function derivePresentation(
   }
 
   let hasExternalProcess = false
+  let hasTool = false
   let hasNonReplyProcess = false
   let hasInterleavedInput = false
   for (const key of keys) {
     const node = nodes.get(key) as ChatNode | undefined
     if (node === undefined || !isVisibleChatNode(node) || node.kind === 'turn-process') continue
+    if (node.kind === 'tool-call') hasTool = true
     if (isAtOrOutside(node, 'input')
       && (openingHumanAnchor === undefined || node.anchorSeq > openingHumanAnchor)) {
       hasInterleavedInput = true
@@ -75,6 +78,7 @@ function derivePresentation(
     turnStarted: location.turn.start !== undefined,
     turnClosed: location.turn.status === 'closed',
     hasExternalProcess,
+    hasTool,
     hasNonReplyProcess,
     hasInterleavedInput,
   }

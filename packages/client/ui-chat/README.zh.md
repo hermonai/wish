@@ -126,6 +126,8 @@ Chat 末尾为进行中的 Turn 控制行，且该轮尚无可见输入时，第
 
 工作步骤展示下方的设置行提供[独立的收起时机设置](src/client/conversation-nodes/README.zh.md#collapse-timing)和[「收起后显示的回复」设置](src/client/conversation-nodes/README.zh.md#folded-replies)（`ui-chat.foldedReplies`，完全展开模式下隐藏），二者都通过相同的 Host profile 配置保存。
 
+调用过工具的轮次会在左侧留白处显示一条轨迹：左翼标记请求，菱形标记每个步骤，双翼标记结束回复，橙色圆点标记正在等待用户的轮次，此时状态文字为**等待你的决定**。轨迹上的过程组显示该步骤的开始时间。没有工具调用的轮次是普通提问，不显示轨迹。这些标记不占布局空间，因此轮次开始工作时内容不会移动。
+
 -----
 
 <a id="grouped-rendering"></a>

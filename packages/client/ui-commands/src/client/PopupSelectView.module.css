@@ -17,7 +17,7 @@
      rows truncate instead of pushing the card past the composer's edge. */
   max-width: 100%;
   /* Height cap: the 320px design maximum, clamped at runtime to the space
-   * above the composer (inline max-height set in PopupSelectView.tsx). */
+   * beside the composer (inline seat set in PopupSelectView.tsx). */
   max-height: 320px;
   overflow: hidden;
   /* Elevated surface: the scrollbar thumb takes the l2 elevation tokens

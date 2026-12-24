@@ -12,6 +12,9 @@ import { createAssembledSessionComposer, installAssembledBootEnv, mountAssembled
 
 installAssembledBootEnv()
 
+const USER_IMAGE = '[data-message-attachments] [data-align] img'
+const ASSISTANT_IMAGE = '[data-align]:not([data-message-attachments] *) img'
+
 /** Open the fixture history session (the alpha log carrying the turn-72 image pair) and wait for its gallery. */
 async function openFixtureSession(): Promise<void> {
   const tree = await screen.findByRole('tree', { name: 'Sessions' }, { timeout: 10_000 })
@@ -36,19 +39,19 @@ it('renders the history image pair through the authorized attachment route and o
   mountAssembledApp()
   await openFixtureSession()
 
-  // Both the user-side (align=end) and assistant-side (align=start) galleries
+  // Both the user-side (inside the message's attachments) and assistant-side (in the reply) galleries
   // load real fixture bytes over sessions.attachment. jsdom provides
   // createObjectURL, so this environment MUST take the object-URL path — a
   // data: src here would mean the fallback ran where it should not.
   await waitFor(() => {
-    if (document.querySelector('[data-align="end"] img') === null
-      || document.querySelector('[data-align="start"] img') === null) {
+    if (document.querySelector(USER_IMAGE) === null
+      || document.querySelector(ASSISTANT_IMAGE) === null) {
       throw new Error('history image galleries missing')
     }
   }, { timeout: 10_000 })
-  const galleryShape = (align: string) => [...document.querySelectorAll(`[data-align="${align}"] img`)]
+  const galleryShape = (images: string) => [...document.querySelectorAll(images)]
     .map(img => ({ alt: img.getAttribute('alt'), scheme: img.getAttribute('src')?.split(':')[0] }))
-  expect({ user: galleryShape('end'), assistant: galleryShape('start') }).toMatchInlineSnapshot(`
+  expect({ user: galleryShape(USER_IMAGE), assistant: galleryShape(ASSISTANT_IMAGE) }).toMatchInlineSnapshot(`
     {
       "assistant": [
         {
@@ -64,7 +67,7 @@ it('renders the history image pair through the authorized attachment route and o
       ],
     }
   `)
-  const userImage = document.querySelector<HTMLElement>('[data-align="end"] img')!
+  const userImage = document.querySelector<HTMLElement>(USER_IMAGE)!
 
   // A single click opens the original-size lightbox; Escape/close dismisses it.
   const frame = userImage.closest('button')

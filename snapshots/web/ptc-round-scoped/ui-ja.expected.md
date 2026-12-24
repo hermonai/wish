@@ -12,6 +12,7 @@
 - button "コピー"
 - status: 完了
 - button "完了まで {{duration}}" [expanded]
+- time: {{clock}}
 - button "コードを実行しました、コマンドを実行しました、ファイルを読み取りました" [expanded]
 - button "コンテキスト注入 runtime-context"
 - button "コンテキスト注入 skill-catalog"

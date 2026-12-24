@@ -46,9 +46,9 @@
     - button "Edit shortcuts"
   - region "Data management":
     - heading "Data management" [level=3]
-    - text: Upload session log when using the official model API Help improve DeepSeek models and products.
+    - text: Upload session log when using the official model API Wish sends your session logs to DeepSeek, the model provider, with official API requests so it can improve its models.
     - switch "Upload session log when using the official model API"
-    - text: Import DeepSeek chats Import your chats from your DeepSeek account or from a ZIP export of the DeepSeek website, and continue them in DeepSeek Harness.
+    - text: Import DeepSeek chats Import your chats from your DeepSeek account or from a ZIP export of the DeepSeek website, and continue them in Wish.
     - button "Import"
   - region "Version and updates":
     - heading "Version and updates" [level=3]

@@ -151,8 +151,8 @@ describe.each(MODE === 'record' ? ['button'] as const : ['button', 'keyboard'] a
         })
         expect(geometry.buttons).toBe(2)
         expect(geometry.scrolls).toBe(true)
-        // The panel and composer share one cap; allow sub-pixel layout variance.
-        expect(Math.abs(geometry.capped - composerCap)).toBeLessThan(1)
+        // The panel takes the composer's cap or 55% of the window up to 400px, whichever is larger.
+        expect(Math.abs(geometry.capped - Math.max(composerCap, Math.min(400, height * 0.55)))).toBeLessThan(1)
         expect(geometry.actionsTop).toBeGreaterThan(0)
         expect(geometry.actionsBottom).toBeLessThanOrEqual(geometry.viewport)
         expect(geometry.actionsBottom).toBeLessThanOrEqual(geometry.cardBottom)

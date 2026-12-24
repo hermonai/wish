@@ -90,6 +90,8 @@ export interface ChatTurnProcessPresentation {
   readonly turnStarted: boolean
   readonly turnClosed: boolean
   readonly hasExternalProcess: boolean
+  /** Whether the Turn called a tool. A Turn without one is a plain question and shows no trail. */
+  readonly hasTool: boolean
   /** Like `hasExternalProcess`, but a reply from another Step counts only through its reasoning. */
   readonly hasNonReplyProcess: boolean
   /** A visible input after process output prevents one disclosure from hiding its surrounding groups. */

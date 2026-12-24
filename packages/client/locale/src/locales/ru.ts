@@ -35,6 +35,7 @@ export const ru = {
   'expand': 'Развернуть',
   'back': 'Назад',
   'brand.localBuild': 'Hermon Wish',
+  'brand.waiting': 'Ожидает вашего ответа',
   'brand.working': 'Выполняется',
   'brand.workingFor': 'Выполняется {duration} ···',
   'brand.previewNotice': '{name} — предварительная версия на основе Hermon Wish.',

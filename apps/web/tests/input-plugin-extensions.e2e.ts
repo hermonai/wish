@@ -124,15 +124,16 @@ it('expands an input activity and inserts one undoable result without overwritin
   const input = page.locator('[data-composer-input]')
   const start = page.getByRole('button', { name: 'Input activity', exact: true })
   const model = page.getByRole('button', { name: /^Select model, current/ })
-  const send = page.getByRole('button', { name: 'Send message', exact: true })
+  const send = page.getByRole('button', { name: /Send message$/ })
   await input.fill('Draft')
   await input.press('End')
   for (const width of [1280, 420]) {
     await page.setViewportSize({ width, height: 900 })
     await expect.poll(async () => {
       const activityBox = await start.boundingBox(), modelBox = await model.boundingBox(), sendBox = await send.boundingBox()
+      // The start page names the model in the sentence above the row that holds the activity and Start.
       return activityBox !== null && modelBox !== null && sendBox !== null
-        && activityBox.x >= modelBox.x + modelBox.width && activityBox.x + activityBox.width <= sendBox.x
+        && activityBox.y >= modelBox.y + modelBox.height && activityBox.x + activityBox.width <= sendBox.x
     }).toBe(true)
   }
   await start.click()

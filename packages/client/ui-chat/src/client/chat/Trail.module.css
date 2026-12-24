@@ -1,0 +1,104 @@
+/* The timed trail of a Turn that did work: one line from the request to the result, with a mark for each row. It is
+   painted in the column's side padding, so a Turn that starts as a plain question and then works never shifts. */
+.trail {
+  position: relative;
+}
+
+.trail::before,
+.trail::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+/* The line covers the gap above its row and breaks around the mark, which sits on the row's first text line. */
+.trail::before {
+  --dsh-chat-flow-gap: inherit;
+  --dsh-trail-line: var(--dsw-alias-border-l3);
+  --dsh-trail-center: calc(var(--dsh-chat-flow-gap) + 12px + var(--dsh-content-font-delta, 0px) / 2);
+  top: calc(-1 * var(--dsh-chat-flow-gap));
+  bottom: 0;
+  left: -19px;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    var(--dsh-trail-line) calc(var(--dsh-trail-center) - 11px),
+    transparent 0 calc(var(--dsh-trail-center) + 11px),
+    var(--dsh-trail-line) 0
+  );
+}
+
+.trail[data-chat-trail='ask']::before {
+  background: linear-gradient(to bottom, transparent calc(var(--dsh-trail-center) + 11px), var(--dsh-trail-line) 0);
+}
+
+.trail[data-chat-trail='result']::before {
+  background: linear-gradient(to bottom, var(--dsh-trail-line) calc(var(--dsh-trail-center) - 11px), transparent 0);
+}
+
+/* Before the first step there is no trail for the live mark to continue. */
+:not([data-chat-trail]) + .trail[data-chat-trail='live']::before,
+:not([data-chat-trail]) + .trail[data-chat-trail='need']::before {
+  background: none;
+}
+
+.trail::after {
+  top: calc(7px + var(--dsh-content-font-delta, 0px) / 2);
+  left: -23px;
+  width: 10px;
+  height: 10px;
+  background: var(--dsw-alias-brand-primary);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+/* The left wing of the Wish mark is the request; both wings are the result. */
+.trail[data-chat-trail='ask']::after {
+  left: -23px;
+  width: 9px;
+  height: 14px;
+  top: calc(5px + var(--dsh-content-font-delta, 0px) / 2);
+  clip-path: polygon(37% 0, 0 100%, 100% 39%);
+}
+
+.trail[data-chat-trail='result']::after {
+  left: -27px;
+  width: 18px;
+  height: 18px;
+  top: calc(3px + var(--dsh-content-font-delta, 0px) / 2);
+  clip-path: polygon(14% 38%, 38% 62%, 100% 0, 77% 100%, 38% 62%, 0 100%);
+}
+
+/* A Turn that waits for the user ends in the same orange disc as the Wish mark. */
+.trail[data-chat-trail='need']::after {
+  left: -25px;
+  width: 14px;
+  height: 14px;
+  top: calc(12px + var(--dsh-content-font-delta, 0px) / 2);
+  background: var(--dsw-alias-state-warn-primary);
+  clip-path: circle(50%);
+}
+
+/* Work in progress is the hollow mark. */
+.trail[data-chat-trail='live']::after {
+  clip-path: polygon(evenodd, 50% 0, 100% 50%, 50% 100%, 0 50%, 50% 0, 50% 24%, 24% 50%, 50% 76%, 76% 50%, 50% 24%);
+}
+
+.trail[hidden]::before,
+.trail[hidden]::after,
+.trail:empty::before,
+.trail:empty::after,
+.trail:has(> [data-slot='conversation.chat.node']:empty)::before,
+.trail:has(> [data-slot='conversation.chat.node']:empty)::after {
+  content: none;
+}
+
+.time {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: var(--dsw-alias-label-tertiary);
+  font-size: var(--dsh-content-font-size-secondary, 13px);
+  font-variant-numeric: tabular-nums;
+  line-height: calc(24px + var(--dsh-content-font-delta, 0px));
+  pointer-events: none;
+}

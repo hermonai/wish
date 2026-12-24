@@ -708,7 +708,7 @@ describe.skipIf(MODE === 'record')('web e2e: Session panel layout', () => {
       draggable: (element as HTMLElement).draggable,
       handles: element.querySelectorAll('[data-session-panel-grip]').length,
     }))).toEqual({ draggable: false, handles: 0 })
-    expect(await panel.locator('h2 ~ [data-session-panel-grip]').evaluateAll(marks => marks.map(mark => mark.tagName))).toEqual(['SPAN', 'SPAN'])
+    expect(await panel.locator('h2 ~ [data-session-panel-grip]').evaluateAll(marks => marks.map(mark => mark.tagName))).toEqual(['SPAN', 'SPAN', 'SPAN'])
 
     /** Drag a section by its drag handle to a point `dy` below the top of another section, resting there. */
     const dragOnto = async (from: string, onto: string, dy: number): Promise<void> => {
@@ -739,7 +739,7 @@ describe.skipIf(MODE === 'record')('web e2e: Session panel layout', () => {
     await page.mouse.up()
     await expect.poll(order).toEqual(['environment', 'background-jobs', 'subagents'])
     // The stored order names every live section, including Shared tasks, which shows nothing in this Session.
-    expect(await stored()).toEqual(['environment', 'background-jobs', 'subagents', 'shared-tasks'])
+    expect(await stored()).toEqual(['environment', 'proof', 'background-jobs', 'subagents', 'shared-tasks'])
     await expect.poll(marks).toEqual([['environment', false, null], ['background-jobs', false, null], ['subagents', false, null]])
 
     // Over the upper half of Environment the line is on its bottom edge: a section lands after it, never before.
@@ -747,7 +747,7 @@ describe.skipIf(MODE === 'record')('web e2e: Session panel layout', () => {
     await expect.poll(marks).toEqual([['environment', false, 'after'], ['background-jobs', false, null], ['subagents', true, null]])
     await page.mouse.up()
     await expect.poll(order).toEqual(registered)
-    expect(await stored()).toEqual(['environment', 'subagents', 'background-jobs', 'shared-tasks'])
+    expect(await stored()).toEqual(['environment', 'subagents', 'proof', 'background-jobs', 'shared-tasks'])
 
     // The order survives a reload.
     await dragOnto('background-jobs', 'subagents', 6)

@@ -4,6 +4,7 @@ import type { SessionId } from '@deepseek-ai/dsh-session/types'
 import type {
   PropsLocale, PropsRenderFactories, PropsRuntime,
 } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { ApprovalAccess } from '@deepseek-ai/dsh-user-approval/types'
 import type { ApprovalKey } from '../locales.ts'
 
 /* jscpd:ignore-start -- Approval and Question intentionally own independent pending-settlement lifecycles. */
@@ -68,6 +69,8 @@ export interface ApprovalPresentationRequest {
   readonly reason?: string
   /** Localized presentation copy; the audit reason remains unchanged. */
   readonly displayReason?: { readonly en: string; readonly [locale: string]: string }
+  /** What a sandbox escalation grants. */
+  readonly access?: ApprovalAccess
   /** Cancellation projected from the Host waterfall. */
   readonly signal?: AbortSignal
 }
@@ -94,6 +97,8 @@ export class PendingApproval {
   readonly reason: string | undefined
   /** Localized presentation copy, when supplied by the asker. */
   readonly displayReason: ApprovalPresentationRequest['displayReason']
+  /** What a sandbox escalation grants, when the request is one. */
+  readonly access: ApprovalAccess | undefined
   /** Result returned by the Remote Event listener to the Host waterfall. */
   readonly result: Promise<ApprovalDecision>
 
@@ -116,6 +121,7 @@ export class PendingApproval {
     this.callId = request.callId
     this.reason = request.reason
     this.displayReason = request.displayReason
+    this.access = request.access
     const completion = Promise.withResolvers<ApprovalDecision>()
     this.result = completion.promise
     this.#resolve = completion.resolve
@@ -217,6 +223,8 @@ export interface ApprovalCardInput {
   subject?: { name: string; icon?: string }
   /** Optional tool-owned detail rendered through the existing child slot. */
   callId?: ToolCallId
+  /** Localized facts of the decision in reading order; `code` marks a path. */
+  facts?: readonly { readonly label: string; readonly value: string; readonly code?: boolean }[]
   /** Caller-specific scope label; ordinary approvals use Allow once and rememberable approvals use Allow. */
   allowLabel?: string
   /** Whether the caller still accepts an answer. */

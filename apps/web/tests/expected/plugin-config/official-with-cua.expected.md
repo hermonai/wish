@@ -35,6 +35,9 @@
   - button "变更请求与工作树"
   - status
   - switch "启用 变更请求与工作树"
+  - button "任务"
+  - status
+  - switch "启用 任务"
   - button "连接器"
   - status
   - switch "启用 连接器"

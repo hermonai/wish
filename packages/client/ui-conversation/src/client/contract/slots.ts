@@ -304,6 +304,11 @@ declare module '@deepseek-ai/dsh-client-ui-slots/client' {
      * render outside this slot.
      */
     'conversation.hero.headline': { kind: 'hoc'; scope: 'root'; inline: true }
+    /**
+     * Work of the day below the composer of the standalone blank home, such as Sessions that wait for the user.
+     * An occupant with nothing to show renders nothing, and the home then holds only the composer.
+     */
+    'conversation.hero.today': { kind: 'single'; scope: 'root' }
     /** Agent-preset control staged for a New Session. */
     'conversation.hero.agentPreset': { kind: 'single'; scope: 'session-maybe'; owner: HeroAgentPresetOwnerProps }
     /**
@@ -424,6 +429,7 @@ declare module '@deepseek-ai/dsh-client-ui-slots/client' {
         'conversation.hero.headline': { kind: 'hoc'; scope: 'root'; inline: true }
         'conversation.hero.workspace': { kind: 'single'; scope: 'root' }
         'conversation.hero.workspace.mark': { kind: 'list'; scope: 'session'; inline: true }
+        'conversation.hero.today': { kind: 'single'; scope: 'root' }
         'conversation.hero.agentPreset': { kind: 'single'; scope: 'session-maybe' }
         'conversation.hero.options': { kind: 'list'; scope: 'session' }
       }
@@ -636,6 +642,12 @@ export interface ComposerBarOwnerProps {
   placeholder?: string
   /** Optional content rendered above the composer surface. */
   accessory?: ReactNode
+  /**
+   * Workspace control of the start page. The hero bar reads as one sentence: where to work, what is allowed, and
+   * which model answers. With this control the bar places it, the permission control, and the model control in that
+   * sentence; without it those controls keep their places in the tool row.
+   */
+  workspaceControl?: ReactNode
 }
 
 /** One composer's entry in the document-level paste route. */

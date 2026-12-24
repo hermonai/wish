@@ -269,10 +269,10 @@ describe('PopupSelectView', () => {
     expect(screen.getByLabelText('/theme 选项').style.maxHeight).toBe('320px')
   })
 
-  it('clamps the card height to the space above the composer minus the safe margin', async () => {
+  it('clamps the card height to the space above the composer minus the header-clearing margin', async () => {
     vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({ bottom: 200 } as DOMRect)
     await mountOpen()
-    expect(screen.getByLabelText('/theme 选项').style.maxHeight).toBe('188px')
+    expect(screen.getByLabelText('/theme 选项').style.maxHeight).toBe('116px')
   })
 
   it('Enter accepts the parked highlight — the current value on open — then consumes, closes, and refocuses', async () => {

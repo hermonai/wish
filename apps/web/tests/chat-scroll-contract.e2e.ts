@@ -890,7 +890,7 @@ describe('web e2e: long Chat scroll contract', () => {
             // Sample each animation frame, including when the CI browser misses real-time frames.
             await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000))
             try {
-              await page.getByRole('button', { name: 'Send message', exact: true }).evaluate((button) => {
+              await page.getByRole('button', { name: /Send message$/ }).evaluate((button) => {
                 if (!(button instanceof HTMLButtonElement)) throw new Error('Send control is not a button')
                 button.click()
               })
@@ -907,7 +907,7 @@ describe('web e2e: long Chat scroll contract', () => {
             } finally {
               await page.clock.resume()
             }
-          } else await page.getByRole('button', { name: 'Send message', exact: true }).click()
+          } else await page.getByRole('button', { name: /Send message$/ }).click()
           await expect.poll(() => page.locator('[data-composer-input]').last().textContent()).toBe('')
           await page.getByText(input, { exact: true }).waitFor()
           await expect.poll(() => page.locator('[data-chat-motion="collapse"]').count()).toBe(0)
@@ -1086,7 +1086,7 @@ describe('web e2e: long Chat scroll contract', () => {
       let replyStarted = false
       try {
         await page.locator('[data-composer-input][contenteditable="true"]').last().fill('CHAT_MODE_NEXT_INPUT')
-        await page.getByRole('button', { name: 'Send message', exact: true }).click()
+        await page.getByRole('button', { name: /Send message$/ }).click()
         await page.getByText('CHAT_MODE_REPLY', { exact: false }).waitFor()
         replyStarted = true
         await selectPreference('When to Collapse Work Details', 'On next message')
@@ -1268,7 +1268,7 @@ describe('web e2e: long Chat scroll contract', () => {
       await page.context().tracing.start({ screenshots: true, snapshots: true })
       try {
         await page.locator('[data-composer-input][contenteditable="true"]').last().fill('CHAT_RUNNING_RETURN_NEXT_INPUT')
-        await page.getByRole('button', { name: 'Send message', exact: true }).click()
+        await page.getByRole('button', { name: /Send message$/ }).click()
         await expect.poll(() => held[0]).toBe(true)
         await page.getByText(heldMarker, { exact: true }).waitFor()
         await page.locator('[data-chat-running]').waitFor()
@@ -1500,7 +1500,7 @@ describe('web e2e: long Chat scroll contract', () => {
       try {
         const composer = world.page.locator('[data-composer-input][contenteditable="true"]').last()
         await composer.fill(LIVE_TEXT_PROMPT)
-        await world.page.getByRole('button', { name: 'Send message', exact: true }).click()
+        await world.page.getByRole('button', { name: /Send message$/ }).click()
         await world.page.getByText(LIVE_TEXT_FIRST, { exact: false }).last().waitFor({ timeout: 15_000 })
         await wheelToHistoryStart(world.page)
         const beforeRows = await loadedFlowRows(world.page)
@@ -1602,7 +1602,7 @@ describe('web e2e: long Chat scroll contract', () => {
         await world.page.locator('[data-composer-input][contenteditable="true"]').last().fill(
           'Inspect the recorded operations while I scroll the conversation.',
         )
-        await world.page.getByRole('button', { name: 'Send message', exact: true }).click()
+        await world.page.getByRole('button', { name: /Send message$/ }).click()
         const group = world.page.locator('[data-step-process]:has([data-variant="think"][data-state="running"])')
         await group.locator('[data-process-activity]').click()
         await group.locator('[data-variant="think"][data-state="running"] [data-disclosure-row]').click()
@@ -1794,7 +1794,7 @@ describe('web e2e: long Chat scroll contract', () => {
       try {
         const composer = world.page.locator('[data-composer-input][contenteditable="true"]').last()
         await composer.fill(LIVE_TOOL_PROMPT)
-        await world.page.getByRole('button', { name: 'Send message', exact: true }).click()
+        await world.page.getByRole('button', { name: /Send message$/ }).click()
         await expect.poll(() => fileExists(readyPath), { timeout: 15_000 }).toBe(true)
         const liveRow = world.page.locator(`[data-chat-call-id="${LIVE_TOOL_CALL_ID}"] [data-sample="bash"]`)
         await expandOwningTurnProcess(world.page, liveRow)
@@ -2114,7 +2114,7 @@ describe('web e2e: long Chat scroll contract', () => {
       try {
         const composer = world.page.locator('[data-composer-input][contenteditable="true"]').last()
         await composer.fill(LIVE_FLING_PROMPT)
-        await world.page.getByRole('button', { name: 'Send message', exact: true }).click()
+        await world.page.getByRole('button', { name: /Send message$/ }).click()
         await expect.poll(() => fileExists(readyPath), { timeout: 15_000 }).toBe(true)
         await expectBottom(world.page)
 

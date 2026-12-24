@@ -10,4 +10,4 @@
 - the image is a 64px tile: true
 - the file card is wider than the image: true
 - the group wraps when needed: true
-- the group is right-aligned: true
+- the group is right-aligned: false

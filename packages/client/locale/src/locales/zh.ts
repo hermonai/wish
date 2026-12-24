@@ -32,6 +32,7 @@ export const zh = {
   'expand': '展开',
   'back': '返回',
   'brand.localBuild': 'Hermon Wish',
+  'brand.waiting': '等待你的决定',
   'brand.working': '处理中',
   'brand.workingFor': '处理中，用时 {duration} ···',
   'brand.previewNotice': '{name} 是预览版，基于 Hermon Wish 构建。',

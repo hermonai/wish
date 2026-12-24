@@ -16,8 +16,10 @@
 - tooltip "Copy"
 - status: Stopped
 - button "Stopped" [disabled] [expanded]
+- time: {{clock}}
 - button "Analysis completed"
 - paragraph: I will read both files before answering.
+- time: {{clock}}
 - button "Read files"
 - button "Copy"
 - button "Good response"

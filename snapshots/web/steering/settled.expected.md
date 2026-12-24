@@ -12,6 +12,7 @@
 - button "Copy"
 - status: Completed
 - button "Completed in {{duration}}" [disabled]
+- time: {{clock}}
 - button "Asked questions"
 - group "Questions and answers":
   - term: Checkpoint Ready to continue?

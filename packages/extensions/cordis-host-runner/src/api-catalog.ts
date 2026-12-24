@@ -8030,6 +8030,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface Approval {\n    readonly scope: string;\n    readonly agent: string;\n    readonly tool: string;\n    readonly policy: string;\n    readonly model: string;\n    readonly version: string;\n    readonly evidence: readonly {\n        readonly source: string;\n        readonly text: string;\n    }[];\n}',
   },
   {
+    name: 'ApprovalAccess',
+    declaration: 'export interface ApprovalAccess {\n    readonly mode: string;\n    readonly justification: string;\n    readonly host?: {\n        readonly name: string;\n        readonly directory: string;\n    };\n}',
+  },
+  {
     name: 'ApprovalOutcome',
     declaration: 'export type ApprovalOutcome = \'allowed-once\' | \'rejected\' | \'cancelled\' | \'unavailable\';',
   },
@@ -8043,7 +8047,7 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   },
   {
     name: 'ApprovalRequestEvent',
-    declaration: 'export interface ApprovalRequestEvent {\n    readonly agent: Agent;\n    readonly toolName: string;\n    readonly callId?: ToolCallId;\n    readonly reason?: string;\n    readonly displayReason?: {\n        readonly en: string;\n        readonly [locale: string]: string;\n    };\n    readonly signal?: AbortSignal;\n}',
+    declaration: 'export interface ApprovalRequestEvent {\n    readonly agent: Agent;\n    readonly toolName: string;\n    readonly callId?: ToolCallId;\n    readonly reason?: string;\n    readonly displayReason?: {\n        readonly en: string;\n        readonly [locale: string]: string;\n    };\n    readonly access?: ApprovalAccess;\n    readonly signal?: AbortSignal;\n}',
   },
   {
     name: 'ArchiveSessionOptions',

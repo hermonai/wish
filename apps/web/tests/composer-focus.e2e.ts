@@ -56,7 +56,7 @@ async function exerciseKeyboardViewport(page: Page): Promise<string> {
     const offset = Object.getOwnPropertyDescriptor(viewport, 'offsetTop')
     style.setProperty('height', `${window.innerHeight * 2}px`)
     const input = document.querySelector<HTMLElement>('[data-composer-input]')!
-    window.scrollTo(0, input.getBoundingClientRect().top + scroll - window.innerHeight / 4)
+    window.scrollTo(0, input.getBoundingClientRect().top + scroll - window.innerHeight / 16)
     // Safari can report the keyboard's page displacement as offsetTop even
     // though DOM rectangles already account for that page scroll.
     Object.defineProperty(viewport, 'offsetTop', { configurable: true, get: () => window.scrollY })
@@ -123,14 +123,15 @@ async function exerciseComposer(page: Page): Promise<string[]> {
   const points = await page.locator('[data-composer-card]').evaluate((card) => {
     const box = card.getBoundingClientRect()
     const scroll = card.querySelector('[data-input-scroll]')!.getBoundingClientRect()
-    const rowElement = card.querySelector('[data-input-scroll]')!.nextElementSibling!
+    // The toolbar is the card's last block with controls; the start page puts its sentence above it.
+    const rowElement = [...card.children].filter(child => child.querySelector('button') !== null).at(-1)!
     const row = rowElement.getBoundingClientRect()
     const tools = rowElement.firstElementChild!.getBoundingClientRect()
     const trailing = rowElement.lastElementChild!.getBoundingClientRect()
     if (trailing.left <= tools.right) throw new Error('Composer toolbar has no unused gap')
     return [
       { name: 'top padding', x: box.x + box.width / 2, y: (box.top + scroll.top) / 2 },
-      { name: 'row gap', x: box.x + box.width / 2, y: (scroll.bottom + row.top) / 2 },
+      { name: 'row gap', x: box.x + box.width / 2, y: row.top - 3 },
       { name: 'toolbar gap', x: (tools.right + trailing.left) / 2, y: row.top + row.height / 2 },
       { name: 'bottom padding', x: box.x + box.width / 2, y: box.bottom - 2 },
     ]
@@ -246,7 +247,7 @@ it('keeps mobile submission keyboard navigation in the composer while retaining 
           expect(await input.evaluate(element => document.activeElement === element)).toBe(true)
           if (submission === 'Enter') await page.keyboard.press('Enter')
           else {
-            const send = page.getByRole('button', { name: 'Send message', exact: true })
+            const send = page.getByRole('button', { name: /Send message$/ })
             if (mobile) await send.tap()
             else await send.click()
           }

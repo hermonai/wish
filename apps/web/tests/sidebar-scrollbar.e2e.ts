@@ -596,16 +596,16 @@ describe('web e2e: sidebar session list scrollbar (reserved gutter / themed thum
     // the two resolve to DIFFERENT colours on this list: the l1 pair arrived
     // here intact rather than collapsing to one value or falling back.
     expect(light.hoverRules).toEqual(['var(--dsh-scrollbar-thumb-hover)'])
-    expect(light.token).toMatch(/^rgba?\(/)
+    expect(light.token).toMatch(/^(?:rgba?|color)\(/)
     expect(light.hoverToken).not.toBe(light.token)
-    // The dark palette declares different scrollbar tokens; driving the body
+    // The rail stays dark in both palettes, so its thumb keeps the same tokens; driving the body
     // attribute pins the cascade the way lifecycle-chrome does (the Settings
     // gesture that sets it is owned there).
     await page.evaluate(() => { document.body.setAttribute('data-ds-dark-theme', '') })
     const dark = await measureList(page)
-    expect(dark.token).not.toBe(light.token)
+    expect(dark.token).toBe(light.token)
     expect(dark.hoverToken).not.toBe(dark.token)
-    expect(dark.hoverToken).not.toBe(light.hoverToken)
+    expect(dark.hoverToken).toBe(light.hoverToken)
     await page.evaluate(() => { document.body.removeAttribute('data-ds-dark-theme') })
     const restored = await measureList(page)
     expect(restored.token).toBe(light.token)

@@ -7,7 +7,7 @@ import { MenuGroup, MenuSurface, observeStickyMenuGroups } from '@deepseek-ai/ds
 import { Fragment, useCallback, useEffect, useMemo, useRef } from 'react'
 import { useSyncExternalStore } from 'react'
 import clsx from 'clsx'
-import { IconCheckOutlineRegular, isMobileDevice, RiskConfirmation, useAnchoredMaxHeight } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { IconCheckOutlineRegular, isMobileDevice, RiskConfirmation, useAnchoredOverlay } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
 import { filterOptions } from './popup.ts'
 import type { SelectOption } from './contract.ts'
@@ -17,6 +17,9 @@ import css from './PopupSelectView.module.css'
 
 /** Design cap on the card height (same MenuDropdown family as the slash menu). */
 const MAX_HEIGHT = 320
+
+/** Viewport top margin that keeps the card below the conversation header (same rule as the slash menu). */
+const TOP_MARGIN = 84
 
 /** Injected business face of the popupSelect overlay entry. */
 export interface PopupSelectInjected {
@@ -50,7 +53,7 @@ export function PopupSelectView({ popup, t }: PopupSelectViewProps) {
   }, [state.open, state.status, state.confirming, groups])
   // The card is bottom-anchored above the composer; clamp the design cap to
   // the space above it, re-measured on every store update.
-  const maxHeight = useAnchoredMaxHeight(cardRef, MAX_HEIGHT, state)
+  const seat = useAnchoredOverlay(cardRef, '[data-composer-card]', MAX_HEIGHT, state, TOP_MARGIN)
   const active = state.open ? state.active : null
 
   // The search input keeps focus while arrows move a virtual highlight, so
@@ -153,7 +156,7 @@ export function PopupSelectView({ popup, t }: PopupSelectViewProps) {
         <MenuSurface
           ref={cardRef}
           className={css.card}
-          style={{ maxHeight }}
+          style={seat}
           aria-label={t('overlay.aria', { command: String(state.command) })}
           onKeyDown={onKeyDown}
         >

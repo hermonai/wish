@@ -59,6 +59,16 @@ declare module '@deepseek-ai/dsh-session/types' {
   }
 }
 
+/** What allowing one sandbox escalation grants. */
+export interface ApprovalAccess {
+  /** The wider sandbox mode of the one call. */
+  readonly mode: string
+  /** The asker's reason, verbatim. */
+  readonly justification: string
+  /** The machine the call runs on, when it is not this host. */
+  readonly host?: { readonly name: string; readonly directory: string }
+}
+
 /** Client-safe payload declared for the approval answerer waterfall. */
 export interface ApprovalRequestEvent {
   /** Agent identity projected to the corresponding Client Context in transit. */
@@ -71,6 +81,8 @@ export interface ApprovalRequestEvent {
   readonly reason?: string
   /** Localized presentation only; never persisted in approval audit events. */
   readonly displayReason?: { readonly en: string; readonly [locale: string]: string }
+  /** Structured facts of a sandbox escalation; presentation only, never persisted in approval audit events. */
+  readonly access?: ApprovalAccess
   /** Cancellation lifetime of the pending request. */
   readonly signal?: AbortSignal
 }

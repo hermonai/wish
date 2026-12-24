@@ -21,7 +21,8 @@ import {
   launchWebScaffold, recordFixture, seedSession, watchConsole, webSnapshotMode, type WebScaffold,
 } from './scaffold.ts'
 import {
-  connectFreshWorkspace, expandTurnProcesses, newEnglishPage, pinBrowserClock, pinHostClock, saveFailureShot, WEB_FIXTURE_TIME,
+  connectFreshWorkspace, expandTurnProcesses, newEnglishPage, pinBrowserClock, pinHostClock, saveFailureShot, srgbChannels,
+  WEB_FIXTURE_TIME,
 } from './support.ts'
 
 const SNAPSHOT_DIR = fileURLToPath(new URL('../../../snapshots/web/question-composer', import.meta.url))
@@ -862,8 +863,7 @@ describe('web e2e: resident question composer round trip', () => {
             return card === null ? null : { text: getComputedStyle(toggle).color, surface: getComputedStyle(card).backgroundColor }
           })
           if (colors === null) throw new Error('The question card is unavailable')
-          const channels = (color: string) => color.match(/[\d.]+/g)?.slice(0, 3).map(Number) ?? []
-          const luminance = (color: string) => channels(color).reduce((total, channel, index) => {
+          const luminance = (color: string) => srgbChannels(color).reduce((total, channel, index) => {
             const normalized = channel / 255
             const linear = normalized <= 0.04045 ? normalized / 12.92 : ((normalized + 0.055) / 1.055) ** 2.4
             return total + linear * [0.2126, 0.7152, 0.0722][index]!
@@ -1236,7 +1236,8 @@ describe.skipIf(MODE === 'record')('web e2e: late-answered question transcript',
 })
 
 
-it.each(['another-feature', 'cua-app-access'])('answers %s approval without a specialized composer', async (id) => {
+// macOS loads the desktop-control feature, whose own approval takes over `cua-app-access`.
+it.each(process.platform === 'darwin' ? ['another-feature'] : ['another-feature', 'cua-app-access'])('answers %s approval without a specialized composer', async (id) => {
   const resources: { scaffold?: WebScaffold; browser?: Browser; waiting?: Promise<unknown> } = {}
   const controller = new AbortController()
   onTestFinished(async () => {

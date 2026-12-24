@@ -704,7 +704,7 @@ describe('web e2e: navigation & panes over a rich seeded session', () => {
     expect(dot.insideCard).toBe(true)
     expect(dot.leftOfPrompt).toBe(true)
     // Resolved through the theme token, not a literal hex in the component.
-    expect(dot.success).toMatch(/^rgb/)
+    expect(dot.success).toMatch(/^(?:rgb|color\()/)
     expect(dot.color).toBe(dot.success)
     // Golden of the card at rest — captured before the copy click, whose
     // confirmation label self-reverts on a timer and would not hold still.

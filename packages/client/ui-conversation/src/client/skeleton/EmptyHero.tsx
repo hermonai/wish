@@ -149,13 +149,14 @@ function HeroFish({ hovering }: { hovering: boolean }) {
  */
 export function HeroShell({ t, renderSlot, headline, standalone = false, children }: HeroShellProps) {
   const [hovering, setHovering] = useState(false)
-  const stable = (globalThis as { __WISH_BRAND__?: { release: string } }).__WISH_BRAND__?.release === 'stable'
+  const brand = (globalThis as { __WISH_BRAND__?: { release: string } }).__WISH_BRAND__
+  const stable = brand?.release === 'stable'
   let title: ReactNode
   if (headline !== undefined) {
     title = <span>{headline}</span>
   } else {
     // Own element: keeps the headline text addressable apart from the badge.
-    const defaultHeadline = <span>{t('hero.headline')}</span>
+    const defaultHeadline = <span>{t(brand === undefined ? 'hero.headline' : 'hero.headline.edition')}</span>
     title = standalone ? renderSlot('conversation.hero.headline', {}, { children: defaultHeadline }) : defaultHeadline
   }
   return (
