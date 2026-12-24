@@ -133,8 +133,8 @@ export function ConversationContent(props: ConversationContentProps) {
     : workspaceDisplayTitle(storedChipTitle, t('workspace.defaultName'))
 
   const toggleWorkspacePicker = useCallback((): void => { setPickerOpen(open => !open) }, [])
-  const heroWorkspaceRow = (
-    <div className={css.heroWorkspaceRow}>
+  const workspaceControl = (
+    <>
       <WorkspaceChip
         buttonRef={pickerAnchor}
         label={chipTitle}
@@ -159,6 +159,10 @@ export function ConversationContent(props: ConversationContentProps) {
         },
         onClose: () => { setPickerOpen(false) },
       })}
+    </>
+  )
+  const heroOptionsRow = (
+    <div className={css.heroOptionsRow}>
       {renderSlot('conversation.hero.agentPreset', {})}
       {sessionId === undefined ? null : <div className={css.heroOptions}>{renderSlot('conversation.hero.options', {})}</div>}
     </div>
@@ -177,6 +181,7 @@ export function ConversationContent(props: ConversationContentProps) {
   const inputBar = renderSlot('conversation.composer.bar', {
     variant: hero ? 'hero' : 'composer',
     occurrence: props.variant,
+    ...hero ? { workspaceControl } : {},
     ...(inert
       ? {
         disabled: true,
@@ -195,9 +200,10 @@ export function ConversationContent(props: ConversationContentProps) {
   const composerBar = (
     <div className={clsx(css.composerStack, hero && css.composerHero)}>
       {hero && <HeroShell t={t} renderSlot={renderSlot} headline={props.headline} standalone={props.variant !== 'embedded'} />}
-      {hero && heroWorkspaceRow}
       {zone !== undefined && renderSlot('conversation.input.dock', zone)}
       {inputBar}
+      {hero && heroOptionsRow}
+      {hero && props.variant !== 'embedded' && renderSlot('conversation.hero.today', {})}
     </div>
   )
 

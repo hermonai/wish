@@ -17,12 +17,15 @@ import type { ChatFileMentions } from '@deepseek-ai/dsh-client-ui-chat/client'
 import type {} from '@deepseek-ai/dsh-client-locale/client'
 import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
+import type {} from '@deepseek-ai/dsh-client-ui-session-panel/client'
 import type {} from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
 import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
 import { changesReviewAddress } from '../changes.ts'
 import { ChangesDiffStore } from './changes-diff.ts'
 import { ChangesSummaryStore } from './changes-summary.ts'
 import { PresentedOpenController } from './present-open.ts'
+import { proofDefinition } from './proof-definition.ts'
+import { ProofSection, type ProofInjected } from './ProofSection.tsx'
 import { PresentRow } from './PresentRow.tsx'
 import { DeliverablesTail, type DeliverablesInjected } from './Deliverables.tsx'
 import { ReviewTab, type ReviewInjected } from './ReviewTab.tsx'
@@ -60,6 +63,7 @@ export function apply(ctx: ClientContext): void {
     diffs.reset()
   })
   ctx.uiConversation.events.register(deliverablesDefinition)
+  ctx.uiConversation.events.register(proofDefinition)
   ctx.effect(() => ctx.locale.register(NS, { zh, en, ja, es, fr, de, ru, pt }), 'ui-deliverables: dictionaries')
   ctx.slots.inject(
     'conversation.chat.turnTail',
@@ -82,6 +86,20 @@ export function apply(ctx: ClientContext): void {
       }),
     }, DeliverablesTail),
   )
+  ctx.slots.inject('conversation.session.panel.section', () => ctx.slots.register({
+    name: 'conversation.session.panel.section',
+    id: 'proof',
+    order: -10,
+    label: () => ctx.locale.bind(NS)('proof.title'),
+    locale: NS,
+    inject: (): ProofInjected => ({
+      hooks: { changesSummary: summaries.state },
+      loadChangesSummary: (sessionId, seq) => summaries.load(sessionId, seq),
+      openChangesReview: (coordinates, index) => {
+        ctx.sidebarRight.openResource(changesReviewAddress(coordinates), { params: { index } })
+      },
+    }),
+  }, ProofSection))
   ctx.slots.inject('tool.call.toolview', () => ctx.slots.register(
     { name: 'tool.call.toolview', key: 'present', locale: NS }, PresentRow,
   ))

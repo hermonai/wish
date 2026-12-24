@@ -121,7 +121,7 @@ describe.skipIf(MODE === 'record')('web e2e: catalog model badges', () => {
     const input = page.locator('[data-composer-input]').first()
     try {
       await writeComposerDraft(page, input, 'Test draft')
-      await page.getByRole('button', { name: '发送消息', exact: true }).click({ trial: true })
+      await page.getByRole('button', { name: /发送消息$/ }).click({ trial: true })
     } finally {
       await writeComposerDraft(page, input, '')
     }
@@ -207,7 +207,7 @@ describe.skipIf(MODE === 'record')('web e2e: catalog model badges', () => {
       expect((await trigger.boundingBox())!.width).toBeLessThanOrEqual(360)
       expect(await triggerName.evaluate(node => node.scrollWidth > node.clientWidth)).toBe(true)
       const teamColor = await teamIcon.evaluate(node => getComputedStyle(node).color)
-      const sendColor = await page.getByRole('button', { name: '发送消息', exact: true })
+      const sendColor = await page.getByRole('button', { name: /发送消息$/ })
         .evaluate(node => getComputedStyle(node).backgroundColor)
       expect(teamColor).toBe(sendColor)
       const wideIconColors = await trigger.locator('svg[data-icon]:visible').evaluateAll(nodes =>

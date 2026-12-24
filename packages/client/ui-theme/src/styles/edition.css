@@ -1,0 +1,149 @@
+/* The Wish palette. Every colour below derives from one accent, so an edition that supplies its own accent
+ * (`--dsh-brand-accent-light` / `-dark`, published in the page head by dsh-web-app) also recolours the grounds,
+ * lines, text and rail. The attention and success colours do not derive from it: a request for a decision looks the
+ * same in every edition. This sheet loads after design-platform.css and rebinds its aliases. */
+body {
+  --dsh-edition-accent: var(--dsh-brand-accent-light, #6426d1);
+  --dsh-edition-ink: color-mix(in srgb, var(--dsh-edition-accent) 15%, #0c0b12);
+  --dsh-edition-ground: color-mix(in srgb, var(--dsh-edition-accent) 5%, #fff);
+  --dsh-edition-panel: #fff;
+  --dsh-edition-raised: color-mix(in srgb, var(--dsh-edition-accent) 7%, #fff);
+  --dsh-edition-soft: color-mix(in srgb, var(--dsh-edition-accent) 13%, #fff);
+  --dsh-edition-on-accent: #fff;
+  --dsh-edition-hover-toward: #000;
+  --dsh-edition-need: #b0360a;
+  --dsh-edition-need-soft: #fdede5;
+  --dsh-edition-need-line: #e9b49f;
+  --dsh-edition-done: #0b6357;
+  --dsh-edition-done-soft: #dcefeb;
+  --dsh-edition-rail: color-mix(in srgb, var(--dsh-edition-accent) 27%, #06050a);
+}
+
+/* The rail stays dark in both palettes, so it reads the dark steps everywhere. */
+body[data-ds-dark-theme],
+body [data-dsh-rail] {
+  --dsh-edition-accent: var(--dsh-brand-accent-dark, #b79cfa);
+  --dsh-edition-ink: color-mix(in srgb, var(--dsh-edition-accent) 9%, #f6f6f8);
+  --dsh-edition-ground: color-mix(in srgb, var(--dsh-edition-accent) 6%, #0c0a10);
+  --dsh-edition-panel: color-mix(in srgb, var(--dsh-edition-accent) 11%, #100e15);
+  --dsh-edition-raised: color-mix(in srgb, var(--dsh-edition-accent) 16%, #15131b);
+  --dsh-edition-soft: color-mix(in srgb, var(--dsh-edition-accent) 18%, #100e15);
+  --dsh-edition-on-accent: #151517;
+  --dsh-edition-hover-toward: #fff;
+  --dsh-edition-need: #ffa377;
+  --dsh-edition-need-soft: #33201a;
+  --dsh-edition-need-line: #7a4631;
+  --dsh-edition-done: #63d2be;
+  --dsh-edition-done-soft: #15302c;
+}
+
+body[data-ds-dark-theme] {
+  --dsh-edition-rail: color-mix(in srgb, var(--dsh-edition-accent) 4%, #060509);
+}
+
+/* The dark selector is listed so these win over the dark block of design-platform.css. */
+body,
+body[data-ds-dark-theme],
+body [data-dsh-rail] {
+  --dsw-alias-bg-base: var(--dsh-edition-ground);
+  --dsw-alias-bg-layer-1: var(--dsh-edition-panel);
+  --dsw-alias-bg-layer-2: var(--dsh-edition-panel);
+  --dsw-alias-bg-layer-3: var(--dsh-edition-panel);
+  --dsw-alias-border-l1: color-mix(in srgb, var(--dsh-edition-ink) 7%, transparent);
+  --dsw-alias-border-l2-darkmode-thin: color-mix(in srgb, var(--dsh-edition-ink) 12%, transparent);
+  --dsw-alias-border-l2: color-mix(in srgb, var(--dsh-edition-ink) 14%, transparent);
+  --dsw-alias-border-l3: color-mix(in srgb, var(--dsh-edition-ink) 17%, transparent);
+  --dsw-alias-border-l4: color-mix(in srgb, var(--dsh-edition-ink) 21%, transparent);
+  --dsw-alias-border-selected: var(--dsh-edition-accent);
+  --dsw-alias-brand-primary: var(--dsh-edition-accent);
+  --dsw-alias-brand-primary-new-colorprimary-new-color: var(--dsh-edition-accent);
+  --dsw-alias-brand-text: var(--dsh-edition-accent);
+  --dsw-alias-button-elevated-fill: var(--dsh-edition-panel);
+  --dsw-alias-button-floating-fill: var(--dsh-edition-panel);
+  --dsw-alias-button-floating-hover: var(--dsh-edition-raised);
+  --dsw-alias-button-ghost-active-border: var(--dsh-edition-accent);
+  --dsw-alias-button-ghost-active-fill: var(--dsh-edition-soft);
+  --dsw-alias-button-ghost-active-hover: color-mix(in srgb, var(--dsh-edition-accent) 12%, var(--dsh-edition-soft));
+  --dsw-alias-button-info-fill: var(--dsh-edition-accent);
+  --dsw-alias-button-info-hover: color-mix(in srgb, var(--dsh-edition-accent) 88%, var(--dsh-edition-hover-toward));
+  --dsw-alias-button-primary-dimmed: var(--dsh-edition-soft);
+  --dsw-alias-button-primary-fill: var(--dsh-edition-accent);
+  --dsw-alias-button-primary-hover: color-mix(in srgb, var(--dsh-edition-accent) 88%, var(--dsh-edition-hover-toward));
+  --dsw-alias-card-fill: var(--dsh-edition-raised);
+  --dsw-alias-card-fill-hover: var(--dsh-edition-soft);
+  --dsw-alias-interactive-bg-active: color-mix(in srgb, var(--dsh-edition-ink) 14%, transparent);
+  --dsw-alias-interactive-bg-hover-accent: color-mix(in srgb, var(--dsh-edition-ink) 18%, transparent);
+  --dsw-alias-interactive-bg-hover-solid: var(--dsh-edition-soft);
+  --dsw-alias-interactive-bg-hover: color-mix(in srgb, var(--dsh-edition-ink) 8%, transparent);
+  --dsw-alias-label-caption: color-mix(in srgb, var(--dsh-edition-ink) 58%, var(--dsh-edition-ground));
+  --dsw-alias-label-deep-diving: var(--dsh-edition-accent);
+  --dsw-alias-label-deep-diving-shimmer: color-mix(in srgb, var(--dsh-edition-accent) 45%, var(--dsh-edition-ink));
+  --dsw-alias-label-primary-bluish: var(--dsh-edition-ink);
+  --dsw-alias-label-primary-dimmed: var(--dsh-edition-ink);
+  --dsw-alias-label-primary-foreground: var(--dsh-edition-on-accent);
+  --dsw-alias-label-primary: var(--dsh-edition-ink);
+  --dsw-alias-label-secondary: color-mix(in srgb, var(--dsh-edition-ink) 78%, var(--dsh-edition-ground));
+  --dsw-alias-label-tertiary: color-mix(in srgb, var(--dsh-edition-ink) 67%, var(--dsh-edition-ground));
+  --dsw-alias-menu-icon: color-mix(in srgb, var(--dsh-edition-ink) 85%, var(--dsh-edition-ground));
+  --dsw-alias-link: var(--dsh-edition-accent);
+  --dsw-alias-markdown-citation: var(--dsh-edition-soft);
+  --dsw-alias-markdown-code-block-banner: var(--dsh-edition-panel);
+  --dsw-alias-markdown-code-block: var(--dsh-edition-panel);
+  --dsw-alias-markdown-inline-code: var(--dsh-edition-raised);
+  --dsw-alias-markdown-tag: var(--dsh-edition-soft);
+  --dsw-alias-state-business-primary: var(--dsh-edition-accent);
+  --dsw-alias-state-business-tertiary: var(--dsh-edition-soft);
+  --dsw-alias-state-done-primary: var(--dsh-edition-accent);
+  --dsw-alias-state-success-primary: var(--dsh-edition-done);
+  --dsw-alias-state-success-secondary: var(--dsh-edition-done);
+  --dsw-alias-state-success-tertiary: var(--dsh-edition-done-soft);
+  --dsw-alias-state-warn-label: var(--dsh-edition-need);
+  --dsw-alias-state-warn-line: var(--dsh-edition-need-line);
+  --dsw-alias-state-warn-primary: var(--dsh-edition-need);
+  --dsw-alias-state-warn-secondary: var(--dsh-edition-need);
+  --dsw-alias-state-warn-tertiary: var(--dsh-edition-need-soft);
+  --dsw-alias-trajectory-accent: var(--dsh-edition-accent);
+  --dsw-specific-bubble-highlight: color-mix(in srgb, var(--dsh-edition-accent) 16%, var(--dsh-edition-soft));
+  --dsw-specific-bubble: var(--dsh-edition-soft);
+  --dsw-specific-input-major: var(--dsh-edition-panel);
+  --dsw-specific-login-input: var(--dsh-edition-panel);
+  --dsw-specific-selector: var(--dsh-edition-raised);
+  --dsw-specific-sidebar-fill: var(--dsh-edition-ground);
+  --dsw-specific-sidebar-nav-item-active-accent: var(--dsh-edition-soft);
+  --dsw-specific-sidebar-nav-item-active: var(--dsh-edition-soft);
+  --dsw-specific-sidebar-right-flash: var(--dsh-edition-accent);
+  --dsw-specific-tip: var(--dsh-edition-raised);
+}
+
+body[data-ds-dark-theme] {
+  --dsw-alias-switch-thumb: var(--dsh-edition-ink);
+}
+
+/* The rail: the deep accent ground behind the navigation, with its own lines and hover steps. Native controls inside
+ * it use the dark scheme too. */
+body [data-dsh-rail] {
+  --dsw-elevation-stroke-color: var(--dsw-alias-border-l4);
+  --dsw-specific-sidebar-fill: var(--dsh-edition-rail);
+  --dsw-alias-button-elevated-fill: color-mix(in srgb, var(--dsh-edition-ink) 10%, transparent);
+  --dsw-alias-button-floating-hover: color-mix(in srgb, var(--dsh-edition-ink) 17%, transparent);
+  --dsw-alias-interactive-bg-hover: color-mix(in srgb, var(--dsh-edition-ink) 13%, transparent);
+  --dsw-alias-label-caption: color-mix(in srgb, var(--dsh-edition-ink) 60%, var(--dsh-edition-rail));
+  --dsw-alias-label-secondary: color-mix(in srgb, var(--dsh-edition-ink) 82%, var(--dsh-edition-rail));
+  --dsw-alias-label-tertiary: color-mix(in srgb, var(--dsh-edition-ink) 68%, var(--dsh-edition-rail));
+
+  color-scheme: dark;
+}
+
+/* On macOS the wallpaper shows through the sidebar. The rail keeps a trace of it, thin enough that pale text stays
+ * readable over a white desktop. */
+html[data-platform='darwin'] body [data-dsh-rail] {
+  --dsw-specific-sidebar-glass-collapsed-fill: transparent;
+  --dsw-specific-sidebar-glass-collapsed-hover: var(--dsw-alias-interactive-bg-hover);
+  --dsw-specific-sidebar-glass-fill: var(--dsw-alias-button-elevated-fill);
+  --dsw-specific-sidebar-glass-hover: var(--dsw-alias-button-floating-hover);
+  --dsw-specific-sidebar-tint: color-mix(in srgb, var(--dsh-edition-rail) 94%, transparent);
+  --dsw-specific-sidebar-wash-bottom: transparent;
+  --dsw-specific-sidebar-wash-bottom-clear: transparent;
+  --dsw-specific-sidebar-wash-top: transparent;
+  --dsw-specific-sidebar-wash-top-clear: transparent;
+}

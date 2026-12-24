@@ -1203,6 +1203,7 @@ describe('web e2e: plugin manager', () => {
       ['@deepseek-ai/dsh-experimental-plugin-market-bundle', 'false'],
       ['@deepseek-ai/dsh-experimental-auto-review', 'false'],
       ['@deepseek-ai/dsh-experimental-forge-bundle', 'false'],
+      ['@deepseek-ai/dsh-mission-bundle', 'false'],
       ['@deepseek-ai/dsh-client-ui-connectors', 'false'],
       ['@deepseek-ai/dsh-experimental-inspector-profile', 'false'],
       ['@deepseek-ai/dsh-timeline', 'false'],
@@ -1512,7 +1513,7 @@ describe('web e2e: plugin manager', () => {
       expect(appearance).toEqual({
         width: 36,
         height: 20,
-        thumb: theme === 'dark' ? 'rgb(173, 178, 184)' : 'rgb(255, 255, 255)',
+        thumb: theme === 'dark' ? 'color(srgb 0.942471 0.932941 0.973255)' : 'rgb(255, 255, 255)',
         opacity: '1',
       })
     }

@@ -92,13 +92,13 @@ it.skipIf(process.platform !== 'darwin')('keeps system requests pending until fr
   expect(await warning.evaluate(element => element === document.activeElement)).toBe(false)
   await warning.hover()
   expect(await warning.count()).toBe(1)
-  await approval.locator('p').hover()
+  await approval.locator('img').hover()
   await warning.waitFor({ state: 'hidden' })
   await risks.hover()
   await warning.waitFor()
   await approval.getByRole('button', { name: 'Reject', exact: true }).focus()
   await warning.waitFor({ state: 'hidden' })
-  await approval.locator('p').hover()
+  await approval.locator('img').hover()
   await risks.hover()
   await warning.waitFor()
   await page.keyboard.press('ControlOrMeta+Slash')
@@ -109,7 +109,7 @@ it.skipIf(process.platform !== 'darwin')('keeps system requests pending until fr
   await page.keyboard.press('Escape')
   await shortcuts.waitFor({ state: 'hidden' })
   expect(await approval.count()).toBe(1)
-  await approval.locator('p').hover()
+  await approval.locator('img').hover()
   for (const selectText of [false, true]) {
     await risks.hover()
     await warning.waitFor()
@@ -121,7 +121,7 @@ it.skipIf(process.platform !== 'darwin')('keeps system requests pending until fr
       await paragraph.click()
     }
     expect(await warning.evaluate(element => element === document.activeElement)).toBe(true)
-    await approval.locator('p').hover()
+    await approval.locator('img').hover()
     await warning.waitFor({ state: 'hidden' })
   }
   await page.keyboard.press('Tab')

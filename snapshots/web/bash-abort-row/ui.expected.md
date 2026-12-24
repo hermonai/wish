@@ -11,6 +11,7 @@
 - button "Copy"
 - status: Stopped
 - button "Stopped" [disabled] [expanded]
+- time: {{clock}}
 - button "Ran commands" [expanded]
 - button "Context injection runtime-context"
 - text: Failed

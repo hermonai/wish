@@ -344,6 +344,8 @@ function panelProps(
   }
   return {
     matched: pending,
+    useProjection: () => undefined,
+    useSessions: () => '/work/notes',
     renderFactorySlot: (_name: string, input: ApprovalCardInput) => <ApprovalCard {...{ ...input, renderSlot,
       t: (key: string) => messages[key] ?? key, useDocumentPortal: () => Portal } as FactoryComponentPropsOf<'conversation.approval.card'>} />,
     resolveReason: (reason: NonNullable<PendingApproval['displayReason']>) => reason.en,
@@ -388,6 +390,40 @@ describe('ApprovalPanel', () => {
     expect(document.querySelector('[data-approval-key]')?.getAttribute('aria-busy')).toBe('true')
 
     await expect(pending.result).resolves.toBe('allowed-once')
+  })
+
+  it('explains a sandbox escalation from its structured facts, consequence first', () => {
+    const pending = new PendingApproval(id('s1'), {
+      toolName: 'bash', reason: 'escalate sandbox to danger-full-access: needs the cache',
+      access: { mode: 'danger-full-access', justification: 'needs the cache' },
+    })
+    render(<ApprovalPanel {...panelProps(pending)} />)
+    expect(screen.getByText('access.full.title')).toBeTruthy()
+    expect(screen.queryByText(/escalate sandbox/)).toBeNull()
+    expect([...document.querySelectorAll('dl > div')].map(row => row.textContent)).toEqual([
+      'fact.effectaccess.full.effect', 'fact.whyneeds the cache', 'fact.askedByfact.tool', 'fact.folder/work/notes',
+    ])
+  })
+
+  it('names the other machine of a remote escalation instead of the task folder', () => {
+    const pending = new PendingApproval(id('s1'), {
+      toolName: 'bash',
+      access: { mode: 'workspace-write', justification: 'edit', host: { name: 'Build host', directory: '/srv/build' } },
+    })
+    render(<ApprovalPanel {...panelProps(pending)} />)
+    expect(screen.getByText('access.write.title')).toBeTruthy()
+    expect(screen.getByText('Build host')).toBeTruthy()
+    expect(screen.getByText('/srv/build')).toBeTruthy()
+    expect(screen.queryByText('/work/notes')).toBeNull()
+  })
+
+  it('keeps the requester sentence for a mode it cannot explain', () => {
+    const pending = new PendingApproval(id('s1'), {
+      toolName: 'bash', reason: 'a new mode', access: { mode: 'toString', justification: 'x' },
+    })
+    render(<ApprovalPanel {...panelProps(pending)} />)
+    expect(screen.getByText('a new mode')).toBeTruthy()
+    expect(screen.queryByText('fact.effect')).toBeNull()
   })
 
   it('keeps the audit reason intact and follows the UI language for presentation copy', () => {

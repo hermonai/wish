@@ -12,8 +12,10 @@
 - button "Copy"
 - status: Completed
 - button "Completed in {{duration}}" [expanded]
+- time: {{clock}}
 - button "Analysis completed"
 - paragraph: Reading the workspace now.
+- time: {{clock}}
 - button "Ran commands" [expanded]
 - button "Bash Print alpha to stdout"
 - paragraph: DONE

@@ -6,7 +6,9 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Browser, Locator, Page, Request } from 'playwright'
 import { expect, vi, type MockInstance } from 'vitest'
+import { createUserMessage } from '@deepseek-ai/dsh-llm'
 import type { RegionRect } from '@deepseek-ai/dsh-client-web/src/window-drag/regions.ts'
+import type { WebScaffold } from './scaffold.ts'
 
 /** The built page under test; `pnpm run test:web` rebuilds it before running. */
 export const DIST_INDEX = fileURLToPath(new URL('../dist/index.html', import.meta.url))
@@ -441,7 +443,7 @@ export async function connectFreshWorkspaceZh(page: Page, root: string, name = '
   await pathInput.press('Enter')
   await dialog.getByRole('button', { name: '打开', exact: true }).click()
   const editable = modelAvailable ? '[contenteditable="true"]' : ''
-  await page.locator(`[data-composer-input]${editable}[data-placeholder="描述你想要构建的内容, / 调用指令, @ 文件或对话"]`)
+  await page.locator(`[data-composer-input]${editable}[data-placeholder="提问或描述任务，输入 / 查看命令"]`)
     .waitFor({ timeout: 15_000 })
 }
 
@@ -703,4 +705,31 @@ export async function waitReporting(
     }
     throw new Error(`${expectation}; the panel rendered "${rendered}"`, { cause: error })
   }
+}
+
+/**
+ * Read a computed color as 0-255 sRGB channels. A mixed palette color computes to `color(srgb r g b)`, whose
+ * channels run from 0 to 1.
+ * @param color - computed `rgb()` or `color(srgb …)` value.
+ * @returns the red, green, and blue channels.
+ */
+export function srgbChannels(color: string): readonly number[] {
+  const scale = color.startsWith('color(srgb ') ? 255 : 1
+  return (color.match(/[\d.]+/gu) ?? []).slice(0, 3).map(channel => Number(channel) * scale)
+}
+
+/**
+ * Close one turn without calling a model, so the page leaves the start page for the conversation layout.
+ * @param page - Page showing the only live session.
+ * @param scaffold - Running Web scaffold that owns the session.
+ */
+export async function seedFinishedTurn(page: Page, scaffold: Pick<WebScaffold, 'ctx'>): Promise<void> {
+  const text = 'Started without a model call.'
+  const { session } = scaffold.ctx.agents.list()[0]!
+  session.append('turn/start', { turn: 1 })
+  session.append('user/message', createUserMessage({
+    content: [{ type: 'text', text }], source: { kind: 'user' },
+  }), { surfaceOp: 'append' })
+  session.append('turn/end', { turn: 1, reason: { kind: 'completed' } })
+  await page.getByText(text, { exact: true }).first().waitFor({ timeout: 15_000 })
 }

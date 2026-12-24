@@ -109,6 +109,7 @@ describe('approveEscalation', () => {
     expect(granted).toBe('workspace-write')
     expect(seen[0]?.reason).toBe('escalate sandbox to workspace-write: the user asked to write in the workspace')
     expect(seen[0]).toMatchObject({
+      access: { mode: 'workspace-write', justification: 'the user asked to write in the workspace' },
       displayReason: {
         en: 'Allow this operation with workspace-write permissions: the user asked to write in the workspace',
         zh: '允许本次操作使用 workspace-write 权限：the user asked to write in the workspace',
@@ -130,6 +131,7 @@ describe('approveEscalation', () => {
       displayReason: escalationDisplayReason('danger-full-access', 'the user asked to write in the workspace', host),
     })])
     expect(seen[0]).toMatchObject({
+      access: { mode: 'danger-full-access', host: { name: 'Build host', directory: '/srv/build' } },
       displayReason: {
         en: 'Allow this operation on Build host in /srv/build with danger-full-access permissions: the user asked to write in the workspace',
       },

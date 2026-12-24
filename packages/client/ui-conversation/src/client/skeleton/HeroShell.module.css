@@ -37,10 +37,12 @@
      keeps it reading as a mark above the title, not a squeezed inline glyph. */
   row-gap: 12px;
   align-items: center;
-  justify-content: center;
-  font-size: 26px;
-  line-height: 32px;
+  justify-content: flex-start;
+  font-family: var(--dsw-font-family-brand);
+  font-size: clamp(30px, 8vw, 40px);
+  line-height: 1.2;
   font-weight: 500;
+  letter-spacing: -0.01em;
   color: var(--dsw-alias-label-primary);
 }
 
@@ -51,7 +53,7 @@
 .titleGroup {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   /* Superscript sits 7 from the title. */
   column-gap: 7px;

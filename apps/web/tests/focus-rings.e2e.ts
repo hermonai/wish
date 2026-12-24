@@ -37,7 +37,7 @@ async function expectSilent(target: Locator): Promise<void> {
   const state = await paint(target)
   expect(state.active).toBe(true)
   expect(state.modality).toBe('pointer')
-  expect(state.focusColor).toMatch(/^rgb/)
+  expect(state.focusColor).toMatch(/^(?:rgb|color\()/)
   expect(state.outlineStyle === 'none' || state.outline === 'rgba(0, 0, 0, 0)').toBe(true)
   expect(state.shadow).not.toContain(state.focusColor)
 }
@@ -104,7 +104,7 @@ it.each(['light', 'dark'] as const)('assembled app (%s): pointer keys stay silen
   await connectFreshWorkspace(page, scaffold.workspaceCwd)
   await expect.poll(() => page.locator('body').getAttribute('data-ds-dark-theme')).toBe(theme === 'dark' ? '' : null)
   const trigger = page.getByRole('button', { name: /^Access mode, current:/ })
-  expect((await paint(trigger)).focusColor).toBe(theme === 'dark' ? 'rgb(122, 170, 255)' : 'rgb(65, 118, 230)')
+  expect((await paint(trigger)).focusColor).toBe(theme === 'dark' ? 'rgb(183, 156, 250)' : 'rgb(100, 38, 209)')
 
   await trigger.click()
   await page.getByRole('menu').waitFor()
@@ -294,7 +294,9 @@ async function ringReport(target: Locator) {
       const text = getComputedStyle(probe).color
       probe.remove()
       const parts = /([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/.exec(text)
-      return { text, rgb: [Number(parts?.[1] ?? 0), Number(parts?.[2] ?? 0), Number(parts?.[3] ?? 0)] }
+      // A mixed palette color computes to color(srgb …), whose channels run from 0 to 1.
+      const scale = text.startsWith('color(srgb ') ? 255 : 1
+      return { text, rgb: [Number(parts?.[1] ?? 0) * scale, Number(parts?.[2] ?? 0) * scale, Number(parts?.[3] ?? 0) * scale] }
     }
     const ring = resolve(style.outlineColor)
     // The ring is painted outside the border box unless the offset is negative.

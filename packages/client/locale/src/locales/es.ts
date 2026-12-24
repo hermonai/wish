@@ -35,6 +35,7 @@ export const es = {
   'expand': 'Expandir',
   'back': 'Atrás',
   'brand.localBuild': 'Hermon Wish',
+  'brand.waiting': 'Esperando tu respuesta',
   'brand.working': 'Trabajando',
   'brand.workingFor': 'Trabajando durante {duration} ···',
   'brand.previewNotice': '{name} es una versión preliminar creada sobre Hermon Wish.',

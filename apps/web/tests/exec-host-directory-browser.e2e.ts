@@ -70,8 +70,8 @@ const LONG_FOLDER = 'a-folder-with-a-name-far-longer-than-the-row-above-the-comp
 const SETTLE = { timeout: 15_000 }
 
 /**
- * Check the New Session row at three widths while its workspace control carries the host's mark: the row does not
- * scroll, every control of the row and the mark lie inside it, the mark's icon shows, the workspace title is not
+ * Check the start page's message box at three widths while its workspace control carries the host's mark: the box does not
+ * scroll, every control in it and the mark lie inside it, the mark's icon shows, the workspace title is not
  * shortened below its own limit while the host's name still shows, and the mode control beside the workspace
  * control is not cut.
  * @param page - a page whose New Session row shows the mark.
@@ -84,7 +84,7 @@ async function rowFit(page: Page): Promise<void> {
       width,
       ...await page.locator('[data-exec-host-mark]').evaluate((mark) => {
         const control = mark.closest('button')!
-        const row = control.parentElement!
+        const row = control.closest('[data-composer-card]')!
         const edge = row.getBoundingClientRect()
         const inside = (node: Element): boolean => {
           const box = node.getBoundingClientRect()
@@ -97,12 +97,12 @@ async function rowFit(page: Page): Promise<void> {
         const title = control.querySelector<HTMLElement>(':scope > span:last-of-type')!
         const icon = mark.querySelector('svg')!.getBoundingClientRect()
         const button = control.getBoundingClientRect()
-        const mode = row.querySelector('[data-slot="conversation.hero.agentPreset"] button')!
+        const mode = document.querySelector('[data-slot="conversation.hero.agentPreset"] button')!
         // The title's own limit cuts a long title in any row; a title narrower than that limit was cut by the row.
         const limit = Number.parseFloat(getComputedStyle(title).maxWidth)
         return {
           scrolls: row.scrollWidth > row.clientWidth,
-          inside: [...row.children].every(inside) && inside(mark),
+          inside: [...row.querySelectorAll('button')].every(inside) && inside(mark),
           icon: icon.width > 0 && icon.left >= button.left && icon.right <= button.right,
           titleShortenedBesideHostName: nameShown && title.scrollWidth > title.clientWidth && title.clientWidth < limit - 0.5,
           modeControlCut: [...mode.querySelectorAll<HTMLElement>('span')].some(text => text.scrollWidth > text.clientWidth),
@@ -132,9 +132,12 @@ async function unmarkedFit(page: Page): Promise<void> {
     await expect.poll(async () => ({
       width,
       ...await page.locator('button[aria-label="Choose workspace"]').evaluate((control, limit) => {
-        const row = control.parentElement!
-        const style = getComputedStyle(row)
-        const room = row.clientWidth - Number.parseFloat(style.paddingLeft) - Number.parseFloat(style.paddingRight)
+        // The control shares one line of the start page's sentence with its words.
+        const part = control.parentElement!.parentElement!
+        const words = [...part.children].filter(node => !node.contains(control))
+        const gap = Number.parseFloat(getComputedStyle(part).columnGap)
+        const room = part.parentElement!.clientWidth
+          - words.reduce((sum, node) => sum + node.getBoundingClientRect().width + gap, 0)
         return {
           marked: control.querySelector('[data-exec-host-mark]') !== null,
           shortenedByRow: control.getBoundingClientRect().width < Math.min(limit, room) - 0.5,

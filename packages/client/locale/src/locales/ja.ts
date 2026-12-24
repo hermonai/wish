@@ -35,6 +35,7 @@ export const ja = {
   'expand': '展開',
   'back': '戻る',
   'brand.localBuild': 'Hermon Wish',
+  'brand.waiting': 'あなたの回答を待っています',
   'brand.working': '処理中',
   'brand.workingFor': '処理中（{duration}）···',
   'brand.previewNotice': '{name} はプレビュー版で、Hermon Wish 上に構築されています。',

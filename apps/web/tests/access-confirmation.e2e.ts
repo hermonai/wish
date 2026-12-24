@@ -117,7 +117,8 @@ describe('web e2e: experimental Auto and Full access confirmation', () => {
     expect(slashPickerBox!.width).toBeGreaterThanOrEqual(220)
     expect(slashPickerBox!.width).toBeCloseTo(composerBox!.width)
     expect(slashPickerBox!.x).toBeCloseTo(composerBox!.x)
-    expect(Math.abs(composerBox!.y - slashPickerBox!.y - slashPickerBox!.height - 4)).toBeLessThan(1)
+    // The start page's composer stands near the top, so its menus open below the card.
+    expect(Math.abs(slashPickerBox!.y - composerBox!.y - composerBox!.height - 2)).toBeLessThanOrEqual(2)
 
     await slashPicker.getByRole('option', { name: '自动审查 EXP' }).click()
     const slashDialog = page.getByRole('dialog', { name: '确认启用自动审查（实验）？' })
@@ -184,12 +185,13 @@ describe('web e2e: experimental Auto and Full access confirmation', () => {
     expect(tripwire.pageErrors).toEqual([])
   }, 60_000)
 
-  it('keeps all permission names readable with a collapsed narrow trigger', async () => {
+  it('keeps all permission names readable on a narrow start page', async () => {
     await page.setViewportSize({ width: 420, height: 1000 })
     const access = page.locator('button[aria-label^="访问模式"]').first()
     const composer = page.locator('[data-composer-card]').first()
     await expect.poll(async () => (await composer.boundingBox())!.width).toBeLessThanOrEqual(460)
-    await expect.poll(async () => (await access.boundingBox())!.width).toBeLessThan(60)
+    // The start page's sentence spells the access out at every width.
+    await expect.poll(async () => (await access.boundingBox())!.width).toBeGreaterThan(60)
 
     await access.click()
     const menu = page.getByRole('menu')
@@ -209,7 +211,7 @@ describe('web e2e: experimental Auto and Full access confirmation', () => {
     await writeComposerDraft(page, input, '/permission auto')
     await input.press('Enter')
     await expect.poll(() => access.getAttribute('aria-label')).toBe('访问模式，当前：自动审查')
-    expect(await access.getByText('自动审查', { exact: true }).isVisible()).toBe(false)
+    expect(await access.getByText('自动审查', { exact: true }).isVisible()).toBe(true)
     expect(await access.getByText('EXP', { exact: true }).count()).toBe(0)
     expect(await access.getAttribute('title')).toBe('无沙箱运行；每次原生工具调用和 PTC 内层调用前由同一模型进行实验性审查。')
     await writeComposerDraft(page, input, '/permission')

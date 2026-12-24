@@ -12,8 +12,10 @@
 - button "Copy"
 - status: Stopped
 - button "Stopped" [disabled] [expanded]
+- time: {{clock}}
 - button "Analysis completed"
 - paragraph: Reading the workspace now.
+- time: {{clock}}
 - button "Ran commands"
 - paragraph: partial
 - text: Stopped

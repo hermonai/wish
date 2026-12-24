@@ -54,8 +54,6 @@ it.each(['light', 'dark'] as const)('fades the macOS fullscreen fill without fad
               position: style.position,
               isolation: style.isolation,
               contentOpacity: getComputedStyle(button).opacity,
-              controlFade: button.getAnimations().some(animation =>
-                animation instanceof CSSTransition && animation.transitionProperty === 'background-color'),
             }
           } finally {
             for (const animation of animations) animation.finish()
@@ -69,7 +67,6 @@ it.each(['light', 'dark'] as const)('fades the macOS fullscreen fill without fad
         expect(sample.position).toBe('static')
         expect(sample.isolation).toBe('auto')
         expect(sample.contentOpacity).toBe('1')
-        expect(sample.controlFade).toBe(true)
       }
 
       await page.emulateMedia({ reducedMotion: 'reduce' })

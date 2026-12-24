@@ -103,6 +103,7 @@ interface BenchOptions {
   renderSlotChain?: InputBarProps['renderSlotChain']
   t?: InputBarProps['t']
   accessory?: React.ReactNode
+  workspaceControl?: React.ReactNode
   overlay?: React.ReactNode
   leftItems?: React.ReactNode
   rightItems?: React.ReactNode
@@ -247,6 +248,7 @@ function bench(over?: BenchOptions) {
     ...(over?.onRequestWorkspace !== undefined ? { onRequestWorkspace: over.onRequestWorkspace } : {}),
     ...(over?.placeholder !== undefined ? { placeholder: over.placeholder } : {}),
     ...(over?.accessory !== undefined ? { accessory: over.accessory } : {}),
+    ...(over?.workspaceControl !== undefined ? { workspaceControl: over.workspaceControl } : {}),
   }
   const view = render(<InputBar {...props} />)
   const textarea = view.container.querySelector<HTMLDivElement>('[data-composer-input]')!
@@ -2204,6 +2206,42 @@ describe('strips and variants', () => {
   })
 })
 
+describe('start page sentence', () => {
+  it('puts each control among its words and names the send button Start', () => {
+    const { view } = bench({
+      variant: 'hero', draft: 'write notes',
+      workspaceControl: <i data-testid="where">Notes</i>,
+      permissionEntry: <i data-testid="may">Read Only</i>,
+      modelEntry: <i data-testid="with">model</i>,
+    })
+    expect(view.getByText(zh['hero.question'])).toBeTruthy()
+    const sentence = view.getByTestId('where').closest('[class*="sentence_"]')
+    expect(sentence?.contains(view.getByTestId('may'))).toBe(true)
+    expect(sentence?.contains(view.getByTestId('with'))).toBe(true)
+    expect(sentence?.textContent).toBe('在Notes中工作权限为Read Only使用model')
+    expect(view.getAllByTestId('with')).toHaveLength(1)
+    expect(view.getByRole('button', { name: /发送消息$/ }).textContent).toBe(zh['hero.start'])
+  })
+
+  it('leaves clicks in the workspace picker to the picker', () => {
+    const onRequestWorkspace = vi.fn()
+    const { view } = bench({
+      variant: 'hero', inert: true, workspacePickerOpen: true, onRequestWorkspace,
+      workspaceControl: <>{createPortal(<button type="button">Cancel picking</button>, document.body)}</>,
+    })
+    fireEvent.click(view.getByRole('button', { name: 'Cancel picking' }))
+    expect(onRequestWorkspace).not.toHaveBeenCalled()
+    fireEvent.click(view.getByText(zh['hero.question']))
+    expect(onRequestWorkspace).toHaveBeenCalledTimes(1)
+  })
+
+  it('keeps the plain controls outside the start page', () => {
+    const { view } = bench({ variant: 'composer', modelEntry: <i data-testid="with">model</i> })
+    expect(view.queryByText(zh['hero.question'])).toBeNull()
+    expect(view.getByTestId('with').closest('[class*="sentence_"]')).toBeNull()
+  })
+})
+
 describe('command launcher chrome and control seats', () => {
   it('renders the command launcher and dispatches every empty control seat', () => {
     const { view, slotCalls } = bench()
@@ -2213,9 +2251,10 @@ describe('command launcher chrome and control seats', () => {
     // Every seat dispatched, nothing rendered (render passes may repeat; the
     // seat set is the contract).
     expect([...new Set(slotCalls.map(c => c.key))]).toEqual([
+      'conversation.input.permission', 'conversation.input.model',
       'conversation.input.overlay', 'conversation.input.attachments',
-      'conversation.input.permission', 'conversation.input.plan', 'conversation.input.left',
-      'conversation.input.right', 'conversation.input.model', 'conversation.input.activity',
+      'conversation.input.plan', 'conversation.input.left',
+      'conversation.input.right', 'conversation.input.activity',
       'conversation.composer.dock',
     ])
     expect(view.queryByLabelText('Plan mode')).toBeNull()

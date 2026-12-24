@@ -38,7 +38,7 @@ form label{font:inherit;color:inherit}
 input,button{box-sizing:border-box;min-width:0;min-height:44px;padding:8px 12px;font:inherit;font-size:14px;line-height:1.5;border-radius:8px}
 input{width:100%;line-height:22px;color:inherit;background:light-dark(#fafafa,#1b1b1c);border:.5px solid color-mix(in srgb,currentColor 16%,transparent);outline:none}
 input::placeholder{color:var(--dsw-alias-label-caption,light-dark(#adb2b8,#81858c));opacity:1}
-input:focus{border-color:var(--dsw-alias-state-business-primary,light-dark(#4176e6,#7aaaff))}
+input:focus{border-color:var(--dsw-alias-state-business-primary,light-dark(#6426d1,#b79cfa))}
 input[aria-invalid='true']{border:1px solid light-dark(#ec1313,#f25a5a)}
 .error{font-size:13px;line-height:1.5;color:light-dark(#ec1313,#f25a5a)}
 .error:empty{display:none}

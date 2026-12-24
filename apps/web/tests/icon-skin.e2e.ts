@@ -5,7 +5,7 @@ import { chromium } from 'playwright'
 import sharp from 'sharp'
 import { expect, it, onTestFailed, onTestFinished } from 'vitest'
 import { launchWebScaffold } from './scaffold.ts'
-import { connectFreshWorkspace, newEnglishPage, saveFailureShot } from './support.ts'
+import { connectFreshWorkspace, newEnglishPage, saveFailureShot, seedFinishedTurn } from './support.ts'
 
 const FIXTURE = fileURLToPath(new URL('./fixtures/plugins/fixture-icon-skin', import.meta.url))
 const ICON = 'svg[data-icon="dsw-icon-search-outline-regular"]'
@@ -19,6 +19,8 @@ it.each(['light', 'dark'] as const)('renders a 16px permission trigger and 14px 
   onTestFailed(() => saveFailureShot(page, `permission-pixel-grid-${colorScheme}`))
   await page.goto(scaffold.authenticatedUrl)
   await connectFreshWorkspace(page, scaffold.workspaceCwd)
+  // The start page's sentence places its controls after text, off the pixel grid.
+  await seedFinishedTurn(page, scaffold)
   await page.evaluate(() => document.fonts.ready)
   const trigger = page.getByRole('button', { name: /^Access mode, current:/ })
   const triggerBox = await trigger.locator('svg').first().boundingBox()

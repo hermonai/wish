@@ -410,7 +410,7 @@ describe('web e2e: the composer model switch is the default for later sessions',
     const trigger = page.getByRole('button', { name: /^选择模型/ })
     const search = page.getByRole('searchbox', { name: '搜索模型…' })
     try {
-      await page.setViewportSize({ width: 1680, height: 220 })
+      await page.setViewportSize({ width: 1680, height: 200 })
       await trigger.click()
       await page.getByRole('menuitem', { name: /模型/ }).click()
       const scroller = page.getByRole('menu', { name: '模型', exact: true })

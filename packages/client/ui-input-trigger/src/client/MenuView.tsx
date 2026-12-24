@@ -6,7 +6,7 @@
 import { MenuSurface } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import clsx from 'clsx'
-import { IconChevronRightOutlineRegular, ReferenceIconRegular, useAnchoredMaxHeight } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { IconChevronRightOutlineRegular, ReferenceIconRegular, useAnchoredOverlay } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
 import css from './MenuView.module.css'
 import type { MenuViewInjected } from './slots.ts'
@@ -47,10 +47,9 @@ export function MenuView({ menu, headers, onPick, onCrumb, onHover, onDismiss, t
   const listRef = useRef<HTMLDivElement>(null)
   const viewportRef = useRef<HTMLDivElement>(null)
   const [hasOverflowBelow, setHasOverflowBelow] = useState(false)
-  // The list is bottom-anchored above the composer; clamp the design cap to
-  // the space above it, re-measured on every store update (the anchor moves
-  // when the composer grows).
-  const maxHeight = useAnchoredMaxHeight(listRef, MAX_HEIGHT, state, TOP_MARGIN)
+  // The list opens above the composer, or below it on the start page, where the composer stands near the top.
+  // The seat is measured again on every store update, because the composer grows.
+  const seat = useAnchoredOverlay(listRef, '[data-composer-card]', MAX_HEIGHT, state, TOP_MARGIN)
   const updateOverflowHint = useCallback(() => {
     const viewport = viewportRef.current
     setHasOverflowBelow(viewport !== null
@@ -58,7 +57,7 @@ export function MenuView({ menu, headers, onPick, onCrumb, onHover, onDismiss, t
   }, [])
   useLayoutEffect(() => {
     updateOverflowHint()
-  }, [state, maxHeight, updateOverflowHint])
+  }, [state, seat, updateOverflowHint])
   const highlight = state.open ? state.highlight : null
   // Focus stays in the textarea (combobox pattern), so the browser never
   // scrolls the active option into view on keyboard moves — do it here.
@@ -88,7 +87,7 @@ export function MenuView({ menu, headers, onPick, onCrumb, onHover, onDismiss, t
     <MenuSurface
       ref={listRef}
       className={css.menu}
-      style={{ maxHeight }}
+      style={seat}
       data-trigger-menu=""
       data-overflow-below={hasOverflowBelow || undefined}
     >

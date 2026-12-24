@@ -2,6 +2,7 @@
 - button "Copy"
 - status: Completed
 - button "Completed in {{duration}}" [expanded]
+- time: {{clock}}
 - button "Ran code and coordinated subagents" [expanded]
 - button "Context injection runtime-context"
 - button "Context injection skill-catalog"

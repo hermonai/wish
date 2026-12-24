@@ -33,6 +33,12 @@
       "path": "../ui-primitives"
     },
     {
+      "path": "../../interaction/user-approval"
+    },
+    {
+      "path": "../../session/working-directory"
+    },
+    {
       "path": "../ui-renderer"
     },
     {

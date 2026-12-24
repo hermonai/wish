@@ -92,6 +92,16 @@ function ApprovalFlow(props: FactoryComponentPropsOf<'conversation.approval.card
           </div>
           {description !== undefined && <p className={css.description}>{description}</p>}
           {detail !== null && <div className={css.command}>{detail}</div>}
+          {props.facts !== undefined && (
+            <dl className={css.facts}>
+              {props.facts.map(({ label, value, code }) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd data-code={code === true ? '' : undefined}>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
         <div className={css.actionRow}>
           {remember !== undefined && (

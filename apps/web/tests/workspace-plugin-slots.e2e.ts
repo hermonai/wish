@@ -87,14 +87,14 @@ async function controlElement(page: Page) {
  * Measure the New Session row while its workspace control carries the fixture's mark.
  * @param page - a page whose workspace control shows the mark.
  * @returns the widths of the mark and of the control, and whether the row scrolls, the workspace title is cut, or
- *   the mode control beside the workspace control is cut.
+ *   the mode control below the composer is cut.
  */
 async function markedRow(page: Page) {
   return await page.locator('[data-fixture-workspace-mark]').evaluate((mark) => {
     const control = mark.closest('button')!
-    const row = control.parentElement!
+    const row = control.closest('[class*="sentencePart"]')!.parentElement!
     const title = control.querySelector<HTMLElement>(':scope > span:last-of-type')!
-    const mode = row.querySelector('[data-slot="conversation.hero.agentPreset"] button')!
+    const mode = document.querySelector('[data-slot="conversation.hero.agentPreset"] button')!
     return {
       mark: Math.round(mark.getBoundingClientRect().width),
       markCut: mark.scrollWidth > mark.clientWidth,

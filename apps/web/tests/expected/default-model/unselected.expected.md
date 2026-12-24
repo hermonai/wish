@@ -1,5 +1,9 @@
-- textbox "描述你想要构建的内容, / 调用指令, @ 文件或对话"
-- button "添加文件或调用指令"
+- textbox "提问或描述任务，输入 / 查看命令"
+- text: 在
+- button "选择工作区": workspace
+- text: 中工作 权限为
 - button "访问模式，当前：工作区内修改": 工作区内修改
+- text: 使用
 - button "请选择模型 · Team": 请选择模型
-- button "发送消息" [disabled]
+- button "添加文件或调用指令"
+- 'button "开始: 发送消息" [disabled]': 开始

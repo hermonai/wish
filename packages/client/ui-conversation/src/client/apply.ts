@@ -365,6 +365,7 @@ export function apply(ctx: Context, config: SyncedConfig<ConversationConfig>): v
       'conversation.hero.headline': { kind: 'hoc', scope: 'root', inline: true },
       'conversation.hero.workspace': { kind: 'single', scope: 'root' },
       'conversation.hero.workspace.mark': { kind: 'list', scope: 'session', inline: true },
+      'conversation.hero.today': { kind: 'single', scope: 'root' },
       'conversation.hero.agentPreset': { kind: 'single', scope: 'session-maybe' },
       'conversation.hero.options': { kind: 'list', scope: 'session' },
     },

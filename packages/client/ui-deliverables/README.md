@@ -52,6 +52,10 @@ The selected-file title uses the shared `ui-primitives` [`PathLabel`](../ui-prim
 
 Without wrapping, the two columns synchronize vertical scrolling and horizontal offsets up to each side’s available range. Line backgrounds, including empty alignment rows, cover each column’s full scrollable width. Both columns suppress elastic edge feedback and scroll chaining on both axes; the browser retains control of native momentum within each column’s scrollable range. Both horizontal scrollbars remain at the bottom of the visible comparison; scrolling vertically preserves a long line’s horizontal offset when the other side fits without horizontal scrolling.
 
+### The Proof section
+
+The Session panel's **Proof** section lists what the loaded record shows: changed files, test, build, and lint commands with their results, and approval decisions. Its last part, **Not checked**, lists what the record leaves open, such as files changed after the last check, and always ends with whether the result is what the user meant. Every fact comes from Session events, never from the model's prose, so a reply that claims passing tests sits beside the recorded failure. A check is recognized by a widely used command name. A piped check without `pipefail`, one with an `||` fallback, and one in the background read **Result not recorded**, because their exit status belongs to another command or arrives later. The section is absent for a conversation without such facts.
+
 ### Inline-code links
 
 The closing prose links paths the turn produced or delivered, including those recorded after the closing reply: an inline-code token resolves by exact target, by an exact argument recorded for that target, or by a unique basename. Every matching fact must identify the same file; ambiguous arguments and basenames stay inert. No suffix or current-directory guess is used. A resolved mention keeps its code chip and takes the markdown sheet's link language, with the full path as its title.

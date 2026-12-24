@@ -42,7 +42,8 @@ it.each(['light', 'dark'] as const)('keeps the macOS drawer opaque and excludes 
         return { color: style.backgroundColor, image: style.backgroundImage }
       })
       expect(background.image).toBe('none')
-      expect(background.color).toMatch(/^rgb\(/)
+      // Opaque: an alpha channel would print as rgba() or after a slash.
+      expect(background.color).toMatch(/^(?:rgb\(|color\(srgb )[^/]+$/)
       expect(await drawer.getByRole('button', { name: 'New session', exact: true }).last().evaluate((el) => {
         const actual = getComputedStyle(el).backgroundColor
         const root = document.documentElement

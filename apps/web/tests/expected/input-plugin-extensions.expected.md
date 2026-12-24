@@ -2,4 +2,4 @@
   - paragraph: Draft
 - button "Cancel activity"
 - button "Insert result"
-- button "Send message"
+- 'button "Start: Send message"': Start

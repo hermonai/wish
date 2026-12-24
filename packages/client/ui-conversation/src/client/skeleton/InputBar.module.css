@@ -197,7 +197,6 @@
   overflow-wrap: anywhere;
   outline: none;
   color: var(--dsw-alias-label-primary);
-  /* Business blue, not brand-primary: that token resolves to ink in this sheet. */
   caret-color: var(--dsw-alias-state-business-primary);
 }
 
@@ -266,6 +265,60 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
+}
+
+/* The start page's card carries the accent as its edge: it is the one place a task begins. */
+.hero .card:not(.cardWorkspaceTrigger) {
+  --dsw-elevation-stroke-color: transparent;
+  border: 2px solid var(--dsw-alias-brand-primary);
+}
+
+/* Menus align with the card's outer edge, not with the inside of its border. */
+.hero .card:not(.cardWorkspaceTrigger) .overlayAnchor { inset: -2px -2px auto; }
+
+.question {
+  padding: 10px 14px 0;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.question + .scroll .input {
+  min-height: 60px;
+}
+
+/* Where to work, what is allowed, and which model answers, read as one sentence. */
+.sentence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 0 14px;
+  padding-top: 12px;
+  border-top: 0.5px solid var(--dsw-alias-border-l3);
+  color: var(--dsw-alias-label-secondary);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.sentence[hidden] { display: none; }
+
+.sentencePart {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.sentencePart:not(:has(button)) { display: none; }
+
+/* A blank to fill in: the control keeps its own markup and the underline is drawn around it. */
+.sentenceControl {
+  display: inline-flex;
+  min-width: 0;
+  border-bottom: 2px solid var(--dsw-alias-brand-primary);
+  --dsw-alias-label-secondary: var(--dsw-alias-label-primary);
 }
 
 /* Toolbar: attach + Plan + Read-only on the left; model + send on the right
@@ -400,11 +453,22 @@
   border-radius: 999px;
   corner-shape: round;
   background: var(--dsw-alias-button-info-fill);
-  /* On-color ink, not the foreground token: the arrow stays white on the blue
-     fill in both themes (design 34:10465). */
-  color: var(--dsw-alias-label-on-color);
+  /* The accent is light in the dark theme, so its ink follows the theme. */
+  color: var(--dsw-alias-label-primary-foreground);
   cursor: pointer;
   transition: background-color 100ms ease;
+}
+
+/* The start page names the action instead of drawing the arrow. */
+.start {
+  width: auto;
+  min-width: 72px;
+  padding: 0 16px;
+  border-radius: var(--dsw-radius-sm);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
 }
 
 /* Solid artwork uses a smaller footprint than the thin send arrow. */

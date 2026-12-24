@@ -212,7 +212,10 @@ describe('a branded edition', () => {
     expect(ctx.get('webApp')?.brand).toMatchObject({ id: 'example', names: { en: 'Example' }, release: 'preview' })
     const table: IndexInjection[] = []
     ctx.emit('webserver/index-inject', table, {} as PeerScope)
-    expect(table).toEqual([{ kind: 'global', name: '__WISH_BRAND__', value: ctx.get('webApp')?.brand }])
+    expect(table).toEqual([
+      { kind: 'global', name: '__WISH_BRAND__', value: ctx.get('webApp')?.brand },
+      { kind: 'style', text: ':root{--dsh-brand-accent-light:#1f6b45;--dsh-brand-accent-dark:#6fc896}' },
+    ])
     expect(taps[0]?.('<title>Hermon Wish</title>')).toContain('<title>Example</title>')
     expect([...routes.keys()]).toEqual(['/manifest.webmanifest', '/brand/mark.svg'])
     const [manifest, mark] = await Promise.all([...routes.values()].map(route => route.resource(new Request('http://x/'), undefined)))

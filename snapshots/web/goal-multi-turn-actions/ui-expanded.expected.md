@@ -18,6 +18,7 @@
   - time: {{clock}}
 - status: Completed
 - button "Completed in {{duration}}" [expanded]
+- time: {{clock}}
 - button "Ran commands and updated the plan" [expanded]
 - button "Context injection runtime-context"
 - button "Context injection skill-catalog"
@@ -59,6 +60,7 @@
   - time: {{clock}}
 - status: Completed
 - button "Completed in {{duration}}" [expanded]
+- time: {{clock}}
 - button "Ran commands" [expanded]
 - 'button "Think This is turn 2 of 2. I need to randomly pick another package and output its file structure. In the first turn I picked `packages/context/session-reference`. Let me pick a different one randomly this time."'
 - button "Bash Randomly select another package with Python"
@@ -85,9 +87,11 @@
   - text: ，turn 2：
   - code: token-meter
   - text: ）。这一轮到此结束。
+- time: {{clock}}
 - button "Updated the plan" [expanded]
 - button "View goal 做两个turn，每个turn输出随机一个包的文件结构。注意你做完一个turn之后，直接输出内容，停止，我们的系统会帮你再开一个turn，你看着做一个类似的"
 - paragraph: 两个 turn 均已完成，目标达成，标记 goal 为完成。
+- time: {{clock}}
 - button "Updated the plan" [expanded]
 - button "Update goal 做两个turn，每个turn输出随机一个包的文件结构。注意你做完一个turn之后，直接输出内容，停止，我们的系统会帮你再开一个turn，你看着做一个类似的"
 - 'button "Context injection tool-goal complete: 做两个turn，每个turn输出随机一个包的文件结构。注意你做完一个turn之后，直接输出内容，停止，我们的系统会帮你再开一个turn，你看着做一个类似的"'

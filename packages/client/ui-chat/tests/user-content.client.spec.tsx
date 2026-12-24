@@ -160,7 +160,7 @@ describe('user Content Factory', () => {
     expect(durableCall?.images).toEqual([durable.image])
     expect(previewCall?.images).toEqual([preview.image])
     for (const call of [durableCall, previewCall]) {
-      expect(call).toMatchObject({ align: 'end', compact: true, loadImage: b.loadImage })
+      expect(call).toMatchObject({ align: 'start', compact: true, loadImage: b.loadImage })
     }
     expect(b.loadImage).not.toHaveBeenCalled()
   })
@@ -174,7 +174,7 @@ describe('user Content Factory', () => {
     const b = await bench()
     const view = b.render(b.factory({ content: { ...empty, attachments }, facts: {}, loadImage: b.loadImage }))
     expect(view.getAllByTestId('image')).toHaveLength(1)
-    expect(b.imageCalls[0]).toMatchObject({ compact, align: 'end', loadImage: b.loadImage })
+    expect(b.imageCalls[0]).toMatchObject({ compact, align: 'start', loadImage: b.loadImage })
     expect(view.queryAllByRole('button')).toHaveLength(0)
     expect(view.container.querySelector(`${USER_STACK} > [data-message-attachments]:only-child`)).not.toBeNull()
   })

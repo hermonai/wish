@@ -55,7 +55,7 @@ it('keeps a send in the composer until the Host accepts it and then shows the me
     if (document.querySelector('[data-submission-echo]') !== null) {
       throw new Error('submission echo still present after the durable node arrived')
     }
-    if (document.querySelector('[data-align="end"] img') === null) {
+    if (document.querySelector('[data-message-attachments] [data-align] img') === null) {
       throw new Error('durable user gallery missing')
     }
   }, { timeout: 10_000 })

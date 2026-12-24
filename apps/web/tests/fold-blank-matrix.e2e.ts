@@ -706,7 +706,7 @@ function composerOf(world: World): ReturnType<Page['locator']> {
 
 async function send(world: World, text: string): Promise<void> {
   await composerOf(world).fill(text)
-  await world.page.locator(world.root).getByRole('button', { name: 'Send message', exact: true }).click()
+  await world.page.locator(world.root).getByRole('button', { name: /Send message$/ }).click()
 }
 
 /** Wait until a Session's Agent ends a Turn. */
@@ -806,7 +806,7 @@ async function run(world: World, scenario: Case): Promise<RunResult> {
       await begin()
       const ended = turnEnded(scaffold, target)
       await other.locator(`${MAIN_ROOT} [data-composer-input][contenteditable="true"]`).last().fill(NEXT_INPUT)
-      await other.locator(MAIN_ROOT).getByRole('button', { name: 'Send message', exact: true }).click()
+      await other.locator(MAIN_ROOT).getByRole('button', { name: /Send message$/ }).click()
       await page.locator(`${root} [data-chat-flow-kind="user"]`, { hasText: NEXT_INPUT }).waitFor()
       afterFold = await folded()
       await ended

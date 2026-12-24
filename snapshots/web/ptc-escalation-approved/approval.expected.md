@@ -1,4 +1,13 @@
 - text: Waiting for approval
-- group "Approval details": "Allow this operation with workspace-write permissions: Create the file requested by the user"
+- group "Approval details":
+  - text: Let this step change files in the workspace?
+  - term: If you allow
+  - definition: This one step can change files in the workspace. Nothing after it can.
+  - term: Reason given
+  - definition: Create the file requested by the user
+  - term: Asked by
+  - definition: The run_code tool
+  - term: Task folder
+  - definition: {{cwd}}/workspace
 - button "Reject"
 - button "Allow once"

@@ -71,6 +71,12 @@
     },
     {
       "path": "../ui-context-menu"
+    },
+    {
+      "path": "../ui-session-panel"
+    },
+    {
+      "path": "../../interaction/user-approval"
     }
   ]
 }

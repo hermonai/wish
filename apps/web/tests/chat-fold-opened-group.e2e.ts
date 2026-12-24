@@ -275,7 +275,7 @@ async function sendFromOpenedGroup(browser: Browser, id: string, answerParagraph
     ended.catch(() => undefined)
     await startTrace(page)
     await page.locator(`${ROOT} [data-composer-input][contenteditable="true"]`).last().fill(NEXT_INPUT)
-    await page.locator(ROOT).getByRole('button', { name: 'Send message', exact: true }).click()
+    await page.locator(ROOT).getByRole('button', { name: /Send message$/ }).click()
     await page.locator(`${ROOT} [data-submission-echo]`).waitFor()
     await stableScroll(page)
     return {

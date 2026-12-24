@@ -5,7 +5,7 @@
  */
 
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import type { ChangeEvent, KeyboardEvent, MouseEvent } from 'react'
+import type { ChangeEvent, KeyboardEvent, MouseEvent, ReactNode } from 'react'
 import clsx from 'clsx'
 import {
   focusWithoutRing, IconPlusOutlineMedium, IconTriangleRightFillRegular, IconWarningOutlineRegular, Toast, Tooltip,
@@ -36,6 +36,53 @@ import css from './InputBar.module.css'
 
 export type InputBarProps = ComposerBarProps<keyof typeof inputBarChildren>
 
+/** Stands for the control in a translated sentence part; no dictionary text contains it. */
+const CONTROL = '\u0001'
+
+/** One part of the start page's sentence: its words, with the control where the language puts it. */
+function SentencePart({ text, children }: { text: string; children: ReactNode }) {
+  const [before = '', after = ''] = text.split(CONTROL)
+  return (
+    <span className={css.sentencePart}>
+      {before.trim() !== '' && <span>{before.trim()}</span>}
+      {/* React sends clicks in the control's dialogs through here; the card would take them as a request for a workspace. */}
+      <span className={css.sentenceControl} onClick={(event) => { event.stopPropagation() }}>{children}</span>
+      {after.trim() !== '' && <span>{after.trim()}</span>}
+    </span>
+  )
+}
+
+/** Face of the send button: Stop, sending, continue, the start page's word, or the arrow. */
+function PrimaryFace({ stops, sending, retries, startLabel }: {
+  stops: boolean
+  sending: boolean
+  retries: boolean
+  startLabel: string | undefined
+}): ReactNode {
+  if (stops) {
+    return (
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden>
+        <rect x="3" y="3" width="10" height="10" rx="3" fill="currentColor" />
+      </svg>
+    )
+  }
+  if (sending) {
+    return (
+      <svg className={css.sendingSpinner} viewBox="0 0 16 16" width="16" height="16" aria-hidden>
+        <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" strokeOpacity="0.35" strokeWidth="2" />
+        <path d="M8 2a6 6 0 0 1 6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    )
+  }
+  if (retries) return <IconTriangleRightFillRegular size={16} className={css.continueIcon} />
+  if (startLabel !== undefined) return startLabel
+  return (
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden>
+      <path d="M8.3125 0.980183C8.66767 1.0531 8.97902 1.20418 9.2627 1.43233C9.48724 1.61297 9.73029 1.85793 9.97949 2.10714L14.707 6.83468L13.293 8.24874L9 3.95577V15.0417H7V3.95577L2.70703 8.24874L1.29297 6.83468L6.02051 2.10714C6.26971 1.85793 6.51277 1.61297 6.7373 1.43233C6.97662 1.23986 7.28445 1.04402 7.6875 0.980183C7.8973 0.947006 8.1031 0.95516 8.3125 0.980183Z" fill="currentColor" />
+    </svg>
+  )
+}
+
 export const InputBar = memo(function InputBar({
   useSession, useInput, inputActions, keyboard, addFiles, removeAttachment, resolveDraftAttachments,
   retryFileUpload, registerFileIntake,
@@ -44,7 +91,7 @@ export const InputBar = memo(function InputBar({
   useAccess, useMobile, useDocumentPortal,
   useProjection, sessionId, variant, occurrence, disabled: inert = false, blocked,
   workspacePickerOpen = false, onRequestWorkspace,
-  placeholder, accessory,
+  placeholder, accessory, workspaceControl,
 }: InputBarProps) {
   const input = useInput(s => s)
   const notice = useNotices(s => s)
@@ -428,6 +475,15 @@ export const InputBar = memo(function InputBar({
       ? t('placeholder.steerQueue')
       : planActive ? t('placeholder.plan') : t('placeholder.default'))
 
+  // The start page reads as one sentence. Each part keeps its words beside its control, so a language orders the
+  // words freely and a control that is absent takes its words with it.
+  const sentence = variant === 'hero' && workspaceControl !== undefined
+  const permissionControl = sessionId === undefined ? null : renderSlot('conversation.input.permission', { locked })
+  const modelControl = sessionId === undefined ? null : renderSlot('conversation.input.model', { locked: modelSeatLocked })
+  const startLabel = sentence && !primaryStops && !sending && !primaryRetries ? t('hero.start') : undefined
+  const primaryName = startLabel === undefined ? primaryLabel : `${startLabel}: ${primaryLabel}`
+  const primaryDenied = primaryStops ? cancelDenied : promptDenied
+
   return (
     <div className={clsx(css.root, variant === 'hero' && css.hero)}>
       {toast !== null && (
@@ -475,6 +531,7 @@ export const InputBar = memo(function InputBar({
             size: imageSizeText(imageLimits.maxImageBytes),
           },
         })}
+        {sentence && <div className={css.question} aria-hidden="true">{t('hero.question')}</div>}
         {/* One scrollport, one text surface: the contenteditable grows with
             its content and .scroll — capped at 14 lines in CSS — is the only
             thing that scrolls. Chips are decorator portals inside the same
@@ -497,6 +554,13 @@ export const InputBar = memo(function InputBar({
           hint={hint}
           showPlaceholder={draft === '' && attachments.length === 0 && !claimActive}
         />
+        {sentence && (
+          <div className={css.sentence} hidden={activity}>
+            <SentencePart text={t('hero.sentence.workspace', { control: CONTROL })}>{workspaceControl}</SentencePart>
+            <SentencePart text={t('hero.sentence.permission', { control: CONTROL })}>{permissionControl}</SentencePart>
+            <SentencePart text={t('hero.sentence.model', { control: CONTROL })}>{modelControl}</SentencePart>
+          </div>
+        )}
         <div ref={rowRef} className={css.row}>
           <div className={css.tools} hidden={activity}>
             <Tooltip label={t('input.commands')} side="top" delayMs={500} portal>
@@ -523,7 +587,7 @@ export const InputBar = memo(function InputBar({
               onChange={onPickFiles}
             />
             <div className={css.modes}>
-              {sessionId === undefined ? null : renderSlot('conversation.input.permission', { locked })}
+              {sentence ? null : permissionControl}
               {sessionId === undefined ? null : renderSlot('conversation.input.plan', { locked })}
             </div>
             {input === undefined || sessionId === undefined
@@ -535,7 +599,7 @@ export const InputBar = memo(function InputBar({
               {input === undefined || sessionId === undefined
                 ? null
                 : renderSlot('conversation.input.right', {})}
-              {sessionId === undefined ? null : renderSlot('conversation.input.model', { locked: modelSeatLocked })}
+              {sentence ? null : modelControl}
             </div>
             {input === undefined || sessionId === undefined ? null : <div className={activity ? css.activityExpanded : css.activity}>
               {renderSlot('conversation.input.activity', { locked, onActiveChange: setActivity })}
@@ -556,34 +620,19 @@ export const InputBar = memo(function InputBar({
                 </button>
               </Tooltip>
             )}
-            {(primaryStops ? cancelDenied : promptDenied) ? null : (
+            {!primaryDenied && (
               <Tooltip label={primaryStops ? t('input.stop') : primaryLabel} shortcutKeys={primaryStops ? stopKeys : undefined} side="top" delayMs={500} disabled={primaryDisabled} portal>
                 <button
                   type="button"
-                  className={css.primary}
-                  aria-label={primaryLabel}
+                  className={clsx(css.primary, startLabel !== undefined && css.start)}
+                  aria-label={primaryName}
                   aria-busy={sending}
                   data-sending={sending ? '' : undefined}
                   disabled={primaryDisabled}
                   onMouseDown={keepFocus}
                   onClick={onPrimary}
                 >
-                  {primaryStops ? (
-                    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden>
-                      <rect x="3" y="3" width="10" height="10" rx="3" fill="currentColor" />
-                    </svg>
-                  ) : sending ? (
-                    <svg className={css.sendingSpinner} viewBox="0 0 16 16" width="16" height="16" aria-hidden>
-                      <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" strokeOpacity="0.35" strokeWidth="2" />
-                      <path d="M8 2a6 6 0 0 1 6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                    </svg>
-                  ) : primaryRetries ? (
-                    <IconTriangleRightFillRegular size={16} className={css.continueIcon} />
-                  ) : (
-                    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden>
-                      <path d="M8.3125 0.980183C8.66767 1.0531 8.97902 1.20418 9.2627 1.43233C9.48724 1.61297 9.73029 1.85793 9.97949 2.10714L14.707 6.83468L13.293 8.24874L9 3.95577V15.0417H7V3.95577L2.70703 8.24874L1.29297 6.83468L6.02051 2.10714C6.26971 1.85793 6.51277 1.61297 6.7373 1.43233C6.97662 1.23986 7.28445 1.04402 7.6875 0.980183C7.8973 0.947006 8.1031 0.95516 8.3125 0.980183Z" fill="currentColor" />
-                    </svg>
-                  )}
+                  <PrimaryFace stops={primaryStops} sending={sending} retries={primaryRetries} startLabel={startLabel} />
                 </button>
               </Tooltip>
             )}

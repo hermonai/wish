@@ -485,7 +485,7 @@ describe.skipIf(MODE === 'record')('web e2e: conversational reminders', () => {
     await atSession.click()
     const composer = page.locator('[data-composer-input][contenteditable="true"]').last()
     await composer.fill(AT_USER_PROMPT)
-    await page.getByRole('button', { name: 'Send message', exact: true }).click()
+    await page.getByRole('button', { name: /Send message$/ }).click()
     await waitForReply(atHandle, AT_ACK, 60_000)
     await page.getByText(AT_ACK, { exact: true }).waitFor({ timeout: 15_000 })
     atAssistantReply = await waitForReply(atHandle, AT_REPLY, 20_000)

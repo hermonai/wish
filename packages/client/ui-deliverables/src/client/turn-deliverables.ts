@@ -57,7 +57,7 @@ interface DeliverablesState extends DeliverablesTurnData {
  * @param argsRaw - model-produced JSON arguments.
  * @returns the mutation path, or null when the call is not a supported mutation.
  */
-function mutationPath(name: string, argsRaw: string): string | null {
+export function mutationPath(name: string, argsRaw: string): string | null {
   let args: unknown
   try {
     args = JSON.parse(argsRaw) as unknown
@@ -116,8 +116,13 @@ function pathValue(value: unknown): string | null {
   return typeof value === 'string' && value.trim().length > 0 ? value : null
 }
 
-/** Resolve a settled mutation from recorded metadata, retaining legacy argument paths. */
-function mutationResultPath(argumentPath: string, meta: unknown): string | null {
+/**
+ * Resolve a settled mutation from recorded metadata, retaining legacy argument paths.
+ * @param argumentPath - path the call named.
+ * @param meta - recorded result metadata.
+ * @returns the written path, or null when the record names none that is absolute.
+ */
+export function mutationResultPath(argumentPath: string, meta: unknown): string | null {
   if (!isRecord(meta) || !Object.hasOwn(meta, 'path')) return argumentPath
   if (typeof meta.path === 'string' && isAbsoluteWorkspacePath(meta.path)) return meta.path
   return isAbsoluteWorkspacePath(argumentPath) ? argumentPath : null

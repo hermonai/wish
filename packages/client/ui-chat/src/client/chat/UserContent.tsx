@@ -5,6 +5,8 @@ import { fileExtension, FileTypeIcon, fileSizeText, JsonBlock, UserMessageBubble
 import css from './MessageItem.module.css'
 
 const EMPTY_LABELS: readonly string[] = []
+/** Longest single-line request that still reads as a heading. */
+const HEADING_LENGTH = 160
 
 /**
  * Render prepared text, ordered attachments, and references without message chrome.
@@ -26,7 +28,7 @@ FactoryComponentPropsOf<'conversation.chat.user.content'>) {
             ? (
               <Fragment key={`image:${index}`}>
                 {renderSlot('conversation.chat.user.images', {
-                  images: [attachment.image], loadImage, align: 'end', compact: compactImages,
+                  images: [attachment.image], loadImage, align: 'start', compact: compactImages,
                 })}
               </Fragment>
             )
@@ -44,7 +46,7 @@ FactoryComponentPropsOf<'conversation.chat.user.content'>) {
             ))}
         </div>
       )}
-      {showBubble && <UserMessageBubble data-message-bubble="" data-text-interaction-source="">
+      {showBubble && <UserMessageBubble className={css.userText} data-short={text.length <= HEADING_LENGTH && !text.includes('\n') || undefined} data-message-bubble="" data-text-interaction-source="">
         {renderFactorySlot('conversation.user.text', { text, facts, interactive, ellipsis })}
         {extraBlocks.map((block, index) => (
           <JsonBlock key={index} label={t('message.extraBlock')} payload={block} truncatedLabel={truncated} />

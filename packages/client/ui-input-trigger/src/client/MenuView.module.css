@@ -8,7 +8,7 @@
   z-index: 100;
   box-sizing: border-box;
   /* Fits the built-in rows without scrolling and still clamps at runtime to
-   * the space above the composer (inline max-height set in MenuView.tsx). */
+   * the space beside the composer (inline seat set in MenuView.tsx). */
   max-height: 400px;
   overflow: hidden;
   /* Elevated surface: the scrollbar thumb takes the l2 elevation tokens

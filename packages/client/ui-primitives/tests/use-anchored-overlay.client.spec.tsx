@@ -1,24 +1,25 @@
 // @vitest-environment jsdom
 /**
- * `useAnchoredMaxHeight` clamps a bottom-anchored overlay to the space above
- * its bottom edge, keeping a 12px viewport margin that widens to the frame's
+ * `useAnchoredOverlay` seats an overlay beside its card and clamps it to the space
+ * there, keeping a 12px viewport margin that widens to the frame's
  * published `--dsh-frame-top-clearance` (the macOS window strip).
  */
 import { useRef } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, render } from '@testing-library/react'
-import { useAnchoredMaxHeight } from '../src/client/useAnchoredMaxHeight.ts'
+import { useAnchoredOverlay } from '../src/client/useAnchoredOverlay.ts'
 
 afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
+  vi.unstubAllGlobals()
   document.documentElement.style.removeProperty('--dsh-frame-top-clearance')
 })
 
 /** Render the hook against an element whose bottom edge sits at `bottom`. */
 function Probe({ cap, margin }: { cap: number; margin?: number }) {
   const ref = useRef<HTMLDivElement>(null)
-  const maxHeight = useAnchoredMaxHeight(ref, cap, 0, margin)
+  const { maxHeight } = useAnchoredOverlay(ref, '[data-card]', cap, 0, margin)
   return <div ref={ref} data-testid="probe" data-max-height={maxHeight} />
 }
 
@@ -29,7 +30,7 @@ function stubBottom(bottom: number): void {
   )
 }
 
-describe('useAnchoredMaxHeight', () => {
+describe('useAnchoredOverlay without a card', () => {
   it('clamps to the space above the bottom edge minus the 12px margin', () => {
     stubBottom(300)
     const { getByTestId } = render(<Probe cap={400} />)
@@ -54,5 +55,32 @@ describe('useAnchoredMaxHeight', () => {
     stubBottom(300)
     const { getByTestId } = render(<Probe cap={100} />)
     expect(getByTestId('probe').dataset.maxHeight).toBe('100')
+  })
+})
+
+describe('useAnchoredOverlay of a card', () => {
+  function Overlay() {
+    const ref = useRef<HTMLDivElement>(null)
+    const seat = useAnchoredOverlay(ref, '[data-card]', 400, 0, 84)
+    return <div data-card=""><div ref={ref} data-testid="overlay" data-seat={JSON.stringify(seat)} /></div>
+  }
+  const seatFor = (top: number, height: number): unknown => {
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, top, 600, height))
+    return JSON.parse(render(<Overlay />).getByTestId('overlay').dataset.seat ?? '')
+  }
+
+  it('opens above a card that has room there', () => {
+    vi.stubGlobal('innerHeight', 900)
+    expect(seatFor(700, 100)).toEqual({ maxHeight: 400 })
+  })
+
+  it('opens below a card near the top of the window, clear of the card', () => {
+    vi.stubGlobal('innerHeight', 900)
+    expect(seatFor(180, 150)).toEqual({ maxHeight: 400, top: 154, bottom: 'auto' })
+  })
+
+  it('stays above when the room below is even smaller', () => {
+    vi.stubGlobal('innerHeight', 400)
+    expect(seatFor(250, 120)).toEqual({ maxHeight: 162 })
   })
 })

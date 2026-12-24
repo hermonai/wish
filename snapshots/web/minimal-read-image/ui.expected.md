@@ -12,6 +12,7 @@
 - button "Copy"
 - status: Completed
 - button "Completed in {{duration}}" [expanded]
+- time: {{clock}}
 - button "Read images" [expanded]
 - button "Context injection runtime-context"
 - button "Read image red.png" [expanded]:

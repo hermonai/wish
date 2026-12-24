@@ -86,15 +86,15 @@ function declaration(rules: CssRule[], property: string, selectorPart: string): 
 }
 
 /**
- * Scrollbar tokens defined by the rules whose selectors carry (or do not
- * carry) the dark palette attribute.
+ * Scrollbar tokens defined by the rules that apply under the dark palette
+ * attribute (the rail shares the dark block), or by the others.
  * @param dark - true to scan the dark blocks, false to scan the light blocks.
  * @returns the scrollbar token names defined there.
  */
 function definedTokens(dark: boolean): Set<string> {
   const names = new Set<string>()
   for (const rule of platformRules) {
-    if (rule.selectors.every(selector => selector.includes(DARK_ATTRIBUTE)) !== dark) continue
+    if (rule.selectors.some(selector => selector.includes(DARK_ATTRIBUTE)) !== dark) continue
     for (const [property] of rule.declarations) {
       if (property.startsWith(TOKEN_PREFIX)) names.add(property)
     }

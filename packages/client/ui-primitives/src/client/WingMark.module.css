@@ -1,0 +1,46 @@
+/* Currentcolor paints both wings, so a rail, a list, and a heading each supply
+   their own ink. Only the states that ask for attention set a colour. */
+.mark {
+  display: inline-block;
+  flex: none;
+  overflow: visible;
+  color: var(--dsw-alias-brand-primary);
+}
+
+.mark[data-state='done'] { color: var(--dsw-alias-state-success-primary); }
+.mark[data-state='error'] { color: var(--dsw-alias-state-error-primary); }
+.mark[data-state='idle'],
+.mark[data-state='asked'] { color: var(--dsw-alias-label-tertiary); }
+
+.request,
+.result {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 12;
+  stroke-linejoin: round;
+}
+
+.mark[data-state='ongoing'] .result,
+.mark[data-state='warning'] .result {
+  fill: transparent;
+}
+
+.mark[data-state='warning'] .result {
+  stroke-dasharray: 26 18;
+}
+
+.knot {
+  fill: var(--dsw-alias-state-warn-primary);
+}
+
+.mark[data-state='ongoing'] .result {
+  animation: dsh-wing-mark-work 1.8s ease-in-out infinite;
+}
+
+@keyframes dsh-wing-mark-work {
+  50% { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark[data-state='ongoing'] .result { animation: none; }
+}

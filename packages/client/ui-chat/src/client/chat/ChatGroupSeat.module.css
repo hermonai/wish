@@ -4,7 +4,8 @@
 
 .title {
   display: flex;
-  max-width: 100%;
+  /* Leaves the row's end to the step's time. */
+  max-width: calc(100% - 88px);
   align-items: center;
   gap: 6px;
   padding: 0;

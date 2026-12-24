@@ -25,7 +25,7 @@ const UNTRUSTED_OVERLAY = fileURLToPath(new URL('./remote-connection-untrusted.o
  * @param page - application page of a Remote fixture, whose CLI starts with a default Workspace.
  */
 async function startupSession(page: Page): Promise<void> {
-  await page.locator('[data-composer-input][data-placeholder="描述你想要构建的内容, / 调用指令, @ 文件或对话"]')
+  await page.locator('[data-composer-input][data-placeholder="提问或描述任务，输入 / 查看命令"]')
     .waitFor({ state: 'attached' })
 }
 
@@ -64,7 +64,7 @@ async function assertAddressLayout(section: Locator, available: boolean): Promis
   })).toEqual({ fontSize: '16px', lineHeight: '24px', fontWeight: '500' })
   const address = section.getByRole('region', { name: '访问地址', exact: true })
   if (available) {
-    const intro = section.getByText('通过以下方式，在其他设备上登录并使用 DeepSeek Harness。', { exact: true })
+    const intro = section.getByText('通过以下方式，在其他设备上登录并使用 Wish。', { exact: true })
     expect(await intro.evaluate((element) => {
       const style = getComputedStyle(element)
       return { fontSize: style.fontSize, lineHeight: style.lineHeight }
@@ -295,7 +295,7 @@ describe('web e2e: one-use QR browser login', () => {
       })
       const lightFocus = {
         borderWidth: (await inputAppearance()).borderWidth,
-        borderColor: 'rgb(65, 118, 230)', outline: 'none', shadow: 'none',
+        borderColor: 'rgb(100, 38, 209)', outline: 'none', shadow: 'none',
       }
       await input.click()
       expect(await input.evaluate(element => document.activeElement === element)).toBe(true)
@@ -318,7 +318,7 @@ describe('web e2e: one-use QR browser login', () => {
       await page.emulateMedia({ colorScheme: 'dark' })
       await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)).not.toBe(lightBackground)
       await expectPlaceholderColor('rgb(129, 133, 140)')
-      expect(await inputAppearance()).toEqual({ ...lightFocus, borderColor: 'rgb(122, 170, 255)' })
+      expect(await inputAppearance()).toEqual({ ...lightFocus, borderColor: 'rgb(183, 156, 250)' })
       if (screenshots !== undefined) await page.screenshot({ path: join(screenshots, 'anonymous-mobile-dark.png') })
 
       const invalidToken = `${startupToken.startsWith('a') ? 'b' : 'a'}${startupToken.slice(1)}`
@@ -623,7 +623,7 @@ describe('web e2e: one-use QR browser login', () => {
         if (screenshots !== undefined) await page.screenshot({ path: join(screenshots, `typography-presets-${suffix}.png`) })
         await dialog.getByRole('button', { name: '远程连接', exact: true }).click()
         const section = dialog.getByRole('region', { name: '远程连接', exact: true })
-        await section.getByText('通过以下方式，在其他设备上登录并使用 DeepSeek Harness。', { exact: true }).waitFor()
+        await section.getByText('通过以下方式，在其他设备上登录并使用 Wish。', { exact: true }).waitFor()
         expect(await headingTypography(section.getByRole('heading', { name: '远程连接', level: 2, exact: true }), 12)).toEqual(models)
         await assertAddressLayout(section, true)
         if (screenshots !== undefined) await page.screenshot({ path: join(screenshots, `typography-remote-${suffix}.png`) })

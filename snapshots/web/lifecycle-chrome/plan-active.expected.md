@@ -17,12 +17,15 @@
 - button "Account menu": More
 - banner:
   - button "Open right sidebar"
-- text: Into the Unknown Preview
+- text: Make a wish. Preview
+- textbox "Ask a question or describe a task, / for commands"
+- text: Work in
 - button "Choose workspace": workspace
-- button "Standard mode"
-- textbox "Describe what you want to build, / commands, @ files or sessions"
-- button "Add files or run commands"
+- text: with
 - 'button "Access mode, current: Workspace Write"': Workspace Write
-- button "Plan mode on, press to turn off": Plan
+- text: using
 - button "Select model, current DeepSeek-V4-Flash": DeepSeek-V4-Flash
-- button "Send message" [disabled]
+- button "Add files or run commands"
+- button "Plan mode on, press to turn off": Plan
+- 'button "Start: Send message" [disabled]': Start
+- button "Standard mode"

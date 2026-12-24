@@ -682,3 +682,40 @@ export function owningParentFolder(path: string, parents: readonly string[]): st
   }
   return owner
 }
+
+/** Rows the start page lists before it leaves the rest to the sidebar. */
+const TODAY_LIMIT = 6
+
+/** Order of a start-page row: what waits for the user, then live work, then unread results, then the rest. */
+function todayRank(node: SessionNode): number {
+  if (node.pendingInteraction !== undefined) return 0
+  if (node.running || node.runningSubagentCount > 0) return 1
+  return node.completed ? 2 : 3
+}
+
+/**
+ * Derive the start page's work of the day: every Session that waits for the user, runs, or ended unread, whatever its
+ * age, and every other Session used since the start of the local day.
+ * @param list - sessions list snapshot.
+ * @param archivedSessionIds - registry-global archive set; archived Sessions are left out.
+ * @param statuses - unified UI status by Session.
+ * @param now - current time in epoch ms, which selects the local day.
+ * @returns at most six rows, those that wait for the user first, each group newest first.
+ */
+export function deriveToday(
+  list: SessionListState,
+  archivedSessionIds: readonly SessionId[],
+  statuses: SessionStatuses,
+  now: number,
+): SessionNode[] {
+  const midnight = new Date(now).setHours(0, 0, 0, 0)
+  const none = new Set<SessionId>()
+  return visibleSessionIds(list, archivedSessionIds, 'default')
+    .flatMap((id) => {
+      const session = list.byId[id]
+      return session === undefined || session.blank ? [] : [sessionNode(session, list, statuses, none, none)]
+    })
+    .filter(node => todayRank(node) < 3 || node.updatedAt >= midnight)
+    .sort((a, b) => todayRank(a) - todayRank(b) || b.updatedAt - a.updatedAt)
+    .slice(0, TODAY_LIMIT)
+}

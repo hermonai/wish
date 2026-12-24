@@ -41,19 +41,14 @@ describe('web e2e: startup auto-selection', () => {
   it('keeps the resident Hero and composer nodes when the first Workspace session appears', async () => {
     onTestFailed(() => saveFailureShot(page, 'web-e2e-first-workspace-stable-tree'))
     await page.locator(`${ROOT_PHASE}[data-phase="hero"]`).waitFor({ timeout: 15_000 })
-    const headline = page.getByText('How can I help?', { exact: true })
+    const headline = page.getByText('Make a wish.', { exact: true })
     // The headline text sits in its own span inside the title group, below the
-    // headline slot's layout-neutral outlets; the fish hitbox precedes the group.
-    const fishHitbox = headline.locator('xpath=ancestor::span[preceding-sibling::span][1]/preceding-sibling::span[1]')
-    const fish = fishHitbox.locator('svg')
-    expect(await fish.evaluate(node => getComputedStyle(node).color))
-      .toBe(await headline.evaluate(node => getComputedStyle(node).color))
-    await fishHitbox.hover()
-    expect(await fish.evaluate(node => getComputedStyle(node).animationName)).not.toBe('none')
+    // headline slot's layout-neutral outlets; the brand mark precedes the group.
+    const mark = headline.locator('xpath=ancestor::span[preceding-sibling::span][1]/preceding-sibling::span[1]').locator('img')
+    await expect.poll(() => mark.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
     await page.evaluate(() => {
       const refs = {
         root: document.querySelector('div[data-phase="hero"]'),
-        workspaceChip: document.querySelector('[aria-label="Choose workspace"]'),
         scrollBody: document.querySelector('[data-conversation-scroll]'),
         composerSeat: document.querySelector('[data-composer-seat]'),
         composer: document.querySelector('[data-composer-input]'),
@@ -97,7 +92,6 @@ describe('web e2e: startup auto-selection', () => {
       return {
         phase: document.querySelector('div[data-phase]')?.getAttribute('data-phase'),
         root: document.querySelector('div[data-phase="hero"]') === before.root,
-        workspaceChip: document.querySelector('[aria-label="Choose workspace"]') === before.workspaceChip,
         scrollBody: document.querySelector('[data-conversation-scroll]') === before.scrollBody,
         composerSeat: document.querySelector('[data-composer-seat]') === before.composerSeat,
         composer: document.querySelector('[data-composer-input]') === before.composer,
@@ -106,7 +100,6 @@ describe('web e2e: startup auto-selection', () => {
     })).toEqual({
       phase: 'hero',
       root: true,
-      workspaceChip: true,
       scrollBody: true,
       composerSeat: true,
       composer: true,
@@ -154,7 +147,7 @@ describe('web e2e: startup auto-selection', () => {
       // seat with `visibility:hidden`, which Playwright reports as not visible).
       await page.waitForSelector(ROOT_PHASE, { timeout: 15_000 })
       expect(await page.locator(ROOT_PHASE).first().getAttribute('data-phase')).toBe('hero')
-      expect(await page.getByText('How can I help?').isVisible()).toBe(true)
+      expect(await page.getByText('Make a wish.').isVisible()).toBe(true)
       expect(await page.locator('[data-composer-input]').first().isVisible()).toBe(true)
 
       releaseOpening()

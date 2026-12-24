@@ -37,6 +37,14 @@ describe('RunningStatus', () => {
     expect(vi.getTimerCount()).toBe(0)
   })
 
+  it('says that the Turn waits for the user instead of claiming work', () => {
+    const view = render(<RunningStatus startTime={1_000} paused={false} waiting t={t} />)
+    const row = view.container.querySelector('[data-chat-running]')
+    expect(row?.getAttribute('data-chat-trail')).toBe('need')
+    expect(view.getByRole('status').textContent).toBe(commonZh['brand.waiting'])
+    expect(row?.textContent).not.toContain('处理中')
+  })
+
   it('keeps the indicator mounted while a continuous run moves to the next Turn', () => {
     const view = statusHarness(1_000)
     const content = view.content()

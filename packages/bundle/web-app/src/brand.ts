@@ -28,6 +28,7 @@ export interface BrandPackage {
   short?: Words
   mark: string
   icons?: Record<keyof typeof ICON_PIXELS, string>
+  accent: Pair
   surface?: Pair
   working?: Words
   release?: 'preview' | 'stable'

@@ -151,7 +151,7 @@ describe('web e2e: exact-boundary fork seeds branch closers and continues', () =
     await composer.waitFor({ timeout: 15_000 })
     await writeComposerDraft(page, composer, PROMPT)
     const settled = scaffold.whenTurnSettled(60_000)
-    await page.getByRole('button', { name: 'Send message', exact: true }).click()
+    await page.getByRole('button', { name: /Send message$/ }).click()
     await page.getByText(FIRST_MARKER, { exact: false }).last().waitFor({ timeout: 15_000 })
     expect(await settled).toBe(childId)
     await page.getByText(`${DONE_MARKER}.`, { exact: false }).last().waitFor({ timeout: 15_000 })

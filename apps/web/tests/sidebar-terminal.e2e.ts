@@ -9,7 +9,13 @@ import type {} from '@deepseek-ai/dsh-api-terminal-controller'
 import type { SubprocessTerminalHandle } from '@deepseek-ai/dsh-subprocess'
 import { createProcessInspector, type ProcessIdentity } from '@deepseek-ai/dsh-subprocess-local/src/process-inspector.ts'
 import { compareOrRefreshGolden, launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
-import { openSettings, connectFreshWorkspace, saveFailureShot } from './support.ts'
+import { openSettings, connectFreshWorkspace, saveFailureShot, srgbChannels } from './support.ts'
+
+// The Wish palette as the browser computes it.
+const DARK_INK = 'color(srgb 0.942471 0.932941 0.973255)'
+const DARK_GROUND = 'color(srgb 0.0872941 0.0735686 0.117804)'
+const LIGHT_INK = 'color(srgb 0.0988235 0.0590196 0.182941)'
+const LIGHT_GROUND = 'color(srgb 0.969608 0.957451 0.99098)'
 
 const expected = fileURLToPath(new URL('./expected/sidebar-terminal/running.expected.md', import.meta.url))
 const shots = fileURLToPath(new URL('../../../.artifacts/screenshots/sidebar-terminal/', import.meta.url))
@@ -134,9 +140,9 @@ describe.skipIf(process.platform === 'win32')('Web sidebar terminal', () => {
     await command(page, "printf '\\033]4;1;#009900;255;#990099\\007\\033[31mANSI_CUSTOM\\033[38;5;255mEXTENDED_CUSTOM\\033[0m\\n'")
     const customLight = { ansi: await colorOf('ANSI_CUSTOM'), extended: await colorOf('EXTENDED_CUSTOM') }
     await selectTerminalTheme(page, 'Dark')
-    await expect.poll(() => screen.evaluate(element => getComputedStyle(element).color)).toBe('rgb(249, 250, 251)')
+    await expect.poll(() => screen.evaluate(element => getComputedStyle(element).color)).toBe(DARK_INK)
     await selectTerminalTheme(page, 'Light')
-    await expect.poll(() => screen.evaluate(element => getComputedStyle(element).color)).toBe('rgb(15, 17, 21)')
+    await expect.poll(() => screen.evaluate(element => getComputedStyle(element).color)).toBe(LIGHT_INK)
     expect({ ansi: await colorOf('ANSI_CUSTOM'), extended: await colorOf('EXTENDED_CUSTOM') }).toEqual(customLight)
     await command(page, "printf '\\033]104;1;255\\007'")
     await expect.poll(async () => (await colorOf('ANSI_CUSTOM')).foreground).not.toBe(customLight.ansi.foreground)
@@ -151,12 +157,12 @@ describe.skipIf(process.platform === 'win32')('Web sidebar terminal', () => {
     await expect.poll(defaults).toEqual(applicationDefaults)
     await selectTerminalTheme(page, 'Dark')
     await expect.poll(() => terminal.evaluate(root => getComputedStyle(root.querySelector('.xterm')!.parentElement!).backgroundColor))
-      .toBe('rgb(21, 21, 23)')
+      .toBe(DARK_GROUND)
     expect(await defaults()).toEqual(applicationDefaults)
     await command(page, "printf '\\033]110\\007\\033]111\\007\\033]112\\007'")
-    await expect.poll(defaults).toEqual({ foreground: 'rgb(249, 250, 251)', background: 'rgb(21, 21, 23)' })
+    await expect.poll(defaults).toEqual({ foreground: DARK_INK, background: DARK_GROUND })
     await selectTerminalTheme(page, 'Light')
-    await expect.poll(defaults).toEqual({ foreground: 'rgb(15, 17, 21)', background: 'rgb(255, 255, 255)' })
+    await expect.poll(defaults).toEqual({ foreground: LIGHT_INK, background: LIGHT_GROUND })
 
     const cursorColors = () => screen.locator('.xterm-cursor').evaluate((cursor) => {
       const style = getComputedStyle(cursor)
@@ -177,7 +183,7 @@ describe.skipIf(process.platform === 'win32')('Web sidebar terminal', () => {
     await terminal.screenshot({ path: `${shots}/ron-light.png`, animations: 'disabled' })
     await selectTerminalTheme(page, 'Dark')
     await page.locator('.xterm-helper-textarea:visible').click()
-    await expect.poll(async () => (await cursorColors()).background).toBe('rgb(249, 250, 251)')
+    await expect.poll(async () => (await cursorColors()).background).toBe(DARK_INK)
     await paintCursor('38;2;0;0;0;48;2;255;255;255')
     await expect.poll(async () => (await cursorColors()).background).toBe('rgb(0, 0, 0)')
     const whiteInDark = await cursorColors()
@@ -185,7 +191,7 @@ describe.skipIf(process.platform === 'win32')('Web sidebar terminal', () => {
     await expect.poll(async () => (await cursorColors()).background).toBe('rgb(0, 0, 0)')
     for (const shape of [4, 6]) {
       await paintCursor('38;5;51;48;5;16', shape)
-      await expect.poll(async () => shape === 4 ? (await cursorColors()).border : (await cursorColors()).shadow).toContain('rgb(249, 250, 251)')
+      await expect.poll(async () => shape === 4 ? (await cursorColors()).border : (await cursorColors()).shadow).toContain(DARK_INK)
     }
     await paintCursor('38;2;0;0;0;48;2;255;255;255', 1)
     await page.addStyleTag({ content: '.xterm-cursor { animation-delay: -0.1s !important; animation-play-state: paused !important; }' })
@@ -764,7 +770,7 @@ describe.skipIf(process.platform === 'win32')('Web sidebar terminal', () => {
 
 function contrastRatio(first: string, second: string): number {
   const luminance = (color: string) => {
-    const [r, g, b] = color.match(/[\d.]+/gu)!.map(Number).map(channel => channel / 255)
+    const [r, g, b] = srgbChannels(color).map(channel => channel / 255)
       .map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
     return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
   }

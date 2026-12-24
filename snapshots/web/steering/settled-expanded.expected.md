@@ -12,6 +12,7 @@
 - button "Copy"
 - status: Completed
 - button "Completed in {{duration}}" [disabled]
+- time: {{clock}}
 - button "Asked questions" [expanded]
 - button "Context injection runtime-context"
 - button "Context injection skill-catalog"

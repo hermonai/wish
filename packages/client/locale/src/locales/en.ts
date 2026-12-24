@@ -34,6 +34,7 @@ export const en = {
   'expand': 'Expand',
   'back': 'Back',
   'brand.localBuild': 'Hermon Wish',
+  'brand.waiting': 'Waiting for you',
   'brand.working': 'Working',
   'brand.workingFor': 'Working for {duration} ···',
   'brand.previewNotice': '{name} is a preview, built on Hermon Wish.',

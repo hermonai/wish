@@ -12,6 +12,7 @@
 - button "Copy"
 - status: Completed
 - button "Completed in {{duration}}" [expanded]
+- time: {{clock}}
 - button "Asked questions" [expanded]
 - button "Context injection runtime-context"
 - button "Context injection skill-catalog"
@@ -26,6 +27,7 @@
   - definition: Blue, Include accessibility notes
   - text: {{clock}}
   - button "Copy"
+- time: {{clock}}
 - button "Analysis completed" [expanded]
 - button "Think The user answered \"Blue\". I should now reply with the single word DONE and stop."
 - paragraph: DONE

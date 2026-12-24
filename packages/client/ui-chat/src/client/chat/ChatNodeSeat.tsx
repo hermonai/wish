@@ -12,6 +12,7 @@ import { turnProcessOpen } from '../stores.ts'
 import { hiddenOrCollapsing } from './flow-motion.ts'
 import { stepRunsGrouped } from './step-process.ts'
 import css from './ChatView.module.css'
+import trailCss from './Trail.module.css'
 
 interface ChatNodeSeatProps extends ChatNodeOwnerProps {
   readonly nodeKey: string
@@ -27,6 +28,8 @@ interface ChatNodeSeatProps extends ChatNodeOwnerProps {
   readonly useChatNodeBottom: ChatFlowSlotProps['useChatNodeBottom']
   readonly deferCollapse: boolean
   readonly useGroupAction: ChatFlowSlotProps['useGroupAction']
+  /** Present on a process group's members, whose group carries the trail mark. */
+  readonly inGroup?: boolean
 }
 
 type RoutedChatNodeOwner = {
@@ -43,6 +46,19 @@ function turnOf(node: ChatNode | undefined): number | undefined {
   return location?.kind === 'turn' || location?.kind === 'step' ? location.turn.turn : undefined
 }
 
+/** Place of a row on its Turn's trail; the actions row and rows without work of their own have none. */
+function trailMark(kind: ChatNode['kind'], result: boolean): 'ask' | 'step' | 'result' | undefined {
+  switch (kind) {
+    case 'user':
+    case 'steering':
+      return 'ask'
+    case 'turn-tail':
+      return undefined
+    default:
+      return result ? 'result' : 'step'
+  }
+}
+
 /**
  * Subscribe, apply Turn-process visibility, and dispatch one stable Context key.
  * Policy reads select this seat's own conclusion, so a mode change re-renders
@@ -51,7 +67,7 @@ function turnOf(node: ChatNode | undefined): number | undefined {
 export const ChatNodeSeat = memo(function ChatNodeSeat({
   nodeKey, groupPart, useChatNode, useChatNodeProcess, usePresentation,
   cwd, openFile, inspectCall, inspectRequest, forkAt,
-  loadImage, useStore, actions, renderSlot, t, useChatNodeBottom, deferCollapse, useGroupAction,
+  loadImage, useStore, actions, renderSlot, t, useChatNodeBottom, deferCollapse, useGroupAction, inGroup = false,
 }: ChatNodeSeatProps) {
   const bottom = useChatNodeBottom(nodeKey)
   const node = useChatNode(nodeKey)
@@ -158,11 +174,15 @@ export const ChatNodeSeat = memo(function ChatNodeSeat({
   // keyed-slot entry passed alongside that same Node. TypeScript does not
   // distribute an object containing a union into a union of objects itself.
   const routedOwner = { ...owner, node: routedNode } as RoutedChatNodeOwner
+  // A Turn without work of its own is a plain question and draws no trail.
+  const onTrail = !inGroup && processPresentation?.hasTool === true
+  const trail = onTrail ? trailMark(routedNode.kind, processAnswer) : undefined
   const flowKey = groupPart === undefined || groupPart === 'response' ? routedNode.key : JSON.stringify([routedNode.key, groupPart])
   return (
     <div
       ref={wrapperRef}
-      className={css.flowItem}
+      className={trail === undefined ? css.flowItem : `${css.flowItem} ${trailCss.trail}`}
+      data-chat-trail={trail}
       data-chat-anchor-key={flowKey}
       data-chat-flow-key={flowKey}
       data-chat-paging-anchor={routedNode.kind !== 'turn-process' || undefined}

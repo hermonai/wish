@@ -49,6 +49,8 @@ import { PinSessionRowButton } from './session-actions/PinSession.tsx'
 import { SessionRenameDialog } from './session-actions/RenameSession.tsx'
 import { RowActionToast } from './session-actions/RowActionToast.tsx'
 import { registerToasts } from './toast/register.ts'
+import { TodayList } from './TodayList.tsx'
+import type { TodayListInjected } from './TodayList.tsx'
 import { WorkspacePicker, WorkspacePickerFactory } from './WorkspacePicker.tsx'
 import { en, ja, es, fr, de, ru, pt, zh, type WorkspaceKey } from './locales.ts'
 
@@ -462,6 +464,10 @@ export function apply(ctx: Context, config: SyncedConfig<WorkspaceNavigationConf
       locale: NS,
     },
     WorkspacePicker,
+  ))
+  ctx.slots.inject('conversation.hero.today', () => ctx.slots.register(
+    { name: 'conversation.hero.today', inject: (): TodayListInjected => ({ open: openSession }), locale: NS },
+    TodayList,
   ))
   // The reusable picker depends on no other declaration, so the definition
   // and its directory-flow hole live for this plugin's lifetime.

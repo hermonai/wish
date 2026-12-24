@@ -153,7 +153,7 @@ describe.skipIf(MODE === 'record')('web e2e: recorded collapse timing', () => {
     const release = Promise.withResolvers<undefined>()
     const maintenance = resolved.agent.runMaintenance(() => release.promise)
     try {
-      await page.getByRole('button', { name: 'Send message', exact: true }).click()
+      await page.getByRole('button', { name: /Send message$/ }).click()
       await expect.poll(() => page.locator('[data-submission-echo]').count(), UI_WAIT).toBe(1)
       await expectProcess(1, false)
       expect(await page.locator('[data-turn-process="2"]').count()).toBe(0)

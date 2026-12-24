@@ -46,9 +46,12 @@ function luminance(color: string): number {
 }
 
 function colorChannels(color: string): number[] {
-  return color.startsWith('#')
-    ? [color.slice(1, 3), color.slice(3, 5), color.slice(5, 7)].map(value => Number.parseInt(value, 16))
-    : color.match(/[\d.]+/gu)!.map(Number)
+  if (color.startsWith('#')) {
+    return [color.slice(1, 3), color.slice(3, 5), color.slice(5, 7)].map(value => Number.parseInt(value, 16))
+  }
+  const channels = color.match(/[\d.]+/gu)!.map(Number)
+  // A mixed palette color computes to `color(srgb r g b / a)`, whose channels run from 0 to 1.
+  return color.startsWith('color(srgb ') ? channels.map((channel, index) => index < 3 ? channel * 255 : channel) : channels
 }
 
 function opaqueColor(color: string, background: () => string): string {

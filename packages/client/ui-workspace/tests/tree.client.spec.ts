@@ -10,7 +10,7 @@ import type { JsonValue } from '@deepseek-ai/dsh-util-values'
 import type { SessionProjectionSnapshot } from '@deepseek-ai/dsh-api-session-controller/client'
 import {
   type ArchivedFilter,
-  currentRowSessionId, deriveFlat, deriveGroups, deriveSearchResults, orderByRecency, sessionSearchIndex, owningGroupKey,
+  currentRowSessionId, deriveFlat, deriveGroups, deriveSearchResults, deriveToday, orderByRecency, sessionSearchIndex, owningGroupKey,
   owningParentFolder, pinCurrentBlank, reconcileManualOrder, sessionMemberIds, visibleSessionIds, workspaceLabel, UNGROUPED_KEY,
 } from '../src/client/tree.ts'
 import { createWorkspaceViewStore } from '../src/client/stores.ts'
@@ -1048,4 +1048,29 @@ it('leaves unnamed history titles empty for locale-owned row labels', () => {
   item.displayTitle = 'Default workspace'
   const sessions = list(item)
   expect(deriveFlat(sessions, [item.id], noRows, noAttention)[0]?.title).toBe('')
+})
+
+describe('deriveToday', () => {
+  const now = new Date(2026, 5, 10, 12).getTime()
+  const yesterday = now - 86_400_000
+  const status = (over: Partial<SessionStatus>): SessionStatus => ({
+    running: false, pendingInteraction: undefined, completionUnread: false, completionFailed: false, ...over,
+  })
+
+  it('lists what waits for the user first, then running work, then today, and drops older finished work', () => {
+    const state = list(
+      summary('ended', now - 1000), summary('old', yesterday), summary('oldWaiting', yesterday),
+      summary('working', now - 5000), { ...summary('draft', now), blank: true },
+    )
+    const statuses: SessionStatusSnapshot = new Map([
+      [sid('oldWaiting'), status({ running: true, pendingInteraction: { kind: 'approval' } as SessionPendingInteraction })],
+      [sid('working'), status({ running: true })],
+    ])
+    expect(deriveToday(state, [], statuses, now).map(node => node.id)).toEqual(['oldWaiting', 'working', 'ended'])
+  })
+
+  it('leaves out archived work and stops at six rows', () => {
+    const state = list(...Array.from({ length: 9 }, (_, index) => summary(`s${index}`, now - index)))
+    expect(deriveToday(state, [sid('s0')], new Map(), now).map(node => node.id)).toEqual(['s1', 's2', 's3', 's4', 's5', 's6'])
+  })
 })
