@@ -20,3 +20,14 @@ it('keeps the attention and success colours independent of an edition accent', (
   expect(fixed).toHaveLength(10)
   for (const value of fixed) expect(value).toMatch(/^#[0-9a-f]{6}$/)
 })
+
+it('shows no fixed platform blue in selections, notices and page artwork', () => {
+  for (const name of ['--dsw-alias-bg-document-selection', '--dsw-alias-toast-action']) {
+    expect(new RegExp(`${name}: [^;]*--dsh-(?:edition|brand)-accent`).test(edition), name).toBe(true)
+  }
+  const sources = ['../../ui-primitives/src/client/guide-artwork.tsx', '../../ui-attachment/src/DropOverlay.tsx']
+  for (const path of sources) {
+    const source = readFileSync(new URL(path, import.meta.url), 'utf8')
+    expect(/#(?:539CFA|679EFE|3964FE|9CE5ED)/i.test(source), path).toBe(false)
+  }
+})

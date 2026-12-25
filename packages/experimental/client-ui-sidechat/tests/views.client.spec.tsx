@@ -448,12 +448,12 @@ it('lists every activity family, guards in-flight dismissal, and handles errors 
   expect(closeArchiveConfirm).toHaveBeenCalledTimes(2)
 })
 
-it('renders the Start page entry card and blue artwork with or without descriptions and bound shortcuts', () => {
+it('renders the Start page entry card and accent artwork with or without descriptions and bound shortcuts', () => {
   const artworkDefault = render(<SidechatGuideArtwork />)
   const defaultSvg = artworkDefault.container.querySelector('svg')!
   expect(defaultSvg.getAttribute('width')).toBe('36')
   expect(defaultSvg.getAttribute('height')).toBe('36')
-  expect(defaultSvg.querySelector('path')!.getAttribute('stroke')).toBe('#708FF8')
+  expect(defaultSvg.querySelector('path')!.getAttribute('stroke')).toBe('var(--dsw-alias-brand-primary)')
   artworkDefault.unmount()
 
   const openFromGuide = vi.fn()

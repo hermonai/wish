@@ -12,11 +12,11 @@ import type { IconProps } from './icons/props.ts'
  */
 const useArtworkId = (): string => `dsh_plugin_art_${useId().replace(/[^\w-]/g, '')}`
 
-/** Light-blue terminal artwork shared by plugin cards and sidebar guide entries. */
+/** Accent-coloured terminal artwork shared by plugin cards and sidebar guide entries. */
 export const PluginArtworkTerminal = ({ size = 36, className }: IconProps) => (
   <svg width={size} height={size} className={className} viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M10 11L16.606 17.606C16.6841 17.6841 16.6841 17.8107 16.606 17.8888L10 24.4948" stroke="#679EFE" strokeWidth="3.5" />
-    <path d="M20.1211 24.4946H26.8685" stroke="#679EFE" strokeWidth="3.5" />
+    <path d="M10 11L16.606 17.606C16.6841 17.6841 16.6841 17.8107 16.606 17.8888L10 24.4948" stroke="var(--dsw-alias-brand-primary)" strokeWidth="3.5" />
+    <path d="M20.1211 24.4946H26.8685" stroke="var(--dsw-alias-brand-primary)" strokeWidth="3.5" />
   </svg>
 )
 

@@ -43,10 +43,10 @@ describe('plugin artwork', () => {
     expect(container.querySelector('path[stroke]')?.getAttribute('stroke')).toBe('#658EFF')
   })
 
-  it('uses light blue for both terminal strokes', () => {
+  it('uses the accent colour for both terminal strokes', () => {
     const { container } = render(<PluginArtworkTerminal />)
     const strokes = [...container.querySelectorAll('path')].map(path => path.getAttribute('stroke'))
-    expect(strokes).toEqual(['#679EFE', '#679EFE'])
+    expect(strokes).toEqual(['var(--dsw-alias-brand-primary)', 'var(--dsw-alias-brand-primary)'])
     expect(container.querySelector('linearGradient')).toBeNull()
   })
 

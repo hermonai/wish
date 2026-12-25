@@ -46,6 +46,7 @@ body,
 body[data-ds-dark-theme],
 body [data-dsh-rail] {
   --dsw-alias-bg-base: var(--dsh-edition-ground);
+  --dsw-alias-bg-document-selection: color-mix(in srgb, var(--dsh-edition-accent) 32%, transparent);
   --dsw-alias-bg-layer-1: var(--dsh-edition-panel);
   --dsw-alias-bg-layer-2: var(--dsh-edition-panel);
   --dsw-alias-bg-layer-3: var(--dsh-edition-panel);
@@ -102,6 +103,8 @@ body [data-dsh-rail] {
   --dsw-alias-state-warn-primary: var(--dsh-edition-need);
   --dsw-alias-state-warn-secondary: var(--dsh-edition-need);
   --dsw-alias-state-warn-tertiary: var(--dsh-edition-need-soft);
+  /* A toast is dark in both palettes. */
+  --dsw-alias-toast-action: var(--dsh-brand-accent-dark, #b79cfa);
   --dsw-alias-trajectory-accent: var(--dsh-edition-accent);
   --dsw-specific-bubble-highlight: color-mix(in srgb, var(--dsh-edition-accent) 16%, var(--dsh-edition-soft));
   --dsw-specific-bubble: var(--dsh-edition-soft);
