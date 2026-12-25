@@ -59,6 +59,8 @@ it('shows shortcuts, a Plan outline, and Session review steps before restoring t
   await editor.dispatchEvent('compositionend', { data: '' })
   await placeholder.waitFor({ state: 'visible' })
 
+  // The composer ignores Enter for a moment after a composition ends.
+  await page.waitForTimeout(1_000)
   await editor.fill('/plan ')
   await editor.press('Enter')
   const planButton = page.getByRole('button', { name: 'Plan mode on, press to turn off', exact: true })

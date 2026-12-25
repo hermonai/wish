@@ -1305,7 +1305,7 @@ describe('web e2e: plugin manager', () => {
         expect(await toggle.getAttribute('aria-checked')).toBe('false')
         await probe.getByRole('button', { name: 'Collapse sidebar', exact: true }).click()
         await probe.setViewportSize({ width: 520, height: 850 })
-        expect(await tracking.evaluate(section => section.scrollWidth <= section.clientWidth)).toBe(true)
+        await expect.poll(() => tracking.evaluate(section => section.scrollWidth <= section.clientWidth)).toBe(true)
         await toggle.click({ trial: true })
         const snapshot = await captureStableAria(probe, '.timeline-settings [aria-label="Task tracking"]', timeline.workspaceCwd)
         await compareOrRefreshGolden(join(SNAPSHOT_DIR, 'timeline-tracking.expected.md'), snapshot, MODE)
@@ -1646,7 +1646,7 @@ describe('web e2e: plugin manager', () => {
         sources.push(await image.getAttribute('src'))
         for (const width of [1680, 390]) {
           await page.setViewportSize({ width, height: 1000 })
-          expect(await image.evaluate((node: HTMLImageElement) => {
+          await expect.poll(() => image.evaluate((node: HTMLImageElement) => {
             const bounds = node.getBoundingClientRect()
             return bounds.width > 0 && bounds.left >= 0 && bounds.right <= window.innerWidth
               && window.document.documentElement.scrollWidth <= window.innerWidth

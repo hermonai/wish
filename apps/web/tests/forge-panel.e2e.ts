@@ -1243,7 +1243,13 @@ it.skipIf(MODE === 'record')('folds the detail header of a phone-sized Code revi
   const merge = detail.getByRole('button', { name: '自动合并', exact: true })
   const files = detail.locator('[data-forge-changes-scroll]')
   const headerHeight = async (): Promise<number | undefined> => (await detail.locator('header').boundingBox())?.height
-  const scrollFiles = async (top: number): Promise<void> => { await files.evaluate((list, value) => { list.scrollTop = value }, top) }
+  // Two frames deliver the scroll event, so two calls in a row reach the page as two positions.
+  const scrollFiles = async (top: number): Promise<void> => {
+    await files.evaluate(async (list, value) => {
+      list.scrollTop = value
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+    }, top)
+  }
   await detail.getByRole('tab', { name: /^变更/ }).click()
   await detail.locator('[data-forge-diff-file="src/long.ts"]').waitFor()
 
@@ -2710,7 +2716,8 @@ it.skipIf(MODE === 'record')('aligns localized status rows by their glyphs in th
     }
     for (const width of [1280, 390]) {
       await page.setViewportSize({ width, height: 700 })
-      // A narrower window can hide the panel, which then opens over the conversation.
+      // A narrower window can hide the panel, which then opens over the conversation. Let the window's layout settle first.
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
       await showSessionPanel(page)
       await expect.poll(() => change.evaluate(element => element.getBoundingClientRect().right)).toBeLessThanOrEqual(width)
       // Each row names its fact for assistive technology only; the row starts with its glyph.
