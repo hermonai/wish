@@ -34,7 +34,7 @@
    "lang": "en",
    "names": {
     "en": "Example Farm",
-    "zh": "\u793a\u4f8b\u519c\u573a"
+    "zh": "示例农场"
    },
    "mark": "mark.svg",
    "accent": {
@@ -93,6 +93,14 @@
    "links": {
     "help": "https://example.com/help",
     "terms": "https://example.com/terms"
+   },
+   "ground": {
+    "light": "#eef2ec",
+    "dark": "#1a1f1c"
+   },
+   "ink": {
+    "light": "#16201b",
+    "dark": "#f0f4f1"
    }
   }
  },
@@ -167,7 +175,7 @@
     "names",
     "en"
    ],
-   "value": "Exa\u200bmple",
+   "value": "Exa​mple",
    "code": "schema"
   },
   {
@@ -177,7 +185,7 @@
     "names",
     "en"
    ],
-   "value": "Example\udb40\udc49\udb40\udc67",
+   "value": "Example󠁉󠁧",
    "code": "schema"
   },
   {
@@ -186,7 +194,7 @@
     "names",
     "en"
    ],
-   "value": "Exam\u2028ple",
+   "value": "Exam ple",
    "code": "schema"
   },
   {
@@ -284,7 +292,7 @@
     "names"
    ],
    "value": {
-    "zh": "\u793a\u4f8b\u519c\u573a"
+    "zh": "示例农场"
    },
    "code": "language"
   },
@@ -294,7 +302,7 @@
     "working"
    ],
    "value": {
-    "zh": "\u67e5\u770b\u4e2d"
+    "zh": "查看中"
    },
    "code": "language"
   },
@@ -350,6 +358,60 @@
     "dark"
    ],
    "value": "#aaaaaa",
+   "code": "contrast"
+  },
+  {
+   "name": "a ground without its dark half",
+   "path": [
+    "ground",
+    "dark"
+   ],
+   "value": null,
+   "code": "schema"
+  },
+  {
+   "name": "a light ground that is too dark for the text",
+   "path": [
+    "ground",
+    "light"
+   ],
+   "value": "#8a9a8f",
+   "code": "contrast"
+  },
+  {
+   "name": "a dark ground that is too light for the text",
+   "path": [
+    "ground",
+    "dark"
+   ],
+   "value": "#4a5a50",
+   "code": "contrast"
+  },
+  {
+   "name": "an ink that is too pale for its ground",
+   "path": [
+    "ink",
+    "light"
+   ],
+   "value": "#5a6660",
+   "code": "contrast"
+  },
+  {
+   "name": "a ground that hides the accent",
+   "path": [
+    "ground",
+    "light"
+   ],
+   "value": "#c9dccf",
+   "code": "contrast"
+  },
+  {
+   "name": "a ground on which a warning cannot be read",
+   "path": [
+    "ground",
+    "light"
+   ],
+   "value": "#d2dad5",
    "code": "contrast"
   }
  ]

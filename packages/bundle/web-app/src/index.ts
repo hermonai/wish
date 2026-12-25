@@ -19,7 +19,7 @@ import { scrubbedParentEnv } from '@deepseek-ai/dsh-subprocess'
 import type {} from '@deepseek-ai/cordis-plugin-loader'
 import type {} from '@deepseek-ai/dsh-shell-env'
 import type { ProductBrand } from '@deepseek-ai/dsh-host-webserver/types'
-import { brandIndex, brandManifest, browserBrand, BrandError, pictureResponse, readBrand, type LoadedBrand } from './brand.ts'
+import { brandIndex, brandManifest, brandStyle, browserBrand, BrandError, pictureResponse, readBrand, type LoadedBrand } from './brand.ts'
 import { parsePublicUrl } from './public-url.ts'
 
 /** The Web GUI this process serves, provided by the `web-runtime` row. */
@@ -195,11 +195,10 @@ function loadBrand(folder: string | undefined): LoadedBrand | undefined {
 
 /** Show the brand in the page head, the app manifest and the browser's start data. */
 function mountBrand(ctx: Context, { brand, pictures }: LoadedBrand, shown: ProductBrand): void {
-  const { light, dark } = brand.accent
   ctx.on('webserver/index-inject', (table) => {
     table.push({ kind: 'global', name: '__WISH_BRAND__', value: shown })
     // ui-theme derives the page's palette from these two properties.
-    table.push({ kind: 'style', text: `:root{--dsh-brand-accent-light:${light};--dsh-brand-accent-dark:${dark}}` })
+    table.push({ kind: 'style', text: brandStyle(brand) })
   })
   ctx.effect(() => ctx.webServer.tapIndex(html => brandIndex(html, brand)), 'web-app: brand page head')
   // The sign-in page and the installer read these before anyone signs in, like Wish's own icons.

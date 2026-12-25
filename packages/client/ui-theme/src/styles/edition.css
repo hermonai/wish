@@ -1,14 +1,18 @@
 /* The Wish palette. Every colour below derives from one accent, so an edition that supplies its own accent
  * (`--dsh-brand-accent-light` / `-dark`, published in the page head by dsh-web-app) also recolours the grounds,
- * lines, text and rail. The attention and success colours do not derive from it: a request for a decision looks the
- * same in every edition. This sheet loads after design-platform.css and rebinds its aliases. */
+ * lines, text and rail. It may also supply its own ground and ink (`--dsh-brand-ground-*`, `--dsh-brand-ink-*`).
+ * The attention and success colours derive from none of them: a request for a decision looks the same in every edition. This sheet loads after design-platform.css and rebinds its aliases. */
 body {
   --dsh-edition-accent: var(--dsh-brand-accent-light, #6426d1);
-  --dsh-edition-ink: color-mix(in srgb, var(--dsh-edition-accent) 15%, #0c0b12);
-  --dsh-edition-ground: color-mix(in srgb, var(--dsh-edition-accent) 5%, #fff);
+  --dsh-edition-ink: var(--dsh-brand-ink-light, color-mix(in srgb, var(--dsh-edition-accent) 15%, #0c0b12));
+  --dsh-edition-accent-text: color-mix(in srgb, var(--dsh-edition-accent) var(--dsh-brand-accent-as-text, 100%), var(--dsh-edition-ink));
+  --dsh-edition-ground: var(--dsh-brand-ground-light, color-mix(in srgb, var(--dsh-edition-accent) 5%, #fff));
+  --dsh-edition-paper: color-mix(in srgb, var(--dsh-brand-ground-light, #fff) 50%, #fff);
   --dsh-edition-panel: #fff;
-  --dsh-edition-raised: color-mix(in srgb, var(--dsh-edition-accent) 7%, #fff);
-  --dsh-edition-soft: color-mix(in srgb, var(--dsh-edition-accent) 13%, #fff);
+  --dsh-edition-raised: color-mix(in srgb, var(--dsh-edition-accent) 7%, var(--dsh-edition-paper));
+  --dsh-edition-soft: color-mix(in srgb, var(--dsh-edition-accent) 13%, var(--dsh-edition-paper));
+  /* What lies under the tint of a coloured tag. */
+  --dsh-edition-tag: var(--dsh-brand-tag-light, transparent);
   --dsh-edition-on-accent: #fff;
   --dsh-edition-hover-toward: #000;
   --dsh-edition-need: #b0360a;
@@ -23,11 +27,13 @@ body {
 body[data-ds-dark-theme],
 body [data-dsh-rail] {
   --dsh-edition-accent: var(--dsh-brand-accent-dark, #b79cfa);
-  --dsh-edition-ink: color-mix(in srgb, var(--dsh-edition-accent) 9%, #f6f6f8);
-  --dsh-edition-ground: color-mix(in srgb, var(--dsh-edition-accent) 6%, #0c0a10);
-  --dsh-edition-panel: color-mix(in srgb, var(--dsh-edition-accent) 11%, #100e15);
-  --dsh-edition-raised: color-mix(in srgb, var(--dsh-edition-accent) 16%, #15131b);
-  --dsh-edition-soft: color-mix(in srgb, var(--dsh-edition-accent) 18%, #100e15);
+  --dsh-edition-ink: var(--dsh-brand-ink-dark, color-mix(in srgb, var(--dsh-edition-accent) 9%, #f6f6f8));
+  --dsh-edition-accent-text: color-mix(in srgb, var(--dsh-edition-accent) var(--dsh-brand-accent-as-text, 100%), var(--dsh-edition-ink));
+  --dsh-edition-ground: var(--dsh-brand-ground-dark, color-mix(in srgb, var(--dsh-edition-accent) 6%, #0c0a10));
+  --dsh-edition-panel: color-mix(in srgb, var(--dsh-edition-accent) 11%, var(--dsh-brand-ground-dark, #100e15));
+  --dsh-edition-raised: color-mix(in srgb, var(--dsh-edition-accent) 16%, var(--dsh-brand-ground-dark, #15131b));
+  --dsh-edition-soft: color-mix(in srgb, var(--dsh-edition-accent) 18%, var(--dsh-brand-ground-dark, #100e15));
+  --dsh-edition-tag: transparent;
   --dsh-edition-on-accent: #151517;
   --dsh-edition-hover-toward: #fff;
   --dsh-edition-need: #ffa377;
@@ -58,7 +64,7 @@ body [data-dsh-rail] {
   --dsw-alias-border-selected: var(--dsh-edition-accent);
   --dsw-alias-brand-primary: var(--dsh-edition-accent);
   --dsw-alias-brand-primary-new-colorprimary-new-color: var(--dsh-edition-accent);
-  --dsw-alias-brand-text: var(--dsh-edition-accent);
+  --dsw-alias-brand-text: var(--dsh-edition-accent-text);
   --dsw-alias-button-elevated-fill: var(--dsh-edition-panel);
   --dsw-alias-button-floating-fill: var(--dsh-edition-panel);
   --dsw-alias-button-floating-hover: var(--dsh-edition-raised);
@@ -76,8 +82,8 @@ body [data-dsh-rail] {
   --dsw-alias-interactive-bg-hover-accent: color-mix(in srgb, var(--dsh-edition-ink) 18%, transparent);
   --dsw-alias-interactive-bg-hover-solid: var(--dsh-edition-soft);
   --dsw-alias-interactive-bg-hover: color-mix(in srgb, var(--dsh-edition-ink) 8%, transparent);
-  --dsw-alias-label-caption: color-mix(in srgb, var(--dsh-edition-ink) 58%, var(--dsh-edition-ground));
-  --dsw-alias-label-deep-diving: var(--dsh-edition-accent);
+  --dsw-alias-label-caption: color-mix(in srgb, var(--dsh-edition-ink) var(--dsh-brand-caption-strength, 58%), var(--dsh-edition-ground));
+  --dsw-alias-label-deep-diving: var(--dsh-edition-accent-text);
   --dsw-alias-label-deep-diving-shimmer: color-mix(in srgb, var(--dsh-edition-accent) 45%, var(--dsh-edition-ink));
   --dsw-alias-label-primary-bluish: var(--dsh-edition-ink);
   --dsw-alias-label-primary-dimmed: var(--dsh-edition-ink);
@@ -86,7 +92,7 @@ body [data-dsh-rail] {
   --dsw-alias-label-secondary: color-mix(in srgb, var(--dsh-edition-ink) 78%, var(--dsh-edition-ground));
   --dsw-alias-label-tertiary: color-mix(in srgb, var(--dsh-edition-ink) 67%, var(--dsh-edition-ground));
   --dsw-alias-menu-icon: color-mix(in srgb, var(--dsh-edition-ink) 85%, var(--dsh-edition-ground));
-  --dsw-alias-link: var(--dsh-edition-accent);
+  --dsw-alias-link: var(--dsh-edition-accent-text);
   --dsw-alias-markdown-citation: var(--dsh-edition-soft);
   --dsw-alias-markdown-code-block-banner: var(--dsh-edition-panel);
   --dsw-alias-markdown-code-block: var(--dsh-edition-panel);

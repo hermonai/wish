@@ -30,6 +30,8 @@ export interface BrandPackage {
   icons?: Record<keyof typeof ICON_PIXELS, string>
   accent: Pair
   surface?: Pair
+  ground?: Pair
+  ink?: Pair
   working?: Words
   release?: 'preview' | 'stable'
   files: Record<string, string>
@@ -51,6 +53,8 @@ const LINK = /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)+(\/[A-Za-z0-9._~/-]*)?$/
 /** Buttons and text keep Wish's own label colours. */
 const BUTTON_LABEL: Pair = { light: '#ffffff', dark: '#151517' }
 const TEXT: Pair = { light: '#151517', dark: '#ffffff' }
+/** The attention colour of the theme's edition.css, the same in every edition. */
+const WARNING: Pair = { light: '#b0360a', dark: '#ffa377' }
 
 function refuse(code: BrandFault, why: string): never {
   throw new BrandError(`brand: ${why}`, code)
@@ -102,7 +106,7 @@ function contrast(one: string, other: string): number {
  */
 export function checkBrand(value: unknown): BrandPackage {
   const brand = fields(value, 'brand', ['schema', 'id', 'version', 'lang', 'names', 'mark', 'accent', 'assistant', 'files'],
-    ['short', 'icons', 'surface', 'font', 'working', 'glide', 'release', 'samples', 'support', 'links'])
+    ['short', 'icons', 'surface', 'ground', 'ink', 'font', 'working', 'glide', 'release', 'samples', 'support', 'links'])
   const texts: [Fields, string][] = []
   const words = (text: unknown, max: number, name: string): void => {
     const table = fields(text, name, [], typeof text === 'object' && text !== null ? Object.keys(text).filter(key => LANGUAGE.test(key)) : [])
@@ -130,6 +134,8 @@ export function checkBrand(value: unknown): BrandPackage {
   }
   const accent = colours(brand.accent, 'accent')
   const surface = brand.surface === undefined ? undefined : colours(brand.surface, 'surface')
+  const ground = brand.ground === undefined ? undefined : colours(brand.ground, 'ground')
+  const ink = brand.ink === undefined ? undefined : colours(brand.ink, 'ink')
   if (brand.font !== undefined) {
     const font = fields(brand.font, 'font', ['file', 'licence'])
     used.push(file(font.file, 'woff2', 'font.file'))
@@ -164,6 +170,10 @@ export function checkBrand(value: unknown): BrandPackage {
   for (const mode of ['light', 'dark'] as const) {
     if (contrast(accent[mode], BUTTON_LABEL[mode]) < 4.5) refuse('contrast', `accent.${mode} is too hard to read`)
     if (surface !== undefined && contrast(surface[mode], TEXT[mode]) < 7) refuse('contrast', `surface.${mode} is too hard to read`)
+    const base = ground?.[mode] ?? BUTTON_LABEL[mode]
+    if (contrast(base, ink?.[mode] ?? TEXT[mode]) < 10) refuse('contrast', `text is too hard to read on ground.${mode}`)
+    if (contrast(base, accent[mode]) < 4) refuse('contrast', `accent.${mode} is too hard to read on ground.${mode}`)
+    if (contrast(base, WARNING[mode]) < 4.5) refuse('contrast', `a warning is too hard to read on ground.${mode}`)
   }
   return value as BrandPackage
 }
@@ -225,15 +235,30 @@ function byPrimaryLanguage(words: Words): Words {
  * @returns the browser's copy, with the mark as a page-relative address.
  */
 export function browserBrand(brand: BrandPackage): ProductBrand {
+  const surface = brand.surface ?? brand.ground
   return {
     id: brand.id,
     lang: brand.lang,
     names: byPrimaryLanguage(brand.names),
     ...brand.working === undefined ? {} : { working: byPrimaryLanguage(brand.working) },
-    ...brand.surface === undefined ? {} : { surface: brand.surface },
+    ...surface === undefined ? {} : { surface },
     mark: brandAddress(brand.mark),
     release: brand.release ?? 'preview',
   }
+}
+
+/**
+ * Write the edition's colours for the page head. The theme derives everything else from them.
+ * @param brand - checked package.
+ * @returns one style rule.
+ */
+export function brandStyle(brand: BrandPackage): string {
+  const colours = Object.entries({ accent: brand.accent, ground: brand.ground, ink: brand.ink })
+    .flatMap(([name, pair]) => pair === undefined ? [] : [`--dsh-brand-${name}-light:${pair.light}`, `--dsh-brand-${name}-dark:${pair.dark}`])
+  // On a ground of its own, an accent used as text and the quietest labels get nearer to the ink, and
+  // tags lie on white in light mode, so that a warning stays readable.
+  if (brand.ground !== undefined) colours.push('--dsh-brand-accent-as-text:78%', '--dsh-brand-caption-strength:64%', '--dsh-brand-tag-light:#ffffff')
+  return `:root{${colours.join(';')}}`
 }
 
 /** Page-relative address of one picture. */
@@ -269,7 +294,7 @@ export function brandIndex(html: string, brand: BrandPackage): string {
  * @returns manifest fields; without brand icons it has none, rather than Wish's.
  */
 export function brandManifest(brand: BrandPackage): object {
-  const surface = brand.surface?.light ?? '#ffffff'
+  const surface = (brand.surface ?? brand.ground)?.light ?? '#ffffff'
   const icon = (name: string, pixels: number, purpose: string): object =>
     ({ src: brandAddress(name), sizes: `${String(pixels)}x${String(pixels)}`, type: 'image/png', purpose })
   return {

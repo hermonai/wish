@@ -24,10 +24,13 @@ describe('Tag.module.css', () => {
   })
 
   it('tints every status tone at 10% except the warning the inventory shipped', () => {
-    for (const tone of ['success', 'info', 'danger'] as const) {
-      expect(declarations(tone)).toContain('10%, transparent')
+    // An edition with a ground of its own puts a paler colour under the status tints.
+    const under = 'var(--dsh-edition-tag, transparent)'
+    expect(declarations('info')).toContain('10%, transparent')
+    for (const tone of ['success', 'danger'] as const) {
+      expect(declarations(tone)).toContain(`10%, ${under}`)
     }
-    expect(declarations('warning')).toContain('12%, transparent')
+    expect(declarations('warning')).toContain(`12%, ${under}`)
   })
 
   it('keeps the capsule geometry on the base rule, not per tone', () => {

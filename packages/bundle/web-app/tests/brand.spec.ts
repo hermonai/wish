@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSyn
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it, onTestFinished } from 'vitest'
-import { BrandError, brandIndex, brandManifest, browserBrand, checkBrand, ICON_PIXELS, pictureResponse, readBrand } from '../src/brand.ts'
+import { BrandError, brandIndex, brandManifest, brandStyle, browserBrand, checkBrand, ICON_PIXELS, pictureResponse, readBrand } from '../src/brand.ts'
 
 interface Vectors {
   accepted: Record<'smallest' | 'full', Record<string, unknown>>
@@ -124,6 +124,16 @@ describe('what Wish shows', () => {
     expect(brandManifest(smallest)).toMatchObject({ name: 'Example', short_name: 'Example', background_color: '#ffffff' })
     expect(brandManifest(smallest)).not.toHaveProperty('icons')
     expect(brandManifest(checkBrand(vectors.accepted.full))).toHaveProperty('icons.length', 3)
+  })
+
+  it('gives the theme a ground and an ink only when the brand has them', () => {
+    const { full, smallest } = vectors.accepted
+    expect(brandStyle(checkBrand(smallest)))
+      .toMatch(/^:root\{--dsh-brand-accent-light:#[0-9a-f]{6};--dsh-brand-accent-dark:#[0-9a-f]{6}\}$/)
+    expect(brandStyle(checkBrand(full)))
+      .toContain('--dsh-brand-ground-light:#eef2ec;--dsh-brand-ground-dark:#1a1f1c;--dsh-brand-ink-light:#16201b;--dsh-brand-ink-dark:#f0f4f1')
+    const brand = checkBrand(changed(['surface'], null))
+    expect([browserBrand(brand).surface, brandManifest(brand)]).toMatchObject([full.ground, { background_color: '#eef2ec' }])
   })
 
   it('is a preview unless the brand says that it is stable', () => {
