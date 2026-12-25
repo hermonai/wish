@@ -49,21 +49,50 @@ test('rejects ambiguous choices, paths, URLs and remote aliases before contactin
   }
 })
 
-test('native discovery requires a successful preheat of this alias and exposes just that local route', async () => {
-  const warmed = { model: native.hermonModel, primed: 1, failed: 0 }
-  const result = await assistantModels(native, async (url, body) => {
-    assert.equal(url, 'http://127.0.0.1:11435/v1/internal/preheat')
-    assert.deepEqual(body, { model: native.hermonModel, items: [{ messages: [{ role: 'user', content: 'Hello' }] }] })
-    return warmed
+const localInfo = { ...text, details: { runner: 'hermon', context_length: 32768 } }
+const loaded = { model: native.hermonModel, done: true, done_reason: 'load' }
+
+test('native discovery and finite warm-up use the same local-only route as chat', async () => {
+  const calls = []
+  const result = await assistantModels(native, async (url, body, timeoutMs) => {
+    calls.push([url, body, timeoutMs])
+    return calls.length === 1 ? localInfo : loaded
   })
+  const base = 'http://127.0.0.1:11435/native'
+  assert.deepEqual(calls, [
+    [base + '/api/show', { model: native.hermonModel }, undefined],
+    [base + '/api/chat', { model: native.hermonModel, messages: [], stream: false, keep_alive: '5m', options: { num_ctx: 4096 } }, 60000],
+  ])
   assert.deepEqual(Object.keys(result.providers), ['hermon-local'])
   const route = result.providers[result.provider]
-  assert.equal(route.baseURL, 'http://127.0.0.1:11435/v1')
+  assert.equal(route.baseURL, base + '/v1')
   assert.deepEqual(route.models, [{
-    id: native.hermonModel, input: ['text'], contextWindow: 512, maxTokens: 128, compat: { maxTokensField: 'max_tokens' },
+    id: native.hermonModel, input: ['text'], contextWindow: 4096, maxTokens: 1024, compat: { maxTokensField: 'max_tokens' },
   }])
-  for (const reply of [null, { ...warmed, model: 'other' }, { ...warmed, failed: 1 }, { ...warmed, primed: 0 }]) {
-    await assert.rejects(assistantModels(native, async () => reply), /preheat/)
+})
+
+test('listing exact tagged models reads only metadata and respects smaller contexts', async () => {
+  const catalog = await assistantModels({ hermonModel: 'qwen3:0.6b', hermonPort: '12480', listOnly: true }, async (url, body) => {
+    assert.equal(url, 'http://127.0.0.1:12480/native/api/show')
+    assert.deepEqual(body, { model: 'qwen3:0.6b' })
+    return { ...text, details: { runner: 'hermon', context_length: 512 } }
+  })
+  const [model] = catalog.providers[catalog.provider].models
+  assert.equal(model.contextWindow, 512)
+  assert.equal(model.maxTokens, 128)
+})
+
+test('untrusted endpoints, proxy metadata and incomplete loads stop startup', async () => {
+  for (const hermonPort of ['0', '65536', '11435@host', '11/path', '']) {
+    await assert.rejects(assistantModels({ ...native, hermonPort }, async () => assert.fail()), /port/)
+  }
+  await assert.rejects(assistantModels({ hermonPort: '11435' }, async () => assert.fail()), /model/)
+  for (const info of [null, text, { ...localInfo, remote_host: 'external' }, { ...localInfo, capabilities: ['embedding'] },
+    { ...text, details: { runner: 'hermon', context_length: -1 } }]) {
+    await assert.rejects(assistantModels(native, async () => info), /installed Hermon/)
+  }
+  for (const reply of [null, { ...loaded, model: 'other' }, { ...loaded, done: false }, { ...loaded, done_reason: 'stop' }]) {
+    await assert.rejects(assistantModels(native, async url => url.endsWith('/show') ? localInfo : reply), /load/)
   }
 })
 
@@ -73,7 +102,7 @@ test('an offline local service ends selection without any other request', async 
     await assert.rejects(assistantModels(selection, async url => {
       calls.push(url)
       throw new Error('offline')
-    }), /offline|preheat failed/)
+    }), /offline/)
     assert.equal(calls.length, 1)
     assert.ok(calls[0].startsWith('http://127.0.0.1:'))
   }

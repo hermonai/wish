@@ -11,6 +11,8 @@ if (args.some(arg => arg !== '--no-open' && arg !== '--list')) {
 }
 const catalog = await assistantModels({
   hermonModel: process.env.WISH_HERMON_MODEL,
+  hermonPort: process.env.WISH_HERMON_PORT,
+  listOnly: args.includes('--list'),
   ollamaModel: process.env.WISH_OLLAMA_MODEL,
 })
 if (args.includes('--list')) {

@@ -3,12 +3,11 @@ import { totalmem } from 'node:os'
 import { candidates } from './model.mjs'
 
 const ollama = 'http://127.0.0.1:11434'
-const hermon = 'http://127.0.0.1:11435'
 
-async function query(url, body) {
+async function query(url, body, timeoutMs = 15000) {
   const response = await fetch(url, {
     redirect: 'error',
-    signal: AbortSignal.timeout(15000),
+    signal: AbortSignal.timeout(timeoutMs),
     method: body ? 'POST' : 'GET',
     headers: { 'Content-Type': 'application/json' },
     body: body ? JSON.stringify(body) : undefined,
@@ -31,33 +30,45 @@ function route(provider, displayName, origin, models) {
 }
 
 /**
- * Select only one local backend per launch. A Hermon request must pass the
- * native preheat operation, since its /api/tags list can include proxied models.
- * @param {{ hermonModel?: string, ollamaModel?: string }} selection Exact local name, or automatic Ollama discovery.
+ * Pin all Hermon operations to the native namespace. Ordinary tags and
+ * completions may include proxy routes, even after successful discovery.
+ * @param {{ hermonModel?: string, hermonPort?: string, ollamaModel?: string, listOnly?: boolean }} selection Local alias and optional loopback port, or Ollama discovery. Listing skips warm-up.
  * @param {typeof query} request Local JSON transport.
  * @returns The selected provider, catalog and default model for the Web overlay.
  */
-export async function assistantModels({ hermonModel, ollamaModel }, request = query) {
+export async function assistantModels({ hermonModel, hermonPort, ollamaModel, listOnly = false }, request = query) {
   if (hermonModel !== undefined) {
     if (ollamaModel !== undefined) throw new Error('Choose only one local model source.')
-    // Only local aliases are accepted. Never feed paths, provider prefixes or URLs to the router.
-    if (!/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$/.test(hermonModel)
+    if (!/^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,95}$/.test(hermonModel) || hermonModel.includes('..')
       || /cloud/i.test(hermonModel) || /^(claude-|gpt-|o[0-9]|gemini-|grok-)/i.test(hermonModel)) {
       throw new Error('Use a local Hermon model alias without a path or provider prefix.')
     }
-    const result = await request(hermon + '/v1/internal/preheat', {
-      model: hermonModel, items: [{ messages: [{ role: 'user', content: 'Hello' }] }],
-    }).catch(cause => {
-      throw new Error('Hermon native preheat failed. Check the local server, model alias and architecture support.', { cause })
-    })
-    if (result?.model !== hermonModel || result.primed !== 1 || result.failed !== 0) {
-      throw new Error('Hermon could not preheat the requested local model.')
+    const port = hermonPort ?? '11435'
+    if (!/^[1-9][0-9]{0,4}$/.test(port) || Number(port) > 65535) throw new Error('Invalid Hermon port.')
+    const hermon = 'http://127.0.0.1:' + port + '/native'
+    const info = await request(hermon + '/api/show', { model: hermonModel })
+    const capacity = info?.details?.context_length
+    if (info?.details?.runner !== 'hermon' || info.remote_host != null || info.remote_model != null
+      || !Array.isArray(info.capabilities) || !info.capabilities.includes('completion')
+      || !Number.isSafeInteger(capacity) || capacity < 256) {
+      throw new Error('Expected an installed Hermon text model on the native endpoint.')
     }
-    // The native reference build runs a 512-token context. Avoid claiming
-    // the full training window or vision support on this text-only route.
-    return route('hermon-local', 'Hermon Local', hermon,
-      [{ id: hermonModel, contextWindow: 512, maxTokens: 128, input: ['text'], compat: { maxTokensField: 'max_tokens' } }])
+    const contextWindow = Math.min(capacity, 4096)
+    if (!listOnly) {
+      // A finite lease avoids pinning weights indefinitely after the app closes.
+      const loaded = await request(hermon + '/api/chat', {
+        model: hermonModel, messages: [], stream: false, keep_alive: '5m', options: { num_ctx: contextWindow },
+      }, 60000)
+      if (loaded?.model !== hermonModel || loaded.done !== true || loaded.done_reason !== 'load') {
+        throw new Error('Hermon could not load the selected local model.')
+      }
+    }
+    return route('hermon-local', 'Hermon Local', hermon, [{
+      id: hermonModel, input: ['text'], contextWindow, maxTokens: Math.min(1024, Math.floor(contextWindow / 4)),
+      compat: { maxTokensField: 'max_tokens' },
+    }])
   }
+  if (hermonPort !== undefined) throw new Error('Choose a Hermon model when setting its port.')
   if (ollamaModel === '') throw new Error('An empty Ollama model pin cannot select a model.')
   const tags = await request(ollama + '/api/tags')
   const names = candidates(tags, ollamaModel, totalmem())
