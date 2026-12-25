@@ -774,9 +774,9 @@ describe('web e2e: resident question composer round trip', () => {
         // two-line budget a description keeps one. Copy within budget shows in full.
         await expect.poll(() => heading.evaluate(readCopy))
           .toEqual({ lines: 2, clipped: true, overflows: true, toggle: 'expand' })
-        expect(await descriptionOf('Explicit install').evaluate(readCopy))
+        await expect.poll(() => descriptionOf('Explicit install').evaluate(readCopy))
           .toEqual({ lines: 1, clipped: true, overflows: true, toggle: 'expand' })
-        expect(await descriptionOf('Keep the default edge').evaluate(readCopy))
+        await expect.poll(() => descriptionOf('Keep the default edge').evaluate(readCopy))
           .toEqual({ lines: 1, clipped: false, overflows: false, toggle: undefined })
         for (const copy of await composer.locator('[data-option-description]').all()) {
           const drawn = await copy.evaluate(readCopy)
@@ -785,7 +785,7 @@ describe('web e2e: resident question composer round trip', () => {
           expect(drawn.lines).toBeLessThanOrEqual(drawn.clipped ? 1 : 2)
         }
         if (viewport.width === 512) {
-          expect(await descriptionOf('Move the package').evaluate(readCopy))
+          await expect.poll(() => descriptionOf('Move the package').evaluate(readCopy))
             .toEqual({ lines: 2, clipped: false, overflows: false, toggle: undefined })
         }
         const textMetrics = await composer.locator('[data-option-description]').evaluateAll(nodes => nodes.map((node) => {
@@ -1034,7 +1034,7 @@ describe('web e2e: resident question composer round trip', () => {
       const withSidebar = await settle()
       expect(withSidebar.card.width).toBeLessThan(wide.card.width)
       await page.getByRole('button', { name: 'Collapse right sidebar', exact: true }).click()
-      expect(await settle()).toEqual(wide)
+      await expect.poll(settle, { timeout: 10_000 }).toEqual(wide)
 
       // A smaller window clamps the dragged width; restoring the window restores it.
       await page.setViewportSize({ width: 900, height: 700 })
@@ -1043,7 +1043,7 @@ describe('web e2e: resident question composer round trip', () => {
       expect(smallWindow.question).toEqual({ lines: 2, clipped: true, overflows: true, toggle: 'expand' })
       expect(smallWindow.staged).toEqual({ lines: 1, clipped: true, overflows: true, toggle: 'expand' })
       await page.setViewportSize({ width: 1680, height: 1000 })
-      expect(await settle()).toEqual(wide)
+      await expect.poll(settle, { timeout: 10_000 }).toEqual(wide)
 
       await explicitToggle.click()
       await expect.poll(() => descriptionOf('Explicit install').evaluate(readCopy))
