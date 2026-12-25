@@ -2,9 +2,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type {
-  ConversationMatch, ConversationNodeContext, ConversationStartMatch,
-} from '@deepseek-ai/dsh-client-ui-conversation/client'
+import type { ConversationNodeContext } from '@deepseek-ai/dsh-client-ui-conversation/client'
 import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
 import { changesSummaryUrl, type ChangesSummary } from '../src/changes.ts'
 import { en } from '../src/client/locales.ts'
@@ -22,11 +20,17 @@ function facts(...rows: readonly Row[]): ProofData {
   let turn: ReturnType<NonNullable<typeof proofDefinition.buildLocationData>> = null
   for (const [index, [type, data]] of [['turn/start', { turn: 1 }] as Row, ...rows].entries()) {
     const event = { type, seq: index + 1, time: index + 1, data, ...type === 'tool/result' ? { surfaceOp: 'append' } : {} } as never
-    if (proofDefinition.match(event) === null) continue
+    const match = proofDefinition.match(event)
+    if (match === null) continue
+    // This fixture drives a single definition without the location index.
+    const location = { kind: 'unresolved' } as const
     const context = { state } as ConversationNodeContext<never> & { readonly state: never }
-    state = state === undefined
-      ? proofDefinition.start(context, { event } as never as ConversationStartMatch, { previous: () => undefined })
-      : proofDefinition.update(context, { event } as never as ConversationMatch)
+    if (state === undefined) {
+      if (match.role !== 'start') throw new Error('proof fixture requires a start event')
+      state = proofDefinition.start(context, { event, role: match.role, location }, { previous: () => undefined })
+    } else {
+      state = proofDefinition.update(context, { event, role: match.role, location })
+    }
     turn = proofDefinition.buildLocationData?.({ state } as ConversationNodeContext<never>, 'turn', turn) ?? null
   }
   if (turn?.kind !== 'turn' || turn.key !== 'proof') throw new Error('no proof published')
