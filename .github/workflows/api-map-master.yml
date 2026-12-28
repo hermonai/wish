@@ -1,27 +1,60 @@
-name: Publish master API Map
+name: Export Wish API map
 
+# Keep the source evidence in this repository. No Pages deployment or App key is needed.
 on:
   push:
-    branches: [master]
+    branches: [master, main]
   workflow_dispatch:
-    inputs:
-      commit:
-        description: 'Refresh the viewer for an archived master SHA (full SHA, or blank for latest). History stays unchanged.'
-        type: string
-        required: false
+  workflow_call:
+    outputs:
+      artifact:
+        description: API map for the checked-out revision
+        value: ${{ jobs.export.outputs.artifact }}
 
 permissions:
   contents: read
 
 env:
   WISH_LEGACY_TYPESCRIPT_COMPILER: ${{ vars.WISH_LEGACY_TYPESCRIPT_COMPILER }}
+  WISH_TELEMETRY_DISABLED: '1'
 
 jobs:
-  publish:
-    if: github.repository == 'deepseek-harness/deepseek-harness' && github.ref == 'refs/heads/master' && !github.event.deleted
-    uses: deepseek-harness/dsh-api-map-pages/.github/workflows/api-map-master.yml@dev/api-map-viewer
-    with:
-      commit: ${{ inputs.commit || '' }}
-    secrets:
-      WISH_DIFF_PAGES_APP_ID: ${{ secrets.WISH_DIFF_PAGES_APP_ID }}
-      WISH_DIFF_PAGES_APP_PRIVATE_KEY: ${{ secrets.WISH_DIFF_PAGES_APP_PRIVATE_KEY }}
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      artifact: ${{ steps.name.outputs.artifact }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v5.0.0
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: '^24.22.3'
+      - run: pnpm install --frozen-lockfile
+      - name: Export Host and Client APIs for this commit
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: |
+          pnpm exec tsx scripts/export-api-evidence.ts --commit "$GITHUB_SHA" --format preview --out "$RUNNER_TEMP/api-map"
+          cat > "$RUNNER_TEMP/api-map/index.html" <<'HTML'
+          <!doctype html>
+          <html lang="en"><meta charset="utf-8"><title>Wish API map</title>
+          <h1>Wish API map</h1>
+          <p>Download the JSON files for this revision.</p>
+          <ul>
+            <li><a href="manifest.json">Revision and file hashes</a></li>
+            <li><a href="host.json" download>Host API</a></li>
+            <li><a href="client.json" download>Client API</a></li>
+            <li><a href="compositions.json" download>Plugin compositions</a></li>
+          </ul></html>
+          HTML
+      - id: name
+        run: echo "artifact=wish-api-map-$GITHUB_SHA-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: ${{ steps.name.outputs.artifact }}
+          path: ${{ runner.temp }}/api-map
+          if-no-files-found: error
+          retention-days: 7

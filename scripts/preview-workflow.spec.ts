@@ -19,13 +19,13 @@ const workflow = yaml.load(readFileSync(resolve(import.meta.dirname, '../.github
 const preview = workflow.jobs.preview
 
 describe('PR preview workflow', () => {
-  it('keeps every PR author on the selected runner', () => {
+  it('builds PR evidence locally and gates external deployments on the repository setting', () => {
     expect(workflow.jobs['api-map']).toEqual({
       permissions: { contents: 'read' },
-      uses: 'deepseek-harness/dsh-api-map-pages/.github/workflows/api-map-pr.yml@dev/api-map-viewer',
+      uses: './.github/workflows/api-map-master.yml',
     })
     expect(preview.needs).toBe('api-map')
-    expect(preview.if).toBe('${{ !cancelled() }}')
+    expect(preview.if).toBe("${{ !cancelled() && vars.WISH_CLOUDFLARE_PREVIEW == 'true' }}")
     // The required outcome is the build, so the lane runs on four vCPUs; the
     // hosted label stays as the fallback when the Blacksmith pool is not chosen.
     expect(preview['runs-on']).toContain('blacksmith-4vcpu-ubuntu-2404')
@@ -72,7 +72,7 @@ describe('PR preview workflow', () => {
       group: 'build-preview-cloudflare-${{ github.event.pull_request.number }}',
       'cancel-in-progress': true,
     })
-    expect(workflow.env.CF_PROJECT).toBe('dsh-build-preview')
+    expect(workflow.env.CF_PROJECT).toBe('${{ vars.WISH_CLOUDFLARE_PROJECT }}')
     const shape = preview.steps.find(step => step.name === 'Shape the upload')!
     expect(shape.run).toContain("find apps/web/dist -name '*.map' -delete")
     expect(shape.run).toContain('cp apps/web/dist/preview.html apps/web/dist/index.html')
@@ -121,7 +121,7 @@ describe('PR preview workflow', () => {
   })
 
   it('keeps credentials on the publication steps only', () => {
-    // The job selects no environment: the dsh-api-map-pages one holds a write credential meant for master only.
+    // Do not grant a deployment environment to the build.
     expect(preview.environment).toBeUndefined()
     const withSecrets = preview.steps.filter(step => JSON.stringify(step).includes('secrets.')).map(step => step.name)
     expect(withSecrets).toEqual(['Upload to Cloudflare Pages', 'Verify the protected deployment serves the image', 'Comment the preview URL'])
