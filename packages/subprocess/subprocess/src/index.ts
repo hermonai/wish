@@ -53,6 +53,10 @@ export type {
  */
 export const SENSITIVE_ENV_PATTERN = /KEY|PASSWORD|SECRET|TOKEN/i
 
+// Git exports -c overrides as a group. Dropping KEY_n alone leaves credentials in
+// VALUE_n and makes the inherited count point to keys the child cannot read.
+const GIT_COMMAND_CONFIG = /^GIT_CONFIG_(?:COUNT|KEY_\d+|VALUE_\d+|PARAMETERS)$/iu
+
 /**
  * The ambient parent environment minus credential-shaped names and minus all
  * `WISH_*` names — the canonical base every harness child starts from. `PATH`,
@@ -60,9 +64,9 @@ export const SENSITIVE_ENV_PATTERN = /KEY|PASSWORD|SECRET|TOKEN/i
  * harness identity never leaks implicitly (a deliberately forwarded
  * credential or current `WISH_*` fact goes through the spec's explicit `env`,
  * which merges after this scrub). Both scrubs match case-insensitively:
- * Windows environment names are case-insensitive, so a parent `dsh_*` entry
+ * Windows environment names are case-insensitive, so a parent `wish_*` entry
  * would otherwise survive and read back as `$env:WISH_*` in the child;
- * deliberate lowercase `dsh_*` names on POSIX are implausible. Exported as a plain function so spawners
+ * deliberate lowercase `wish_*` names on POSIX are implausible. Exported as a plain function so spawners
  * that cannot route through the service (node-pty backends, SDK-managed
  * transports) share the one scrub definition.
  *
@@ -73,6 +77,7 @@ export const SENSITIVE_ENV_PATTERN = /KEY|PASSWORD|SECRET|TOKEN/i
 export function scrubbedParentEnv(): Record<string, string> {
   const env: Record<string, string> = {}
   for (const [key, value] of Object.entries(process.env)) {
+    if (GIT_COMMAND_CONFIG.test(key)) continue
     if (value !== undefined && !SENSITIVE_ENV_PATTERN.test(key) && !key.toUpperCase().startsWith(WISH_ENV_PREFIX)) env[key] = value
   }
   // A child Node ignores the inherited proxy variables unless the flag this adds is set, so an MCP

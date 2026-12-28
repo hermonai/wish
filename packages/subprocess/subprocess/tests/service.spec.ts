@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { PassThrough } from 'node:stream'
 import { Context } from '@deepseek-ai/cordis'
 import { scrubbedParentEnv, SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'
@@ -76,6 +76,24 @@ describe('SubprocessRuntime seam', () => {
     await ctx.plugin(StubSubprocessRuntime)
     class SecondService extends StubSubprocessRuntime {}
     await expect(ctx.plugin(SecondService)).rejects.toThrow(/service "subprocess" has been registered/)
+  })
+
+  it('removes the whole inherited Git command configuration without dropping ordinary Git settings', () => {
+    try {
+      vi.stubEnv('GIT_CONFIG_COUNT', '1')
+      vi.stubEnv('GIT_CONFIG_KEY_0', 'http.extraHeader')
+      vi.stubEnv('GIT_CONFIG_VALUE_0', 'private header')
+      vi.stubEnv('GIT_CONFIG_PARAMETERS', 'private options')
+      vi.stubEnv('GIT_CONFIG_GLOBAL', '/example/gitconfig')
+      const env = scrubbedParentEnv()
+      expect(env.GIT_CONFIG_COUNT).toBeUndefined()
+      expect(env.GIT_CONFIG_KEY_0).toBeUndefined()
+      expect(env.GIT_CONFIG_VALUE_0).toBeUndefined()
+      expect(env.GIT_CONFIG_PARAMETERS).toBeUndefined()
+      expect(env.GIT_CONFIG_GLOBAL).toBe('/example/gitconfig')
+    } finally {
+      vi.unstubAllEnvs()
+    }
   })
 
   it('scrubbedParentEnv drops credential-shaped and WISH_ names (case-insensitively) but keeps PATH', () => {
