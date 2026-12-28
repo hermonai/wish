@@ -232,6 +232,7 @@
       "items": [
         {
           "workspaceId": "fx-ws-fixture",
+          "defaultEnvironmentId": "fx-env-fixture",
           "path": "/tmp/fixture",
           "title": "fixture",
           "sessionIds": [
@@ -244,9 +245,32 @@
         },
         {
           "workspaceId": "fx-ws-home",
+          "defaultEnvironmentId": "fx-env-home",
           "path": "/home/fixture/Documents/project",
           "title": "project",
           "sessionIds": [],
+          "createdAt": "2026-09-13T03:02:55.884Z",
+          "updatedAt": "2026-09-13T03:02:55.884Z"
+        }
+      ],
+      "environments": [
+        {
+          "environmentId": "fx-env-fixture",
+          "resources": [
+            {
+              "path": "/tmp/fixture"
+            }
+          ],
+          "createdAt": "2026-09-13T03:02:55.884Z",
+          "updatedAt": "2026-09-13T03:02:55.884Z"
+        },
+        {
+          "environmentId": "fx-env-home",
+          "resources": [
+            {
+              "path": "/home/fixture/Documents/project"
+            }
+          ],
           "createdAt": "2026-09-13T03:02:55.884Z",
           "updatedAt": "2026-09-13T03:02:55.884Z"
         }
@@ -4837,11 +4861,11 @@
               "isError": false
             },
             "meta": {
-              "answer": "DeepSeek Harness is a plugin-based agent harness on vendored Cordis where **every capability is a plugin**.",
+              "answer": "Wish is a plugin-based agent harness on vendored Cordis where **every capability is a plugin**.",
               "sources": [
                 {
                   "url": "https://github.com/deepseek-ai/deepseek-harness",
-                  "title": "DeepSeek Harness — plugin-based agent harness",
+                  "title": "Wish — plugin-based agent harness",
                   "snippet": "Everything is a plugin: session, tools, agent-loop, and LLM adapters all mount on the same Cordis context.",
                   "publishedAt": "2026-07-01"
                 },

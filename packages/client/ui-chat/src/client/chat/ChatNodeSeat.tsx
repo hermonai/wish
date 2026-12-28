@@ -148,11 +148,11 @@ export const ChatNodeSeat = memo(function ChatNodeSeat({
       disclosureReset.set(disclosureReset.getSnapshot() + 1)
     }
   }, [processMember, processHidden, wrapperRef, disclosureReset])
-  const turnOpen = routedNode?.location.kind === 'turn' || routedNode?.location.kind === 'step'
-    ? routedNode.location.turn.status === 'open'
-    : false
+  const turnStatus = routedNode?.location.kind === 'turn' || routedNode?.location.kind === 'step'
+    ? routedNode.location.turn.status
+    : undefined
   const stepRunsGroupedHere = usePresentation(policy =>
-    stepRunsGrouped(policy.stepGrouping, turnOpen, bottom === true && deferCollapse))
+    stepRunsGrouped(policy.stepGrouping, turnStatus === 'open', bottom === true && deferCollapse))
   const owner = useMemo<ChatNodeOwnerProps | null>(() => node === undefined
     ? null
     : {
@@ -177,6 +177,10 @@ export const ChatNodeSeat = memo(function ChatNodeSeat({
   // A Turn without work of its own is a plain question and draws no trail.
   const onTrail = !inGroup && processPresentation?.hasTool === true
   const trail = onTrail ? trailMark(routedNode.kind, processAnswer) : undefined
+  // TurnProcessNodeView shows nothing until the Turn ends, and an empty row takes no spacing.
+  const empty = routedNode.kind === 'turn-process' && turnStatus !== 'closed'
+  // Messages of earlier exchanges show their actions on hover or focus.
+  const earlierInput = (routedNode.kind === 'user' || routedNode.kind === 'steering') && bottom !== true
   const flowKey = groupPart === undefined || groupPart === 'response' ? routedNode.key : JSON.stringify([routedNode.key, groupPart])
   return (
     <div
@@ -189,6 +193,9 @@ export const ChatNodeSeat = memo(function ChatNodeSeat({
       data-chat-node-key={routedNode.key}
       data-chat-group-part={groupPart}
       data-chat-flow-kind={routedNode.kind}
+      data-chat-empty={empty || undefined}
+      data-chat-steering-batch={routedNode.kind === 'steering' && routedNode.data.batchStart === true ? 'start' : undefined}
+      data-actions-reveal={earlierInput ? 'hover' : undefined}
       data-chat-turn={turn}
       data-turn-process-member={processMember || undefined}
       data-turn-process-hidden={processHidden || undefined}

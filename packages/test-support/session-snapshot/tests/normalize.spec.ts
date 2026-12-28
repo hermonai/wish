@@ -1023,6 +1023,11 @@ describe('normalizeSessionSnapshot', () => {
 describe('tokenizeSessionFixtureCwd', () => {
   it.each([
     {
+      name: 'macOS canonical workspace with a short tool path',
+      context: { sessionIds: [], cwd: '/private/var/folders/2g/snapshot/T/acp-snap-cwd-abc123' },
+      reportedCwd: '/var/folders/2g/snapshot/T/acp-snap-cwd-abc123',
+    },
+    {
       name: 'macOS',
       context: {
         sessionIds: [],

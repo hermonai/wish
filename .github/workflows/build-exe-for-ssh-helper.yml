@@ -27,8 +27,8 @@ concurrency:
 
 env:
   WISH_TELEMETRY_DISABLED: '1'
-  # Experimental TypeScript compiler switch (docs/development.md#typescript-project-layout).
-  WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.WISH_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
+  # Legacy TypeScript 6 compiler switch (docs/development.md#typescript-project-layout).
+  WISH_LEGACY_TYPESCRIPT_COMPILER: ${{ vars.WISH_LEGACY_TYPESCRIPT_COMPILER }}
 
 jobs:
   plan:

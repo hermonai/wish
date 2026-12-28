@@ -115,7 +115,7 @@ Options:
 
 Examples:
   wish --profile cua-mcp                          serve one MCP client until it closes stdin
-  WISH_CUA_CONSENT=allow wish --profile cua-mcp    grant application access without a human
+  WISH_CUA_CONSENT=allow wish --profile cua-mcp    automatically approve app access and system mouse and keyboard control
   WISH_CUA_WORKSPACE=/work wish --profile cua-mcp  start programs in /work and let them write there
 
 ```

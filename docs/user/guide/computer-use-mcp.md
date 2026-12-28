@@ -2,7 +2,7 @@
 
 English | [中文](computer-use-mcp.zh.md)
 
-Apps such as Claude Code, Cursor, or VS Code can use DeepSeek Harness's built-in Computer Use MCP server (`@deepseek-ai/dsh-cua-mcp`). The client communicates with DSH over `stdio`, and when the model calls a tool, DSH runs the desktop action on your computer and returns the results.
+Apps such as Claude Code, Cursor, or VS Code can use Wish's built-in Computer Use MCP server (`@deepseek-ai/dsh-cua-mcp`). The client communicates with DSH over `stdio`, and when the model calls a tool, DSH runs the desktop action on your computer and returns the results.
 
 If you already use computer use directly inside DSH, see [Computer use](./computer-use.md) instead. The third-party client examples below are provided for interoperability only and do not imply endorsement or support by DeepSeek.
 
@@ -19,9 +19,9 @@ If you already use computer use directly inside DSH, see [Computer use](./comput
 ## Install the `dsh` command
 
 1. Install the DSH Desktop app (or install the `dsh` npm CLI).
-2. If you use Desktop, open the app and select **Manage dsh Command…** from the **DeepSeek Harness** menu on macOS or the **Application** menu on Windows. Click **Install** and authenticate as an administrator if prompted.
+2. If you use Desktop, open the app and select **Manage dsh Command…** from the **Wish** menu on macOS or the **Application** menu on Windows. Click **Install** and authenticate as an administrator if prompted.
 
-   ![Manage dsh Command in the macOS DeepSeek Harness menu and the Windows Application menu](computer-use-install-dsh.png)
+   ![Manage dsh Command in the macOS Wish menu and the Windows Application menu](computer-use-install-dsh.png)
 
 3. Open a new terminal and verify the installation:
    - **macOS** — Run `which dsh` and note the absolute path (usually `/usr/local/bin/dsh`).
@@ -37,20 +37,20 @@ If you installed only the `dsh` npm CLI, run `dsh web` in a terminal first, foll
 <a id="connect-your-mcp-client"></a>
 ## Connect your MCP client
 
-By default, `DSH_CUA_CONSENT` is `elicit`, so the client asks you to approve access to each app. For unattended runs such as `claude -p`, set `DSH_CUA_CONSENT` to `allow` only if you want to approve **all app access requests** automatically for that connection.
+By default, `WISH_CUA_CONSENT` is `elicit`. The MCP client asks for permission to access an app and asks separately the first time the agent requests control of the system mouse or keyboard. For unattended runs such as `claude -p`, use `allow` only if you want DSH to **automatically approve both kinds of requests** for this connection.
 
 ### Claude Code
 
 **macOS** — Replace `/absolute/path/to/dsh` with the path from `which dsh`, then run:
 
 ```sh
-claude mcp add-json dsh_cua '{"type":"stdio","command":"/absolute/path/to/dsh","args":["--profile","cua-mcp"],"env":{"DSH_CUA_CONSENT":"elicit"},"timeout":600000,"alwaysLoad":true}'
+claude mcp add-json dsh_cua '{"type":"stdio","command":"/absolute/path/to/dsh","args":["--profile","cua-mcp"],"env":{"WISH_CUA_CONSENT":"elicit"},"timeout":600000,"alwaysLoad":true}'
 ```
 
 **Windows** — Run this command in Command Prompt (`cmd.exe`):
 
 ```bat
-claude mcp add-json dsh_cua "{\"type\":\"stdio\",\"command\":\"cmd\",\"args\":[\"/c\",\"dsh\",\"--profile\",\"cua-mcp\"],\"env\":{\"DSH_CUA_CONSENT\":\"elicit\"},\"timeout\":600000,\"alwaysLoad\":true}"
+claude mcp add-json dsh_cua "{\"type\":\"stdio\",\"command\":\"cmd\",\"args\":[\"/c\",\"dsh\",\"--profile\",\"cua-mcp\"],\"env\":{\"WISH_CUA_CONSENT\":\"elicit\"},\"timeout\":600000,\"alwaysLoad\":true}"
 ```
 
 By default, this applies only to the current project. Add `--scope user` after `add-json` to use it across all your projects. Run `claude mcp list` and check that `dsh_cua` is connected.
@@ -68,7 +68,7 @@ For clients such as Cursor that use `mcpServers`, add the `dsh_cua` entry to you
       "type": "stdio",
       "command": "/absolute/path/to/dsh",
       "args": ["--profile", "cua-mcp"],
-      "env": { "DSH_CUA_CONSENT": "elicit" }
+      "env": { "WISH_CUA_CONSENT": "elicit" }
     }
   }
 }
@@ -81,7 +81,7 @@ For clients such as Cursor that use `mcpServers`, add the `dsh_cua` entry to you
       "type": "stdio",
       "command": "cmd",
       "args": ["/c", "dsh", "--profile", "cua-mcp"],
-      "env": { "DSH_CUA_CONSENT": "elicit" }
+      "env": { "WISH_CUA_CONSENT": "elicit" }
     }
   }
 }
@@ -115,10 +115,10 @@ Set these optional variables in the `env` object of your MCP client's server con
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `DSH_HOME` | `~/.dsh` on macOS, `%USERPROFILE%\.dsh` on Windows | Stores profiles, session logs, and screenshots. |
-| `DSH_CUA_CONSENT` | `elicit` | With `elicit`, the client asks for approval. With `allow`, DSH automatically approves all app and pointer access requests for the connection. |
-| `DSH_CUA_WORKSPACE` | `$DSH_HOME/cua-mcp/workspace` | Working directory for programs. Specify an absolute path. |
-| `DSH_PERMISSION_MODE` | `workspace-write` | Controls program file access: `workspace-write` limits writes to the workspace, `read-only` prevents writes, and `danger-full-access` removes file access restrictions. |
+| `WISH_HOME` | `~/.wish` on macOS, `%USERPROFILE%\.dsh` on Windows | Stores profiles, session logs, and screenshots. |
+| `WISH_CUA_CONSENT` | `elicit` | `elicit` asks the client to confirm app access and system mouse or keyboard control. `allow` approves both automatically for the connection. |
+| `WISH_CUA_WORKSPACE` | `$WISH_HOME/cua-mcp/workspace` | Working directory for programs. Specify an absolute path. |
+| `WISH_PERMISSION_MODE` | `workspace-write` | Controls program file access: `workspace-write` limits writes to the workspace, `read-only` prevents writes, and `danger-full-access` removes file access restrictions. |
 
 <a id="further-exploration"></a>
 ## Further Exploration

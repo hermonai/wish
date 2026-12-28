@@ -2,7 +2,7 @@
 
 [English](computer-use-mcp.md) | 中文
 
-Claude Code、Cursor、VS Code 等应用可以借助 DeepSeek Harness（DSH）内置的自动电脑操作 MCP 服务器（`@deepseek-ai/dsh-cua-mcp`）获得桌面操作能力。客户端通过 `stdio` 与服务器通信，模型发起工具调用后，由 DSH 在本机执行操作并返回结果。
+Claude Code、Cursor、VS Code 等应用可以借助 Wish（DSH）内置的自动电脑操作 MCP 服务器（`@deepseek-ai/dsh-cua-mcp`）获得桌面操作能力。客户端通过 `stdio` 与服务器通信，模型发起工具调用后，由 DSH 在本机执行操作并返回结果。
 
 如果你直接在 DSH 中使用自动电脑操作，请参阅[自动电脑操作](./computer-use.zh.md)。下方第三方客户端配置仅作为互操作示例，不代表 DeepSeek 的背书或支持。
 
@@ -19,9 +19,9 @@ Claude Code、Cursor、VS Code 等应用可以借助 DeepSeek Harness（DSH）�
 ## 安装 `dsh` 命令
 
 1. 安装 DSH 桌面端（或通过 npm 安装 `dsh` 命令行工具）。
-2. 如果使用桌面端，打开应用并在 macOS 的 **DeepSeek Harness** 菜单或 Windows 的**应用**菜单中选择**管理 dsh 命令…**。点击**安装**，如需管理员认证，请按提示完成。
+2. 如果使用桌面端，打开应用并在 macOS 的 **Wish** 菜单或 Windows 的**应用**菜单中选择**管理 dsh 命令…**。点击**安装**，如需管理员认证，请按提示完成。
 
-   ![macOS 的“DeepSeek Harness”菜单和 Windows 的“应用”菜单中的“管理 dsh 命令”](computer-use-install-dsh.zh.png)
+   ![macOS 的“Wish”菜单和 Windows 的“应用”菜单中的“管理 dsh 命令”](computer-use-install-dsh.zh.png)
 
 3. 打开新的终端窗口，检查安装结果：
    - **macOS**：运行 `which dsh`，记下输出的绝对路径（通常为 `/usr/local/bin/dsh`）。
@@ -37,20 +37,20 @@ Claude Code、Cursor、VS Code 等应用可以借助 DeepSeek Harness（DSH）�
 <a id="connect-your-mcp-client"></a>
 ## 接入 MCP 客户端
 
-`DSH_CUA_CONSENT` 默认为 `elicit`。模型请求访问应用时，客户端会询问你是否允许。无人值守运行（如 `claude -p`）时，仅在希望自动批准本次连接中的**所有应用访问请求**时，才将 `DSH_CUA_CONSENT` 设为 `allow`。
+`WISH_CUA_CONSENT` 默认为 `elicit`。MCP 客户端会询问你是否允许访问应用。智能体首次请求控制系统鼠标或键盘时，客户端会单独询问你。无人值守运行（如 `claude -p`）时，仅在愿意让 DSH **自动批准本次连接中的这两类请求**时使用 `allow`。
 
 ### Claude Code
 
 **macOS**：将 `/absolute/path/to/dsh` 替换为上文 `which dsh` 输出的路径，然后运行以下命令：
 
 ```sh
-claude mcp add-json dsh_cua '{"type":"stdio","command":"/absolute/path/to/dsh","args":["--profile","cua-mcp"],"env":{"DSH_CUA_CONSENT":"elicit"},"timeout":600000,"alwaysLoad":true}'
+claude mcp add-json dsh_cua '{"type":"stdio","command":"/absolute/path/to/dsh","args":["--profile","cua-mcp"],"env":{"WISH_CUA_CONSENT":"elicit"},"timeout":600000,"alwaysLoad":true}'
 ```
 
 **Windows**：在命令提示符（`cmd.exe`）中运行以下命令：
 
 ```bat
-claude mcp add-json dsh_cua "{\"type\":\"stdio\",\"command\":\"cmd\",\"args\":[\"/c\",\"dsh\",\"--profile\",\"cua-mcp\"],\"env\":{\"DSH_CUA_CONSENT\":\"elicit\"},\"timeout\":600000,\"alwaysLoad\":true}"
+claude mcp add-json dsh_cua "{\"type\":\"stdio\",\"command\":\"cmd\",\"args\":[\"/c\",\"dsh\",\"--profile\",\"cua-mcp\"],\"env\":{\"WISH_CUA_CONSENT\":\"elicit\"},\"timeout\":600000,\"alwaysLoad\":true}"
 ```
 
 默认情况下，配置仅对你本人在当前项目中生效。如需在所有项目中使用，请在 `add-json` 后加上 `--scope user`。运行 `claude mcp list`，确认 `dsh_cua` 已连接。
@@ -68,7 +68,7 @@ claude mcp add-json dsh_cua "{\"type\":\"stdio\",\"command\":\"cmd\",\"args\":[\
       "type": "stdio",
       "command": "/absolute/path/to/dsh",
       "args": ["--profile", "cua-mcp"],
-      "env": { "DSH_CUA_CONSENT": "elicit" }
+      "env": { "WISH_CUA_CONSENT": "elicit" }
     }
   }
 }
@@ -81,7 +81,7 @@ claude mcp add-json dsh_cua "{\"type\":\"stdio\",\"command\":\"cmd\",\"args\":[\
       "type": "stdio",
       "command": "cmd",
       "args": ["/c", "dsh", "--profile", "cua-mcp"],
-      "env": { "DSH_CUA_CONSENT": "elicit" }
+      "env": { "WISH_CUA_CONSENT": "elicit" }
     }
   }
 }
@@ -115,10 +115,10 @@ claude mcp add-json dsh_cua "{\"type\":\"stdio\",\"command\":\"cmd\",\"args\":[\
 
 | 环境变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `DSH_HOME` | macOS 为 `~/.dsh`，Windows 为 `%USERPROFILE%\.dsh` | DSH 的数据目录，存放配置、会话日志和截图。 |
-| `DSH_CUA_CONSENT` | `elicit` | 设为 `elicit` 时，客户端会询问用户是否允许访问应用。设为 `allow` 时，DSH 自动批准本次连接中的所有应用和鼠标键盘访问请求。 |
-| `DSH_CUA_WORKSPACE` | `$DSH_HOME/cua-mcp/workspace` | 程序的工作目录，必须指定绝对路径。 |
-| `DSH_PERMISSION_MODE` | `workspace-write` | 控制程序的文件访问范围：`workspace-write` 只允许写入工作目录，`read-only` 禁止写入文件，`danger-full-access` 不限制文件访问。 |
+| `WISH_HOME` | macOS 为 `~/.wish`，Windows 为 `%USERPROFILE%\.dsh` | DSH 的数据目录，存放配置、会话日志和截图。 |
+| `WISH_CUA_CONSENT` | `elicit` | `elicit` 将应用访问和系统鼠标、键盘控制请求转交客户端确认。`allow` 自动批准本次连接中的这两类请求。 |
+| `WISH_CUA_WORKSPACE` | `$WISH_HOME/cua-mcp/workspace` | 程序的工作目录，必须指定绝对路径。 |
+| `WISH_PERMISSION_MODE` | `workspace-write` | 控制程序的文件访问范围：`workspace-write` 只允许写入工作目录，`read-only` 禁止写入文件，`danger-full-access` 不限制文件访问。 |
 
 <a id="further-exploration"></a>
 ## 进一步了解

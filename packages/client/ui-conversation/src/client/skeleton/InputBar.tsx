@@ -86,7 +86,7 @@ function PrimaryFace({ stops, sending, retries, startLabel }: {
 export const InputBar = memo(function InputBar({
   useSession, useInput, inputActions, keyboard, addFiles, removeAttachment, resolveDraftAttachments,
   retryFileUpload, registerFileIntake,
-  toggleCommandMenu, stop, retry, t,
+  toggleCommandMenu, stop, retry, resumeQueue, t,
   renderSlot, renderSlotChain, useBusyEnter, useFileUploads, useNotices, useLexicon, useMenuLauncher, useStopShortcut,
   useAccess, useMobile, useDocumentPortal,
   useProjection, sessionId, variant, occurrence, disabled: inert = false, blocked,
@@ -105,10 +105,12 @@ export const InputBar = memo(function InputBar({
   const promptDenied = useAccess('session/prompt') === false
   const cancelDenied = useAccess('session/cancel') === false
   const uploadDenied = useAccess('fileUploads/upload') === false
+  const resumeQueueDenied = useAccess('session/resumeQueue') === false
   const stopAction = cancelDenied ? undefined : stop
   void useLexicon // hook seat stays bound by the inject compartment; text-ref decoration rides the shell's editor transforms
   const commandMenuOpen = useMenuLauncher(source => source === 'command')
   const [activity, setActivity] = useState(false)
+  const [resumingQueue, setResumingQueue] = useState(false)
   useEffect(() => { setActivity(false) }, [sessionId])
   const promptError = useSession(s => s.promptError) ?? null
   const running = useSession(s => s.running) ?? false
@@ -162,14 +164,8 @@ export const InputBar = memo(function InputBar({
   const uploadsHeldText = failedUpload?.status !== 'error'
     ? t('file.stillUploading')
     : failedUpload.reason === undefined ? t('file.uploadFailed') : attachmentErrorText(t, failedUpload.reason, imageLimits)
-  // Prompt failures are ordinary failures (no create/attach transaction exists
-  // anymore): the toast announces promptError, the draft stays in the machine,
-  // and the user resubmits. A remount over a session whose machine still holds
-  // an unresolved promptError deliberately re-announces it once — the failure
-  // is still pending, and a transient banner is its only surface. Attachment
-  // rejections show product copy keyed by the wire reason — whichever domain
-  // refused them. Writer contention has localized recovery guidance; other
-  // failures retain the diagnostic message and code.
+  // Keep the failed draft and announce unresolved prompt errors once per mount because the toast is
+  // transient. Use localized rejection and writer recovery messages where available.
   useEffect(() => {
     if (promptError === null) return
     const { error } = promptError
@@ -406,25 +402,22 @@ export const InputBar = memo(function InputBar({
     }
   }, [onRequestWorkspace, workspaceTrigger])
 
-  // A running composer keeps Stop while its draft is empty or the owner blocks
-  // input; an actionable draft gets the busy Send action, delivered through
-  // the same mode plain Enter resolves to. Continuable children use the same
-  // seat as ordinary Sessions. The label names the delivery mode only when the
-  // click would deliver a plain message right now — an enabled button (no
-  // pending upload) over a non-empty draft that is neither a claimed command
-  // nor a `/` line headed for adjudication — so it never describes a delivery
-  // the click cannot or does not perform; every other state keeps plain Send.
+  // While running, show Stop for empty or blocked drafts. Name the delivery mode only when the enabled
+  // click would send a plain message, since uploads and command adjudication may prevent delivery.
   const primaryStops = running && steeringAvailable && !sending && (empty || blocked !== undefined)
   const primaryRetries = !running && subagent === null && empty && retryableFailure !== undefined
     && !pendingHumanInput && historyOpen && !submissionPending && !disabled && input.queue.length === 0
     && input.phase === 'plain' && retry !== undefined
+  const primaryResumesQueue = !running && steeringAvailable && empty && !disabled && !machineBusy
+    && input.phase === 'plain' && input.queue.length > 0 && resumeQueue !== undefined && !resumeQueueDenied
+  const primaryContinues = primaryRetries || primaryResumesQueue
   // Disabled native buttons may omit mouseleave; their tooltip must close from state.
   const primaryDisabled = primaryStops ? stopAction === undefined
-    : (!primaryRetries && empty) || disabled || machineBusy || uploadsPending
+    : (!primaryContinues && empty) || disabled || machineBusy || uploadsPending || (primaryResumesQueue && resumingQueue)
   const interruptible = running && steeringAvailable && sending
   const primarySubmitMode = resolveSubmitMode(busyEnter, running, 'enter', steeringAvailable)
   const plainMessageDraft = !empty && input?.phase === 'plain' && !draft.trimStart().startsWith('/')
-  const primaryLabel = primaryStops
+  const labelWithoutResume = primaryStops
     ? t('input.stop')
     : sending
       ? t('input.sending')
@@ -433,9 +426,23 @@ export const InputBar = memo(function InputBar({
         : running && steeringAvailable && !disabled && !uploadsPending && plainMessageDraft
           ? t(primarySubmitMode === 'steer' ? 'input.send.steer' : 'input.send.queue')
           : t('input.send')
+  const primaryLabel = primaryResumesQueue ? t('queue.resume') : labelWithoutResume
+  // Resuming a queue needs session/resumeQueue, which primaryResumesQueue already requires.
+  const sendDenied = promptDenied && !primaryResumesQueue
   const onPrimary = (): void => {
     if (primaryStops) {
       stopAction?.()
+      return
+    }
+    if (primaryResumesQueue) {
+      /* v8 ignore next -- defensive: the primary button is disabled while a queue resume is in flight. */
+      if (resumingQueue) return
+      setResumingQueue(true)
+      void resumeQueue().catch(() => {
+        showToast(t('queue.resumeFailed'))
+      }).finally(() => {
+        setResumingQueue(false)
+      })
       return
     }
     if (primaryRetries) {
@@ -480,9 +487,9 @@ export const InputBar = memo(function InputBar({
   const sentence = variant === 'hero' && workspaceControl !== undefined
   const permissionControl = sessionId === undefined ? null : renderSlot('conversation.input.permission', { locked })
   const modelControl = sessionId === undefined ? null : renderSlot('conversation.input.model', { locked: modelSeatLocked })
-  const startLabel = sentence && !primaryStops && !sending && !primaryRetries ? t('hero.start') : undefined
+  const startLabel = sentence && !primaryStops && !sending && !primaryContinues ? t('hero.start') : undefined
   const primaryName = startLabel === undefined ? primaryLabel : `${startLabel}: ${primaryLabel}`
-  const primaryDenied = primaryStops ? cancelDenied : promptDenied
+  const primaryDenied = primaryStops ? cancelDenied : sendDenied
 
   return (
     <div className={clsx(css.root, variant === 'hero' && css.hero)}>
@@ -510,6 +517,7 @@ export const InputBar = memo(function InputBar({
         tabIndex={-1}
         className={clsx(css.card, workspaceTrigger && css.cardWorkspaceTrigger)}
         data-composer-card
+        data-composer-session={sessionId}
         onClick={workspaceTrigger ? onRequestWorkspace : undefined}
         onPointerDown={workspaceTrigger ? (e) => { e.stopPropagation() } : undefined}
         onMouseDown={onCardMouseDown}
@@ -518,19 +526,21 @@ export const InputBar = memo(function InputBar({
           <div className={css.overlayAnchor} data-composer-overlay>{renderSlot('conversation.input.overlay', {})}</div>
         )}
         {accessory !== undefined && <div className={css.accessory}>{accessory}</div>}
-        {renderSlot('conversation.input.attachments', {
-          attachments,
-          canAcceptDrop,
-          onAddFiles: intakeFiles,
-          onRemoveAttachment: (id) => { removeAttachment?.(id) },
-          uploads,
-          onRetryFile: (id) => { retryFileUpload?.(id) },
-          uploadFailureText: reason => attachmentErrorText(t, reason, imageLimits),
-          dropLimits: imageLimits === undefined ? undefined : {
-            count: imageLimits.maxImagesPerMessage,
-            size: imageSizeText(imageLimits.maxImageBytes),
-          },
-        })}
+        <div className={css.attachments}>
+          {renderSlot('conversation.input.attachments', {
+            attachments,
+            canAcceptDrop,
+            onAddFiles: intakeFiles,
+            onRemoveAttachment: (id) => { removeAttachment?.(id) },
+            uploads,
+            onRetryFile: (id) => { retryFileUpload?.(id) },
+            uploadFailureText: reason => attachmentErrorText(t, reason, imageLimits),
+            dropLimits: imageLimits === undefined ? undefined : {
+              count: imageLimits.maxImagesPerMessage,
+              size: imageSizeText(imageLimits.maxImageBytes),
+            },
+          })}
+        </div>
         {sentence && <div className={css.question} aria-hidden="true">{t('hero.question')}</div>}
         {/* One scrollport, one text surface: the contenteditable grows with
             its content and .scroll — capped at 14 lines in CSS — is the only
@@ -546,6 +556,7 @@ export const InputBar = memo(function InputBar({
           phase={input?.phase ?? 'inert'}
           placeholderText={placeholderText}
           placeholderSessionId={editable && !canSteerQueue ? sessionId : undefined}
+          renderSlot={renderSlot}
           renderSlotChain={renderSlotChain}
           ariaLabel={workspaceTrigger ? t('hero.chooseWorkspace') : placeholderText}
           workspaceTrigger={workspaceTrigger}
@@ -599,7 +610,7 @@ export const InputBar = memo(function InputBar({
               {input === undefined || sessionId === undefined
                 ? null
                 : renderSlot('conversation.input.right', {})}
-              {sentence ? null : modelControl}
+              {!sentence && sessionId !== undefined && <div className={css.model}>{modelControl}</div>}
             </div>
             {input === undefined || sessionId === undefined ? null : <div className={activity ? css.activityExpanded : css.activity}>
               {renderSlot('conversation.input.activity', { locked, onActiveChange: setActivity })}
@@ -632,7 +643,7 @@ export const InputBar = memo(function InputBar({
                   onMouseDown={keepFocus}
                   onClick={onPrimary}
                 >
-                  <PrimaryFace stops={primaryStops} sending={sending} retries={primaryRetries} startLabel={startLabel} />
+                  <PrimaryFace stops={primaryStops} sending={sending} retries={primaryContinues} startLabel={startLabel} />
                 </button>
               </Tooltip>
             )}

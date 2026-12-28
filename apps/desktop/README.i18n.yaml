@@ -36,8 +36,8 @@
   en: 34b85f9c6d16e78c
   zh: 16e86a52bf128319
 /wish-desktop/installation-ownership/runtime-and-plugin-activation:
-  en: dbf798f33f42d263
-  zh: 97d728554b256f5c
+  en: 2ae11fbbe9c7eaf9
+  zh: 318764bd9a392dde
 /wish-desktop/installation-ownership/host-environment:
   en: f48c21806ec87e65
   zh: d83c8dd0147728a5
@@ -54,26 +54,26 @@
   en: 7200a35dbed997c3
   zh: 511d6961530757f1
 /wish-desktop/windows-installer-interface:
-  en: 77f60c221491ea53
-  zh: 028aaaec1a09ca8d
+  en: cb41ff426be8283b
+  zh: 8c090deaf190bb6f
 /wish-desktop/updates:
-  en: f032ef570d676108
-  zh: 531d7c4051fc913b
+  en: b955334a71763285
+  zh: 8500e5970ffffcb0
 /wish-desktop/updates/local-desktop-settings:
-  en: bd6037aa9ee34997
-  zh: a6549b636d8bdc53
+  en: aa6e33cc70af8dbc
+  zh: c1938afeaf9c672d
 /wish-desktop/updates/mandatory-update-policy:
   en: 75303eb1b150d864
   zh: c8e43a7e543a9227
 /wish-desktop/updates/local-updater-qualification:
-  en: c79cd608212b70f2
-  zh: b892aad11c18092f
+  en: 5b129ac4e7de8775
+  zh: 9e53f3a1e73f9b00
 /wish-desktop/low-level-development-overrides:
-  en: 620cd8b6e2a6a779
-  zh: 1ac6da6af2875497
+  en: d97b63dc348b5eed
+  zh: 06567b9fd2fde03d
 /wish-desktop/known-limitations:
-  en: 1e988a27d922505c
-  zh: 32486e3da2cc959b
+  en: 04f2ecdb8886bcfd
+  zh: 033bc8cfc2ecf50b
 /wish-desktop/dev-note:
   en: 8e26b460ba31f21b
   zh: fbcd0307b3867125

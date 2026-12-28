@@ -183,13 +183,22 @@ it('samples one local environment at startup without validating watcher outputs'
 
     expect(devWebBuildEnvironment(root, {
       PATH: '/bin',
-      WISH_BUILD_CLIENT_PROFILE: 'official',
       WISH_CLIENT_COMMIT_HASH: 'abc1234',
       WISH_CLIENT_EXTRA: 'launch-value',
     })).toEqual({
       PATH: '/bin',
       WISH_CLIENT_COMMIT_HASH: 'abc1234',
       WISH_CLIENT_EXTRA: 'launch-value',
+      WISH_CLIENT_VERSION: '1.2.3',
+    })
+    expect(devWebBuildEnvironment(root, {
+      WISH_BUILD_CLIENT_PROFILE: 'official',
+      WISH_CLIENT_COMMIT_HASH: 'abc1234',
+      WISH_CLIENT_EXTRA: 'launch-value',
+    })).toEqual({
+      WISH_CLIENT_BUILD_PROFILE: 'official',
+      WISH_CLIENT_TITLE: 'Wish',
+      WISH_CLIENT_COMMIT_HASH: 'abc1234',
       WISH_CLIENT_VERSION: '1.2.3',
     })
   } finally {
