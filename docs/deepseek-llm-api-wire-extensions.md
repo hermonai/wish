@@ -2,7 +2,7 @@
 
 English | [中文](deepseek-llm-api-wire-extensions.zh.md)
 
-This reference defines every DeepSeek Harness-specific HTTP header and additive JSON field sent by [`@deepseek-ai/dsh-llm-deepseek`](../packages/llm/llm-deepseek/README.md) on `deepseek-official` and `deepseek-account` Messages requests. It does not redefine fields owned by the upstream DeepSeek API. The provider-neutral LLM interface and `llm-pi-ai` do not implement these additions.
+This reference defines every Wish-specific HTTP header and additive JSON field sent by [`@deepseek-ai/dsh-llm-deepseek`](../packages/llm/llm-deepseek/README.md) on `deepseek-official` and `deepseek-account` Messages requests. It does not redefine fields owned by the upstream DeepSeek API. The provider-neutral LLM interface and `llm-pi-ai` do not implement these additions.
 
 The adapter sends eligible fields and headers to its resolved `baseURL`. By default, only `deepseek.com` and its subdomains qualify for `dsh_session_log`. The launch variable `WISH_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS` extends eligibility to the exact hostnames in its semicolon-separated list. They remain outside `messages`, system prompts, and tool schemas, so they do not add model-input tokens or alter the model-visible prefix.
 
@@ -32,7 +32,7 @@ The [`DeepSeekLlmApiExtensionRegistry`](../packages/llm/deepseek-llm-api-extensi
 
 To identify subagents, receiving gateways must read `x-deepseek-harness-session-type`. They can associate a request with its direct creator through `x-deepseek-harness-subagent-parent-session-id` when present. [`@deepseek-ai/dsh-session-log-deepseek`](../packages/session/session-log-deepseek/README.md#subagent-headers) registers these two headers from the live Session’s stored metadata. Its `enabled` setting controls only log upload. A subagent’s compaction request can carry both the subagent headers and the Messages compaction marker.
 
-Credential failure happens before anonymous-user-id resolution, so an unauthorized request neither sends these headers nor creates the identity file. A direct request without a Session omits `x-deepseek-harness-session-id`. Session-title and Auto review requests have no additional purpose header; the ordinary Session-id rule still applies when one carries a `sessionId`.
+Credential failure happens before anonymous-user-id resolution, so an unauthorized request neither sends these headers nor creates the identity file. A direct request without a Session omits `x-deepseek-harness-session-id`. Session-title and auto authorization requests have no additional purpose header; the ordinary Session-id rule still applies when one carries a `sessionId`.
 
 ## Body-extension transaction
 

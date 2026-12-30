@@ -32,7 +32,7 @@ export const inject: string[] = []
 
 /** Plugin config (all optional — the built-in facts resolve without defaults). */
 export interface Config {
-  /** DeepSeek Harness home directory exposed as `WISH_HOME`; defaults to `$WISH_HOME` or `~/.wish`. */
+  /** Wish home directory exposed as `WISH_HOME`; defaults to `$WISH_HOME` or `~/.wish`. */
   dshHome?: string
 }
 

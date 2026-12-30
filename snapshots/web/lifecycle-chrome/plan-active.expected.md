@@ -28,4 +28,4 @@
 - button "Add files or run commands"
 - button "Plan mode on, press to turn off": Plan
 - 'button "Start: Send message" [disabled]': Start
-- button "Standard mode"
+- button "Legacy mode"

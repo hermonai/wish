@@ -73,7 +73,7 @@ async function profile(gatewayUrl: string, mode = 0o600, key = vectors.key): Pro
 async function panelOf(path: string): Promise<UaipPanelController> {
   const ctx = new Context()
   onTestFinished(async () => { await ctx.fiber.dispose() })
-  await ctx.plugin(UaipPanelController, { profile: path, refreshMs: 250 })
+  await ctx.use(UaipPanelController, { profile: path, refreshMs: 250 })
   return ctx.uaipPanel
 }
 

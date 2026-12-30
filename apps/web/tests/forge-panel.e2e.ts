@@ -1256,12 +1256,13 @@ it.skipIf(MODE === 'record')('folds the detail header of a phone-sized Code revi
   const merge = detail.getByRole('button', { name: '自动合并', exact: true })
   const files = detail.locator('[data-forge-changes-scroll]')
   const headerHeight = async (): Promise<number | undefined> => (await detail.locator('header').boundingBox())?.height
-  // Two frames deliver the scroll event, so two calls in a row reach the page as two positions.
   const scrollFiles = async (top: number): Promise<void> => {
-    await files.evaluate(async (list, value) => {
-      list.scrollTop = value
-      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
-    }, top)
+    await files.evaluate((list, value) => { list.scrollTop = value }, top)
+    // Scroll events are delivered in a rendering update before its animation frames. Wait for that update so the next
+    // call is a new scroll event instead of coalescing with this position into one reference.
+    await page.evaluate(() => new Promise<void>((resolve) => {
+      requestAnimationFrame(() => { requestAnimationFrame(() => { resolve() }) })
+    }))
   }
   await detail.getByRole('tab', { name: /^变更/ }).click()
   await detail.locator('[data-forge-diff-file="src/long.ts"]').waitFor()

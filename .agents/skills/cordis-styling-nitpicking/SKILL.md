@@ -1,6 +1,6 @@
 ---
 name: cordis-styling-nitpicking
-description: Use during code review of DeepSeek Harness Cordis plugins and helpers reachable from their entrypoints, including pull requests, and during focused lifecycle audits. Checks singleton state, unreversed side effects, and cleanup dependencies released before consumers finish; reports substantiated P0 findings with ownership evidence and deterministic verification.
+description: Use during code review of Wish Cordis plugins and helpers reachable from their entrypoints, including pull requests, and during focused lifecycle audits. Checks singleton state, unreversed side effects, and cleanup dependencies released before consumers finish; reports substantiated P0 findings with ownership evidence and deterministic verification.
 ---
 
 # Cordis Ownership and Lifecycle Audit
@@ -32,7 +32,7 @@ Exclude immutable scalar constants, pure frozen tables, stateless functions, and
 
 Flag an owner that leaves a live effect behind after disposal: listeners, registrations, timers, watchers, child fibers, processes, connections, temporary files, subscriptions, ambient patches, or asynchronous work. Aborting or killing without awaiting settlement is a violation when cleanup can return before owned work stops.
 
-Correctly owned `ctx.on()`, `ctx.plugin()`, and `ctx.effect()` registrations already provide reversal; callers need not retain their early disposers. Unmanaged resources need an owned effect or explicit awaited cleanup. Do not demand rollback of intentional durable writes or remote mutations; temporary and live resources used by those operations still need owners.
+Correctly owned `ctx.on()`, `ctx.use()`, and `ctx.effect()` registrations already provide reversal; callers need not retain their early disposers. Unmanaged resources need an owned effect or explicit awaited cleanup. Do not demand rollback of intentional durable writes or remote mutations; temporary and live resources used by those operations still need owners.
 
 ## P0: cleanup dependency released before consumer completion
 

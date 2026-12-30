@@ -26,7 +26,7 @@ vi.mock('@deepseek-ai/dsh-host-environment', async importOriginal => ({
 }))
 
 // The backend resolves the harness home's anonymous user id at construction;
-// pin WISH_HOME to a temp dir so the suite never touches the ambient ~/.dsh.
+// pin WISH_HOME to a temp dir so the suite never touches the ambient ~/.wish.
 let tempHome: string
 let previousDshHome: string | undefined
 beforeAll(() => {
@@ -83,10 +83,10 @@ async function mockCollector(): Promise<{ url: string; captures: Capture[] }> {
 
 async function boot(url: string) {
   const ctx = new Context()
-  ctx.plugin(OTel)
-  await ctx.plugin(SessionStore)
-  await ctx.plugin(MemorySessionDataService)
-  const fiber = await ctx.plugin(OpenTelemetrySessionBackend, {
+  ctx.use(OTel)
+  await ctx.use(SessionStore)
+  await ctx.use(MemorySessionDataService)
+  const fiber = await ctx.use(OpenTelemetrySessionBackend, {
     mode: SessionTelemetryMode.FEEDBACK_ONLY,
     exporter: { url },
   })

@@ -81,11 +81,11 @@ export async function startService(
     await ctx.fiber.dispose()
   }
   onTestFinished(stop)
-  await ctx.plugin(Storage)
-  await ctx.plugin(JsonStorage, { root: space.storage })
-  await ctx.plugin(Domains, { backend: 'json' })
-  await ctx.plugin(LocalSubprocessRuntime)
-  await ctx.plugin(MissionService, config)
+  await ctx.use(Storage)
+  await ctx.use(JsonStorage, { root: space.storage })
+  await ctx.use(Domains, { backend: 'json' })
+  await ctx.use(LocalSubprocessRuntime)
+  await ctx.use(MissionService, config)
   return { ctx, missions: ctx.missions, stop }
 }
 

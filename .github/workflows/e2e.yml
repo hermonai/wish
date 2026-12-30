@@ -46,6 +46,8 @@ permissions:
   contents: read
 
 env:
+  # Resolved against RUNNER_TEMP by scripts/ci-results/results.mjs.
+  WISH_CI_RESULTS_DIR: ci-results
   # CI runs must never report to the production telemetry endpoint baked
   # into apps/cli/cordis.yml (AppCLIEntry disables the row when set).
   WISH_TELEMETRY_DISABLED: '1'
@@ -58,11 +60,12 @@ jobs:
       ${{ vars.WISH_CI_FAILOVER_LINUX == 'blacksmith'
           && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-latest' }}
     name: e2e
-    # Run on every trusted event. Skip untrusted PRs (forks + Dependabot) where
-    # the secret is withheld — they would otherwise hard-fail the preflight.
+    # Live requests require explicit dispatch or repository opt-in.
+    # Fork and Dependabot PRs never receive credentials.
     if: >-
-      github.event_name != 'pull_request'
-      || !(github.event.pull_request.head.repo.fork || github.event.pull_request.user.login == 'dependabot[bot]')
+      (github.event_name == 'workflow_dispatch' || vars.WISH_LIVE_E2E == 'true')
+      && (github.event_name != 'pull_request'
+          || !(github.event.pull_request.head.repo.fork || github.event.pull_request.user.login == 'dependabot[bot]'))
     # Profile e2e files can each own several complete dsh subprocess trees, so
     # four file workers preserve process/PTY headroom. Tests retain 120s/test
     # and retry 2; 45m still bounds retry storms against a slow API.
@@ -143,3 +146,10 @@ jobs:
           WISH_E2E_MAX_WORKERS: 6
           WISH_EXAMPLE_MODE: lib
         run: pnpm run test:e2e
+
+      - name: Upload CI results
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: ./.github/actions/ci-results
+        with:
+          job-index: ${{ strategy.job-index || 0 }}

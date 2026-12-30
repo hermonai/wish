@@ -29,7 +29,7 @@ it('records a read-only Glide preview from the local headless profile', async ()
   const results = events.filter(event => event.type === 'tool_result')
   expect(events.filter(event => event.type === 'tool_call').map(event => event.tool)).toEqual(['mcp__glide__review'])
   expect(results).toHaveLength(1)
-  expect(results[0]!.status).toBe('completed')
+  expect(results[0]!.status, JSON.stringify(results[0])).toBe('completed')
   const result = results[0]!.result
   assert(typeof result === 'string')
   expect(JSON.parse(result)).toMatchObject({

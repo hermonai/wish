@@ -207,7 +207,7 @@ describe('a branded edition', () => {
   it('serves its name, manifest and pictures, and removes them with the plugin', async () => {
     const ctx = context()
     const { routes, taps } = brandedServer(ctx)
-    const fiber = ctx.plugin({ apply, inject: ['webServer'] }, new Config({ openBrowser: false, printUrl: false, surfaceContext: false, brand: folder }))
+    const fiber = ctx.use({ apply, inject: ['webServer'] }, new Config({ openBrowser: false, printUrl: false, surfaceContext: false, brand: folder }))
     await fiber.await()
     expect(ctx.get('webApp')?.brand).toMatchObject({ id: 'example', names: { en: 'Example' }, release: 'preview' })
     const table: IndexInjection[] = []
@@ -229,7 +229,7 @@ describe('a branded edition', () => {
     const report = vi.spyOn(console, 'error').mockImplementation(() => {})
     const ctx = context()
     const { routes } = brandedServer(ctx)
-    await ctx.plugin({ apply, inject: ['webServer'] }, new Config({ openBrowser: false, printUrl: false, surfaceContext: false, brand: join(folder, 'missing') })).await()
+    await ctx.use({ apply, inject: ['webServer'] }, new Config({ openBrowser: false, printUrl: false, surfaceContext: false, brand: join(folder, 'missing') })).await()
     expect(ctx.get('webApp')).not.toHaveProperty('brand')
     expect(routes.size).toBe(0)
     expect(report).toHaveBeenCalledWith(expect.stringContaining('Starting plain Wish.'))

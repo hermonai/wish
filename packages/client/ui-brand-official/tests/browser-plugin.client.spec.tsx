@@ -24,7 +24,7 @@ const HERO_HOLE = 'conversation.hero.frame'
 
 async function bench(declare = true) {
   const ctx = new Context()
-  await ctx.plugin(SlotRegistry).await()
+  await ctx.use(SlotRegistry).await()
   const slots = ctx.get('slots') as SlotRegistry
   const declareHoles = () => slots.register({
     name: 'root',
@@ -49,7 +49,7 @@ describe('official browser-brand plugin', () => {
   it('keeps local sidebar branding and provides the same blank-home feedback', async () => {
     vi.stubEnv('WISH_CLIENT_BUILD_PROFILE', 'local')
     const subject = await bench()
-    await subject.ctx.plugin({ inject: [...inject], apply }).await()
+    await subject.ctx.use({ inject: [...inject], apply }).await()
     expect(subject.slots.entries('sidebar.brand.mark')).toHaveLength(1)
     expect(subject.slots.entries('sidebar.brand.name')).toHaveLength(0)
     expect(subject.slots.entries('conversation.hero.brand.mark')).toHaveLength(1)
@@ -58,7 +58,7 @@ describe('official browser-brand plugin', () => {
   it('fills declarations before or after apply and removes every occupant on teardown', async () => {
     vi.stubEnv('WISH_CLIENT_BUILD_PROFILE', 'official')
     const before = await bench()
-    const fiber = before.ctx.plugin({ inject: [...inject], apply })
+    const fiber = before.ctx.use({ inject: [...inject], apply })
     await fiber.await()
     for (const hole of HOLES) expect(before.slots.entries(hole)).toHaveLength(1)
 
@@ -72,7 +72,7 @@ describe('official browser-brand plugin', () => {
     for (const hole of HOLES) expect(before.slots.entries(hole)).toHaveLength(0)
 
     const after = await bench(false)
-    await after.ctx.plugin({ inject: [...inject], apply }).await()
+    await after.ctx.use({ inject: [...inject], apply }).await()
     for (const hole of HOLES) expect(after.slots.entries(hole)).toHaveLength(0)
     after.declareHoles()
     await Promise.resolve()
@@ -82,7 +82,7 @@ describe('official browser-brand plugin', () => {
   it('leaves the conversation background clear', async () => {
     vi.stubEnv('WISH_CLIENT_BUILD_PROFILE', 'official')
     const subject = await bench()
-    await subject.ctx.plugin({ inject: [...inject], apply }).await()
+    await subject.ctx.use({ inject: [...inject], apply }).await()
     expect(subject.slots.entries(HERO_HOLE)).toHaveLength(0)
   })
 
@@ -92,7 +92,7 @@ describe('official browser-brand plugin', () => {
     onTestFinished(() => { vi.unstubAllGlobals() })
     const subject = await bench()
     onTestFinished(() => subject.ctx.fiber.dispose())
-    await subject.ctx.plugin({ inject: [...inject], apply }).await()
+    await subject.ctx.use({ inject: [...inject], apply }).await()
     expect(subject.slots.entries('sidebar.brand.name')).toHaveLength(0)
     expect(render(<OfficialBrandMark size={24} />).container.querySelector('img')?.getAttribute('src')).toBe('brand/mark.svg')
   })

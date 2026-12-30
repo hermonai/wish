@@ -1,3 +1,10 @@
+# Local models call MCP tools directly. Keep the caller's permission mode.
+- id: tool-registry-ptc
+  disabled: true
+
+- id: tool-registry-native
+  disabled: false
+
 - insert:
     - id: glide-review-local
       name: '@deepseek-ai/dsh-mcp-client'

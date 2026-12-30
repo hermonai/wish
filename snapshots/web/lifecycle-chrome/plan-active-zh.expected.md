@@ -28,4 +28,4 @@
 - button "添加文件或调用指令"
 - button "计划模式已开启，按下关闭": 计划
 - 'button "开始: 发送消息" [disabled]': 开始
-- button "标准模式"
+- button "传统模式"

@@ -23,8 +23,10 @@ it.each([
   ['desktop', undefined, false, 'runtime-version', 'FEEDBACK_ONLY'], ['web', undefined, false, 'runtime-version', 'FEEDBACK_ONLY'],
   ['web', '0', false, 'runtime-version', undefined], ['custom', undefined, false, 'runtime-version', undefined],
   ['web', undefined, false, undefined, undefined],
+  ['desktop', undefined, false, 'runtime-version', undefined, ''],
+  ['web', undefined, false, 'runtime-version', 'PRODUCT', '   '],
 ] as const)('applies the product policy to %s with opt-out %s (mounted %s, runtime %s, mode %s)', async (
-  profile, telemetryDisabledEnv, mounted, runtimeVersion, telemetryModeEnv,
+  profile, telemetryDisabledEnv, mounted, runtimeVersion, telemetryModeEnv, collector?: string,
 ) => {
   const received = Promise.withResolvers<string>()
   const server = createServer((req, res) => {
@@ -43,7 +45,8 @@ it.each([
   const address = server.address()
   if (address === null || typeof address === 'string') throw new Error('missing collector address')
   vi.stubEnv('WISH_CLIENT_VERSION', profile === 'desktop' ? 'test-version' : undefined)
-  vi.stubEnv('WISH_PRODUCT_ANALYTICS_OTLP_URL', `http://127.0.0.1:${address.port}/logs`)
+  vi.stubEnv('WISH_TELEMETRY_DISABLED', telemetryDisabledEnv)
+  vi.stubEnv('WISH_PRODUCT_ANALYTICS_OTLP_URL', collector ?? `http://127.0.0.1:${address.port}/logs`)
   const ctx = new Context()
   onTestFinished(() => ctx.fiber.dispose())
   ctx.provide('profileContext', {
@@ -52,9 +55,9 @@ it.each([
   })
   const identity = vi.fn().mockResolvedValue(undefined)
   ctx.provide('deepseekAccount', { getDeviceIdentity: identity } as never)
-  await ctx.plugin(OTel)
+  await ctx.use(OTel)
   ctx.baseUrl = 'file:///'
-  await ctx.plugin(Loader).await()
+  await ctx.use(Loader).await()
   ctx.loader.builtins.telemetry = Telemetry
   ctx.loader.builtins.analytics = Analytics
   const rows = loadOverlayPatches('analytics', fileURLToPath(new URL('../cordis.patch.yml', import.meta.url)))

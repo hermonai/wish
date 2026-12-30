@@ -1,1 +1,1 @@
-- button "Standard mode"
+- button "Agent Mode"

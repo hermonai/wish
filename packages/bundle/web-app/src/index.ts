@@ -252,7 +252,7 @@ export function apply(ctx: Context, config: Config): void {
   const brand = loaded === undefined ? undefined : browserBrand(loaded.brand)
   ctx.provide('webApp', { getAdvertisedUrl: appRootUrl, ...brand === undefined ? {} : { brand } } satisfies WebApp)
   if (loaded !== undefined && brand !== undefined) mountBrand(ctx, loaded, brand)
-  ctx.plugin(FrontendStatic, { distIndex: internals.resolveDistIndex() })
+  ctx.use(FrontendStatic, { distIndex: internals.resolveDistIndex() })
   if (config.surfaceContext) {
     ctx.inject(['shellEnv'], (runtimeCtx) => {
       runtimeCtx.shellEnv.register({

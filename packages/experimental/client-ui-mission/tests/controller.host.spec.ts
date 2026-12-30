@@ -53,12 +53,12 @@ async function project(): Promise<{ repository: string; storage: string }> {
 async function start(storage: string): Promise<{ ctx: Context; panel: MissionPanelController }> {
   const ctx = new Context()
   onTestFinished(async () => { await ctx.fiber.dispose() })
-  await ctx.plugin(Storage)
-  await ctx.plugin(JsonStorage, { root: storage })
-  await ctx.plugin(Domains, { backend: 'json' })
-  await ctx.plugin(LocalSubprocessRuntime)
-  await ctx.plugin(MissionService)
-  await ctx.plugin(MissionPanelController)
+  await ctx.use(Storage)
+  await ctx.use(JsonStorage, { root: storage })
+  await ctx.use(Domains, { backend: 'json' })
+  await ctx.use(LocalSubprocessRuntime)
+  await ctx.use(MissionService)
+  await ctx.use(MissionPanelController)
   return { ctx, panel: ctx.missionPanel }
 }
 
