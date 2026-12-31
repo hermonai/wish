@@ -2,7 +2,7 @@
 // Glide owns the mode, screen sharing and every pause. This adapter cannot choose a mode, send raw input or read the
 // screen, and it never starts a backend of its own.
 import { execFileSync } from 'node:child_process'
-import { lstatSync } from 'node:fs'
+import { lstatSync, readFileSync } from 'node:fs'
 import { connect } from 'node:net'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -12,6 +12,7 @@ const [reviewer = '', socketPath = join(homedir(), '.glide', 'control-8765.sock'
 const REPLY_MS = 15_000
 const REPLY_BYTES = 262_144
 const NOT_CONNECTED = 'Glide is not connected, so nothing was sent. Ask the person to open Glide, turn it on and choose a mode, then try again.'
+const REFUSED = 'Glide did not accept this connection, so nothing was done. Ask the person to quit and reopen Glide, then try again.'
 const UNKNOWN = 'Glide did not answer, so the outcome is unknown. Do not send the request again. Read task_status, or ask the person to check Glide.'
 
 /** An expected failure whose message is written for the person. */
@@ -89,9 +90,26 @@ function trusted() {
   }
 }
 
+/**
+ * Glide 0.6 answers only a request that carries the token it writes beside its socket at every start, so it is read
+ * again each time. An older Glide writes no token and expects none.
+ */
+function credential() {
+  const path = socketPath.replace(/\.sock$/, '') + '.token'
+  try {
+    const file = lstatSync(path)
+    if (!file.isFile() || file.uid !== process.getuid() || (file.mode & 0o077) !== 0) return {}
+    const token = readFileSync(path, 'utf8').trim()
+    return /^[0-9A-Za-z]{32,256}$/.test(token) ? { token } : {}
+  } catch (_missing) {
+    return {}
+  }
+}
+
 /** Send one request. A request that left without an answer is never repeated. */
 function control(request) {
   if (!trusted()) throw new GlideError(NOT_CONNECTED)
+  const body = JSON.stringify({ ...request, ...credential() }) + '\n'
   return new Promise((resolve, reject) => {
     let sent = false
     let text = ''
@@ -107,7 +125,7 @@ function control(request) {
     socket.setEncoding('utf8')
     socket.once('connect', () => {
       sent = true
-      socket.write(JSON.stringify(request) + '\n')
+      socket.write(body)
     })
     socket.on('data', (chunk) => {
       text += chunk
@@ -116,6 +134,7 @@ function control(request) {
       let reply
       try { reply = JSON.parse(text) } catch (_malformed) { return lost() }
       if (reply?.offline === true) return finish(new GlideError(NOT_CONNECTED))
+      if (reply?.error === 'unauthorized') return finish(new GlideError(REFUSED))
       if (typeof reply?.error === 'string') return finish(new GlideError('Glide refused: ' + reply.error.slice(0, 500)))
       if (reply?.value === null || typeof reply?.value !== 'object') return lost()
       finish(undefined, reply.value)

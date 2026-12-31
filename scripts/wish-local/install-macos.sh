@@ -7,7 +7,7 @@ src="$(dirname "$repo")/glide"
 url=https://github.com/mapleaiorg/glide.git
 if [[ ! -e "$src" ]]; then
   git clone --no-checkout "$url" "$src"
-  git -C "$src" checkout --detach 14dca8b6c49b828a0d29eeeaf25ee20a9204cd94
+  git -C "$src" checkout --detach d6752a13dcc3a3035ae4fbaeccc0e0b07cb917ac
 fi
 [[ "$(git -C "$src" remote get-url origin)" == "$url" ]] || { echo "Unexpected Glide checkout origin." >&2; exit 1; }
 bundle="$src/app/build/Glide.app"

@@ -91,6 +91,22 @@ test('a task runs in the mode chosen in Glide, and no tool can change it', async
   }
 })
 
+test('each request carries the token Glide writes now, and only from a private file', async (t) => {
+  const token = 'a1'.repeat(32)
+  const app = await glide(t, ({ token: given }) => given === token ? { value: { stopped: true } } : { error: 'unauthorized' })
+  const { call } = await client(t, ['', app.path])
+  const file = join(app.folder, 'c.token')
+  assert.match((await call('stop', {})).text, /did not accept this connection, so nothing was done/)
+  await writeFile(file, token + '\n', { mode: 0o600 })
+  assert.deepEqual(JSON.parse((await call('stop', {})).text), { stopped: true })
+  await chmod(file, 0o644)
+  assert.equal((await call('stop', {})).failed, true)
+  await writeFile(file, 'not a token\n')
+  await chmod(file, 0o600)
+  assert.equal((await call('stop', {})).failed, true)
+  assert.deepEqual(app.requests.map(request => 'token' in request), [false, true, false, false])
+})
+
 test('a lost answer is reported as unknown and is never sent again', async (t) => {
   const app = await glide(t, () => undefined)
   const { call } = await client(t, ['', app.path])
